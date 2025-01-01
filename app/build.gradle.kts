@@ -1,21 +1,36 @@
+import java.util.Properties
+
 plugins {
 	alias(libs.plugins.android.application)
 	alias(libs.plugins.kotlin.android)
 	alias(libs.plugins.kotlin.compose)
+	alias(libs.plugins.kotlin.serialization)
+	alias(libs.plugins.google.gms.google.services)
+	id("kotlin-kapt")
 }
 
 android {
 	namespace = "com.example.markhetfarmerclient"
-	compileSdk = 34
+	compileSdk = 35
 	
 	defaultConfig {
 		applicationId = "com.example.markhetfarmerclient"
 		minSdk = 27
-		targetSdk = 34
+		targetSdk = 35
 		versionCode = 1
 		versionName = "1.0"
 		
 		testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+		vectorDrawables {
+			useSupportLibrary = true
+		}
+		
+		android.buildFeatures.buildConfig = true
+		val properties = Properties()
+		properties.load(project.rootProject.file("local.properties").inputStream())
+		buildConfigField("String", "BASE_URL", "\"${properties.getProperty("BASE_URL")}\"")
+		buildConfigField("String", "MAPS_API_KEY", "\"${properties.getProperty("MAPS_API_KEY")}\"")
+		buildConfigField("String", "PINCODE_URL", "\"${properties.getProperty("PINCODE_URL")}\"")
 	}
 	
 	buildTypes {
@@ -49,6 +64,8 @@ dependencies {
 	implementation(libs.androidx.ui.graphics)
 	implementation(libs.androidx.ui.tooling.preview)
 	implementation(libs.androidx.material3)
+	implementation(libs.firebase.messaging)
+	implementation(libs.androidx.runner)
 	testImplementation(libs.junit)
 	androidTestImplementation(libs.androidx.junit)
 	androidTestImplementation(libs.androidx.espresso.core)
@@ -56,4 +73,41 @@ dependencies {
 	androidTestImplementation(libs.androidx.ui.test.junit4)
 	debugImplementation(libs.androidx.ui.tooling)
 	debugImplementation(libs.androidx.ui.test.manifest)
+	//koin
+	implementation(libs.bundles.koin)
+	//ktor
+	implementation(libs.bundles.ktor)
+	//icons
+	implementation(libs.compose.material.icons.extended)
+	//coil
+	implementation(libs.coil.compose)
+	implementation(libs.coil.network.okhttp)
+	//type safe navigation compose
+	implementation(libs.androidx.navigation.compose)
+	//kotlinx serialization
+	implementation(libs.kotlinx.serialization.json)
+	//stream video calling
+	implementation(libs.stream.video.android)
+//	implementation(libs.stream.logger)
+//	debugImplementation(libs.stream.log.debug)
+	//lifecycle viewModel
+	implementation(libs.androidx.lifecycle.viewmodel)
+	//google play
+	implementation(libs.play.services.auth)
+	implementation(libs.play.services.location)
+	//exo player
+	implementation(libs.bundles.exoplayer)
+	//maps
+	implementation(libs.play.services.maps)
+	implementation(libs.maps.compose)
+	//pagination
+	implementation(libs.androidx.paging.runtime)
+	implementation(libs.paging.compose)
+	//acomponist
+	implementation(libs.accompanist.permissions)
+	//room
+	implementation(libs.bundles.room)
+	kapt(libs.androidx.room.compiler)
+	//gson
+	implementation(libs.gson)
 }

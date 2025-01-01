@@ -2,7 +2,12 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
     <application
+        android:name=".MarkhetFarmerApp"
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
@@ -11,17 +16,30 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.MarkhetFarmerClient"
+        android:windowSoftInputMode="adjustResize"
         tools:targetApi="31">
         <activity
             android:name=".MainActivity"
             android:exported="true"
             android:label="@string/app_name"
-            android:theme="@style/Theme.MarkhetFarmerClient">
+            android:theme="@style/Theme.MarkhetFarmerClient"
+            android:screenOrientation="portrait">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+
+<!--            <receiver-->
+<!--                android:name=".authentication.presentation.utils.SmsBroadcastReceiver"-->
+<!--                android:exported="true"-->
+<!--                android:permission="com.google.android.gms.auth.api.phone.permission.SEND" >-->
+<!--                <intent-filter>-->
+<!--                    <action android:name="com.google.android.gms.auth.api.phone.SMS_RETRIEVED" />-->
+<!--                </intent-filter>-->
+<!--            </receiver>-->
+
+            <meta-data android:name="com.google.android.geo.API_KEY" android:value="AIzaSyAmZBLNB7AbEz-JAOR_Dn7xK4O1IVyaUmw"/>
         </activity>
     </application>
 

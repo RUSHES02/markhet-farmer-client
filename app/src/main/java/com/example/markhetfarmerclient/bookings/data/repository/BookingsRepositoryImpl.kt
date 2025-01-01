@@ -1,0 +1,52 @@
+package com.example.markhetfarmerclient.bookings.data.repository
+
+import com.example.markhetfarmerclient.bookings.data.remote.mapper.toReservation
+import com.example.markhetfarmerclient.bookings.data.remote.networking.BookingsDataSource
+import com.example.markhetfarmerclient.bookings.data.remote.request.CreateReservationRequest
+import com.example.markhetfarmerclient.bookings.domain.BookingsRepository
+import com.example.markhetfarmerclient.bookings.domain.modal.Booking
+import com.example.markhetfarmerclient.core.data.local.CropTypeManager
+import com.example.markhetfarmerclient.core.domain.util.NetworkError
+import com.example.markhetfarmerclient.core.domain.util.Result
+import com.example.markhetfarmerclient.core.domain.util.map
+import com.example.markhetfarmerclient.core.presentation.utils.getCropName
+import com.example.markhetfarmerclient.home.domain.modal.Crop
+
+class BookingsRepositoryImpl(
+	private val bookingsDataSource: BookingsDataSource,
+	private val cropTypeManager: CropTypeManager
+): BookingsRepository {
+	override suspend fun createBooking(
+		cropId: String,
+		price: Double,
+		reservationDate: String
+	): Result<Booking<out Crop>, NetworkError> {
+		val cropType = cropTypeManager.getCropType()
+		val response = bookingsDataSource.createReservation(
+			request = CreateReservationRequest(
+				cropId = cropId,
+				cropName = getCropName(cropType),
+				price = price,
+				reservationDate = reservationDate
+			)
+		).map { it.data.toReservation() }
+		
+		return response
+	}
+	
+	override suspend fun updateBooking(): Result<Booking<out Crop>, NetworkError> {
+		TODO("Not yet implemented")
+	}
+	
+	override suspend fun getBookingById(
+		cropId: String,
+	): Result<Booking<out Crop>, NetworkError> {
+		val response = bookingsDataSource.getBookingById(cropId).map { it.toReservation() }
+		return response
+	}
+	
+	override suspend fun getBookingList(): Result<List<Booking<out Crop>>, NetworkError> {
+		val response = bookingsDataSource.getTenderReservationsReservations().map { it.data.map { it.toReservation() } }
+		return response
+	}
+}

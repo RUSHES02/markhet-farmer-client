@@ -1,0 +1,12 @@
+package com.example.markhetfarmerclient.home.data.remote.dto
+
+import kotlinx.serialization.Serializable
+
+@Serializable
+sealed class CropDto {
+	abstract val farm: FarmDto
+	abstract val id: String
+	abstract val isReadyToHarvest: Boolean?
+	abstract val score: Int
+	abstract val meta: List<MetaTagsDto?>
+}

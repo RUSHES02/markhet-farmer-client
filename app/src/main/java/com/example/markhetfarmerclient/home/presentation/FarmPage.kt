@@ -1,0 +1,349 @@
+package com.example.markhetfarmerclient.home.presentation
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.example.markhetfarmerclient.R
+import com.example.markhetfarmerclient.core.domain.CropTypes
+import com.example.markhetfarmerclient.core.presentation.components.ButtonType
+import com.example.markhetfarmerclient.core.presentation.components.CropOverview
+import com.example.markhetfarmerclient.core.presentation.components.CustomButton
+import com.example.markhetfarmerclient.core.presentation.components.FarmDetailHolder
+import com.example.markhetfarmerclient.core.presentation.components.Tag
+import com.example.markhetfarmerclient.home.domain.modal.Crop
+import com.example.markhetfarmerclient.home.domain.modal.DryCoconut
+import com.example.markhetfarmerclient.home.domain.modal.TenderCoconut
+import com.example.markhetfarmerclient.home.domain.modal.Turmeric
+import com.example.markhetfarmerclient.home.domain.modal.toCropHolderUi
+import com.example.markhetfarmerclient.home.presentation.components.FarmDetailsLoading
+import com.example.markhetfarmerclient.home.presentation.modals.FarmDetail
+import com.example.markhetfarmerclient.home.presentation.state.GetCropState
+import com.example.markhetfarmerclient.ui.theme.accentColor2
+import com.example.markhetfarmerclient.ui.theme.greyDark
+import com.example.markhetfarmerclient.ui.theme.neutral5
+import com.example.markhetfarmerclient.home.presentation.modals.FarmOptHolderUi
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+fun FarmPage(
+	modifier: Modifier = Modifier,
+	id: String,
+	getCropById: (String) -> Unit,
+	cropState: GetCropState<Crop>,
+	cropType: CropTypes,
+	goToReservation: () -> Unit
+) {
+	var crop by remember(cropState) {
+		mutableStateOf<Crop?>(cropState.crop)
+	}
+	LaunchedEffect(Unit) {
+		getCropById(id)
+	}
+	var isLoading by remember {
+		mutableStateOf(true)
+	}
+	
+	LaunchedEffect(cropState.loading) {
+		isLoading = cropState.loading
+	}
+	
+	val farmUi = crop?.toCropHolderUi()
+	Box(
+		modifier = Modifier
+			.fillMaxSize()
+	){
+		if (isLoading) {
+			FarmDetailsLoading(
+				modifier = modifier
+					.fillMaxSize()
+					.padding(horizontal = 16.dp)
+			)
+		} else {
+			if (farmUi != null) {
+				Column(
+					modifier = modifier
+						.fillMaxSize()
+						.padding(horizontal = 16.dp)
+						.verticalScroll(rememberScrollState()),
+					verticalArrangement = Arrangement.spacedBy(8.dp)
+				) {
+					Column(
+						modifier = Modifier
+							.padding(
+								vertical = 8.dp
+							),
+						verticalArrangement = Arrangement.spacedBy(8.dp)
+					) {
+						FlowRow(
+							modifier = Modifier
+								.fillMaxWidth(),
+							verticalArrangement = Arrangement.spacedBy(4.dp),
+							horizontalArrangement = Arrangement.spacedBy(4.dp)
+						) {
+							if (farmUi.readyToHarvest) {
+								Text(
+									text = "Ready to Harvest on",
+									lineHeight = 20.sp,
+									fontSize = 12.sp,
+									color = greyDark
+								)
+							}
+							Row(
+								horizontalArrangement = Arrangement.spacedBy(8.dp)
+							) {
+								if (farmUi.readyToHarvest) {
+									Tag(
+										text = "This Week"
+									)
+								}
+								if (farmUi.distress) {
+									Tag(
+										bgColor = accentColor2,
+										text = "Ready Now"
+									)
+								}
+							}
+						}
+						
+						Row(
+							modifier = Modifier
+								.fillMaxWidth()
+								.height(IntrinsicSize.Min),
+						) {
+							CropOverview(
+								modifier = Modifier
+									.weight(1f),
+								cropOverviewUi = farmUi.crop
+							)
+						}
+					}
+					
+					Row(
+						horizontalArrangement = Arrangement.spacedBy(16.dp)
+					) {
+						CustomButton(
+							text = "Call",
+							icon = R.drawable.ic_outline_call,
+							onClick = {},
+							buttonType = ButtonType.SECONDARY,
+							modifier = Modifier
+								.weight(1f)
+						)
+						
+						CustomButton(
+							text = "Reserve",
+							icon = R.drawable.ic_reserve,
+							onClick = {
+								goToReservation()
+							},
+							modifier = Modifier
+								.weight(1f)
+						)
+					}
+					
+					HorizontalDivider()
+					
+					Column {
+						Text(
+							text = "About Farm",
+							lineHeight = 24.sp,
+							fontSize = 16.sp,
+							color = neutral5
+						)
+						
+						when (crop) {
+							is TenderCoconut -> {
+								TenderCoconutDetails(
+									tenderCoconut = crop as TenderCoconut
+								)
+							}
+							
+							is DryCoconut -> {
+								DryCoconutDetails(
+									dryCoconut = crop as DryCoconut
+								)
+							}
+							
+							is Turmeric -> {
+								TurmericDetails(
+									turmeric = crop as Turmeric
+								)
+							}
+							
+							else -> {}
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+@Composable
+private fun TenderCoconutDetails(tenderCoconut: TenderCoconut){
+	Column {
+		if (tenderCoconut.numberOfTrees != null) {
+			FarmDetailHolder(
+				farmDetail = FarmDetail(
+					label = "${tenderCoconut.numberOfTrees} Trees",
+					subHeading = "No. of Coconut Trees"
+				)
+			)
+		}
+		
+		if (tenderCoconut.variety.isNullOrBlank()) {
+			FarmDetailHolder(
+				farmDetail = FarmDetail(
+					label = "${tenderCoconut.variety}",
+					subHeading = "Variety of Tender Coconut"
+				)
+			)
+		}
+		
+		if (tenderCoconut.lastHarvestDate.isNullOrBlank()) {
+			FarmDetailHolder(
+				farmDetail = FarmDetail(
+					label = "${tenderCoconut.lastHarvestDate}",
+					subHeading = "Last Harvest Date"
+				)
+			)
+		}
+		
+		if (tenderCoconut.nutsFromLastHarvest != null){
+			FarmDetailHolder(
+				farmDetail = FarmDetail(
+					label = "${tenderCoconut.nutsFromLastHarvest} Nuts",
+					subHeading = "Nuts from last harvest"
+				)
+			)
+		}
+		
+		if (tenderCoconut.heightOfTree != null){
+			FarmDetailHolder(
+				farmDetail = FarmDetail(
+					label = "${tenderCoconut.heightOfTree} ft",
+					subHeading = "Average height of trees"
+				)
+			)
+		}
+	}
+}
+
+
+@Composable
+private fun DryCoconutDetails(dryCoconut: DryCoconut){
+	Column {
+		if (dryCoconut.numberOfTrees != null) {
+			FarmDetailHolder(
+				farmDetail = FarmDetail(
+					label = "${dryCoconut.numberOfTrees} Trees",
+					subHeading = "No. of Coconut Trees"
+				)
+			)
+		}
+		
+		if (dryCoconut.variety.isNullOrBlank()) {
+			FarmDetailHolder(
+				farmDetail = FarmDetail(
+					label = "${dryCoconut.variety}",
+					subHeading = "Variety of Dry Coconut"
+				)
+			)
+		}
+		
+		if (dryCoconut.numberOfNutsAvailable != null){
+			FarmDetailHolder(
+				farmDetail = FarmDetail(
+					label = "${dryCoconut.numberOfNutsAvailable} Nuts",
+					subHeading = "Nuts from last harvest"
+				)
+			)
+		}
+	}
+}
+
+@Composable
+private fun TurmericDetails(turmeric: Turmeric){
+	fun getQty(qty: Double): String {
+		return when {
+			(qty < 0.0) -> { "${qty * 100} Kg" }
+			qty in 0.0..10.0 -> { "${qty * 100} Quintal" }
+			qty > 10 -> { "${qty / 10} Tonne" }
+			else -> { "--" }
+		}
+	}
+	Column {
+		
+		if (turmeric.fingerQuantity != null) {
+			FarmDetailHolder(
+				farmDetail = FarmDetail(
+					label = getQty(turmeric.fingerQuantity),
+					subHeading = "Fingers Quantity"
+				)
+			)
+		}
+		
+		if (turmeric.bulbQuantity != null) {
+			FarmDetailHolder(
+				farmDetail = FarmDetail(
+					label = getQty(turmeric.bulbQuantity),
+					subHeading = "Bulb Quantity"
+				)
+			)
+		}
+		
+		if (turmeric.turmericType.isNullOrBlank()) {
+			FarmDetailHolder(
+				farmDetail = FarmDetail(
+					label = "${turmeric.turmericType}",
+					subHeading = "Turmeric Type"
+				)
+			)
+		}
+		
+		if (turmeric.polishType.isNullOrBlank()) {
+			FarmDetailHolder(
+				farmDetail = FarmDetail(
+					label = "${turmeric.polishType}",
+					subHeading = "Polish Type of Turmeric"
+				)
+			)
+		}
+		
+	}
+}
+
+@Preview
+@Composable
+fun FarmPagePreview() {
+	FarmPage(
+		id = "",
+		getCropById = { },
+		cropState = GetCropState<Crop>(),
+		modifier = Modifier,
+		cropType = CropTypes.TENDER_COCONUT,
+		goToReservation = {  },
+	)
+}

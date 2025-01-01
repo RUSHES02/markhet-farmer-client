@@ -1,0 +1,61 @@
+package com.example.markhetfarmerclient.profile.data.repository
+
+import com.example.markhetfarmerclient.core.data.local.dao.FarmerDao
+import com.example.markhetfarmerclient.core.data.local.entity.FarmerEntity
+import com.example.markhetfarmerclient.core.data.local.mapper.toBuyer
+import com.example.markhetfarmerclient.core.domain.modal.Buyer
+import com.example.markhetfarmerclient.core.domain.util.NetworkError
+import com.example.markhetfarmerclient.core.domain.util.Result
+import com.example.markhetfarmerclient.profile.data.remote.networking.ProfileDataSource
+import com.example.markhetfarmerclient.profile.data.remote.request.LogoutUserRequest
+import com.example.markhetfarmerclient.profile.domain.ProfileRepository
+import com.example.markhetfarmerclient.profile.domain.modal.UpdateUser
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
+
+class ProfileRepositoryImpl(
+	private val profileDataSource: ProfileDataSource,
+	private val buyerDao: FarmerDao
+): ProfileRepository  {
+	override suspend fun updateMobileNumber(mobileNumber: String): Result<UpdateUser, NetworkError> {
+		var buyerEntity = getBuyerEntity().first()
+		buyerEntity = buyerEntity.copy(mobileNumber = mobileNumber)
+		buyerDao.updateFarmer(buyerEntity)
+		val response = profileDataSource.updatePhoneNumber(mobileNumber, buyerEntity.id)
+		return response
+	}
+	
+	override suspend fun updatePrice(price: Double): Result<UpdateUser, NetworkError> {
+		var buyerEntity = getBuyerEntity().first()
+//		buyerEntity = buyerEntity.copy(price = mobileNumber)
+		buyerDao.updateFarmer(buyerEntity)
+		val response = profileDataSource.updatePrice(price, buyerEntity.id)
+		return response
+	}
+	
+	override suspend fun updateLanguage(language: String): Result<UpdateUser, NetworkError> {
+		var buyerEntity = getBuyerEntity().first()
+		buyerEntity = buyerEntity.copy(language = language)
+		buyerDao.updateFarmer(buyerEntity)
+		val response = profileDataSource.updateLanguage(language, buyerEntity.id)
+		return response
+	}
+	
+	override suspend fun getBuyerDetails(): Flow<Buyer> {
+		return buyerDao.getFarmerDetails().map { it.toBuyer() }
+	}
+	
+	override suspend fun logoutUser(deviceId: String, userId: String): Result<Unit, NetworkError> {
+		return profileDataSource.logoutUser(
+			LogoutUserRequest(
+				deviceId = deviceId,
+				userId = userId
+			)
+		)
+	}
+	
+	fun getBuyerEntity(): Flow<FarmerEntity>{
+		return buyerDao.getFarmerDetails()
+	}
+}
