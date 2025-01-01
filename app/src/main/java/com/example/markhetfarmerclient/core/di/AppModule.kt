@@ -35,5 +35,5 @@ val appModule = module {
 		.fallbackToDestructiveMigration()
 		.build()
 	}
-	single<FarmerDao> { get<AppDatabase>().buyerDao }
+	single<FarmerDao> { get<AppDatabase>().farmerDao }
 }

@@ -3,7 +3,7 @@ package com.example.markhetfarmerclient.core.data.local.entity
 import androidx.room.Entity
 import androidx.room.PrimaryKey
 
-@Entity
+@Entity(tableName = "farmer")
 data class FarmerEntity (
 	@PrimaryKey
 	val id: String,

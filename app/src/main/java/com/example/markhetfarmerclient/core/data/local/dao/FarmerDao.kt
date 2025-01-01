@@ -12,6 +12,6 @@ interface FarmerDao {
 	@Upsert
 	suspend fun updateFarmer(buyer: FarmerEntity)
 	
-	@Query("SELECT * FROM buyerentity")
+	@Query("SELECT * FROM farmer")
 	fun getFarmerDetails(): Flow<FarmerEntity>
 }
