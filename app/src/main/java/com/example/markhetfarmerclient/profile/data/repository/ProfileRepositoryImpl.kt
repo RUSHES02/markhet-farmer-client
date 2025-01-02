@@ -3,7 +3,7 @@ package com.example.markhetfarmerclient.profile.data.repository
 import com.example.markhetfarmerclient.core.data.local.dao.FarmerDao
 import com.example.markhetfarmerclient.core.data.local.entity.FarmerEntity
 import com.example.markhetfarmerclient.core.data.local.mapper.toBuyer
-import com.example.markhetfarmerclient.core.domain.modal.Buyer
+import com.example.markhetfarmerclient.core.domain.modal.Farmer
 import com.example.markhetfarmerclient.core.domain.util.NetworkError
 import com.example.markhetfarmerclient.core.domain.util.Result
 import com.example.markhetfarmerclient.profile.data.remote.networking.ProfileDataSource
@@ -42,7 +42,7 @@ class ProfileRepositoryImpl(
 		return response
 	}
 	
-	override suspend fun getBuyerDetails(): Flow<Buyer> {
+	override suspend fun getBuyerDetails(): Flow<Farmer> {
 		return buyerDao.getFarmerDetails().map { it.toBuyer() }
 	}
 	

@@ -9,7 +9,7 @@ import com.example.markhetfarmerclient.authentication.data.remote.dto.PincodeDto
 import com.example.markhetfarmerclient.authentication.data.remote.dto.RefreshTokenDto
 import com.example.markhetfarmerclient.authentication.data.remote.dto.SendOtpDto
 import com.example.markhetfarmerclient.authentication.domain.modal.Auth
-import com.example.markhetfarmerclient.core.domain.modal.Buyer
+import com.example.markhetfarmerclient.core.domain.modal.Farmer
 import com.example.markhetfarmerclient.authentication.domain.modal.PincodeInfo
 import com.example.markhetfarmerclient.authentication.domain.modal.PincodeInfoList
 import com.example.markhetfarmerclient.authentication.domain.modal.RefreshToken
@@ -48,14 +48,14 @@ fun AuthenticateDto.toAuth(): Auth {
 		accessToken = data.accessToken,
 		message = message,
 		refreshToken = data.refreshToken,
-		buyer = data.user?.toBuyer() ?: Buyer(),
+		farmer = data.user?.toBuyer() ?: Farmer(),
 		status = status
 	)
 }
 
-fun BuyerDto?.toBuyer(): Buyer {
+fun BuyerDto?.toBuyer(): Farmer {
 	this?.let {
-		return Buyer(
+		return Farmer(
 			id = it.id,
 			name = it.name,
 			mobileNumber = it.mobileNumber,
@@ -68,7 +68,7 @@ fun BuyerDto?.toBuyer(): Buyer {
 			crops = getCropType(it.cropNames[0])
 		)
 	}
-	return Buyer()
+	return Farmer()
 }
 
 fun GetCoordinatesDto.toCoordinates(): Coordinates {

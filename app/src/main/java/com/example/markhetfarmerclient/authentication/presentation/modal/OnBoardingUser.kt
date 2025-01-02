@@ -1,5 +1,7 @@
 package com.example.markhetfarmerclient.authentication.presentation.modal
 
+import com.example.markhetbuyerclient.home.domain.modal.Coordinates
+
 data class OnBoardingUser(
 	val deviceId: String = "",
 	val district: String = "",
@@ -12,5 +14,7 @@ data class OnBoardingUser(
 	val taluk: String = "",
 	val village: String = "",
 	val pincode: String = "",
-	val crops: List<String> = emptyList<String>()
+	val crops: List<String> = emptyList<String>(),
+	val extraCrops: List<String> = emptyList<String>(),
+	val coordinates: Coordinates = Coordinates(),
 )

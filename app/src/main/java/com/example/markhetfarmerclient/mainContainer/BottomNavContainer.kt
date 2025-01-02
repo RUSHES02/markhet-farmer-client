@@ -135,7 +135,7 @@ fun BottomNavContainer(parentNavHost: NavHostController){
 					val mobileState = profileViewModel.updatePhoneNumber.collectAsState()
 					val priceState = profileViewModel.updatePrice.collectAsState()
 					val languageState = profileViewModel.updateLanguage.collectAsState()
-					val buyerDetails = profileViewModel.buyerFlow.value
+					val buyerDetails = profileViewModel.farmerFlow.value
 					val logoutState = profileViewModel.logoutState.collectAsState().value
 					LaunchedEffect(logoutState) {
 						if (logoutState.success){
@@ -157,7 +157,7 @@ fun BottomNavContainer(parentNavHost: NavHostController){
 						priceState = priceState.value,
 						updateLanguage = profileViewModel::updateLanguage,
 						languageState = languageState.value,
-						buyerDetails = buyerDetails,
+						farmerDetails = buyerDetails,
 						logout = {
 							profileViewModel.logout(context)
 						 },

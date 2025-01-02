@@ -27,6 +27,8 @@ import com.example.markhetfarmerclient.core.domain.util.NetworkError
 import com.example.markhetfarmerclient.core.domain.util.Result
 import com.example.markhetfarmerclient.core.domain.util.map
 import com.example.markhetbuyerclient.home.domain.modal.Coordinates
+import com.example.markhetfarmerclient.authentication.data.remote.request.CreateFarmRequest
+import com.example.markhetfarmerclient.authentication.data.remote.request.ExtraCropsRequest
 import io.ktor.client.HttpClient
 import io.ktor.client.request.get
 import io.ktor.client.request.headers
@@ -105,11 +107,24 @@ class AuthDataSource(
 			}
 		}.map { it.toCoordinates() }
 	}
-	suspend fun getSteamToken(): Result<StreamToken, NetworkError>{
-		return safeCall<GetStreamTokenDto> {
-			httpClient.get(
-				urlString = constructUrl("/users/get-stream/token")
-			)
-		}.map { it.toStreamToken() }
+
+	suspend fun createFarms(request: CreateFarmRequest): Result<Unit, NetworkError> {
+		return safeCall {
+			httpClient.post(
+				urlString = constructUrl("/farms")
+			){
+				setBody(request)
+			}
+		}
+	}
+	
+	suspend fun addExtraCrops(request: Map<String, List<ExtraCropsRequest>>, id: String): Result<Unit, NetworkError>{
+		return safeCall {
+			httpClient.post(
+				urlString = constructUrl("/users/${id}")
+			){
+				setBody(request)
+			}
+		}
 	}
 }

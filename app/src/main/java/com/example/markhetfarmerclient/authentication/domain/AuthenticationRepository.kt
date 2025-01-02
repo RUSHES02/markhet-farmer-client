@@ -4,7 +4,7 @@ import com.example.markhetfarmerclient.authentication.domain.modal.Auth
 import com.example.markhetfarmerclient.authentication.domain.modal.PincodeInfoList
 import com.example.markhetfarmerclient.authentication.domain.modal.SendOtp
 import com.example.markhetfarmerclient.authentication.domain.modal.StreamToken
-import com.example.markhetfarmerclient.core.domain.modal.Buyer
+import com.example.markhetfarmerclient.core.domain.modal.Farmer
 import com.example.markhetfarmerclient.core.domain.util.NetworkError
 import com.example.markhetfarmerclient.core.domain.util.Result
 import com.example.markhetbuyerclient.home.domain.modal.Coordinates
@@ -32,7 +32,7 @@ interface AuthenticationRepository {
 		taluk: String,
 		village: String,
 		pincode: String,
-		crops: List<String>
+		crops: List<String>,
 	): Result<Auth, NetworkError>
 	
 	suspend fun getPincodeInfo(
@@ -41,7 +41,15 @@ interface AuthenticationRepository {
 	
 	suspend fun getCoordinates(address: String): Result<Coordinates, NetworkError>
 	
-	suspend fun getStreamToken(): Result<StreamToken, NetworkError>
+	suspend fun createFarm(
+		district: String,
+		taluk: String,
+		village: String,
+		pincode: String,
+		coordinates: Coordinates,
+	): Result<Unit, NetworkError>
 	
-	suspend fun saveUser(buyer: Buyer)
+	suspend fun addExtraCrops(extraCrops: List<String>, id: String): Result<Unit, NetworkError>
+	
+	suspend fun saveUser(farmer: Farmer)
 }

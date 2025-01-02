@@ -1,24 +1,24 @@
 package com.example.markhetfarmerclient.authentication.presentation.viewModel
 
-import android.app.Application
 import android.content.Context
 import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.markhetfarmerclient.core.data.local.FarmerCoordinateManager
-import com.example.markhetfarmerclient.core.data.local.CropTypeManager
-import com.example.markhetfarmerclient.core.data.local.TokenManager
-import com.example.markhetfarmerclient.core.domain.util.ErrorEvent
-import com.example.markhetfarmerclient.core.domain.util.onError
-import com.example.markhetfarmerclient.core.domain.util.onSuccess
-import com.example.markhetfarmerclient.core.presentation.utils.ChatHelper
-import com.example.markhetfarmerclient.priceControl.domain.PriceRepository
+import com.example.markhetbuyerclient.home.domain.modal.Coordinates
 import com.example.markhetfarmerclient.authentication.domain.AuthenticationRepository
 import com.example.markhetfarmerclient.authentication.domain.modal.PincodeInfo
 import com.example.markhetfarmerclient.authentication.presentation.state.AuthenticationState
 import com.example.markhetfarmerclient.authentication.presentation.state.OnBoardingUserSate
 import com.example.markhetfarmerclient.authentication.presentation.state.OtpState
 import com.example.markhetfarmerclient.authentication.presentation.state.SendOtpState
+import com.example.markhetfarmerclient.core.data.local.CropTypeManager
+import com.example.markhetfarmerclient.core.data.local.FarmerCoordinateManager
+import com.example.markhetfarmerclient.core.data.local.TokenManager
+import com.example.markhetfarmerclient.core.domain.util.ErrorEvent
+import com.example.markhetfarmerclient.core.domain.util.onError
+import com.example.markhetfarmerclient.core.domain.util.onSuccess
+import com.example.markhetfarmerclient.core.presentation.utils.ChatHelper
+import com.example.markhetfarmerclient.priceControl.domain.PriceRepository
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -32,7 +32,6 @@ class AuthenticationViewModel(
 	private val authenticationRepository: AuthenticationRepository,
 	private val priceRepository: PriceRepository,
 	private val tokenManager: TokenManager,
-	private val app: Application,
 	private val cropTypeManager: CropTypeManager,
 	private val coordinateManager: FarmerCoordinateManager
 ): ViewModel() {
@@ -221,7 +220,6 @@ class AuthenticationViewModel(
 	
 	fun saveAuthDetails(
 		name: String,
-		selectedCrop: String,
 		pincode: String,
 		village: String
 	){
@@ -237,14 +235,26 @@ class AuthenticationViewModel(
 					village = locationDetails.village,
 					district = locationDetails.district,
 					taluk = locationDetails.taluk,
-					crops = listOf(selectedCrop)
 				)
 			)
 		}
 		Log.d(TAG, "saveRegister: ${_onBoardingUserState.value}")
-		
 	}
 	
+	fun saveCropSelection(
+		selectedCrops: List<String>,
+		selectedExtraCrops: List<String>,
+	){
+		_onBoardingUserState.update {
+			it.copy(
+				user = it.user.copy(
+					crops = selectedCrops,
+					extraCrops = selectedExtraCrops
+				)
+			)
+		}
+		Log.d(TAG, "saveCrops: ${_onBoardingUserState.value}")
+	}
 	private val _authenticationState = MutableStateFlow(AuthenticationState())
 	val authenticationState = _authenticationState.asStateFlow()
 	fun checkUser(
@@ -282,11 +292,10 @@ class AuthenticationViewModel(
 							tokenManager.saveFcmToken(
 								fcmToken = fcmToken
 							)
-							cropTypeManager.saveCropType(auth.buyer.crops)
-//							getStreamToken()
+							cropTypeManager.saveCropType(auth.farmer.crops)
 							saveUser()
-							getCoordinates(auth.buyer.village!!)
 							priceRepository.getDailyPrice()
+							getCoordinates(auth.farmer.village!!)
 							Log.d(TAG, "Login: Success")
 							_authenticationState.update {
 								it.copy(
@@ -334,12 +343,12 @@ class AuthenticationViewModel(
 						mobileNumber = onBoardingUser.mobileNumber,
 						name = onBoardingUser.name,
 						language = onBoardingUser.language,
-						identity = "BUYER",
+						identity = "FARMER",
 						village = onBoardingUser.village,
 						district = onBoardingUser.district,
 						taluk = onBoardingUser.taluk,
 						pincode = onBoardingUser.pincode,
-						crops = onBoardingUser.crops
+						crops = onBoardingUser.crops,
 					)
 					.onSuccess { auth ->
 						tokenManager.saveAccessTokens(
@@ -349,10 +358,11 @@ class AuthenticationViewModel(
 						tokenManager.saveFcmToken(
 							fcmToken = fcmToken
 						)
-						cropTypeManager.saveCropType(auth.buyer.crops)
+						cropTypeManager.saveCropType(auth.farmer.crops)
 						saveUser()
-						getCoordinates(village = auth.buyer.village ?: "")
-//						getStreamToken()
+						getCoordinates(village = auth.farmer.village ?: "")
+						createFarm()
+						addExtraCrops()
 						Log.d(TAG, "SignUp: Success")
 						_authenticationState.update {
 							it.copy(
@@ -376,29 +386,68 @@ class AuthenticationViewModel(
 		}
 	}
 	
-	private fun getCoordinates(village: String) {
-		viewModelScope.launch(Dispatchers.IO) {
-			authenticationRepository
-				.getCoordinates(village)
-				.onSuccess {coordinate ->
-					coordinateManager.saveCoordinates(
-						latitude = coordinate.latitude,
-						longitude = coordinate.longitude
+	private suspend fun getCoordinates(village: String) {
+//		viewModelScope.launch(Dispatchers.IO) {
+		authenticationRepository
+			.getCoordinates(village)
+			.onSuccess {coordinate ->
+				coordinateManager.saveCoordinates(
+					latitude = coordinate.latitude,
+					longitude = coordinate.longitude
+				)
+				_onBoardingUserState.update {
+					it.copy(
+						user = it.user.copy(
+							coordinates = Coordinates(
+								latitude = coordinate.latitude,
+								longitude = coordinate.longitude
+							)
+						)
 					)
 				}
-				.onError {
-					_events.send(ErrorEvent.Error(it))
-					Log.d(TAG, "Coordinates: Error")
-				}
-		}
+			}
+			.onError {
+				_events.send(ErrorEvent.Error(it))
+				Log.d(TAG, "Coordinates: Error")
+			}
+//		}
 	}
 	
-	private fun saveUser(){
-		viewModelScope.launch(Dispatchers.IO) {
-			authenticationRepository.saveUser(
-				buyer = _authenticationState.value.auth.buyer
+	private suspend fun createFarm(){
+//		viewModelScope.launch(Dispatchers.IO){
+		authenticationRepository
+			.createFarm(
+				district = _authenticationState.value.auth.farmer.district!!,
+				taluk = _authenticationState.value.auth.farmer.taluk!!,
+				village = _authenticationState.value.auth.farmer.village!!,
+				pincode = _authenticationState.value.auth.farmer.pincode!!,
+				coordinates = _onBoardingUserState.value.user.coordinates,
 			)
-		}
+//		}
 	}
 	
+	private suspend fun addExtraCrops(){
+//		viewModelScope.launch(Dispatchers.IO){
+		authenticationRepository
+			.addExtraCrops(
+				extraCrops = _onBoardingUserState.value.user.extraCrops,
+				id = _authenticationState.value.auth.farmer.id!!
+			).onSuccess {
+				_authenticationState.update {
+					it.copy(
+						loading = false,
+						success = true,
+					)
+				}
+			}
+//		}
+	}
+	
+	private suspend fun saveUser(){
+//		viewModelScope.launch(Dispatchers.IO) {
+		authenticationRepository.saveUser(
+			farmer = _authenticationState.value.auth.farmer
+		)
+//		}
+	}
 }

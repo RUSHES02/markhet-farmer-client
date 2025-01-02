@@ -39,7 +39,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.markhetfarmerclient.R
-import com.example.markhetfarmerclient.core.domain.modal.Buyer
+import com.example.markhetfarmerclient.core.domain.modal.Farmer
 import com.example.markhetfarmerclient.core.presentation.components.CustomAppBar
 import com.example.markhetfarmerclient.priceControl.presentation.components.PriceChangeDialog
 import com.example.markhetfarmerclient.profile.presentation.components.ChangeNumberDialog
@@ -63,7 +63,7 @@ fun ProfileScreen(
 	priceState: UpdateDetailState,
 	updateLanguage: (String) -> Unit = {},
 	languageState: UpdateDetailState,
-	buyerDetails: Buyer?,
+	farmerDetails: Farmer?,
 	logout: () -> Unit,
 	getBuyerDetails: () -> Unit
 ) {
@@ -74,7 +74,7 @@ fun ProfileScreen(
 		getBuyerDetails()
 	}
 	
-	Log.d(TAG, "ProfileScreen: $buyerDetails")
+	Log.d(TAG, "ProfileScreen: $farmerDetails")
 	
 	var mobileEditDialog by remember {
 		mutableStateOf(false)
@@ -88,7 +88,7 @@ fun ProfileScreen(
 				updateMobileNumber(mobile)
 			},
 			mobileState = mobileState,
-			mobileNumber = buyerDetails!!.mobileNumber!!
+			mobileNumber = farmerDetails!!.mobileNumber!!
 		)
 	}
 	
@@ -177,12 +177,12 @@ fun ProfileScreen(
 				)
 				
 				Text(
-					text = buyerDetails?.name ?: "",
+					text = farmerDetails?.name ?: "",
 					style = MaterialTheme.typography.labelLarge,
 					color = greyPrimary3
 				)
 				
-				if (buyerDetails?.isVerified == true) {
+				if (farmerDetails?.isVerified == true) {
 					Row(
 						modifier = Modifier
 							.height(IntrinsicSize.Min),
@@ -270,7 +270,7 @@ private fun ProfileScreenPreview() {
 		priceState = UpdateDetailState(),
 		updateLanguage = { },
 		languageState = UpdateDetailState(),
-		buyerDetails = Buyer(
+		farmerDetails = Farmer(
 			name = "Abhijaan",
 			isVerified = true
 		),

@@ -1,21 +1,23 @@
 package com.example.markhetfarmerclient.authentication.data.repository
 
 import android.util.Log
+import com.example.markhetbuyerclient.home.domain.modal.Coordinates
 import com.example.markhetfarmerclient.authentication.data.remote.networking.AuthDataSource
+import com.example.markhetfarmerclient.authentication.data.remote.request.CoordinatesRequest
+import com.example.markhetfarmerclient.authentication.data.remote.request.CreateFarmRequest
+import com.example.markhetfarmerclient.authentication.data.remote.request.ExtraCropsRequest
 import com.example.markhetfarmerclient.authentication.data.remote.request.LoginRequest
 import com.example.markhetfarmerclient.authentication.data.remote.request.SendOtpRequest
 import com.example.markhetfarmerclient.authentication.data.remote.request.SignUpRequest
-import com.example.markhetfarmerclient.authentication.domain.modal.Auth
 import com.example.markhetfarmerclient.authentication.domain.AuthenticationRepository
-import com.example.markhetfarmerclient.core.domain.modal.Buyer
+import com.example.markhetfarmerclient.authentication.domain.modal.Auth
 import com.example.markhetfarmerclient.authentication.domain.modal.PincodeInfoList
 import com.example.markhetfarmerclient.authentication.domain.modal.SendOtp
-import com.example.markhetfarmerclient.authentication.domain.modal.StreamToken
 import com.example.markhetfarmerclient.core.data.local.dao.FarmerDao
 import com.example.markhetfarmerclient.core.data.local.mapper.toBuyerEntity
+import com.example.markhetfarmerclient.core.domain.modal.Farmer
 import com.example.markhetfarmerclient.core.domain.util.NetworkError
 import com.example.markhetfarmerclient.core.domain.util.Result
-import com.example.markhetbuyerclient.home.domain.modal.Coordinates
 
 const val TAG = "AuthenticationRepository"
 
@@ -64,7 +66,7 @@ class AuthenticationRepositoryImpl(
 		taluk: String,
 		village: String,
 		pincode: String,
-		crops: List<String>
+		crops: List<String>,
 	) : Result<Auth, NetworkError> {
 		val response = authDataSource.signUpUser(
 			SignUpRequest(
@@ -96,13 +98,46 @@ class AuthenticationRepositoryImpl(
 		return  response
 	}
 	
-	override suspend fun getStreamToken(): Result<StreamToken, NetworkError> {
-		val response = authDataSource.getSteamToken()
+	override suspend fun createFarm(
+		district: String,
+		taluk: String,
+		village: String,
+		pincode: String,
+		coordinates: Coordinates,
+	): Result<Unit, NetworkError> {
+		val response = authDataSource
+			.createFarms(
+				CreateFarmRequest(
+					coordinates = CoordinatesRequest(
+						coordinates = listOf(
+							coordinates.longitude,
+							coordinates.latitude
+						),
+						type = "Point"
+					),
+					district = district,
+					pincode = pincode,
+					taluk = taluk,
+					village = village,
+				)
+			)
 		return response
 	}
 	
-	override suspend fun saveUser(buyer: Buyer) {
-		buyerDao.updateFarmer(buyer.toBuyerEntity())
-		Log.d(TAG, "saveUser: $buyer")
+	override suspend fun addExtraCrops(extraCrops: List<String>, id: String): Result<Unit, NetworkError> {
+		val requestBody = mapOf(
+			"meta" to listOf(
+				ExtraCropsRequest(
+					value = extraCrops
+				)
+			)
+		)
+		val response = authDataSource.addExtraCrops(requestBody, id)
+		return response
+	}
+	
+	override suspend fun saveUser(farmer: Farmer) {
+		buyerDao.updateFarmer(farmer.toBuyerEntity())
+		Log.d(TAG, "saveUser: $farmer")
 	}
 }

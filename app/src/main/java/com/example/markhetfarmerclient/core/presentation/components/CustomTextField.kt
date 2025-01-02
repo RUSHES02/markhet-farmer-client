@@ -16,6 +16,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -31,6 +32,8 @@ import com.example.markhetfarmerclient.ui.theme.greyTertiary1
 import com.example.markhetfarmerclient.ui.theme.secondaryColor1
 import com.example.markhetfarmerclient.ui.theme.secondaryColor2Trans1
 import com.example.markhetfarmerclient.ui.theme.surfaceColor
+import androidx.compose.runtime.getValue
+import com.example.markhetfarmerclient.ui.theme.dangerColor
 
 @Composable
 fun CustomTextField(
@@ -55,6 +58,10 @@ fun CustomTextField(
 		Log.d("OutlinedTextField", "interaction")
 		onClick()
 	}
+	val errorLabel by remember(error) {
+		mutableStateOf(error)
+	}
+	
 	Column(
 		modifier = Modifier
 			.clickable{
@@ -120,17 +127,16 @@ fun CustomTextField(
 			)
 		)
 		
-		if (error.isNotEmpty()) {
+		if (errorLabel.isNotEmpty()) {
 			Text(
 				modifier = Modifier
 					.wrapContentHeight()
 					.padding(),
-				text = error,
+				text = errorLabel,
 				style = MaterialTheme.typography.bodySmall,
-				color = greySecondary1
+				color = dangerColor
 			)
 		}
-		
 	}
 }
 

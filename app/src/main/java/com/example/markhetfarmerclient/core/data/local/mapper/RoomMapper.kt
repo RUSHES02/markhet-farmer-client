@@ -1,11 +1,11 @@
 package com.example.markhetfarmerclient.core.data.local.mapper
 
-import com.example.markhetfarmerclient.core.domain.modal.Buyer
+import com.example.markhetfarmerclient.core.domain.modal.Farmer
 import com.example.markhetfarmerclient.core.data.local.entity.FarmerEntity
 import com.example.markhetfarmerclient.core.presentation.utils.getCropName
 import com.example.markhetfarmerclient.core.presentation.utils.getCropType
 
-fun Buyer.toBuyerEntity(): FarmerEntity{
+fun Farmer.toBuyerEntity(): FarmerEntity{
 	return FarmerEntity(
 		id = id!!,
 		crops = getCropName(crops),
@@ -20,8 +20,8 @@ fun Buyer.toBuyerEntity(): FarmerEntity{
 	)
 }
 
-fun FarmerEntity.toBuyer(): Buyer{
-	return Buyer(
+fun FarmerEntity.toBuyer(): Farmer{
+	return Farmer(
 		id = id,
 		crops = getCropType(crops),
 		district = district,

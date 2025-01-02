@@ -8,7 +8,7 @@ import com.example.markhetfarmerclient.core.data.local.FarmerCoordinateManager
 import com.example.markhetfarmerclient.core.data.local.CropTypeManager
 import com.example.markhetfarmerclient.core.data.local.LastSessionManager
 import com.example.markhetfarmerclient.core.domain.CropTypes
-import com.example.markhetfarmerclient.core.domain.modal.Buyer
+import com.example.markhetfarmerclient.core.domain.modal.Farmer
 import com.example.markhetfarmerclient.core.domain.util.ErrorEvent
 import com.example.markhetfarmerclient.core.domain.util.onError
 import com.example.markhetfarmerclient.core.domain.util.onSuccess
@@ -58,15 +58,15 @@ class HomeViewModel (
 	val events = _events.receiveAsFlow()
 	
 	val cropType = cropTypeManager.getCropType()
-	var buyerFlow = mutableStateOf<Buyer?>(null)
+	var farmerFlow = mutableStateOf<Farmer?>(null)
 		private set
 	
 	fun getBuyerDetails(){
 		viewModelScope.launch(Dispatchers.IO) {
 			homeRepository.getBuyerDetails().collect { buyer ->
-				buyerFlow.value = buyer
+				farmerFlow.value = buyer
 			}
-			Log.d(TAG, "getBuyerDetails: ${buyerFlow.value}")
+			Log.d(TAG, "getBuyerDetails: ${farmerFlow.value}")
 		}
 	}
 	
@@ -189,7 +189,9 @@ class HomeViewModel (
 			CropTypes.TURMERIC -> {
 				_filtersState.value = TurmericFilterState()
 			}
-			CropTypes.BANANA -> TODO()
+			CropTypes.BANANA -> {
+				_filtersState.value = BananaFilterState()
+			}
 		}
 	}
 	private val _cropsState = MutableStateFlow(GetCropListState<Crop>())
@@ -284,7 +286,7 @@ class HomeViewModel (
 	fun getCrops(){
 		viewModelScope.launch{
 			paginator.loadNextItems()
-			Log.d(TAG,"Buyer Details: ${buyerFlow.value}")
+			Log.d(TAG,"Buyer Details: ${farmerFlow.value}")
 		}
 	}
 	

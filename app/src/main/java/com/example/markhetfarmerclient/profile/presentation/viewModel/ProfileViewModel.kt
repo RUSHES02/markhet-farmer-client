@@ -6,7 +6,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.markhetfarmerclient.core.data.local.TokenManager
-import com.example.markhetfarmerclient.core.domain.modal.Buyer
+import com.example.markhetfarmerclient.core.domain.modal.Farmer
 import com.example.markhetfarmerclient.core.domain.util.ErrorEvent
 import com.example.markhetfarmerclient.core.domain.util.onError
 import com.example.markhetfarmerclient.core.domain.util.onSuccess
@@ -34,7 +34,7 @@ class ProfileViewModel(
 	private val _events = Channel<ErrorEvent>()
 	val events = _events.receiveAsFlow()
 	
-	var buyerFlow = mutableStateOf<Buyer?>(null)
+	var farmerFlow = mutableStateOf<Farmer?>(null)
 		private set
 	
 //	init {
@@ -45,16 +45,16 @@ class ProfileViewModel(
 	fun getBuyerDetails(){
 		viewModelScope.launch(Dispatchers.IO) {
 			profileRepository.getBuyerDetails().collect { buyer ->
-				buyerFlow.value = buyer
+				farmerFlow.value = buyer
 			}
-			Log.d(TAG, "getBuyerDetails: ${buyerFlow.value}")
+			Log.d(TAG, "getBuyerDetails: ${farmerFlow.value}")
 		}
 	}
 	
 	private val _updatePhoneNumber = MutableStateFlow(UpdateDetailState())
 	val updatePhoneNumber = _updatePhoneNumber.asStateFlow()
 	fun updateMobileNumber(mobileNumber: String){
-		if (buyerFlow.value?.mobileNumber != mobileNumber) {
+		if (farmerFlow.value?.mobileNumber != mobileNumber) {
 			viewModelScope.launch(Dispatchers.IO)  {
 				_updatePhoneNumber.update { it.copy(loading = true) }
 				profileRepository
@@ -135,7 +135,7 @@ class ProfileViewModel(
 	private val _updateLanguage = MutableStateFlow(UpdateDetailState())
 	val updateLanguage = _updateLanguage.asStateFlow()
 	fun updateLanguage(language: String){
-		if (buyerFlow.value?.language != language) {
+		if (farmerFlow.value?.language != language) {
 			viewModelScope.launch(Dispatchers.IO)  {
 				_updateLanguage.update { it.copy(loading = true) }
 				profileRepository
@@ -172,7 +172,7 @@ class ProfileViewModel(
 			profileRepository
 				.logoutUser(
 					deviceId = deviceId,
-					userId = buyerFlow.value?.id!!
+					userId = farmerFlow.value?.id!!
 				)
 				.onSuccess {
 					Log.d(TAG, "logout: Success")

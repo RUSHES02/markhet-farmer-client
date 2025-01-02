@@ -125,26 +125,29 @@ fun NavGraphBuilder.authenticationGraph(
 		
 		composable<AuthDetailsScreen> { entry ->
 			val authenticationViewModel: AuthenticationViewModel = entry.sharedViewModel<AuthenticationViewModel>(navController)
-			val authState by authenticationViewModel.authenticationState.collectAsState()
 			val filteredVillages by authenticationViewModel.pincodeInfoList.collectAsState()
+			val authState by authenticationViewModel.authenticationState.collectAsState()
 			AuthDetailsScreen(
-				onNextClick = { name, pincode, selectedCrop, village ->
+				onRegisterClick = { name, pincode, village, selectedCrops, selectedExtraCrops ->
 					authenticationViewModel.saveAuthDetails(
 						name = name,
-						selectedCrop = selectedCrop,
 						pincode = pincode,
 						village = village
 					)
+					authenticationViewModel.saveCropSelection(
+						selectedCrops = selectedCrops,
+						selectedExtraCrops = selectedExtraCrops
+					)
 					authenticationViewModel.signUpUser()
 				},
-				onSuccess = {
-					navController.navigate(AppNavGraph)
-				},
-				authState = authState,
 				getPincodeInfo = {
 					authenticationViewModel.getPincodeInfoList(it)
 				},
 				villageList = filteredVillages,
+				authState = authState,
+				onSuccess = {
+					navController.navigate(AppNavGraph)
+				},
 			)
 		}
 	}
@@ -158,7 +161,6 @@ object AuthDetailsScreen
 
 @Serializable
 object OtpScreen
-
 
 @Serializable
 object LanguageScreen
