@@ -7,7 +7,6 @@ import androidx.room.PrimaryKey
 data class FarmerEntity (
 	@PrimaryKey
 	val id: String,
-	val crops: String,
 	val district: String,
 	val isVerified: Boolean,
 	val language: String,
@@ -15,5 +14,7 @@ data class FarmerEntity (
 	val name: String,
 	val pincode: String,
 	val taluk: String,
-	val village: String
+	val village: String,
+	val selectedCrops: List<String>,
+	val extraCrops: List<String>
 )

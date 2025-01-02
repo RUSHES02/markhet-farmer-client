@@ -1,6 +1,6 @@
 package com.example.markhetfarmerclient.core.data.networking
 
-import com.example.markhetfarmerclient.authentication.data.remote.dto.BuyerDto
+import com.example.markhetfarmerclient.authentication.data.remote.dto.FarmerDto
 import com.example.markhetfarmerclient.authentication.data.remote.dto.RefreshTokenDto
 import com.example.markhetfarmerclient.authentication.data.remote.request.RefreshTokenRequest
 import com.example.markhetfarmerclient.authentication.data.remote.request.UpdateFcmTokenRequest
@@ -32,8 +32,8 @@ class CoreDataSource(
 	suspend fun updateFcmToken(
 		request: UpdateFcmTokenRequest,
 		userId: String
-	): Result<BuyerDto, NetworkError> {
-		return safeCall<BuyerDto> {
+	): Result<FarmerDto, NetworkError> {
+		return safeCall<FarmerDto> {
 			httpClient.patch(
 				urlString = constructUrl("/user/${userId}/fcm-token")
 			) {

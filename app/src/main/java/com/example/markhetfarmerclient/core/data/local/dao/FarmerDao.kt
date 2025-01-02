@@ -10,7 +10,7 @@ import kotlinx.coroutines.flow.Flow
 interface FarmerDao {
 	
 	@Upsert
-	suspend fun updateFarmer(buyer: FarmerEntity)
+	suspend fun updateFarmer(farmer: FarmerEntity)
 	
 	@Query("SELECT * FROM farmer")
 	fun getFarmerDetails(): Flow<FarmerEntity>

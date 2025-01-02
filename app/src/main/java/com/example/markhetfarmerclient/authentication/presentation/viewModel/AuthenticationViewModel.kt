@@ -11,14 +11,12 @@ import com.example.markhetfarmerclient.authentication.presentation.state.Authent
 import com.example.markhetfarmerclient.authentication.presentation.state.OnBoardingUserSate
 import com.example.markhetfarmerclient.authentication.presentation.state.OtpState
 import com.example.markhetfarmerclient.authentication.presentation.state.SendOtpState
-import com.example.markhetfarmerclient.core.data.local.CropTypeManager
 import com.example.markhetfarmerclient.core.data.local.FarmerCoordinateManager
 import com.example.markhetfarmerclient.core.data.local.TokenManager
 import com.example.markhetfarmerclient.core.domain.util.ErrorEvent
 import com.example.markhetfarmerclient.core.domain.util.onError
 import com.example.markhetfarmerclient.core.domain.util.onSuccess
 import com.example.markhetfarmerclient.core.presentation.utils.ChatHelper
-import com.example.markhetfarmerclient.priceControl.domain.PriceRepository
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -30,9 +28,7 @@ import kotlinx.coroutines.launch
 
 class AuthenticationViewModel(
 	private val authenticationRepository: AuthenticationRepository,
-	private val priceRepository: PriceRepository,
 	private val tokenManager: TokenManager,
-	private val cropTypeManager: CropTypeManager,
 	private val coordinateManager: FarmerCoordinateManager
 ): ViewModel() {
 	private val TAG = "AuthVM"
@@ -255,6 +251,7 @@ class AuthenticationViewModel(
 		}
 		Log.d(TAG, "saveCrops: ${_onBoardingUserState.value}")
 	}
+	
 	private val _authenticationState = MutableStateFlow(AuthenticationState())
 	val authenticationState = _authenticationState.asStateFlow()
 	fun checkUser(
@@ -285,6 +282,12 @@ class AuthenticationViewModel(
 							)
 						}
 						if (auth.status != 404) {
+							_authenticationState.update {
+								it.copy(
+									auth = auth,
+									state = auth.status
+								)
+							}
 							tokenManager.saveAccessTokens(
 								accessToken = auth.accessToken!!,
 								refreshToken = auth.refreshToken!!
@@ -292,17 +295,13 @@ class AuthenticationViewModel(
 							tokenManager.saveFcmToken(
 								fcmToken = fcmToken
 							)
-							cropTypeManager.saveCropType(auth.farmer.crops)
 							saveUser()
-							priceRepository.getDailyPrice()
 							getCoordinates(auth.farmer.village!!)
 							Log.d(TAG, "Login: Success")
 							_authenticationState.update {
 								it.copy(
 									loading = false,
 									success = true,
-									auth = auth,
-									state = auth.status
 								)
 							}
 						}else{
@@ -358,7 +357,11 @@ class AuthenticationViewModel(
 						tokenManager.saveFcmToken(
 							fcmToken = fcmToken
 						)
-						cropTypeManager.saveCropType(auth.farmer.crops)
+						_authenticationState.update {
+							it.copy(
+								auth = auth,
+							)
+						}
 						saveUser()
 						getCoordinates(village = auth.farmer.village ?: "")
 						createFarm()
@@ -368,7 +371,6 @@ class AuthenticationViewModel(
 							it.copy(
 								loading = false,
 								success = true,
-								auth = auth,
 							)
 						}
 					}
@@ -395,9 +397,10 @@ class AuthenticationViewModel(
 					latitude = coordinate.latitude,
 					longitude = coordinate.longitude
 				)
-				_onBoardingUserState.update {
-					it.copy(
-						user = it.user.copy(
+				Log.d(TAG, "Coordinates: Success ${coordinate}")
+				_onBoardingUserState.update { onBoardingUserState ->
+					onBoardingUserState.copy(
+						user = onBoardingUserState.user.copy(
 							coordinates = Coordinates(
 								latitude = coordinate.latitude,
 								longitude = coordinate.longitude
@@ -405,6 +408,7 @@ class AuthenticationViewModel(
 						)
 					)
 				}
+				createFarm()
 			}
 			.onError {
 				_events.send(ErrorEvent.Error(it))
@@ -417,10 +421,10 @@ class AuthenticationViewModel(
 //		viewModelScope.launch(Dispatchers.IO){
 		authenticationRepository
 			.createFarm(
-				district = _authenticationState.value.auth.farmer.district!!,
-				taluk = _authenticationState.value.auth.farmer.taluk!!,
-				village = _authenticationState.value.auth.farmer.village!!,
-				pincode = _authenticationState.value.auth.farmer.pincode!!,
+				district = _onBoardingUserState.value.user.district!!,
+				taluk = _onBoardingUserState.value.user.taluk!!,
+				village = _onBoardingUserState.value.user.village!!,
+				pincode = _onBoardingUserState.value.user.pincode!!,
 				coordinates = _onBoardingUserState.value.user.coordinates,
 			)
 //		}

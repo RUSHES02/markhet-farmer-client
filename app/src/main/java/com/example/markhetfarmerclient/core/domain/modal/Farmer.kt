@@ -12,5 +12,6 @@ data class Farmer(
 	val taluk: String? = "",
 	val village: String? = "",
 	val district: String?= "",
-	val crops: CropTypes = CropTypes.TENDER_COCONUT,
+	val crops: List<CropTypes> = emptyList<CropTypes>(),
+	val extraCrops: List<String> = emptyList<String>()
 )

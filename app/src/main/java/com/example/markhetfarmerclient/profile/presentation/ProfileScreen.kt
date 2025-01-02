@@ -41,7 +41,6 @@ import androidx.compose.ui.unit.dp
 import com.example.markhetfarmerclient.R
 import com.example.markhetfarmerclient.core.domain.modal.Farmer
 import com.example.markhetfarmerclient.core.presentation.components.CustomAppBar
-import com.example.markhetfarmerclient.priceControl.presentation.components.PriceChangeDialog
 import com.example.markhetfarmerclient.profile.presentation.components.ChangeNumberDialog
 import com.example.markhetfarmerclient.profile.presentation.components.LanguageChangeDialog
 import com.example.markhetfarmerclient.profile.presentation.components.LogOutDialog
@@ -59,8 +58,6 @@ import com.example.markhetfarmerclient.ui.theme.surfaceColor
 fun ProfileScreen(
 	updateMobileNumber: (String) -> Unit = {},
 	mobileState: UpdateDetailState,
-	updatePrice: (String, Double) -> Unit,
-	priceState: UpdateDetailState,
 	updateLanguage: (String) -> Unit = {},
 	languageState: UpdateDetailState,
 	farmerDetails: Farmer?,
@@ -90,27 +87,6 @@ fun ProfileScreen(
 			mobileState = mobileState,
 			mobileNumber = farmerDetails!!.mobileNumber!!
 		)
-	}
-	
-	var priceEditDialog by remember {
-		mutableStateOf(false)
-	}
-//	val focusRequester = remember { FocusRequester() }
-	if(priceEditDialog){
-		PriceChangeDialog(
-			onDismiss = {
-				priceEditDialog = false
-			},
-			updatePrice = {variety, price ->
-				updatePrice(variety, price)
-			},
-			priceState = priceState,
-			price = 26.3,
-			focusRequester = focusRequester
-		)
-		LaunchedEffect(Unit) {
-			focusRequester.requestFocus()
-		}
 	}
 	
 	var languageEditDialog by remember {
@@ -222,12 +198,6 @@ fun ProfileScreen(
 					}
 				)
 				ProfileOptions(
-					name = "Change Price",
-					onClick = {
-						priceEditDialog = true
-					}
-				)
-				ProfileOptions(
 					name = "Your Bookings",
 					onClick = {}
 				)
@@ -266,8 +236,6 @@ private fun ProfileScreenPreview() {
 	ProfileScreen(
 		updateMobileNumber = { },
 		mobileState = UpdateDetailState(),
-		updatePrice = {a, b -> },
-		priceState = UpdateDetailState(),
 		updateLanguage = { },
 		languageState = UpdateDetailState(),
 		farmerDetails = Farmer(

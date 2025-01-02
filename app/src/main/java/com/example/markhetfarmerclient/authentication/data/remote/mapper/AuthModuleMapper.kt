@@ -1,7 +1,7 @@
 package com.example.markhetfarmerclient.authentication.data.remote.mapper
 
 import com.example.markhetfarmerclient.authentication.data.remote.dto.AuthenticateDto
-import com.example.markhetfarmerclient.authentication.data.remote.dto.BuyerDto
+import com.example.markhetfarmerclient.authentication.data.remote.dto.FarmerDto
 import com.example.markhetfarmerclient.authentication.data.remote.dto.GetCoordinatesDto
 import com.example.markhetfarmerclient.authentication.data.remote.dto.GetStreamTokenDto
 import com.example.markhetfarmerclient.authentication.data.remote.dto.PinCodeResponseDto
@@ -48,12 +48,12 @@ fun AuthenticateDto.toAuth(): Auth {
 		accessToken = data.accessToken,
 		message = message,
 		refreshToken = data.refreshToken,
-		farmer = data.user?.toBuyer() ?: Farmer(),
+		farmer = data.user?.toFarmer() ?: Farmer(),
 		status = status
 	)
 }
 
-fun BuyerDto?.toBuyer(): Farmer {
+fun FarmerDto?.toFarmer(): Farmer {
 	this?.let {
 		return Farmer(
 			id = it.id,
@@ -65,7 +65,7 @@ fun BuyerDto?.toBuyer(): Farmer {
 			isVerified = it.isVerified,
 			language = it.language,
 			pincode = it.pincode,
-			crops = getCropType(it.cropNames[0])
+			crops = cropNames.map { getCropType(it) }
 		)
 	}
 	return Farmer()

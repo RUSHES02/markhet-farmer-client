@@ -8,7 +8,6 @@ import com.example.markhetfarmerclient.core.presentation.utils.getCropType
 fun Farmer.toBuyerEntity(): FarmerEntity{
 	return FarmerEntity(
 		id = id!!,
-		crops = getCropName(crops),
 		district = district!!,
 		isVerified = isVerified!!,
 		language = language!!,
@@ -16,14 +15,17 @@ fun Farmer.toBuyerEntity(): FarmerEntity{
 		name = name!!,
 		pincode = pincode!!,
 		taluk = taluk!!,
-		village = village!!
+		village = village!!,
+		selectedCrops = crops.map { getCropName(it) },
+		extraCrops = extraCrops,
 	)
 }
 
 fun FarmerEntity.toBuyer(): Farmer{
 	return Farmer(
 		id = id,
-		crops = getCropType(crops),
+		crops = selectedCrops.map { getCropType(it) },
+		extraCrops = extraCrops,
 		district = district,
 		isVerified = isVerified,
 		language = language,

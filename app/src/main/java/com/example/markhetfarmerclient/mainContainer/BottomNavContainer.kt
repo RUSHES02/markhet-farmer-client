@@ -133,7 +133,6 @@ fun BottomNavContainer(parentNavHost: NavHostController){
 					val profileViewModel: ProfileViewModel =
 						entry.sharedViewModel<ProfileViewModel>(navController)
 					val mobileState = profileViewModel.updatePhoneNumber.collectAsState()
-					val priceState = profileViewModel.updatePrice.collectAsState()
 					val languageState = profileViewModel.updateLanguage.collectAsState()
 					val buyerDetails = profileViewModel.farmerFlow.value
 					val logoutState = profileViewModel.logoutState.collectAsState().value
@@ -151,10 +150,6 @@ fun BottomNavContainer(parentNavHost: NavHostController){
 					ProfileScreen(
 						updateMobileNumber = profileViewModel::updateMobileNumber,
 						mobileState = mobileState.value,
-						updatePrice = { variety, price ->
-							profileViewModel.updatePrice(variety = variety, price = price)
-						},
-						priceState = priceState.value,
 						updateLanguage = profileViewModel::updateLanguage,
 						languageState = languageState.value,
 						farmerDetails = buyerDetails,

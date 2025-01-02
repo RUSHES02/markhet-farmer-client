@@ -26,7 +26,6 @@ import kotlinx.coroutines.launch
 class ProfileViewModel(
 	private val profileRepository: ProfileRepository,
 	private val tokenManager: TokenManager,
-	private val priceRepository: PriceRepository
 ): ViewModel() {
 	
 	private val TAG = "ProfileVM"
@@ -69,57 +68,6 @@ class ProfileViewModel(
 					}
 					.onError {
 						_updatePhoneNumber.update {
-							it.copy(
-								loading = false,
-								success = false
-							)
-						}
-						_events.send(ErrorEvent.Error(it))
-						Log.d(TAG, "SendOtp: Error")
-					}
-			}
-		}
-	}
-	
-	private val _updatePrice = MutableStateFlow(UpdateDetailState())
-	val updatePrice = _updatePrice.asStateFlow()
-	fun updatePrice(price: Double, variety: String){
-		viewModelScope.launch(Dispatchers.IO)  {
-			val storedPrice = priceRepository.getPriceByVariety(variety)
-			if (storedPrice == null){
-				priceRepository
-					.createDailyPrice(variety, variety, price)
-					.onSuccess {
-						_updatePrice.update {
-							it.copy(
-								success = true,
-								loading = false
-							)
-						}
-					}
-					.onError {
-						_updatePrice.update {
-							it.copy(
-								loading = false,
-								success = false
-							)
-						}
-						_events.send(ErrorEvent.Error(it))
-						Log.d(TAG, "SendOtp: Error")
-					}
-			} else {
-				priceRepository
-					.updatePrice(storedPrice.id, price)
-					.onSuccess {
-						_updatePrice.update {
-							it.copy(
-								success = true,
-								loading = false
-							)
-						}
-					}
-					.onError {
-						_updatePrice.update {
 							it.copy(
 								loading = false,
 								success = false

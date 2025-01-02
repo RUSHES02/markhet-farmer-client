@@ -1,8 +1,11 @@
 package com.example.markhetfarmerclient.home.presentation.navigation
 
 import android.os.Build
+import android.util.Log
 import androidx.annotation.RequiresApi
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Text
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
@@ -32,58 +35,12 @@ fun NavGraphBuilder.homeNavGraph(
 	){
 		composable<HomeScreen> { entry ->
 			val homeViewModel: HomeViewModel = entry.sharedViewModel<HomeViewModel>(navController)
-			val filteredCropsState = homeViewModel.filterCrops.collectAsState().value
-			val dailyPriceState = homeViewModel.getDailyPrice.collectAsState().value
-			val updateDetailState = homeViewModel.updatePrice.collectAsState().value
-			val isFirstSession = homeViewModel.isFirstSession.collectAsState().value
-			val cropsState = homeViewModel.cropState.collectAsState().value
-			val filtersState = homeViewModel.filtersState.collectAsState().value
-			val cropState = homeViewModel.getCropState.collectAsState().value
-			val buyerPrice = homeViewModel.getDailyPrice.collectAsState().value
-			HomeScreen(
-				modifier = Modifier
-					.padding(),
-				cropType = homeViewModel.cropType,
-				checkFirstSession = homeViewModel::isFirstSession,
-				isFirstSession = isFirstSession,
-				getDailyPrice = homeViewModel::getDailyPrice,
-				dailyPriceState = dailyPriceState,
-				updatePrice = { variety, price ->
-					homeViewModel.updatePrice(price = price, variety = variety)
-				},
-				updatedPriceState = updateDetailState,
-				getFarms = homeViewModel::getCrops,
-				cropsState = cropsState,
-				setHarvestedFilter = { selected ->
-					homeViewModel.setHarvestedFilter(selected)
-				},
-				setVerifiedFilter = { selected ->
-					homeViewModel.setVerifiedFarmFilter(selected)
-				},
-				applyFilters = homeViewModel::applyFilters,
-				filtersState = filtersState,
-				toFilterPage = {
-					navController.navigate(FilterScreen)
-				},
-				filteredCropsState = filteredCropsState,
-				getCropById = { id ->
-					homeViewModel.getCropById(id)
-				},
-				selectedCropState = cropState,
-				onCropClick = { cropId ->
-					navController.navigate(FarmDetails(cropId = cropId))
-				},
-				goToReservation = { cropId ->
-					navController
-						.navigate(
-							CreateReservationScreen(
-								cropId = cropId,
-								initialPrice = buyerPrice.price.priceList
-									.filter { it.cropVariety == cropState.crop?.variety }
-									.firstOrNull()?.price ?: 0.0
-							)
-						)
-				}
+			val farmerDetails = homeViewModel.farmerFlow.value
+			LaunchedEffect(farmerDetails) {
+				Log.d("HomeNavGraph", "homeNavGraph: $farmerDetails")
+			}
+			Text(
+				text = "Home"
 			)
 		}
 		
@@ -121,21 +78,6 @@ fun NavGraphBuilder.homeNavGraph(
 			)
 		){ entry ->
 			val homeViewModel: HomeViewModel = entry.sharedViewModel<HomeViewModel>(navController)
-			val cropState = homeViewModel.getCropState.collectAsState().value
-			val buyerPrice = homeViewModel.getDailyPrice.collectAsState().value
-			val args = entry.toRoute<FarmDetails>()
-			FarmDetailsScreen(
-				cropId = args.cropId,
-				cropType = homeViewModel.cropType,
-				getCropById = { id ->
-					homeViewModel.getCropById(id)
-				},
-				cropState = cropState,
-				navController = navController,
-				buyerPrice = buyerPrice.price.priceList
-					.filter { it.cropVariety == cropState.crop?.variety }
-					.firstOrNull()?.price ?: 0.0
-			)
 		}
 		
 		composable<CreateReservationScreen> {
