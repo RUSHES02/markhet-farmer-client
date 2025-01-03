@@ -28,6 +28,7 @@ import com.example.markhetfarmerclient.core.presentation.utils.getCropsPic
 import com.example.markhetfarmerclient.ui.theme.colorTransparent
 import com.example.markhetfarmerclient.ui.theme.greyTertiary2
 import com.example.markhetfarmerclient.ui.theme.secondaryColor2
+import com.example.markhetfarmerclient.ui.theme.secondaryColor2Trans1
 
 @Composable
 fun CircularCropTile(
@@ -48,7 +49,7 @@ fun CircularCropTile(
 			.aspectRatio(1f)
 			.background(
 				if (isSelected) {
-					secondaryColor2
+					secondaryColor2Trans1
 				} else {
 					colorTransparent
 				}
@@ -56,7 +57,7 @@ fun CircularCropTile(
 			.border(
 				1.dp,
 				if (isSelected) {
-					secondaryColor2
+					secondaryColor2Trans1
 				} else {
 					greyTertiary2
 				},

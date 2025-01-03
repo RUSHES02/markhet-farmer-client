@@ -3,24 +3,20 @@ package com.example.markhetfarmerclient.home.presentation.navigation
 import android.os.Build
 import android.util.Log
 import androidx.annotation.RequiresApi
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Text
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.ui.Modifier
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.composable
 import androidx.navigation.navDeepLink
 import androidx.navigation.navigation
 import androidx.navigation.toRoute
-import com.example.markhetfarmerclient.home.presentation.HomeScreen
 import com.example.markhetfarmerclient.bookings.presentation.CreateBookingScreen
 import com.example.markhetfarmerclient.bookings.presentation.viewModel.CreateBookingViewModel
 import com.example.markhetfarmerclient.core.presentation.navigation.sharedViewModel
-import com.example.markhetfarmerclient.home.presentation.FarmDetailsScreen
 import com.example.markhetfarmerclient.home.presentation.FiltersScreen
+import com.example.markhetfarmerclient.home.presentation.HomeScreen
 import com.example.markhetfarmerclient.home.presentation.viewModel.HomeViewModel
 import com.example.markhetfarmerclient.mainContainer.presentation.navigation.HomeNavGraph
 import kotlinx.serialization.SerialName
@@ -39,9 +35,7 @@ fun NavGraphBuilder.homeNavGraph(
 			LaunchedEffect(farmerDetails) {
 				Log.d("HomeNavGraph", "homeNavGraph: $farmerDetails")
 			}
-			Text(
-				text = "Home"
-			)
+			HomeScreen()
 		}
 		
 		composable<FilterScreen>{ entry ->

@@ -1,248 +1,60 @@
 package com.example.markhetfarmerclient.home.presentation.components
 
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.horizontalScroll
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.wrapContentHeight
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.KeyboardArrowDown
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.VerticalDivider
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableDoubleStateOf
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.example.markhetfarmerclient.R
-import com.example.markhetfarmerclient.core.domain.CropTypes
-import com.example.markhetfarmerclient.core.presentation.components.ShimmerEffect
-import com.example.markhetfarmerclient.core.presentation.utils.getCropsPic
-import com.example.markhetfarmerclient.home.presentation.state.FiltersState
-import com.example.markhetfarmerclient.home.presentation.state.GetDailyPriceState
-import com.example.markhetfarmerclient.home.presentation.state.TenderCoconutFilterState
-import com.example.markhetfarmerclient.ui.theme.greyPrimary2
-import com.example.markhetfarmerclient.ui.theme.greyPrimary3
-import com.example.markhetfarmerclient.ui.theme.greySecondary2
-import com.example.markhetfarmerclient.ui.theme.greySecondary3
-import com.example.markhetfarmerclient.ui.theme.greyTertiary2
-import com.example.markhetfarmerclient.ui.theme.infoColor
-import com.example.markhetfarmerclient.ui.theme.neutral2
+import com.example.markhetfarmerclient.ui.theme.greyPrimary1
 import com.example.markhetfarmerclient.ui.theme.secondaryColor1
+import com.example.markhetfarmerclient.R
 import com.example.markhetfarmerclient.ui.theme.surfaceColor
-import com.example.markhetfarmerclient.priceControl.domain.modal.Price
-import kotlin.collections.get
 
 @Composable
 fun HomeAppbar(
-	modifier: Modifier = Modifier,
-	dailyPriceState: GetDailyPriceState,
-	cropType: CropTypes,
-	priceChange: () -> Unit,
-	onHarvestFilter: (Boolean) -> Unit,
-	onVerifiedFilter: (Boolean) -> Unit,
-	toFilterPage: () -> Unit,
-	filterState: FiltersState
+	name: String,
+	toNotifications: () -> Unit,
 ) {
-	var harvestFilter by remember {
-		mutableStateOf(filterState.harvested)
-	}
-	LaunchedEffect(filterState.harvested) {
-		harvestFilter = filterState.harvested
-	}
-	
-	var verifiedFilter by remember {
-		mutableStateOf(filterState.verified)
-	}
-	LaunchedEffect(filterState.verified) {
-		verifiedFilter = filterState.verified
-	}
-	val price by remember(dailyPriceState.price) {
-		mutableDoubleStateOf(if (dailyPriceState.price.priceList.isNotEmpty())
-			dailyPriceState.price.priceList[0].price
-		else 0.00)
-	}
-	
-	Column(
-		modifier = modifier
+	Row(
+		modifier = Modifier
 			.fillMaxWidth()
 			.background(surfaceColor)
-			.padding(
-				horizontal = 16.dp,
-				vertical = 8.dp
-			),
-		verticalArrangement = Arrangement.spacedBy(16.dp)
+			.padding(16.dp)
+			.height(IntrinsicSize.Min),
+		verticalAlignment = Alignment.CenterVertically
 	) {
-		Row(
-			modifier = Modifier
-				.fillMaxWidth(),
-			horizontalArrangement = Arrangement.spacedBy(16.dp),
-			verticalAlignment = Alignment.CenterVertically
-		) {
-			Row(
-				modifier = Modifier
-					.wrapContentHeight()
-					.clickable {
-						priceChange()
-					},
-				verticalAlignment = Alignment.CenterVertically,
-				horizontalArrangement = Arrangement.spacedBy(2.dp)
-			) {
-				if (dailyPriceState.loading){
-					Box(
-						modifier = Modifier
-							.width(80.dp)
-							.height(35.dp)
-							.then(ShimmerEffect())
-					)
-				}else {
-					Image(
-						modifier = Modifier
-							.size(35.dp),
-						contentScale = ContentScale.Fit,
-						painter = painterResource(getCropsPic(cropType)),
-						contentDescription = ""
-					)
-					
-					Column(
-						verticalArrangement = Arrangement.Center,
-						horizontalAlignment = Alignment.Start
-					) {
-						Text(
-							text = "Today",
-							color = greySecondary3,
-							style = MaterialTheme.typography.bodySmall,
-						)
-						Row(
-							verticalAlignment = Alignment.CenterVertically,
-						) {
-							Text(
-								text = "₹ $price", color = greyPrimary3,
-								style = MaterialTheme.typography.titleLarge
-							)
-							
-							Icon(
-								imageVector = Icons.Outlined.KeyboardArrowDown,
-								contentDescription = "Price Change",
-								tint = greySecondary2
-							)
-						}
-					}
-				}
-			}
-			
-			Spacer(modifier = Modifier.weight(1f))
-			
-			Column(
-				modifier = Modifier
-					.clip(RoundedCornerShape(20f))
-					.background(infoColor)
-					.padding(
-						vertical = 4.dp,
-						horizontal = 8.dp
-					),
-				horizontalAlignment = Alignment.CenterHorizontally
-			) {
-				Text(
-					text = "You're on",
-					color = greySecondary3,
-					style = MaterialTheme.typography.labelSmall
-				)
-				Text(
-					text = "Free Plan",
-					color = greySecondary2,
-					style = MaterialTheme.typography.titleLarge
-				)
-			}
-			Icon(
-				imageVector = ImageVector.vectorResource(R.drawable.ic_customer_sup),
-				contentDescription = "Customer Support",
-				tint = secondaryColor1
-			)
-		}
+		Text(
+			text = "Hello $name",
+			style = MaterialTheme.typography.headlineSmall,
+			color = greyPrimary1,
+		)
 		
-		Row(
-			modifier = Modifier
-				.height(IntrinsicSize.Max),
-			verticalAlignment = Alignment.CenterVertically,
-			horizontalArrangement = Arrangement.spacedBy(8.dp)
+		Spacer(modifier = Modifier.weight(1f))
+		IconButton(
+			onClick = {
+				toNotifications()
+			}
 		) {
-			Row(
-				verticalAlignment = Alignment.CenterVertically,
-				horizontalArrangement = Arrangement.spacedBy(4.dp)
-			) {
-				Icon(
-					imageVector = ImageVector.vectorResource(R.drawable.ic_filter),
-					contentDescription = "Filter",
-					tint = greyPrimary2
-				)
-				
-				Text(
-					text = "Filter by",
-					color = greyPrimary2,
-					style = MaterialTheme.typography.titleSmall
-				)
-			}
-			
-			Row(
+			Icon(
 				modifier = Modifier
-					.weight(1f)
-					.horizontalScroll(rememberScrollState()),
-				horizontalArrangement = Arrangement.spacedBy(8.dp),
-			) {
-				FilterTag(
-					filterTag = harvestFilter,
-					onClick = { applied ->
-						onHarvestFilter(applied)
-					},
-				)
-				
-				FilterTag(
-					filterTag = verifiedFilter,
-					onClick = { applied ->
-						onVerifiedFilter(applied)
-					},
-				)
-			}
-			
-			VerticalDivider(color = neutral2)
-			Text(
-				modifier = Modifier
-					.clip(RoundedCornerShape(20f))
-					.background(greyTertiary2)
-					.clickable {
-						toFilterPage()
-					}
-					.padding(8.dp),
-				text = "More",
-				style = MaterialTheme.typography.labelMedium,
-				color = greySecondary3
+					.fillMaxHeight(),
+				imageVector = ImageVector.vectorResource(R.drawable.ic_notification),
+				contentDescription = "Customer Support",
+				tint = secondaryColor1,
 			)
 		}
 	}
@@ -252,13 +64,7 @@ fun HomeAppbar(
 @Composable
 private fun HomeAppbarPreview() {
 	HomeAppbar(
-		priceChange = { },
-		dailyPriceState = GetDailyPriceState(),
-		onHarvestFilter = { },
-		onVerifiedFilter = { },
-		toFilterPage = { },
-		modifier = Modifier,
-		filterState = TenderCoconutFilterState(),
-		cropType = CropTypes.TURMERIC,
+		name = "Abhijaan",
+		toNotifications = {}
 	)
 }
