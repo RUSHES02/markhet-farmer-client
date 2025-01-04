@@ -7,7 +7,7 @@ data class Booking<crop: Crop>(
 	val reservationId: String,
 	val price: Double,
 	val reservationDate: String,
-	val status: BookingStatus,
+	val status: CropProfileStatus,
 	val updatedAt: String,
 	val crop: crop? = null
 )

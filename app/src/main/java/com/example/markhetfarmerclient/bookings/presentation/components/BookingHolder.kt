@@ -25,7 +25,7 @@ import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.markhetfarmerclient.R
-import com.example.markhetfarmerclient.bookings.domain.modal.BookingStatus
+import com.example.markhetfarmerclient.bookings.domain.modal.CropProfileStatus
 import com.example.markhetfarmerclient.bookings.presentation.modals.BookingUi
 import com.example.markhetfarmerclient.core.presentation.modal.CropOverviewUi
 import com.example.markhetfarmerclient.ui.theme.greySecondary4
@@ -112,7 +112,7 @@ private fun BookingHolderPreview() {
 			reservationId = "TODO()",
 			price = "@ 26.23",
 			reservationDate = "TODO()",
-			status = BookingStatus.BOOKED,
+			status = CropProfileStatus.GET_BUYERS,
 			updatedAt = "TODO()",
 			crop = CropOverviewUi(
 				name = "TODO()",

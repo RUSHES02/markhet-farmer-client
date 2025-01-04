@@ -1,51 +1,29 @@
 package com.example.markhetfarmerclient.bookings.presentation.modals
 
-import com.example.markhetfarmerclient.bookings.domain.modal.BookingStatus
-import com.example.markhetfarmerclient.bookings.presentation.components.StatusBarType
+import com.example.markhetfarmerclient.bookings.domain.modal.CropProfileStatus
+import com.example.markhetfarmerclient.home.presentation.components.StatusBarType
+import com.example.markhetfarmerclient.R
 
 var StatusList = mutableListOf(
-	listOf(
-		BookingStatusUi(
-			status = BookingStatus.INITIATED,
-			heading = "Booking Initiated",
-			subheading = "Your order has been placed successfully.",
-			barType = StatusBarType.COMPLETED
-		),
+	BookingStatusUi(
+		status = CropProfileStatus.RTH,
+		heading = "STEP 1",
+		subheading = "Switch On",
+		barType = StatusBarType.COMPLETED,
+		icon = R.drawable.ic_switch,
 	),
-	listOf(
-		BookingStatusUi(
-			status = BookingStatus.PENDING,
-			heading = "Order Pending",
-			subheading = "Your order has been placed successfully.",
-			barType = StatusBarType.COMPLETED
-		),
+	BookingStatusUi(
+		status = CropProfileStatus.FILL_FORM,
+		heading = "STEP 2",
+		subheading = "Fill Form",
+		barType = StatusBarType.COMPLETED,
+		icon = R.drawable.ic_form,
 	),
-	mutableListOf(
-		BookingStatusUi(
-			status = BookingStatus.BOOKED,
-			heading = "Booking Status",
-			subheading = "Your order has been placed successfully.",
-			barType = StatusBarType.COMPLETED
-		),
-		BookingStatusUi(
-			status = BookingStatus.REJECTED,
-			heading = "Booking Status",
-			subheading = "Your order is pending. The farmer will respond shortly.",
-			barType = StatusBarType.FAILED
-		),
+	BookingStatusUi(
+		status = CropProfileStatus.GET_BUYERS,
+		heading = "STEP 3",
+		subheading = "Get Buyers",
+		barType = StatusBarType.COMPLETED,
+		icon = R.drawable.ic_people,
 	),
-	mutableListOf(
-		BookingStatusUi(
-			status = BookingStatus.COMPLETED,
-			heading = "Order Completeness",
-			subheading = "Your order has been successfully completed.",
-			barType = StatusBarType.COMPLETED
-		),
-		BookingStatusUi(
-			status = BookingStatus.CANCELLED,
-			heading = "Order Completeness",
-			subheading = "The order could not be completed. Please check the details and try again or contact support for assistance.",
-			barType = StatusBarType.FAILED
-		),
-	)
 )

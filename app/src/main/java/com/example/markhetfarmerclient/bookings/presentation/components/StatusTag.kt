@@ -12,7 +12,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.example.markhetfarmerclient.bookings.domain.modal.BookingStatus
+import com.example.markhetfarmerclient.bookings.domain.modal.CropProfileStatus
 import com.example.markhetfarmerclient.ui.theme.bookedColor
 import com.example.markhetfarmerclient.ui.theme.cancelledColor
 import com.example.markhetfarmerclient.ui.theme.dangerColor
@@ -22,27 +22,11 @@ import com.example.markhetfarmerclient.ui.theme.primaryColor3
 import com.example.markhetfarmerclient.ui.theme.secondaryColor2Trans1
 
 @Composable
-fun StatusTag(status: BookingStatus) {
-	val bgColor = when(status){
-		BookingStatus.PENDING -> pendingColor
-		BookingStatus.BOOKED -> bookedColor
-		BookingStatus.REJECTED -> dangerColor
-		BookingStatus.COMPLETED -> secondaryColor2Trans1
-		BookingStatus.CANCELLED -> cancelledColor
-		BookingStatus.INITIATED -> pendingColor
-	}
-	val textColor = when(status){
-		BookingStatus.PENDING -> greyPrimary3
-		BookingStatus.BOOKED -> greyPrimary3
-		BookingStatus.REJECTED -> primaryColor3
-		BookingStatus.COMPLETED -> primaryColor3
-		BookingStatus.CANCELLED -> primaryColor3
-		BookingStatus.INITIATED -> pendingColor
-	}
+fun StatusTag(status: CropProfileStatus) {
+	
 	Box(
 		modifier = Modifier
 			.clip(RoundedCornerShape(50f))
-			.background(bgColor)
 			.padding(
 				horizontal = 8.dp,
 				vertical = 4.dp
@@ -51,20 +35,16 @@ fun StatusTag(status: BookingStatus) {
 	){
 		Text(
 			text = getStatusTag(status),
-			color = textColor,
 			style = MaterialTheme.typography.labelMedium,
 		)
 	}
 }
 
-fun getStatusTag(status: BookingStatus): String {
+fun getStatusTag(status: CropProfileStatus): String {
 	return when(status){
-		BookingStatus.PENDING -> "Pending"
-		BookingStatus.BOOKED -> "Booked"
-		BookingStatus.REJECTED -> "Rejected"
-		BookingStatus.COMPLETED -> "Completed"
-		BookingStatus.CANCELLED -> "Canceled"
-		BookingStatus.INITIATED -> "Initiated"
+		CropProfileStatus.RTH -> TODO()
+		CropProfileStatus.FILL_FORM -> TODO()
+		CropProfileStatus.GET_BUYERS -> TODO()
 	}
 }
 
@@ -72,6 +52,6 @@ fun getStatusTag(status: BookingStatus): String {
 @Composable
 private fun StatusTagPreview() {
 	StatusTag(
-		status = BookingStatus.COMPLETED
+		status = CropProfileStatus.RTH
 	)
 }
