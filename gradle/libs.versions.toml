@@ -14,6 +14,7 @@ ktor = "2.3.12"
 koin = "4.0.0"
 compose-material-icons-extended = "1.7.6"
 mapsCompose = "6.2.1"
+material = "1.7.6"
 navigationCompose = "2.8.5"
 kotlinxSerializationJson = "2.0.20"
 pagingRuntime = "3.3.5"
@@ -32,6 +33,7 @@ accompanistPermissions = "0.36.0"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
+androidx-material = { module = "androidx.compose.material:material", version.ref = "material" }
 androidx-navigation-compose = { module = "androidx.navigation:navigation-compose", version.ref = "navigationCompose" }
 androidx-paging-runtime = { module = "androidx.paging:paging-runtime", version.ref = "pagingRuntime" }
 androidx-room-compiler = { module = "androidx.room:room-compiler", version.ref = "roomRuntime" }
