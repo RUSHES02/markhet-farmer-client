@@ -1,8 +1,6 @@
 package com.example.markhetfarmerclient.home.presentation.components
 
-import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateDpAsState
-import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -21,22 +19,26 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.wrapContentHeight
+import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.example.markhetfarmerclient.R
 import com.example.markhetfarmerclient.core.domain.CropTypes
@@ -49,39 +51,73 @@ import com.example.markhetfarmerclient.ui.theme.surfaceColor
 @Composable
 fun HomeTabLayout(
 	modifier: Modifier = Modifier,
-	cropList: List<CropTypes>
+	 cropList: List<CropTypes>,
+	onClick: (CropTypes) -> Unit
 ) {
 	
 	var selectedTab by remember {
 		mutableStateOf(cropList.first())
 	}
+	var selectedIndex by remember {
+		mutableIntStateOf(0)
+	}
+	val scrollState = rememberScrollState()
 	
-	Row(
-		modifier = modifier
-			.fillMaxWidth()
-			.height(IntrinsicSize.Min)
-			.horizontalScroll(rememberScrollState())
-	) {
-		cropList.forEach { cropType ->
-			HomeTab(
-				modifier = Modifier
-					.padding(start = 0.dp),
-				tabUi = HomeTabIUi(
-					cropType = cropType,
-					selected = selectedTab == cropType
-				),
-				onClick = { isSelected ->
-					if (isSelected){
-						selectedTab = cropType
+	val selectedTabOffset = animateDpAsState(targetValue = (selectedIndex * 95).dp).value
+	val scrollOffset = scrollState.value.toDp()
+	val indicatorOffset = selectedTabOffset - scrollOffset
+	
+	Box {
+		Column(
+			modifier = modifier
+				.fillMaxWidth()
+				.height(IntrinsicSize.Min)
+		) {
+			Row(
+				modifier = modifier
+					.fillMaxWidth()
+					.height(IntrinsicSize.Min)
+					.horizontalScroll(scrollState)
+			) {
+				cropList.forEachIndexed { i, cropType ->
+					Column(
+						modifier = Modifier
+							.wrapContentSize()
+					) {
+						HomeTab(
+							modifier = Modifier
+								.padding(start = 0.dp),
+							tabUi = HomeTabIUi(
+								cropType = cropType,
+								selected = selectedTab == cropType
+							),
+							onClick = { isSelected ->
+								if (isSelected) {
+									selectedTab = cropType
+									selectedIndex = i
+									onClick(cropType)
+								}
+							}
+						)
 					}
 				}
-			)
+				Spacer(
+					modifier = Modifier
+						.weight(1f)
+						.fillMaxHeight()
+						.background(surfaceColor)
+				)
+			}
 		}
-		Spacer(
+		
+		Image(
+			painter = painterResource(R.drawable.img_tab_indicator),
+			contentDescription = null,
 			modifier = Modifier
-				.weight(1f)
-				.fillMaxHeight()
-				.background(surfaceColor)
+				.align(Alignment.BottomStart)
+				.offset(x = indicatorOffset)
+				.width(95.dp),
+			contentScale = ContentScale.Crop
 		)
 	}
 }
@@ -105,7 +141,6 @@ fun HomeTab(
 					onClick(isSelected)
 				})
 			}
-			.background(if (isSelected) colorTransparent else surfaceColor) // Animated background
 	) {
 		Box(
 			modifier = Modifier
@@ -135,28 +170,15 @@ fun HomeTab(
 				)
 			}
 		}
-		Image(
+		Box(
 			modifier = Modifier
-				.fillMaxWidth()
-				.padding(0.dp),
-			painter = painterResource(R.drawable.img_tab_indicator),
-			contentDescription = null,
-			contentScale = ContentScale.Crop
-		)
+				.background(surfaceColor)
+				.width(95.dp)
+				.height(30.dp)
+				.padding(0.dp)
+		){}
 	}
 }
-
-
-//@Preview
-//@Composable
-//private fun HomeTabPreview() {
-//	HomeTab(
-//		tabUi = HomeTabIUi(
-//			cropType = CropTypes.TENDER_COCONUT,
-//			selected = true
-//		)
-//	)
-//}
 
 @Preview
 @Composable
@@ -167,6 +189,12 @@ private fun HomeTabLayoutPreview() {
 			CropTypes.TURMERIC,
 			CropTypes.DRY_COCONUT,
 			CropTypes.BANANA
-		)
+		),
+		onClick = {}
 	)
+}
+
+@Composable
+fun Int.toDp(): Dp {
+	return with(LocalDensity.current) { this@toDp.toDp() }
 }
