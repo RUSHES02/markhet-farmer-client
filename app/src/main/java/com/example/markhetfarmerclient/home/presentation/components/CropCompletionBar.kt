@@ -35,11 +35,13 @@ import com.example.markhetfarmerclient.ui.theme.primaryColor1
 import com.example.markhetfarmerclient.ui.theme.secondaryColor1
 
 @Composable
-fun CropProfileCompletionBar(bookingStatus: CropProfileStatus) {
+fun CropCompletionBar(
+	modifier: Modifier = Modifier,
+	bookingStatus: CropProfileStatus
+) {
 	var found = false
 	Row(
-		modifier = Modifier
-			.fillMaxWidth()
+		modifier = modifier
 	) {
 		StatusList.forEachIndexed { index, progress ->
 			if (found){
@@ -60,7 +62,7 @@ fun CropProfileCompletionBar(bookingStatus: CropProfileStatus) {
 @Preview(showBackground = true)
 @Composable
 private fun BookingStatusBarPreview() {
-	CropProfileCompletionBar(
+	CropCompletionBar(
 		bookingStatus = CropProfileStatus.GET_BUYERS
 	)
 }

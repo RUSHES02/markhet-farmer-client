@@ -25,7 +25,9 @@ import com.google.accompanist.permissions.ExperimentalPermissionsApi
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.unit.dp
 import com.example.markhetfarmerclient.home.presentation.components.ConfirmationButton
+import com.example.markhetfarmerclient.home.presentation.components.CropInfoCard
 
 @RequiresApi(Build.VERSION_CODES.TIRAMISU)
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalPermissionsApi::class,
@@ -77,9 +79,12 @@ fun HomeScreen(
 			Box(
 				modifier = Modifier
 					.fillMaxSize()
+					.padding(16.dp)
 			){
-				ConfirmationButton()
-				
+				CropInfoCard(
+					modifier = Modifier
+						.fillMaxWidth()
+				)
 				when (selectedTab){
 					CropTypes.TENDER_COCONUT -> {
 					}

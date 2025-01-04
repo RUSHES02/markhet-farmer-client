@@ -26,7 +26,7 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import com.example.markhetfarmerclient.R
 import com.example.markhetfarmerclient.bookings.presentation.components.BookingHolder
-import com.example.markhetfarmerclient.home.presentation.components.CropProfileCompletionBar
+import com.example.markhetfarmerclient.home.presentation.components.CropCompletionBar
 import com.example.markhetfarmerclient.bookings.presentation.modals.toBookingUi
 import com.example.markhetfarmerclient.bookings.presentation.state.BookingState
 import com.example.markhetfarmerclient.core.presentation.components.ButtonType
@@ -82,7 +82,7 @@ fun BookingDetailsScreen(
 						onClick = {},
 					)
 					
-					CropProfileCompletionBar(
+					CropCompletionBar(
 						bookingStatus = booking!!.status
 					)
 					
