@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material.ExperimentalMaterialApi
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
@@ -24,9 +25,12 @@ import com.google.accompanist.permissions.ExperimentalPermissionsApi
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import com.example.markhetfarmerclient.home.presentation.components.ConfirmationButton
 
 @RequiresApi(Build.VERSION_CODES.TIRAMISU)
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalPermissionsApi::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalPermissionsApi::class,
+	ExperimentalMaterialApi::class
+)
 @Composable
 fun HomeScreen(
 	modifier: Modifier = Modifier,
@@ -74,6 +78,8 @@ fun HomeScreen(
 				modifier = Modifier
 					.fillMaxSize()
 			){
+				ConfirmationButton()
+				
 				when (selectedTab){
 					CropTypes.TENDER_COCONUT -> {
 					}

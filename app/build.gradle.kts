@@ -1,3 +1,4 @@
+import org.gradle.kotlin.dsl.android
 import java.util.Properties
 
 plugins {
@@ -110,4 +111,6 @@ dependencies {
 	kapt(libs.androidx.room.compiler)
 	//gson
 	implementation(libs.gson)
+	//material
+	implementation(libs.androidx.material)
 }

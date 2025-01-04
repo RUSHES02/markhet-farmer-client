@@ -21,19 +21,19 @@ fun SplashScreen(
 	navController: NavController
 ) {
 	LaunchedEffect(verifyTokenState) {
-		if (!verifyTokenState.loading) {
-			if (verifyTokenState.success) {
+//		if (!verifyTokenState.loading) {
+//			if (verifyTokenState.success) {
 				Log.d("SplashScreen", "Navigating to AppNavGraph")
 				navController.navigate(AppNavGraph) {
 					popUpTo(SplashScreen) { inclusive = true }
 				}
-			} else {
-				Log.d("SplashScreen", "Navigating to AuthenticationGraph")
-				navController.navigate(AuthenticationGraph) {
-					popUpTo(SplashScreen) { inclusive = true }
-				}
-			}
-		}
+//			} else {
+//				Log.d("SplashScreen", "Navigating to AuthenticationGraph")
+//				navController.navigate(AuthenticationGraph) {
+//					popUpTo(SplashScreen) { inclusive = true }
+//				}
+//			}
+//		}
 	}
 	
 	Column(
