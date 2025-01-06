@@ -47,7 +47,7 @@ interface AuthenticationRepository {
 		village: String,
 		pincode: String,
 		coordinates: Coordinates,
-	): Result<Unit, NetworkError>
+	): Result<Farm, NetworkError>
 	
 	suspend fun addExtraCrops(extraCrops: List<String>, id: String): Result<Unit, NetworkError>
 	

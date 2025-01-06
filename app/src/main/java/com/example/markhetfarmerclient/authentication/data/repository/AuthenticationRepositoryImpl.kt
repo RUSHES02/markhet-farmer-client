@@ -1,7 +1,6 @@
 package com.example.markhetfarmerclient.authentication.data.repository
 
 import android.util.Log
-import com.example.markhetfarmerclient.home.domain.modal.Coordinates
 import com.example.markhetfarmerclient.authentication.data.remote.networking.AuthDataSource
 import com.example.markhetfarmerclient.authentication.data.remote.request.CoordinatesRequest
 import com.example.markhetfarmerclient.authentication.data.remote.request.CreateFarmRequest
@@ -13,18 +12,22 @@ import com.example.markhetfarmerclient.authentication.domain.AuthenticationRepos
 import com.example.markhetfarmerclient.authentication.domain.modal.Auth
 import com.example.markhetfarmerclient.authentication.domain.modal.PincodeInfoList
 import com.example.markhetfarmerclient.authentication.domain.modal.SendOtp
+import com.example.markhetfarmerclient.core.data.local.dao.FarmDao
 import com.example.markhetfarmerclient.core.data.local.dao.FarmerDao
+import com.example.markhetfarmerclient.core.data.local.mapper.toFarmEntity
 import com.example.markhetfarmerclient.core.data.local.mapper.toFarmerEntity
 import com.example.markhetfarmerclient.core.domain.modal.Farmer
 import com.example.markhetfarmerclient.core.domain.util.NetworkError
 import com.example.markhetfarmerclient.core.domain.util.Result
+import com.example.markhetfarmerclient.home.domain.modal.Coordinates
 import com.example.markhetfarmerclient.home.domain.modal.Farm
 
 const val TAG = "AuthenticationRepository"
 
 class AuthenticationRepositoryImpl(
 	private val authDataSource: AuthDataSource,
-	private val buyerDao: FarmerDao
+	private val farmerDao: FarmerDao,
+	private val farmDao: FarmDao
 ) : AuthenticationRepository {
 	
 	val TAG = "AuthenticationRepository"
@@ -105,7 +108,7 @@ class AuthenticationRepositoryImpl(
 		village: String,
 		pincode: String,
 		coordinates: Coordinates,
-	): Result<Unit, NetworkError> {
+	): Result<Farm, NetworkError> {
 		val response = authDataSource
 			.createFarms(
 				CreateFarmRequest(
@@ -122,6 +125,14 @@ class AuthenticationRepositoryImpl(
 					village = village,
 				)
 			)
+		when (response) {
+			is Result.Error -> {
+			}
+			is Result.Success -> {
+				farmDao.upsertFarm(response.data.toFarmEntity())
+			}
+		}
+		
 		return response
 	}
 	
@@ -138,7 +149,7 @@ class AuthenticationRepositoryImpl(
 	}
 	
 	override suspend fun saveUser(farmer: Farmer) {
-		buyerDao.updateFarmer(farmer.toFarmerEntity())
+		farmerDao.updateFarmer(farmer.toFarmerEntity())
 		Log.d(TAG, "saveUser: $farmer")
 	}
 }

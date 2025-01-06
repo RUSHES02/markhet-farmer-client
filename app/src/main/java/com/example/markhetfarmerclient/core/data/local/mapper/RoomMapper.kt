@@ -1,6 +1,5 @@
 package com.example.markhetfarmerclient.core.data.local.mapper
 
-import com.example.markhetfarmerclient.authentication.data.remote.dto.FarmDto
 import com.example.markhetfarmerclient.core.data.local.entity.FarmEntity
 import com.example.markhetfarmerclient.core.data.local.entity.FarmerEntity
 import com.example.markhetfarmerclient.core.domain.modal.Farmer
@@ -13,7 +12,7 @@ fun Farmer.toFarmerEntity(): FarmerEntity{
 	return FarmerEntity(
 		farmerId = farmerId!!,
 		district = district!!,
-		isVerified = isVerified!!,
+		isVerified = isVerified,
 		language = language!!,
 		mobileNumber = mobileNumber!!,
 		name = name!!,
@@ -41,15 +40,15 @@ fun FarmerEntity.toFarmer(): Farmer{
 	)
 }
 
-fun FarmDto.toFarmEntity(): FarmEntity {
+fun Farm.toFarmEntity(): FarmEntity {
 	return FarmEntity(
-		farmId = id,
-		latitude = coordinates.coordinates[1],
-		longitude = coordinates.coordinates[0],
-		district = district ?: "",
-		isVerified = isVerified == true,
-		taluk = taluk ?: "",
-		village = village ?: ""
+		farmId = farmId,
+		latitude = coordinates.latitude,
+		longitude = coordinates.longitude,
+		district = district,
+		isVerified = isVerified,
+		taluk = taluk,
+		village = village
 	)
 }
 

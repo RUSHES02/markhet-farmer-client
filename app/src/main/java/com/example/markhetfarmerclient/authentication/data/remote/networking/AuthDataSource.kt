@@ -8,9 +8,12 @@ import com.example.markhetfarmerclient.authentication.data.remote.dto.RefreshTok
 import com.example.markhetfarmerclient.authentication.data.remote.dto.SendOtpDto
 import com.example.markhetfarmerclient.authentication.data.remote.mapper.toAuth
 import com.example.markhetfarmerclient.authentication.data.remote.mapper.toCoordinates
+import com.example.markhetfarmerclient.authentication.data.remote.mapper.toFarm
 import com.example.markhetfarmerclient.authentication.data.remote.mapper.toPinCodeResponse
 import com.example.markhetfarmerclient.authentication.data.remote.mapper.toRefreshToken
 import com.example.markhetfarmerclient.authentication.data.remote.mapper.toSendOtp
+import com.example.markhetfarmerclient.authentication.data.remote.request.CreateFarmRequest
+import com.example.markhetfarmerclient.authentication.data.remote.request.ExtraCropsRequest
 import com.example.markhetfarmerclient.authentication.data.remote.request.LoginRequest
 import com.example.markhetfarmerclient.authentication.data.remote.request.RefreshTokenRequest
 import com.example.markhetfarmerclient.authentication.data.remote.request.SendOtpRequest
@@ -25,8 +28,7 @@ import com.example.markhetfarmerclient.core.domain.util.NetworkError
 import com.example.markhetfarmerclient.core.domain.util.Result
 import com.example.markhetfarmerclient.core.domain.util.map
 import com.example.markhetfarmerclient.home.domain.modal.Coordinates
-import com.example.markhetfarmerclient.authentication.data.remote.request.CreateFarmRequest
-import com.example.markhetfarmerclient.authentication.data.remote.request.ExtraCropsRequest
+import com.example.markhetfarmerclient.home.domain.modal.Farm
 import io.ktor.client.HttpClient
 import io.ktor.client.request.get
 import io.ktor.client.request.headers
@@ -106,14 +108,14 @@ class AuthDataSource(
 		}.map { it.toCoordinates() }
 	}
 
-	suspend fun createFarms(request: CreateFarmRequest): Result<Unit, NetworkError> {
-		return safeCall {
+	suspend fun createFarms(request: CreateFarmRequest): Result<Farm, NetworkError> {
+		return safeCall<CreateFarmDto> {
 			httpClient.post(
 				urlString = constructUrl("/farms")
 			){
 				setBody(request)
 			}
-		}
+		}.map { it.data.toFarm() }
 	}
 	
 	suspend fun addExtraCrops(request: Map<String, List<ExtraCropsRequest>>, id: String): Result<Unit, NetworkError>{
