@@ -1,4 +1,4 @@
-package com.example.markhetfarmerclient.home.data.remote.dto
+package com.example.markhetfarmerclient.authentication.data.remote.dto
 
 import kotlinx.serialization.Serializable
 

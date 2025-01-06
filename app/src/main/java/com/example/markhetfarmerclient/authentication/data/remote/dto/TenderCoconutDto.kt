@@ -1,4 +1,4 @@
-package com.example.markhetfarmerclient.home.data.remote.dto
+package com.example.markhetfarmerclient.authentication.data.remote.dto
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
@@ -7,10 +7,7 @@ import kotlinx.serialization.Serializable
 @SerialName("Tender Coconut")
 data class TenderCoconutDto(
     override val id: String,
-    override val farm: FarmDto,
     override val isReadyToHarvest: Boolean,
-    override val score: Int,
-    override val meta: List<MetaTagsDto> = emptyList(),
     val ageOfTree: Int? = null,
     val chutePercentage: Int? = null,
     val createdAt: String? = null,

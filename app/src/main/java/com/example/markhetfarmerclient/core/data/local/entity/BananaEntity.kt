@@ -5,7 +5,6 @@ import androidx.room.ForeignKey
 import androidx.room.PrimaryKey
 
 @Entity(
-	tableName = "banana",
 	foreignKeys = [ForeignKey(
 		entity = CropEntity::class,
 		parentColumns = ["cropId"],
@@ -17,6 +16,7 @@ data class BananaEntity(
 	@PrimaryKey
 	override val cropId: String,
 	override val name: String,
+	override val farmId: String,
 	val isReadyToHarvest: Boolean = false,
 	val variety: String? = null,
 	val cutCount: Int? = null,
@@ -28,4 +28,8 @@ data class BananaEntity(
 	val readyToHarvestDate: String? = null,
 	val tarShape: String? = null,
 	val tarWeight: Double? = null,
-): CropEntity(cropId, name = "Banana")
+): CropEntity(
+	cropId = cropId,
+	name = "Banana",
+	farmId = farmId
+)

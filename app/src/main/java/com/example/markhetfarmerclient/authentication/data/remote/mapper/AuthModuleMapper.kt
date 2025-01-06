@@ -3,7 +3,6 @@ package com.example.markhetfarmerclient.authentication.data.remote.mapper
 import com.example.markhetfarmerclient.authentication.data.remote.dto.AuthenticateDto
 import com.example.markhetfarmerclient.authentication.data.remote.dto.FarmerDto
 import com.example.markhetfarmerclient.authentication.data.remote.dto.GetCoordinatesDto
-import com.example.markhetfarmerclient.authentication.data.remote.dto.GetStreamTokenDto
 import com.example.markhetfarmerclient.authentication.data.remote.dto.PinCodeResponseDto
 import com.example.markhetfarmerclient.authentication.data.remote.dto.PincodeDto
 import com.example.markhetfarmerclient.authentication.data.remote.dto.RefreshTokenDto
@@ -14,7 +13,6 @@ import com.example.markhetfarmerclient.authentication.domain.modal.PincodeInfo
 import com.example.markhetfarmerclient.authentication.domain.modal.PincodeInfoList
 import com.example.markhetfarmerclient.authentication.domain.modal.RefreshToken
 import com.example.markhetfarmerclient.authentication.domain.modal.SendOtp
-import com.example.markhetfarmerclient.authentication.domain.modal.StreamToken
 import com.example.markhetfarmerclient.core.presentation.utils.getCropType
 import com.example.markhetfarmerclient.home.domain.modal.Coordinates
 
@@ -56,7 +54,7 @@ fun AuthenticateDto.toAuth(): Auth {
 fun FarmerDto?.toFarmer(): Farmer {
 	this?.let {
 		return Farmer(
-			id = it.id,
+			farmerId = it.id,
 			name = it.name,
 			mobileNumber = it.mobileNumber,
 			district = it.district,
@@ -82,11 +80,5 @@ fun RefreshTokenDto.toRefreshToken(): RefreshToken {
 	return RefreshToken(
 		accessToken = accessToken,
 		refreshToken = refreshToken
-	)
-}
-
-fun GetStreamTokenDto.toStreamToken(): StreamToken {
-	return StreamToken(
-		token = data.token
 	)
 }

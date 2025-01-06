@@ -31,12 +31,13 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
-import com.example.markhetfarmerclient.home.presentation.navigation.homeNavGraph
-import com.example.markhetfarmerclient.bookings.presentation.navigation.bookingsNavGraph
 import com.example.markhetfarmerclient.calls.presentation.CallLogScreen
 import com.example.markhetfarmerclient.core.presentation.navigation.AuthenticationGraph
 import com.example.markhetfarmerclient.core.presentation.navigation.sharedViewModel
+import com.example.markhetfarmerclient.home.presentation.navigation.homeNavGraph
+import com.example.markhetfarmerclient.mainContainer.presentation.navigation.BookingsNavGraph
 import com.example.markhetfarmerclient.mainContainer.presentation.navigation.BottomNavScreens
+import com.example.markhetfarmerclient.mainContainer.presentation.navigation.BottomNavScreens.Bookings
 import com.example.markhetfarmerclient.mainContainer.presentation.navigation.CallLogScreen
 import com.example.markhetfarmerclient.mainContainer.presentation.navigation.HomeNavGraph
 import com.example.markhetfarmerclient.mainContainer.presentation.navigation.MainContainer
@@ -126,9 +127,12 @@ fun BottomNavContainer(parentNavHost: NavHostController){
 				composable<CallLogScreen> {
 					CallLogScreen()
 				}
-			
-				bookingsNavGraph(navController)
 				
+				composable<BookingsNavGraph> {
+					Text(
+						text = "Bookings"
+					)
+				}
 				composable<ProfileScreen> { entry ->
 					val profileViewModel: ProfileViewModel =
 						entry.sharedViewModel<ProfileViewModel>(navController)

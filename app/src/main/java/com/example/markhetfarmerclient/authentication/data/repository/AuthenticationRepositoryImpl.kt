@@ -14,10 +14,11 @@ import com.example.markhetfarmerclient.authentication.domain.modal.Auth
 import com.example.markhetfarmerclient.authentication.domain.modal.PincodeInfoList
 import com.example.markhetfarmerclient.authentication.domain.modal.SendOtp
 import com.example.markhetfarmerclient.core.data.local.dao.FarmerDao
-import com.example.markhetfarmerclient.core.data.local.mapper.toBuyerEntity
+import com.example.markhetfarmerclient.core.data.local.mapper.toFarmerEntity
 import com.example.markhetfarmerclient.core.domain.modal.Farmer
 import com.example.markhetfarmerclient.core.domain.util.NetworkError
 import com.example.markhetfarmerclient.core.domain.util.Result
+import com.example.markhetfarmerclient.home.domain.modal.Farm
 
 const val TAG = "AuthenticationRepository"
 
@@ -137,7 +138,7 @@ class AuthenticationRepositoryImpl(
 	}
 	
 	override suspend fun saveUser(farmer: Farmer) {
-		buyerDao.updateFarmer(farmer.toBuyerEntity())
+		buyerDao.updateFarmer(farmer.toFarmerEntity())
 		Log.d(TAG, "saveUser: $farmer")
 	}
 }

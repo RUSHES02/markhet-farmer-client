@@ -11,6 +11,6 @@ interface TurmericDao {
 	@Upsert
 	suspend fun upsertTurmeric(tenderCoconut: TurmericEntity)
 	
-	@Query("SELECT * FROM turmeric WHERE cropId = :cropId")
+	@Query("SELECT * FROM turmericentity WHERE cropId = :cropId")
 	suspend fun getTurmericById(cropId: String): TurmericEntity
 }

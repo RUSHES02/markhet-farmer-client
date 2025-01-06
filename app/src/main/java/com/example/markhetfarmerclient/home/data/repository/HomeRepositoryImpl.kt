@@ -3,16 +3,16 @@ package com.example.markhetfarmerclient.home.data.repository
 import android.util.Log
 import com.example.markhetfarmerclient.core.data.local.CropTypeManager
 import com.example.markhetfarmerclient.core.data.local.dao.FarmerDao
-import com.example.markhetfarmerclient.core.data.local.mapper.toBuyer
+import com.example.markhetfarmerclient.core.data.local.mapper.toFarmer
 import com.example.markhetfarmerclient.core.domain.modal.Farmer
 import com.example.markhetfarmerclient.core.domain.util.NetworkError
 import com.example.markhetfarmerclient.core.domain.util.Result
 import com.example.markhetfarmerclient.core.domain.util.map
 import com.example.markhetfarmerclient.core.presentation.utils.getCropName
-import com.example.markhetfarmerclient.home.data.remote.dto.BananaDto
-import com.example.markhetfarmerclient.home.data.remote.dto.DryCoconutDto
-import com.example.markhetfarmerclient.home.data.remote.dto.TenderCoconutDto
-import com.example.markhetfarmerclient.home.data.remote.dto.TurmericDto
+import com.example.markhetfarmerclient.authentication.data.remote.dto.BananaDto
+import com.example.markhetfarmerclient.authentication.data.remote.dto.DryCoconutDto
+import com.example.markhetfarmerclient.authentication.data.remote.dto.TenderCoconutDto
+import com.example.markhetfarmerclient.authentication.data.remote.dto.TurmericDto
 import com.example.markhetfarmerclient.home.data.remote.mapper.toBanana
 import com.example.markhetfarmerclient.home.data.remote.mapper.toDryCoconut
 import com.example.markhetfarmerclient.home.data.remote.mapper.toTenderCoconut
@@ -59,7 +59,7 @@ class HomeRepositoryImpl(
 //	}
 	
 	override suspend fun getFarmerDetails(): Flow<Farmer> {
-		return buyerDao.getFarmerDetails().map { it.toBuyer() }
+		return buyerDao.getFarmerDetails().map { it.toFarmer() }
 	}
 	
 	override suspend fun getCropById(id: String): Result<Crop, NetworkError> {

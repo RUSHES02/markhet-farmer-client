@@ -6,14 +6,29 @@ import androidx.room.TypeConverters
 import com.example.markhetfarmerclient.core.data.local.dao.BananaDao
 import com.example.markhetfarmerclient.core.data.local.dao.CropsDao
 import com.example.markhetfarmerclient.core.data.local.dao.DryCoconutDao
+import com.example.markhetfarmerclient.core.data.local.dao.FarmDao
 import com.example.markhetfarmerclient.core.data.local.dao.FarmerDao
 import com.example.markhetfarmerclient.core.data.local.dao.TenderCoconutDao
 import com.example.markhetfarmerclient.core.data.local.dao.TurmericDao
+import com.example.markhetfarmerclient.core.data.local.entity.BananaEntity
+import com.example.markhetfarmerclient.core.data.local.entity.CropEntity
+import com.example.markhetfarmerclient.core.data.local.entity.DryCoconutEntity
+import com.example.markhetfarmerclient.core.data.local.entity.FarmEntity
 import com.example.markhetfarmerclient.core.data.local.entity.FarmerEntity
+import com.example.markhetfarmerclient.core.data.local.entity.TenderCoconutEntity
+import com.example.markhetfarmerclient.core.data.local.entity.TurmericEntity
 import com.example.markhetfarmerclient.core.data.local.mapper.Converters
 
 @Database(
-	entities = [FarmerEntity::class],
+	entities = [
+		FarmerEntity::class,
+		FarmEntity::class,
+		CropEntity::class,
+		TenderCoconutEntity::class,
+		DryCoconutEntity::class,
+		TurmericEntity::class,
+		BananaEntity::class
+	],
 	version = 1
 )
 @TypeConverters(Converters::class)
@@ -25,4 +40,5 @@ abstract class AppDatabase: RoomDatabase() {
 	abstract val dryCoconutDao: DryCoconutDao
 	abstract val turmericDao: TurmericDao
 	abstract val bananaDao: BananaDao
+	abstract val farmDao: FarmDao
 }

@@ -11,7 +11,6 @@ import com.example.markhetfarmerclient.core.domain.util.ErrorEvent
 import com.example.markhetfarmerclient.core.domain.util.onError
 import com.example.markhetfarmerclient.core.domain.util.onSuccess
 import com.example.markhetfarmerclient.core.presentation.utils.ChatHelper
-import com.example.markhetfarmerclient.priceControl.domain.PriceRepository
 import com.example.markhetfarmerclient.profile.domain.ProfileRepository
 import com.example.markhetfarmerclient.profile.presentation.state.LogoutState
 import com.example.markhetfarmerclient.profile.presentation.state.UpdateDetailState
@@ -120,7 +119,7 @@ class ProfileViewModel(
 			profileRepository
 				.logoutUser(
 					deviceId = deviceId,
-					userId = farmerFlow.value?.id!!
+					userId = farmerFlow.value?.farmerId!!
 				)
 				.onSuccess {
 					Log.d(TAG, "logout: Success")

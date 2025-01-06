@@ -20,10 +20,9 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.example.markhetfarmerclient.R
 import com.example.markhetfarmerclient.home.domain.modal.CropProfileStatus
-import com.example.markhetfarmerclient.bookings.presentation.modals.BookingStatusUi
-import com.example.markhetfarmerclient.bookings.presentation.modals.StatusList
+import com.example.markhetfarmerclient.home.presentation.modals.CropStatusList
+import com.example.markhetfarmerclient.home.presentation.modals.CropStatusUi
 import com.example.markhetfarmerclient.ui.theme.colorTransparent
 import com.example.markhetfarmerclient.ui.theme.greyPrimary2
 import com.example.markhetfarmerclient.ui.theme.greyPrimary3
@@ -32,6 +31,7 @@ import com.example.markhetfarmerclient.ui.theme.greyTertiary1
 import com.example.markhetfarmerclient.ui.theme.greyTertiary2
 import com.example.markhetfarmerclient.ui.theme.primaryColor1
 import com.example.markhetfarmerclient.ui.theme.secondaryColor1
+import com.example.markhetfarmerclient.R
 
 @Composable
 fun CropCompletionBar(
@@ -42,7 +42,7 @@ fun CropCompletionBar(
 	Row(
 		modifier = modifier
 	) {
-		StatusList.forEachIndexed { index, progress ->
+		CropStatusList.forEachIndexed { index, progress ->
 			if (found){
 				StatusTab(status = progress.copy(barType = StatusBarType.INCOMPLETE))
 			}else {
@@ -67,7 +67,7 @@ private fun BookingStatusBarPreview() {
 }
 
 @Composable
-private fun StatusTab(status: BookingStatusUi){
+private fun StatusTab(status: CropStatusUi){
 	Row (
 		verticalAlignment = Alignment.Top,
 		horizontalArrangement = Arrangement.spacedBy(2.dp)

@@ -11,15 +11,15 @@ interface CropsDao {
 	@Upsert
 	suspend fun upsertCrop(crop: CropEntity)
 	
-	@Query("SELECT * FROM crops")
+	@Query("SELECT * FROM cropentity")
 	suspend fun getAllCrops(): List<CropEntity>
 	
-	@Query("SELECT * FROM crops WHERE cropId = :cropId")
+	@Query("SELECT * FROM cropentity WHERE cropId = :cropId")
 	suspend fun getCropById(cropId: String): CropEntity
 	
-	@Query("DELETE FROM crops WHERE cropId = :cropId")
+	@Query("DELETE FROM cropentity WHERE cropId = :cropId")
 	suspend fun deleteCropById(cropId: Int)
 	
-	@Query("DELETE FROM crops")
+	@Query("DELETE FROM cropentity")
 	suspend fun clearAllCrops()
 }
