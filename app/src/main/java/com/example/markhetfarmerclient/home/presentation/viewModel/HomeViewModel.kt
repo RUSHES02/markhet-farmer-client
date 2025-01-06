@@ -12,7 +12,7 @@ import com.example.markhetfarmerclient.core.domain.util.ErrorEvent
 import com.example.markhetfarmerclient.core.domain.util.onError
 import com.example.markhetfarmerclient.core.domain.util.onSuccess
 import com.example.markhetfarmerclient.home.domain.HomeRepository
-import com.example.markhetfarmerclient.home.domain.modal.Crop
+import com.example.markhetfarmerclient.crops.domain.modal.Crop
 import com.example.markhetfarmerclient.home.presentation.state.GetCropListState
 import com.example.markhetfarmerclient.home.presentation.state.GetCropState
 import kotlinx.coroutines.Dispatchers

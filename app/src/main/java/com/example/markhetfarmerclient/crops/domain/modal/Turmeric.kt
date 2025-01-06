@@ -1,9 +1,4 @@
-package com.example.markhetfarmerclient.home.domain.modal
-
-import com.example.markhetfarmerclient.core.presentation.mapper.CropTransformer
-import com.example.markhetfarmerclient.core.presentation.modal.CropOverviewUi
-import com.example.markhetfarmerclient.home.presentation.modals.FarmOptHolderUi
-import com.example.markhetfarmerclient.home.presentation.modals.MapMarkerUi
+package com.example.markhetfarmerclient.crops.domain.modal
 
 data class Turmeric(
 	override val cropId: String,
@@ -18,6 +13,5 @@ data class Turmeric(
 	val region: String? = null,
 	val isVerified: Boolean = false,
 	val generalHarvestCycleInDays: Int? = null,
-	val readyToHarvestDate: String? = null,
-	val infoTags: List<String>? = emptyList<String>(),
+	val nextHarvestDate: String? = null,
 ): Crop()

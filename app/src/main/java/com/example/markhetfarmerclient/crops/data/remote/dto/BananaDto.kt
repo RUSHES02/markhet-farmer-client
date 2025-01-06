@@ -1,4 +1,4 @@
-package com.example.markhetfarmerclient.crops.data.remote.dto.dto
+package com.example.markhetfarmerclient.crops.data.remote.dto
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
@@ -15,7 +15,7 @@ data class BananaDto(
     val isVerified: Boolean,
     val numberOfTrees: Int,
     val numberOfTreesRTH: Int,
-    val readyToHarvestDate: String,
+    val nextHarvestDate: String,
     val tarShape: String,
     val tarWeight: Double
 ): CropDto()

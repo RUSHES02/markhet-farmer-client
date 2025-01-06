@@ -1,4 +1,4 @@
-package com.example.markhetfarmerclient.crops.data.remote.dto.dto
+package com.example.markhetfarmerclient.crops.data.remote.dto
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
@@ -23,7 +23,7 @@ data class TurmericDto(
     val isUnpolished: Boolean? = null,
     val isVerified: Boolean = false,
     val isHarvested: Boolean = false,
-    val readyToHarvestDate: String? = null,
+    val nextHarvestDate: String? = null,
     val region: String? = null,
     val totalQuantity: Double? = null,
     val turmericVariety: String? = null,

@@ -1,4 +1,4 @@
-package com.example.markhetfarmerclient.crops.data.remote.dto.dto
+package com.example.markhetfarmerclient.crops.data.remote.dto
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
@@ -17,6 +17,6 @@ data class DryCoconutDto(
     val isWithHusk: Boolean? = null,
     val isWithSemiHusk: Boolean? = null,
     val numberOfNutsAvailable: Int? = null,
-    val readyToHarvestDate: String? = null,
+    val nextHarvestDate: String? = null,
     val updatedAt: String? = null
 ): CropDto()

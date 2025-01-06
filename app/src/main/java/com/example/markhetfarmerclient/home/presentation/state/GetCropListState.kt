@@ -1,6 +1,6 @@
 package com.example.markhetfarmerclient.home.presentation.state
 
-import com.example.markhetfarmerclient.home.domain.modal.Crop
+import com.example.markhetfarmerclient.crops.domain.modal.Crop
 
 data class GetCropListState<crop: Crop> (
 	val loading: Boolean = false,

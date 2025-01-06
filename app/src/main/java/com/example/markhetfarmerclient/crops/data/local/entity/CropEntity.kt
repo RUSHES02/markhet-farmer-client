@@ -1,8 +1,9 @@
-package com.example.markhetfarmerclient.core.data.local.entity
+package com.example.markhetfarmerclient.crops.data.local.entity
 
 import androidx.room.Entity
 import androidx.room.ForeignKey
 import androidx.room.PrimaryKey
+import com.example.markhetfarmerclient.core.data.local.entity.FarmEntity
 
 @Entity(
 	foreignKeys = [ForeignKey(

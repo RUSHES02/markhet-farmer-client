@@ -1,4 +1,4 @@
-package com.example.markhetfarmerclient.home.domain.modal
+package com.example.markhetfarmerclient.crops.domain.modal
 
 data class DryCoconut(
 	override val cropId: String,
@@ -13,6 +13,5 @@ data class DryCoconut(
 	val isWithSemiHusk: Boolean = false,
 	val numberOfNutsAvailable: Int? = null,
 	val numberOfTrees: Int? = null,
-	val readyToHarvestDate: String? = "",
-	val infoTags: List<String>? = emptyList<String>(),
+	val nextHarvestDate: String? = "",
 ): Crop()
