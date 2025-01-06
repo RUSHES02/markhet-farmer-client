@@ -1,4 +1,4 @@
-package com.example.markhetfarmerclient.home.domain.modal
+package com.example.markhetfarmerclient.crops.domain.modal
 
 data class TenderCoconut(
 	override val cropId: String,
@@ -15,5 +15,4 @@ data class TenderCoconut(
 	val numberOfNuts: Int? = null,
 	val numberOfTrees: Int? = null,
 	val nutsFromLastHarvest: Int? = null,
-	val infoTags: List<String>? = emptyList<String>(),
 ): Crop()

@@ -1,9 +1,9 @@
-package com.example.markhetfarmerclient.crops.data.local.entity
+package com.example.markhetfarmerclient.crops.data.local.dao
 
 import androidx.room.Dao
 import androidx.room.Query
 import androidx.room.Upsert
-import com.example.markhetfarmerclient.core.data.local.entity.TenderCoconutEntity
+import com.example.markhetfarmerclient.crops.data.local.entity.TenderCoconutEntity
 
 @Dao
 interface TenderCoconutDao {

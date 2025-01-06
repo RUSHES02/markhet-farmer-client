@@ -1,4 +1,4 @@
-package com.example.markhetfarmerclient.home.domain.modal
+package com.example.markhetfarmerclient.crops.domain.modal
 
 data class Banana(
 	override val cropId: String,
@@ -10,8 +10,7 @@ data class Banana(
 	val isVerified: Boolean = false,
 	val numberOfTrees: Int? = null,
 	val numberOfTreesRTH: Int? = null,
-	val readyToHarvestDate: String? = null,
+	val nextHarvestDate: String? = null,
 	val tarShape: String? = null,
 	val tarWeight: Double? = null,
-	val infoTags: List<String>? = emptyList<String>(),
 ): Crop()

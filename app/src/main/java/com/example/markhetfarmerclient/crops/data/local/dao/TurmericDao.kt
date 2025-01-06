@@ -1,15 +1,15 @@
-package com.example.markhetfarmerclient.crops.data.local.entity
+package com.example.markhetfarmerclient.crops.data.local.dao
 
 import androidx.room.Dao
 import androidx.room.Query
 import androidx.room.Upsert
-import com.example.markhetfarmerclient.core.data.local.entity.TurmericEntity
+import com.example.markhetfarmerclient.crops.data.local.entity.TurmericEntity
 
 @Dao
 interface TurmericDao {
 	
 	@Upsert
-	suspend fun upsertTurmeric(tenderCoconut: TurmericEntity)
+	suspend fun upsertTurmeric(turmeric: TurmericEntity)
 	
 	@Query("SELECT * FROM turmericentity WHERE cropId = :cropId")
 	suspend fun getTurmericById(cropId: String): TurmericEntity

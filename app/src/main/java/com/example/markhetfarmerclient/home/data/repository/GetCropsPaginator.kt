@@ -3,7 +3,7 @@ package com.example.markhetfarmerclient.home.data.repository
 import com.example.markhetfarmerclient.core.domain.util.NetworkError
 import com.example.markhetfarmerclient.core.domain.util.Result
 import com.example.markhetfarmerclient.home.domain.Paginator
-import com.example.markhetfarmerclient.home.domain.modal.Crop
+import com.example.markhetfarmerclient.crops.domain.modal.Crop
 
 class GetCropsPaginator<Key, Item>(
 	private val initialKey: Key,

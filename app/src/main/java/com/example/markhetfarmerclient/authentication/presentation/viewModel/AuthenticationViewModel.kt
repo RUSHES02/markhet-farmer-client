@@ -13,10 +13,13 @@ import com.example.markhetfarmerclient.authentication.presentation.state.OtpStat
 import com.example.markhetfarmerclient.authentication.presentation.state.SendOtpState
 import com.example.markhetfarmerclient.core.data.local.FarmerCoordinateManager
 import com.example.markhetfarmerclient.core.data.local.TokenManager
+import com.example.markhetfarmerclient.core.domain.CropTypes
 import com.example.markhetfarmerclient.core.domain.util.ErrorEvent
 import com.example.markhetfarmerclient.core.domain.util.onError
 import com.example.markhetfarmerclient.core.domain.util.onSuccess
 import com.example.markhetfarmerclient.core.presentation.utils.ChatHelper
+import com.example.markhetfarmerclient.core.presentation.utils.getCropName
+import com.example.markhetfarmerclient.crops.domain.CropsRepository
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -28,6 +31,7 @@ import kotlinx.coroutines.launch
 
 class AuthenticationViewModel(
 	private val authenticationRepository: AuthenticationRepository,
+	private val cropsRepository: CropsRepository,
 	private val tokenManager: TokenManager,
 	private val coordinateManager: FarmerCoordinateManager
 ): ViewModel() {
@@ -434,10 +438,30 @@ class AuthenticationViewModel(
 						)
 					)
 				}
+				createCrops()
 			}
 //		}
 	}
 	
+	private suspend fun createCrops(){
+		val farmId = _authenticationState.value.auth.farmer.farmId
+		_authenticationState.value.auth.farmer.crops.forEach{ crop ->
+			when (crop){
+				CropTypes.TENDER_COCONUT -> {
+					cropsRepository.createTenderCoconut(farmId!!)
+				}
+				CropTypes.DRY_COCONUT -> {
+					cropsRepository.createDryCoconut(farmId!!)
+				}
+				CropTypes.TURMERIC -> {
+					cropsRepository.createTurmeric(farmId!!)
+				}
+				CropTypes.BANANA -> {
+					cropsRepository.createBanana(farmId!!)
+				}
+			}
+		}
+	}
 	private suspend fun addExtraCrops(){
 //		viewModelScope.launch(Dispatchers.IO){
 		authenticationRepository

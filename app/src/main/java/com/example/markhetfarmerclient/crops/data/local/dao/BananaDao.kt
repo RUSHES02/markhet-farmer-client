@@ -1,15 +1,15 @@
-package com.example.markhetfarmerclient.crops.data.local.entity
+package com.example.markhetfarmerclient.crops.data.local.dao
 
 import androidx.room.Dao
 import androidx.room.Query
 import androidx.room.Upsert
-import com.example.markhetfarmerclient.core.data.local.entity.BananaEntity
+import com.example.markhetfarmerclient.crops.data.local.entity.BananaEntity
 
 @Dao
 interface BananaDao {
 	
 	@Upsert
-	suspend fun upsertBanana(tenderCoconut: BananaEntity)
+	suspend fun upsertBanana(banana: BananaEntity)
 	
 	@Query("SELECT * FROM bananaentity WHERE cropId = :cropId")
 	suspend fun getBananaById(cropId: String): BananaEntity

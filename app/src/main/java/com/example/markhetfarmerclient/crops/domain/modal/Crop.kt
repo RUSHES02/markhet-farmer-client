@@ -1,4 +1,4 @@
-package com.example.markhetfarmerclient.home.domain.modal
+package com.example.markhetfarmerclient.crops.domain.modal
 
 sealed class Crop{
 	abstract val cropId: String

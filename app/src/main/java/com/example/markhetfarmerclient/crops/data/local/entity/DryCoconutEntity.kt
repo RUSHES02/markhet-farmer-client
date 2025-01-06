@@ -1,4 +1,4 @@
-package com.example.markhetfarmerclient.core.data.local.entity
+package com.example.markhetfarmerclient.crops.data.local.entity
 
 import androidx.room.Entity
 import androidx.room.ForeignKey
@@ -28,7 +28,7 @@ data class DryCoconutEntity(
 	val isWithSemiHusk: Boolean = false,
 	val numberOfNutsAvailable: Int? = null,
 	val numberOfTrees: Int? = null,
-	val readyToHarvestDate: String? = "",
+	val nextHarvestDate: String? = "",
 ): CropEntity(
 	cropId = cropId,
 	name = "Dry Coconut",

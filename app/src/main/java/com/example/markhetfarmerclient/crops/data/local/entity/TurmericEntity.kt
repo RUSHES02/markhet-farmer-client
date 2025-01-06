@@ -1,4 +1,4 @@
-package com.example.markhetfarmerclient.core.data.local.entity
+package com.example.markhetfarmerclient.crops.data.local.entity
 
 import androidx.room.Entity
 import androidx.room.ForeignKey
@@ -12,24 +12,25 @@ import androidx.room.PrimaryKey
 		onDelete = ForeignKey.CASCADE
 	)]
 )
-data class BananaEntity(
+data class TurmericEntity(
 	@PrimaryKey
 	override val cropId: String,
 	override val name: String,
 	override val farmId: String,
 	val isReadyToHarvest: Boolean = false,
 	val variety: String? = null,
-	val cutCount: Int? = null,
-	val cutType: String? = null,
-	val generalHarvestCycleInDays: Int? = null,
+	val bulbQuantity: Double? = null,
+	val fingerQuantity: Double? = null,
+	val totalQuantity: Double? = null,
+	val images: List<String>? = null,
+	val polishType: String? = null,
+	val turmericType: String? = null,
+	val region: String? = null,
 	val isVerified: Boolean = false,
-	val numberOfTrees: Int? = null,
-	val numberOfTreesRTH: Int? = null,
-	val readyToHarvestDate: String? = null,
-	val tarShape: String? = null,
-	val tarWeight: Double? = null,
+	val generalHarvestCycleInDays: Int? = null,
+	val nextHarvestDate: String? = null,
 ): CropEntity(
 	cropId = cropId,
-	name = "Banana",
+	name = "Turmeric",
 	farmId = farmId
 )

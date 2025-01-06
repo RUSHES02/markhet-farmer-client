@@ -9,17 +9,17 @@ import com.example.markhetfarmerclient.core.domain.util.NetworkError
 import com.example.markhetfarmerclient.core.domain.util.Result
 import com.example.markhetfarmerclient.core.domain.util.map
 import com.example.markhetfarmerclient.core.presentation.utils.getCropName
-import com.example.markhetfarmerclient.crops.data.remote.dto.dto.BananaDto
-import com.example.markhetfarmerclient.crops.data.remote.dto.dto.DryCoconutDto
-import com.example.markhetfarmerclient.crops.data.remote.dto.dto.TenderCoconutDto
-import com.example.markhetfarmerclient.crops.data.remote.dto.dto.TurmericDto
+import com.example.markhetfarmerclient.crops.data.remote.dto.BananaDto
+import com.example.markhetfarmerclient.crops.data.remote.dto.DryCoconutDto
+import com.example.markhetfarmerclient.crops.data.remote.dto.TenderCoconutDto
+import com.example.markhetfarmerclient.crops.data.remote.dto.TurmericDto
 import com.example.markhetfarmerclient.home.data.remote.mapper.toBanana
 import com.example.markhetfarmerclient.home.data.remote.mapper.toDryCoconut
 import com.example.markhetfarmerclient.home.data.remote.mapper.toTenderCoconut
 import com.example.markhetfarmerclient.home.data.remote.mapper.toTurmeric
 import com.example.markhetfarmerclient.home.data.remote.networking.HomeDataSource
 import com.example.markhetfarmerclient.home.domain.HomeRepository
-import com.example.markhetfarmerclient.home.domain.modal.Crop
+import com.example.markhetfarmerclient.crops.domain.modal.Crop
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 

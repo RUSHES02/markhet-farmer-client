@@ -1,11 +1,11 @@
 package com.example.markhetfarmerclient.crops.di
 
 import com.example.markhetfarmerclient.core.data.local.database.AppDatabase
-import com.example.markhetfarmerclient.crops.data.local.entity.BananaDao
-import com.example.markhetfarmerclient.crops.data.local.entity.CropsDao
-import com.example.markhetfarmerclient.crops.data.local.entity.DryCoconutDao
-import com.example.markhetfarmerclient.crops.data.local.entity.TenderCoconutDao
-import com.example.markhetfarmerclient.crops.data.local.entity.TurmericDao
+import com.example.markhetfarmerclient.crops.data.local.dao.BananaDao
+import com.example.markhetfarmerclient.crops.data.local.dao.CropsDao
+import com.example.markhetfarmerclient.crops.data.local.dao.DryCoconutDao
+import com.example.markhetfarmerclient.crops.data.local.dao.TenderCoconutDao
+import com.example.markhetfarmerclient.crops.data.local.dao.TurmericDao
 import com.example.markhetfarmerclient.crops.data.remote.networking.CropsDataSource
 import com.example.markhetfarmerclient.crops.data.repository.CropsRepositoryImpl
 import com.example.markhetfarmerclient.crops.domain.CropsRepository

@@ -1,6 +1,6 @@
 package com.example.markhetfarmerclient.home.data.remote.dto
 
-import com.example.markhetfarmerclient.crops.data.remote.dto.dto.CropDto
+import com.example.markhetfarmerclient.crops.data.remote.dto.CropDto
 import kotlinx.serialization.Polymorphic
 import kotlinx.serialization.Serializable
 
