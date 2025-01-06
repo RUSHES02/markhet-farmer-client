@@ -1,4 +1,4 @@
-package com.example.markhetfarmerclient.core.data.local.dao
+package com.example.markhetfarmerclient.crops.data.local.entity
 
 import androidx.room.Dao
 import androidx.room.Query

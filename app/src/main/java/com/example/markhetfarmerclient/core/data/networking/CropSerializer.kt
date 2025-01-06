@@ -1,10 +1,10 @@
 package com.example.markhetfarmerclient.core.data.networking
 
-import com.example.markhetfarmerclient.authentication.data.remote.dto.BananaDto
-import com.example.markhetfarmerclient.authentication.data.remote.dto.CropDto
-import com.example.markhetfarmerclient.authentication.data.remote.dto.DryCoconutDto
-import com.example.markhetfarmerclient.authentication.data.remote.dto.TenderCoconutDto
-import com.example.markhetfarmerclient.authentication.data.remote.dto.TurmericDto
+import com.example.markhetfarmerclient.crops.data.remote.dto.dto.BananaDto
+import com.example.markhetfarmerclient.crops.data.remote.dto.dto.CropDto
+import com.example.markhetfarmerclient.crops.data.remote.dto.dto.DryCoconutDto
+import com.example.markhetfarmerclient.crops.data.remote.dto.dto.TenderCoconutDto
+import com.example.markhetfarmerclient.crops.data.remote.dto.dto.TurmericDto
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.modules.SerializersModule
 import kotlinx.serialization.modules.polymorphic

@@ -1,11 +1,12 @@
 package com.example.markhetfarmerclient.home.data.remote.mapper
 
-import com.example.markhetfarmerclient.authentication.data.remote.dto.BananaDto
+import com.example.markhetfarmerclient.crops.data.remote.dto.dto.BananaDto
 import com.example.markhetfarmerclient.authentication.data.remote.dto.CoordinatesDto
-import com.example.markhetfarmerclient.authentication.data.remote.dto.DryCoconutDto
+import com.example.markhetfarmerclient.crops.data.remote.dto.dto.DryCoconutDto
 import com.example.markhetfarmerclient.authentication.data.remote.dto.FarmDto
-import com.example.markhetfarmerclient.authentication.data.remote.dto.TenderCoconutDto
-import com.example.markhetfarmerclient.authentication.data.remote.dto.TurmericDto
+import com.example.markhetfarmerclient.crops.data.remote.dto.dto.TenderCoconutDto
+import com.example.markhetfarmerclient.crops.data.remote.dto.dto.TurmericDto
+import com.example.markhetfarmerclient.authentication.data.remote.dto.FarmerDto
 import com.example.markhetfarmerclient.home.domain.modal.Banana
 import com.example.markhetfarmerclient.home.domain.modal.Coordinates
 import com.example.markhetfarmerclient.home.domain.modal.DryCoconut

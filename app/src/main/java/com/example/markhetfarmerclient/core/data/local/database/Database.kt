@@ -3,13 +3,8 @@ package com.example.markhetfarmerclient.core.data.local.database
 import androidx.room.Database
 import androidx.room.RoomDatabase
 import androidx.room.TypeConverters
-import com.example.markhetfarmerclient.core.data.local.dao.BananaDao
-import com.example.markhetfarmerclient.core.data.local.dao.CropsDao
-import com.example.markhetfarmerclient.core.data.local.dao.DryCoconutDao
 import com.example.markhetfarmerclient.core.data.local.dao.FarmDao
 import com.example.markhetfarmerclient.core.data.local.dao.FarmerDao
-import com.example.markhetfarmerclient.core.data.local.dao.TenderCoconutDao
-import com.example.markhetfarmerclient.core.data.local.dao.TurmericDao
 import com.example.markhetfarmerclient.core.data.local.entity.BananaEntity
 import com.example.markhetfarmerclient.core.data.local.entity.CropEntity
 import com.example.markhetfarmerclient.core.data.local.entity.DryCoconutEntity
@@ -18,6 +13,11 @@ import com.example.markhetfarmerclient.core.data.local.entity.FarmerEntity
 import com.example.markhetfarmerclient.core.data.local.entity.TenderCoconutEntity
 import com.example.markhetfarmerclient.core.data.local.entity.TurmericEntity
 import com.example.markhetfarmerclient.core.data.local.mapper.Converters
+import com.example.markhetfarmerclient.crops.data.local.entity.BananaDao
+import com.example.markhetfarmerclient.crops.data.local.entity.CropsDao
+import com.example.markhetfarmerclient.crops.data.local.entity.DryCoconutDao
+import com.example.markhetfarmerclient.crops.data.local.entity.TenderCoconutDao
+import com.example.markhetfarmerclient.crops.data.local.entity.TurmericDao
 
 @Database(
 	entities = [
