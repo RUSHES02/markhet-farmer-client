@@ -2,7 +2,6 @@ package com.example.markhetfarmerclient.authentication.data.remote.networking
 
 import com.example.markhetfarmerclient.authentication.data.remote.dto.AuthenticateDto
 import com.example.markhetfarmerclient.authentication.data.remote.dto.GetCoordinatesDto
-import com.example.markhetfarmerclient.authentication.data.remote.dto.GetStreamTokenDto
 import com.example.markhetfarmerclient.authentication.data.remote.dto.PinCodeResponseDto
 import com.example.markhetfarmerclient.authentication.data.remote.dto.RefreshTokenDto
 import com.example.markhetfarmerclient.authentication.data.remote.dto.SendOtpDto
@@ -11,7 +10,6 @@ import com.example.markhetfarmerclient.authentication.data.remote.mapper.toCoord
 import com.example.markhetfarmerclient.authentication.data.remote.mapper.toPinCodeResponse
 import com.example.markhetfarmerclient.authentication.data.remote.mapper.toRefreshToken
 import com.example.markhetfarmerclient.authentication.data.remote.mapper.toSendOtp
-import com.example.markhetfarmerclient.authentication.data.remote.mapper.toStreamToken
 import com.example.markhetfarmerclient.authentication.data.remote.request.LoginRequest
 import com.example.markhetfarmerclient.authentication.data.remote.request.RefreshTokenRequest
 import com.example.markhetfarmerclient.authentication.data.remote.request.SendOtpRequest
@@ -20,13 +18,12 @@ import com.example.markhetfarmerclient.authentication.domain.modal.Auth
 import com.example.markhetfarmerclient.authentication.domain.modal.PincodeInfoList
 import com.example.markhetfarmerclient.authentication.domain.modal.RefreshToken
 import com.example.markhetfarmerclient.authentication.domain.modal.SendOtp
-import com.example.markhetfarmerclient.authentication.domain.modal.StreamToken
 import com.example.markhetfarmerclient.core.data.networking.constructUrl
 import com.example.markhetfarmerclient.core.data.networking.safeCall
 import com.example.markhetfarmerclient.core.domain.util.NetworkError
 import com.example.markhetfarmerclient.core.domain.util.Result
 import com.example.markhetfarmerclient.core.domain.util.map
-import com.example.markhetbuyerclient.home.domain.modal.Coordinates
+import com.example.markhetfarmerclient.home.domain.modal.Coordinates
 import com.example.markhetfarmerclient.authentication.data.remote.request.CreateFarmRequest
 import com.example.markhetfarmerclient.authentication.data.remote.request.ExtraCropsRequest
 import io.ktor.client.HttpClient

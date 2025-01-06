@@ -1,7 +1,7 @@
 package com.example.markhetfarmerclient.authentication.data.repository
 
 import android.util.Log
-import com.example.markhetbuyerclient.home.domain.modal.Coordinates
+import com.example.markhetfarmerclient.home.domain.modal.Coordinates
 import com.example.markhetfarmerclient.authentication.data.remote.networking.AuthDataSource
 import com.example.markhetfarmerclient.authentication.data.remote.request.CoordinatesRequest
 import com.example.markhetfarmerclient.authentication.data.remote.request.CreateFarmRequest

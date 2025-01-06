@@ -4,8 +4,6 @@ import android.util.Log
 import com.example.markhetfarmerclient.authentication.data.remote.dto.RefreshTokenDto
 import com.example.markhetfarmerclient.authentication.data.remote.request.RefreshTokenRequest
 import com.example.markhetfarmerclient.core.data.local.TokenManager
-import com.example.markhetfarmerclient.core.domain.util.NetworkError
-import com.example.markhetfarmerclient.core.domain.util.Result
 import com.example.markhetfarmerclient.core.domain.util.onError
 import com.example.markhetfarmerclient.core.domain.util.onSuccess
 import io.ktor.client.HttpClient
@@ -85,31 +83,32 @@ object HttpClientFactory {
 								)
 							}
 						}
-						val response: Result<RefreshTokenDto, NetworkError> =
-							safeCall<RefreshTokenDto> {
-								refreshClient.post(
-									urlString = constructUrl("/auth/refresh")
-								) {
-									setBody(RefreshTokenRequest(refreshToken = refreshToken!!))
-									contentType(ContentType.Application.Json)
-									headers {
-										append("Authorization", "Bearer $accessToken")
-									}
+						
+						safeCall<RefreshTokenDto> {
+							refreshClient.post(
+								urlString = constructUrl("/auth/refresh")
+							) {
+								setBody(RefreshTokenRequest(refreshToken = refreshToken!!))
+								contentType(ContentType.Application.Json)
+								headers {
+									append("Authorization", "Bearer $accessToken")
 								}
-							}.onSuccess {
-								tokenManager.saveAccessTokens(
-									accessToken = it.accessToken,
-									refreshToken = it.refreshToken
-								)
-								BearerTokens(
-									accessToken = it.accessToken,
-									refreshToken = it.refreshToken
-								)
-								refreshClient.close()
-							}.onError {
-								tokenManager.clearToken()
-								refreshClient.close()
 							}
+						}.onSuccess {
+							tokenManager.saveAccessTokens(
+								accessToken = it.accessToken,
+								refreshToken = it.refreshToken
+							)
+							BearerTokens(
+								accessToken = it.accessToken,
+								refreshToken = it.refreshToken
+							)
+							refreshClient.close()
+						}.onError {
+							tokenManager.clearToken()
+							refreshClient.close()
+						}
+						
 						BearerTokens(
 							accessToken = "",
 							refreshToken = ""
@@ -119,8 +118,10 @@ object HttpClientFactory {
 					sendWithoutRequest { request ->
 						val accessToken = tokenManager.getAccessToken()
 						Log.d(TAG, "sendWithoutToken: $accessToken")
-						accessToken != null && (request.url.host == "13.233.46.16" && request.url.port == 8000)
-					}
+						accessToken != null && (
+							request.url.host == "ec2-13-233-46-16.ap-south-1.compute.amazonaws.com" &&
+								request.url.port == 8000
+							)					}
 				}
 			}
 		}
@@ -128,3 +129,5 @@ object HttpClientFactory {
 		return client
 	}
 }
+
+//http://ec2-13-233-46-16.ap-south-1.compute.amazonaws.com:8000

@@ -1,6 +1,6 @@
 package com.example.markhetfarmerclient.core.presentation.utils
 
-import com.example.markhetbuyerclient.home.domain.modal.Coordinates
+import com.example.markhetfarmerclient.home.domain.modal.Coordinates
 import java.math.BigDecimal
 import java.math.RoundingMode
 import kotlin.math.atan2

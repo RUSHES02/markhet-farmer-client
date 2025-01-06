@@ -1,0 +1,25 @@
+package com.example.markhetfarmerclient.core.data.local.dao
+
+import androidx.room.Dao
+import androidx.room.Query
+import androidx.room.Upsert
+import com.example.markhetfarmerclient.core.data.local.entity.CropEntity
+
+@Dao
+interface CropsDao {
+
+	@Upsert
+	suspend fun upsertCrop(crop: CropEntity)
+	
+	@Query("SELECT * FROM crops")
+	suspend fun getAllCrops(): List<CropEntity>
+	
+	@Query("SELECT * FROM crops WHERE cropId = :cropId")
+	suspend fun getCropById(cropId: String): CropEntity
+	
+	@Query("DELETE FROM crops WHERE cropId = :cropId")
+	suspend fun deleteCropById(cropId: Int)
+	
+	@Query("DELETE FROM crops")
+	suspend fun clearAllCrops()
+}

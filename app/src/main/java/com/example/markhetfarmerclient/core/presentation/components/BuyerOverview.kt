@@ -29,8 +29,7 @@ import com.example.markhetfarmerclient.core.presentation.modal.CropOverviewUi
 import com.example.markhetfarmerclient.ui.theme.greyDark
 import com.example.markhetfarmerclient.ui.theme.greyPrimary3
 import com.example.markhetfarmerclient.ui.theme.greySecondary2
-import com.example.markhetfarmerclient.ui.theme.greySecondary4
-import com.example.markhetfarmerclient.ui.theme.neutral5
+import com.example.markhetfarmerclient.ui.theme.greySecondary3
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -41,24 +40,6 @@ fun CropOverview(
 	Column (
 		modifier = modifier,
 	){
-		Row(
-			modifier = Modifier,
-			horizontalArrangement = Arrangement.spacedBy(4.dp),
-			verticalAlignment = Alignment.CenterVertically
-		) {
-			Text(
-				text = cropOverviewUi.name,
-				style = MaterialTheme.typography.titleMedium,
-				color = greySecondary2
-			)
-			if (cropOverviewUi.isFarmVerified) {
-				Icon(
-					imageVector = ImageVector.vectorResource(id = R.drawable.ic_verify),
-					contentDescription = "Verified Farmer",
-					tint = greySecondary2
-				)
-			}
-		}
 		
 		FlowRow  (
 			modifier = Modifier
@@ -68,16 +49,22 @@ fun CropOverview(
 			overflow = FlowRowOverflow.Clip
 		) {
 			Row(
-				modifier = Modifier
-					.height(IntrinsicSize.Min),
-				verticalAlignment = Alignment.CenterVertically,
-				horizontalArrangement = Arrangement.spacedBy(4.dp)
+				modifier = Modifier,
+				horizontalArrangement = Arrangement.spacedBy(4.dp),
+				verticalAlignment = Alignment.CenterVertically
 			) {
 				Text(
-					text = cropOverviewUi.qty,
-					style = MaterialTheme.typography.labelLarge,
-					color = greyPrimary3
+					text = cropOverviewUi.name,
+					style = MaterialTheme.typography.titleMedium,
+					color = greySecondary2
 				)
+				if (cropOverviewUi.isFarmVerified) {
+					Icon(
+						imageVector = ImageVector.vectorResource(id = R.drawable.ic_verify),
+						contentDescription = "Verified Farmer",
+						tint = greySecondary2
+					)
+				}
 				if (cropOverviewUi.subHeading.isNotEmpty()) {
 					VerticalDivider(
 						thickness = 2.dp,
@@ -96,7 +83,7 @@ fun CropOverview(
 					Text(
 						text = subHeading,
 						style = MaterialTheme.typography.titleMedium,
-						color = greyPrimary3
+						color = greySecondary2
 					)
 					if (i != cropOverviewUi.subHeading.lastIndex) {
 						VerticalDivider(
@@ -116,8 +103,8 @@ fun CropOverview(
 		) {
 			Text(
 				text = cropOverviewUi.village,
-				style = MaterialTheme.typography.titleMedium,
-				color = greySecondary2
+				style = MaterialTheme.typography.labelMedium,
+				color = greyPrimary3
 			)
 			
 			Box(
@@ -129,35 +116,9 @@ fun CropOverview(
 			
 			Text(
 				text = cropOverviewUi.distance,
-				style = MaterialTheme.typography.titleMedium,
-				color = greySecondary2
+				style = MaterialTheme.typography.labelSmall,
+				color = greySecondary3
 			)
-		}
-		
-		FlowRow(
-			modifier = Modifier
-				.padding(vertical = 2.dp)
-				.height(IntrinsicSize.Min),
-			verticalArrangement = Arrangement.spacedBy(2.dp),
-			horizontalArrangement = Arrangement.spacedBy(4.dp)
-		) {
-			cropOverviewUi.info?.forEachIndexed { i, info ->
-				Row(
-					modifier = Modifier
-						.height(IntrinsicSize.Min),
-					verticalAlignment = Alignment.CenterVertically,
-					horizontalArrangement = Arrangement.spacedBy(4.dp)
-				) {
-					Text(
-						text = info,
-						style = MaterialTheme.typography.bodySmall,
-						color = greySecondary4
-					)
-					if (i != cropOverviewUi.subHeading.lastIndex) {
-						VerticalDivider(color = neutral5)
-					}
-				}
-			}
 		}
 	}
 }
@@ -185,3 +146,4 @@ private fun CropOverviewPreview() {
 		)
 	)
 }
+

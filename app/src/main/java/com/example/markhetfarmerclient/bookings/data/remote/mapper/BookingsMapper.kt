@@ -5,7 +5,6 @@ import com.example.markhetfarmerclient.bookings.data.remote.dto.BookingDto
 import com.example.markhetfarmerclient.bookings.domain.modal.Booking
 import com.example.markhetfarmerclient.home.data.remote.mapper.toTenderCoconut
 import com.example.markhetfarmerclient.home.domain.modal.Crop
-import com.example.markhetfarmerclient.bookings.domain.modal.getStatus
 import com.example.markhetfarmerclient.home.data.remote.dto.BananaDto
 import com.example.markhetfarmerclient.home.data.remote.dto.DryCoconutDto
 import com.example.markhetfarmerclient.home.data.remote.dto.TenderCoconutDto
@@ -13,6 +12,7 @@ import com.example.markhetfarmerclient.home.data.remote.dto.TurmericDto
 import com.example.markhetfarmerclient.home.data.remote.mapper.toBanana
 import com.example.markhetfarmerclient.home.data.remote.mapper.toDryCoconut
 import com.example.markhetfarmerclient.home.data.remote.mapper.toTurmeric
+import com.example.markhetfarmerclient.home.domain.modal.getStatus
 
 fun InintBookingDto.toReservation(): Booking<out Crop> {
 	return Booking(

@@ -2,7 +2,7 @@ package com.example.markhetfarmerclient.core.data.local
 
 import android.content.Context
 import androidx.core.content.edit
-import com.example.markhetbuyerclient.home.domain.modal.Coordinates
+import com.example.markhetfarmerclient.home.domain.modal.Coordinates
 
 class FarmerCoordinateManager(
 	private val context: Context

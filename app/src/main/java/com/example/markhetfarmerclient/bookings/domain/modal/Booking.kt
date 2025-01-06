@@ -1,6 +1,7 @@
 package com.example.markhetfarmerclient.bookings.domain.modal
 
 import com.example.markhetfarmerclient.home.domain.modal.Crop
+import com.example.markhetfarmerclient.home.domain.modal.CropProfileStatus
 
 data class Booking<crop: Crop>(
 	val createdAt: String,

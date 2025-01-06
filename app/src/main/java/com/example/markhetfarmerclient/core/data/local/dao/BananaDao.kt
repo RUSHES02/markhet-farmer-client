@@ -1,0 +1,16 @@
+package com.example.markhetfarmerclient.core.data.local.dao
+
+import androidx.room.Dao
+import androidx.room.Query
+import androidx.room.Upsert
+import com.example.markhetfarmerclient.core.data.local.entity.BananaEntity
+
+@Dao
+interface BananaDao {
+	
+	@Upsert
+	suspend fun upsertBanana(tenderCoconut: BananaEntity)
+	
+	@Query("SELECT * FROM banana WHERE cropId = :cropId")
+	suspend fun getBananaById(cropId: String): BananaEntity
+}

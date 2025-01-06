@@ -4,7 +4,7 @@ import android.content.Context
 import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.markhetbuyerclient.home.domain.modal.Coordinates
+import com.example.markhetfarmerclient.home.domain.modal.Coordinates
 import com.example.markhetfarmerclient.authentication.domain.AuthenticationRepository
 import com.example.markhetfarmerclient.authentication.domain.modal.PincodeInfo
 import com.example.markhetfarmerclient.authentication.presentation.state.AuthenticationState
