@@ -426,8 +426,14 @@ class AuthenticationViewModel(
 				pincode = _onBoardingUserState.value.user.pincode!!,
 				coordinates = _onBoardingUserState.value.user.coordinates,
 			)
-			.onSuccess {
-			
+			.onSuccess {farm ->
+				_onBoardingUserState.update { onBoardingUser ->
+					onBoardingUser.copy(
+						user = onBoardingUser.user.copy(
+							farmId = farm.farmId
+						)
+					)
+				}
 			}
 //		}
 	}
