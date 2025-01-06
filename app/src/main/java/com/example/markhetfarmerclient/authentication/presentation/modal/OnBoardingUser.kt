@@ -14,6 +14,7 @@ data class OnBoardingUser(
 	val taluk: String = "",
 	val village: String = "",
 	val pincode: String = "",
+	val farmId: String = "",
 	val crops: List<String> = emptyList<String>(),
 	val extraCrops: List<String> = emptyList<String>(),
 	val coordinates: Coordinates = Coordinates(),

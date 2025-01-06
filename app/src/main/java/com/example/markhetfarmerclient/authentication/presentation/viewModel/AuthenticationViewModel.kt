@@ -408,7 +408,6 @@ class AuthenticationViewModel(
 						)
 					)
 				}
-				createFarm()
 			}
 			.onError {
 				_events.send(ErrorEvent.Error(it))
@@ -427,6 +426,9 @@ class AuthenticationViewModel(
 				pincode = _onBoardingUserState.value.user.pincode!!,
 				coordinates = _onBoardingUserState.value.user.coordinates,
 			)
+			.onSuccess {
+			
+			}
 //		}
 	}
 	
@@ -435,7 +437,7 @@ class AuthenticationViewModel(
 		authenticationRepository
 			.addExtraCrops(
 				extraCrops = _onBoardingUserState.value.user.extraCrops,
-				id = _authenticationState.value.auth.farmer.id!!
+				id = _authenticationState.value.auth.farmer.farmerId!!
 			).onSuccess {
 				_authenticationState.update {
 					it.copy(
@@ -450,7 +452,7 @@ class AuthenticationViewModel(
 	private suspend fun saveUser(){
 //		viewModelScope.launch(Dispatchers.IO) {
 		authenticationRepository.saveUser(
-			farmer = _authenticationState.value.auth.farmer
+			farmer = _authenticationState.value.auth.farmer.copy(farmId = _onBoardingUserState.value.user.farmId)
 		)
 //		}
 	}

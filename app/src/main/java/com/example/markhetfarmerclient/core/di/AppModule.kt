@@ -9,6 +9,7 @@ import com.example.markhetfarmerclient.core.data.local.TokenManager
 import com.example.markhetfarmerclient.core.data.local.dao.BananaDao
 import com.example.markhetfarmerclient.core.data.local.dao.CropsDao
 import com.example.markhetfarmerclient.core.data.local.dao.DryCoconutDao
+import com.example.markhetfarmerclient.core.data.local.dao.FarmDao
 import com.example.markhetfarmerclient.core.data.local.dao.FarmerDao
 import com.example.markhetfarmerclient.core.data.local.dao.TenderCoconutDao
 import com.example.markhetfarmerclient.core.data.local.dao.TurmericDao
@@ -46,4 +47,5 @@ val appModule = module {
 	single<DryCoconutDao> { get<AppDatabase>().dryCoconutDao }
 	single<TurmericDao> { get<AppDatabase>().turmericDao }
 	single<BananaDao> { get<AppDatabase>().bananaDao }
+	single<FarmDao>{ get<AppDatabase>().farmDao }
 }

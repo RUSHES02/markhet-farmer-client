@@ -11,6 +11,6 @@ interface BananaDao {
 	@Upsert
 	suspend fun upsertBanana(tenderCoconut: BananaEntity)
 	
-	@Query("SELECT * FROM banana WHERE cropId = :cropId")
+	@Query("SELECT * FROM bananaentity WHERE cropId = :cropId")
 	suspend fun getBananaById(cropId: String): BananaEntity
 }

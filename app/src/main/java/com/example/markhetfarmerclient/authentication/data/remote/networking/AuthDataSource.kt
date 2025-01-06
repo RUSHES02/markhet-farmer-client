@@ -1,6 +1,7 @@
 package com.example.markhetfarmerclient.authentication.data.remote.networking
 
 import com.example.markhetfarmerclient.authentication.data.remote.dto.AuthenticateDto
+import com.example.markhetfarmerclient.authentication.data.remote.dto.CreateFarmDto
 import com.example.markhetfarmerclient.authentication.data.remote.dto.GetCoordinatesDto
 import com.example.markhetfarmerclient.authentication.data.remote.dto.PinCodeResponseDto
 import com.example.markhetfarmerclient.authentication.data.remote.dto.RefreshTokenDto

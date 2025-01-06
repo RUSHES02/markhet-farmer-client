@@ -11,6 +11,6 @@ interface TenderCoconutDao {
 	@Upsert
 	suspend fun upsertTenderCoconut(tenderCoconut: TenderCoconutEntity)
 	
-	@Query("SELECT * FROM tender_coconut WHERE cropId = :cropId")
+	@Query("SELECT * FROM tendercoconutentity WHERE cropId = :cropId")
 	suspend fun getTenderCoconutById(cropId: String): TenderCoconutEntity
 }

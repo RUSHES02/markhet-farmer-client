@@ -1,11 +1,11 @@
 package com.example.markhetfarmerclient.home.data.remote.mapper
 
-import com.example.markhetfarmerclient.home.data.remote.dto.BananaDto
-import com.example.markhetfarmerclient.home.data.remote.dto.CoordinatesDto
-import com.example.markhetfarmerclient.home.data.remote.dto.DryCoconutDto
-import com.example.markhetfarmerclient.home.data.remote.dto.FarmDto
-import com.example.markhetfarmerclient.home.data.remote.dto.TenderCoconutDto
-import com.example.markhetfarmerclient.home.data.remote.dto.TurmericDto
+import com.example.markhetfarmerclient.authentication.data.remote.dto.BananaDto
+import com.example.markhetfarmerclient.authentication.data.remote.dto.CoordinatesDto
+import com.example.markhetfarmerclient.authentication.data.remote.dto.DryCoconutDto
+import com.example.markhetfarmerclient.authentication.data.remote.dto.FarmDto
+import com.example.markhetfarmerclient.authentication.data.remote.dto.TenderCoconutDto
+import com.example.markhetfarmerclient.authentication.data.remote.dto.TurmericDto
 import com.example.markhetfarmerclient.home.domain.modal.Banana
 import com.example.markhetfarmerclient.home.domain.modal.Coordinates
 import com.example.markhetfarmerclient.home.domain.modal.DryCoconut
@@ -28,10 +28,7 @@ fun TenderCoconutDto.toTenderCoconut(): TenderCoconut{
 		numberOfNuts = numberOfNuts,
 		numberOfTrees = numberOfTrees,
 		nutsFromLastHarvest = nutsFromLastHarvest,
-		score = score,
 		variety = tenderCoconutVariety,
-		farmer = farm.toFarmer(),
-		infoTags = meta.map { it.value }
 	)
 }
 
@@ -39,8 +36,6 @@ fun DryCoconutDto.toDryCoconut(): DryCoconut {
 	return DryCoconut(
 		cropId = id,
 		isReadyToHarvest = isHarvested,
-		farmer = farm.toFarmer(),
-		score = score,
 		generalHarvestCycleInDays = generalHarvestCycleInDays,
 		images = images,
 		isHarvested = isHarvested == true,
@@ -51,7 +46,6 @@ fun DryCoconutDto.toDryCoconut(): DryCoconut {
 		numberOfNutsAvailable = numberOfNutsAvailable,
 		numberOfTrees = 0,
 		readyToHarvestDate = readyToHarvestDate,
-		infoTags = meta.map { it.value }
 	)
 }
 
@@ -60,8 +54,6 @@ fun BananaDto.toBanana(): Banana {
 		cropId = id,
 		isReadyToHarvest = isReadyToHarvest,
 		variety = bananaVariety,
-		farmer = farm.toFarmer(),
-		score = score,
 		cutCount = cutCount,
 		cutType = cutType,
 		generalHarvestCycleInDays = generalHarvestCycleInDays,
@@ -71,7 +63,6 @@ fun BananaDto.toBanana(): Banana {
 		readyToHarvestDate = readyToHarvestDate,
 		tarShape = tarShape,
 		tarWeight = tarWeight,
-		infoTags = meta.map { it.value }
 	)
 }
 
@@ -93,10 +84,8 @@ fun TurmericDto.toTurmeric(): Turmeric {
 	
 	return Turmeric(
 		cropId = id,
-		farmer = farm.toFarmer(),
 		variety = turmericVariety,
 		isReadyToHarvest = isHarvested,
-		score = score,
 		bulbQuantity = bulbQuantity,
 		fingerQuantity = fingerQuantity,
 		totalQuantity = totalQuantity,
@@ -107,7 +96,6 @@ fun TurmericDto.toTurmeric(): Turmeric {
 		isVerified = isVerified,
 		generalHarvestCycleInDays = generalHarvestCycleInDays,
 		readyToHarvestDate = readyToHarvestDate,
-		infoTags = meta.map { it.value }
 	)
 }
 
