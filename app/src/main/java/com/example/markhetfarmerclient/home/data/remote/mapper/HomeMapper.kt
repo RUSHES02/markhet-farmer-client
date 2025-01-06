@@ -7,7 +7,7 @@ import com.example.markhetfarmerclient.home.data.remote.dto.FarmDto
 import com.example.markhetfarmerclient.home.data.remote.dto.TenderCoconutDto
 import com.example.markhetfarmerclient.home.data.remote.dto.TurmericDto
 import com.example.markhetfarmerclient.home.domain.modal.Banana
-import com.example.markhetbuyerclient.home.domain.modal.Coordinates
+import com.example.markhetfarmerclient.home.domain.modal.Coordinates
 import com.example.markhetfarmerclient.home.domain.modal.DryCoconut
 import com.example.markhetfarmerclient.home.domain.modal.Farmer
 import com.example.markhetfarmerclient.home.domain.modal.TenderCoconut

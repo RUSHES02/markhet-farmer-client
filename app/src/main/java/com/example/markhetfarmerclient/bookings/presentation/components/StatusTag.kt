@@ -1,6 +1,5 @@
 package com.example.markhetfarmerclient.bookings.presentation.components
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -12,14 +11,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.example.markhetfarmerclient.bookings.domain.modal.CropProfileStatus
-import com.example.markhetfarmerclient.ui.theme.bookedColor
-import com.example.markhetfarmerclient.ui.theme.cancelledColor
-import com.example.markhetfarmerclient.ui.theme.dangerColor
-import com.example.markhetfarmerclient.ui.theme.greyPrimary3
-import com.example.markhetfarmerclient.ui.theme.pendingColor
-import com.example.markhetfarmerclient.ui.theme.primaryColor3
-import com.example.markhetfarmerclient.ui.theme.secondaryColor2Trans1
+import com.example.markhetfarmerclient.home.domain.modal.CropProfileStatus
 
 @Composable
 fun StatusTag(status: CropProfileStatus) {

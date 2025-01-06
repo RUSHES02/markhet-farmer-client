@@ -3,11 +3,10 @@ package com.example.markhetfarmerclient.authentication.domain
 import com.example.markhetfarmerclient.authentication.domain.modal.Auth
 import com.example.markhetfarmerclient.authentication.domain.modal.PincodeInfoList
 import com.example.markhetfarmerclient.authentication.domain.modal.SendOtp
-import com.example.markhetfarmerclient.authentication.domain.modal.StreamToken
 import com.example.markhetfarmerclient.core.domain.modal.Farmer
 import com.example.markhetfarmerclient.core.domain.util.NetworkError
 import com.example.markhetfarmerclient.core.domain.util.Result
-import com.example.markhetbuyerclient.home.domain.modal.Coordinates
+import com.example.markhetfarmerclient.home.domain.modal.Coordinates
 
 interface AuthenticationRepository {
 	

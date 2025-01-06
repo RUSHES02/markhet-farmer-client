@@ -1,4 +1,4 @@
-package com.example.markhetbuyerclient.home.domain.modal
+package com.example.markhetfarmerclient.home.domain.modal
 
 data class Coordinates(
 	val latitude: Double = 0.0,

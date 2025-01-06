@@ -1,6 +1,6 @@
 package com.example.markhetfarmerclient.authentication.presentation.modal
 
-import com.example.markhetbuyerclient.home.domain.modal.Coordinates
+import com.example.markhetfarmerclient.home.domain.modal.Coordinates
 
 data class OnBoardingUser(
 	val deviceId: String = "",

@@ -7,7 +7,6 @@ import com.example.markhetfarmerclient.home.domain.modal.Crop
 import kotlinx.coroutines.flow.Flow
 
 interface HomeRepository {
-	suspend fun getTenderCoconuts(page: Int, limit: Int): Result<List<Crop>, NetworkError>
-	suspend fun getBuyerDetails(): Flow<Farmer>
+	suspend fun getFarmerDetails(): Flow<Farmer>
 	suspend fun getCropById(id: String): Result<Crop, NetworkError>
 }

@@ -16,7 +16,7 @@ import com.example.markhetfarmerclient.authentication.domain.modal.RefreshToken
 import com.example.markhetfarmerclient.authentication.domain.modal.SendOtp
 import com.example.markhetfarmerclient.authentication.domain.modal.StreamToken
 import com.example.markhetfarmerclient.core.presentation.utils.getCropType
-import com.example.markhetbuyerclient.home.domain.modal.Coordinates
+import com.example.markhetfarmerclient.home.domain.modal.Coordinates
 
 fun SendOtpDto.toSendOtp(): SendOtp {
 	return SendOtp(

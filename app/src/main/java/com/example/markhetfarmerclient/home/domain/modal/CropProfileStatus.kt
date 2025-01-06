@@ -1,4 +1,4 @@
-package com.example.markhetfarmerclient.bookings.domain.modal
+package com.example.markhetfarmerclient.home.domain.modal
 
 enum class CropProfileStatus {
 	RTH,

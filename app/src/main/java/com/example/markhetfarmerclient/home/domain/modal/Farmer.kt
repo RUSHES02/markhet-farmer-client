@@ -1,7 +1,5 @@
 package com.example.markhetfarmerclient.home.domain.modal
 
-import com.example.markhetbuyerclient.home.domain.modal.Coordinates
-
 data class Farmer(
 	val farmId: String,
 	val coordinates: Coordinates,
