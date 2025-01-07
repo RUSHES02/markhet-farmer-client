@@ -1,9 +1,9 @@
 package com.example.markhetfarmerclient.home.data.repository
 
 import android.util.Log
-import com.example.markhetfarmerclient.core.data.local.CropTypeManager
 import com.example.markhetfarmerclient.core.data.local.dao.FarmerDao
 import com.example.markhetfarmerclient.core.data.local.mapper.toFarmer
+import com.example.markhetfarmerclient.core.domain.CropTypes
 import com.example.markhetfarmerclient.core.domain.modal.Farmer
 import com.example.markhetfarmerclient.core.domain.util.NetworkError
 import com.example.markhetfarmerclient.core.domain.util.Result
@@ -20,13 +20,13 @@ import com.example.markhetfarmerclient.crops.data.remote.mapper.toTurmeric
 import com.example.markhetfarmerclient.home.data.remote.networking.HomeDataSource
 import com.example.markhetfarmerclient.home.domain.HomeRepository
 import com.example.markhetfarmerclient.crops.domain.modal.Crop
+import com.example.markhetfarmerclient.home.domain.modal.Price
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 
 class HomeRepositoryImpl(
 	private val homeDataSource: HomeDataSource,
 	private val buyerDao: FarmerDao,
-	private val cropTypeManager: CropTypeManager,
 //	private val pager: Pager<Int, CropEntity>
 ): HomeRepository {
 	
@@ -36,8 +36,7 @@ class HomeRepositoryImpl(
 		return buyerDao.getFarmerDetails().map { it.toFarmer() }
 	}
 	
-	override suspend fun getCropById(id: String): Result<Crop, NetworkError> {
-		val cropType = cropTypeManager.getCropType()
+	override suspend fun getCropById(id: String, cropType: CropTypes): Result<Crop, NetworkError> {
 		val response = homeDataSource
 			.getCropById(
 				crop = getCropName(cropType),
@@ -54,6 +53,11 @@ class HomeRepositoryImpl(
 		
 		Log.d(TAG, "getTenderCoconuts: $response")
 		return response
+	}
+	
+	override suspend fun getPrices(cropType: CropTypes): Result<List<Price>, NetworkError> {
+		val response = homeDataSource.getBuyers(getCropName(cropType))
+		return  response
 	}
 }
 

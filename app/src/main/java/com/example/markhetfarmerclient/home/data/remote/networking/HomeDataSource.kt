@@ -7,6 +7,9 @@ import com.example.markhetfarmerclient.core.domain.util.NetworkError
 import com.example.markhetfarmerclient.core.domain.util.Result
 import com.example.markhetfarmerclient.core.domain.util.map
 import com.example.markhetfarmerclient.crops.data.remote.dto.GetCropDto
+import com.example.markhetfarmerclient.home.data.remote.dto.GetPricesDto
+import com.example.markhetfarmerclient.home.data.remote.mapper.toPrice
+import com.example.markhetfarmerclient.home.domain.modal.Price
 import io.ktor.client.HttpClient
 import io.ktor.client.request.get
 import io.ktor.client.request.headers
@@ -34,5 +37,20 @@ class HomeDataSource(
 		}.map {
 			cropJson.decodeFromString(GetCropDto.serializer(), it)
 		}
+	}
+	
+	suspend fun getBuyers(
+		crop: String
+	): Result<List<Price>, NetworkError> {
+		return safeCall<GetPricesDto> {
+			httpClient.get(
+				urlString = constructUrl("/daily-prices")
+			){
+				parameter("cropName", crop)
+				headers{
+					append("Accept-Language", "en")
+				}
+			}
+		}.map { it.data.map { it.toPrice() } }
 	}
 }

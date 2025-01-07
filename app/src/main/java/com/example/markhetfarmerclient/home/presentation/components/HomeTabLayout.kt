@@ -1,11 +1,9 @@
 package com.example.markhetfarmerclient.home.presentation.components
 
 import androidx.compose.animation.core.animateDpAsState
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Box
@@ -19,7 +17,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.Icon
@@ -44,7 +41,6 @@ import com.example.markhetfarmerclient.R
 import com.example.markhetfarmerclient.core.domain.CropTypes
 import com.example.markhetfarmerclient.core.presentation.components.CircularCropTile
 import com.example.markhetfarmerclient.home.presentation.modals.HomeTabIUi
-import com.example.markhetfarmerclient.ui.theme.colorTransparent
 import com.example.markhetfarmerclient.ui.theme.secondaryColor1
 import com.example.markhetfarmerclient.ui.theme.surfaceColor
 

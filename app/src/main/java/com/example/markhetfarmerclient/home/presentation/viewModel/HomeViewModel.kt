@@ -4,16 +4,15 @@ import android.util.Log
 import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.markhetfarmerclient.core.data.local.CropTypeManager
 import com.example.markhetfarmerclient.core.data.local.FarmerCoordinateManager
 import com.example.markhetfarmerclient.core.data.local.LastSessionManager
+import com.example.markhetfarmerclient.core.domain.CropTypes
 import com.example.markhetfarmerclient.core.domain.modal.Farmer
 import com.example.markhetfarmerclient.core.domain.util.ErrorEvent
 import com.example.markhetfarmerclient.core.domain.util.onError
 import com.example.markhetfarmerclient.core.domain.util.onSuccess
 import com.example.markhetfarmerclient.home.domain.HomeRepository
 import com.example.markhetfarmerclient.crops.domain.modal.Crop
-import com.example.markhetfarmerclient.home.presentation.state.GetCropListState
 import com.example.markhetfarmerclient.home.presentation.state.GetCropState
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.channels.Channel
@@ -32,7 +31,6 @@ import java.util.Locale
 
 class HomeViewModel (
 	private val homeRepository: HomeRepository,
-	cropTypeManager: CropTypeManager,
 	private val lastSessionManager: LastSessionManager,
 	private val coordinateManager: FarmerCoordinateManager
 ): ViewModel() {
@@ -41,7 +39,6 @@ class HomeViewModel (
 	private val _events = Channel<ErrorEvent>()
 	val events = _events.receiveAsFlow()
 	
-	val cropType = cropTypeManager.getCropType()
 	var farmerFlow = mutableStateOf<Farmer?>(null)
 		private set
 	
@@ -72,25 +69,16 @@ class HomeViewModel (
 		}
 	}
 	
-	private val _cropsState = MutableStateFlow(GetCropListState<Crop>())
-	val cropState = _cropsState
-		.onStart {
-			getFarmerDetails()
-			isFirstSession()
-		}
-		.stateIn(
-			scope = viewModelScope,
-			started = SharingStarted.WhileSubscribed(5000L),
-			initialValue = GetCropListState()
-		)
-	
 	private val _getCropState = MutableStateFlow(GetCropState<Crop>())
 	val getCropState = _getCropState.asStateFlow()
 	fun getCropById(id: String){
 		viewModelScope.launch(Dispatchers.IO){
 			_getCropState.update { it.copy( loading = true) }
 			homeRepository
-				.getCropById(id)
+				.getCropById(
+					id = id,
+					cropType = CropTypes.TENDER_COCONUT
+				)
 				.onSuccess { crop ->
 					_getCropState.update {
 						it.copy(

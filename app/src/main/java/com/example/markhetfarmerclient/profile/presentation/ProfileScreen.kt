@@ -76,18 +76,6 @@ fun ProfileScreen(
 	var mobileEditDialog by remember {
 		mutableStateOf(false)
 	}
-	if (mobileEditDialog){
-		ChangeNumberDialog(
-			onDismissRequest = {
-				mobileEditDialog = false
-			},
-			updateNumber = { mobile ->
-				updateMobileNumber(mobile)
-			},
-			mobileState = mobileState,
-			mobileNumber = farmerDetails!!.mobileNumber!!
-		)
-	}
 	
 	var languageEditDialog by remember {
 		mutableStateOf(false)

@@ -25,7 +25,8 @@ import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.markhetfarmerclient.R
-import com.example.markhetfarmerclient.core.presentation.modal.CropOverviewUi
+import com.example.markhetfarmerclient.core.domain.CropTypes
+import com.example.markhetfarmerclient.core.presentation.modal.BuyerOverviewUI
 import com.example.markhetfarmerclient.ui.theme.greyDark
 import com.example.markhetfarmerclient.ui.theme.greyPrimary3
 import com.example.markhetfarmerclient.ui.theme.greySecondary2
@@ -35,7 +36,7 @@ import com.example.markhetfarmerclient.ui.theme.greySecondary3
 @Composable
 fun CropOverview(
 	modifier: Modifier = Modifier,
-	cropOverviewUi: CropOverviewUi
+	priceOverviewUi: BuyerOverviewUI,
 ) {
 	Column (
 		modifier = modifier,
@@ -54,18 +55,18 @@ fun CropOverview(
 				verticalAlignment = Alignment.CenterVertically
 			) {
 				Text(
-					text = cropOverviewUi.name,
+					text = priceOverviewUi.name,
 					style = MaterialTheme.typography.titleMedium,
 					color = greySecondary2
 				)
-				if (cropOverviewUi.isFarmVerified) {
+				if (priceOverviewUi.isBuyerVerified) {
 					Icon(
 						imageVector = ImageVector.vectorResource(id = R.drawable.ic_verify),
 						contentDescription = "Verified Farmer",
 						tint = greySecondary2
 					)
 				}
-				if (cropOverviewUi.subHeading.isNotEmpty()) {
+				if (priceOverviewUi.taluk.isNotEmpty()) {
 					VerticalDivider(
 						thickness = 2.dp,
 						color = greyPrimary3,
@@ -73,25 +74,17 @@ fun CropOverview(
 				}
 			}
 			
-			cropOverviewUi.subHeading.forEachIndexed { i, subHeading ->
-				Row(
-					modifier = Modifier
-						.height(IntrinsicSize.Min),
-					verticalAlignment = Alignment.CenterVertically,
-					horizontalArrangement = Arrangement.spacedBy(4.dp)
-				) {
-					Text(
-						text = subHeading,
-						style = MaterialTheme.typography.titleMedium,
-						color = greySecondary2
-					)
-					if (i != cropOverviewUi.subHeading.lastIndex) {
-						VerticalDivider(
-							thickness = 2.dp,
-							color = greyPrimary3,
-						)
-					}
-				}
+			Row(
+				modifier = Modifier
+					.height(IntrinsicSize.Min),
+				verticalAlignment = Alignment.CenterVertically,
+				horizontalArrangement = Arrangement.spacedBy(4.dp)
+			) {
+				Text(
+					text = priceOverviewUi.taluk,
+					style = MaterialTheme.typography.titleMedium,
+					color = greySecondary2
+				)
 			}
 		}
 		
@@ -102,8 +95,8 @@ fun CropOverview(
 			verticalAlignment = Alignment.CenterVertically
 		) {
 			Text(
-				text = cropOverviewUi.village,
-				style = MaterialTheme.typography.labelMedium,
+				text = priceOverviewUi.price,
+				style = MaterialTheme.typography.labelLarge,
 				color = greyPrimary3
 			)
 			
@@ -115,7 +108,7 @@ fun CropOverview(
 			)
 			
 			Text(
-				text = cropOverviewUi.distance,
+				text = priceOverviewUi.lastUpdated,
 				style = MaterialTheme.typography.labelSmall,
 				color = greySecondary3
 			)
@@ -127,22 +120,16 @@ fun CropOverview(
 @Composable
 private fun CropOverviewPreview() {
 	CropOverview(
-		cropOverviewUi = CropOverviewUi(
+		priceOverviewUi = BuyerOverviewUI(
 			name = "Abhijaan",
-			qty = "5000 Nuts",
-			subHeading = listOf(
-				"Info1",
-				"Info2",
-				"Info3",
-			),
-			cropId = "",
-			distance = "0.3",
-			village = "Allahabad",
-			info = listOf(
-				"Info1",
-				"Info2",
-				"Info3"
-			),
+			isBuyerVerified = true,
+			price = "Rs. 26/nuts",
+			lastUpdated = "Updated 2 days ago",
+			taluk = "Allahabad",
+			buyerId = "TODO()",
+			priceId = "TODO()",
+			mobileNumber = "TODO()",
+			cropTypes = CropTypes.TENDER_COCONUT
 		)
 	)
 }
