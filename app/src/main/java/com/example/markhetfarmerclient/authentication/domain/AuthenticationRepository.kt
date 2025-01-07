@@ -6,6 +6,7 @@ import com.example.markhetfarmerclient.authentication.domain.modal.SendOtp
 import com.example.markhetfarmerclient.core.domain.modal.Farmer
 import com.example.markhetfarmerclient.core.domain.util.NetworkError
 import com.example.markhetfarmerclient.core.domain.util.Result
+import com.example.markhetfarmerclient.crops.domain.modal.Crop
 import com.example.markhetfarmerclient.home.domain.modal.Coordinates
 import com.example.markhetfarmerclient.home.domain.modal.Farm
 
@@ -48,6 +49,8 @@ interface AuthenticationRepository {
 		pincode: String,
 		coordinates: Coordinates,
 	): Result<Farm, NetworkError>
+	
+	suspend fun getFarm(): Result<Farm, NetworkError>
 	
 	suspend fun addExtraCrops(extraCrops: List<String>, id: String): Result<Unit, NetworkError>
 	

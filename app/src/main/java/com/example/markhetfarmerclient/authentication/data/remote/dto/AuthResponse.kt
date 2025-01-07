@@ -3,13 +3,8 @@ package com.example.markhetfarmerclient.authentication.data.remote.dto
 import kotlinx.serialization.Serializable
 
 @Serializable
-data class GetStreamTokenDto(
-    val data: StreamTokenDto,
+data class AuthResponse(
     val message: String,
-    val status: Int
-)
-
-@Serializable
-data class StreamTokenDto(
-    val token: String
+    val status: Int,
+    val data: AuthUserDto
 )

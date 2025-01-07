@@ -7,7 +7,7 @@ import kotlinx.serialization.Serializable
 @SerialName("Tender Coconut")
 data class TenderCoconutDto(
     override val id: String,
-    override val isReadyToHarvest: Boolean,
+    override val isReadyToHarvest: Boolean = false,
     val ageOfTree: Int? = null,
     val chutePercentage: Int? = null,
     val createdAt: String? = null,

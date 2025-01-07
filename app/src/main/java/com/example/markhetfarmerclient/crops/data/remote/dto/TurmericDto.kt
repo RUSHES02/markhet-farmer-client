@@ -12,7 +12,7 @@ data class TurmericDto(
     val createdAt: String? = null,
     val fingerQuantity: Double? = null,
     val generalHarvestCycleInDays: Int? = null,
-    val images: List<String>? = null,
+    val images: List<String> = emptyList<String>(),
     val isDoublePolished: Boolean? = null,
     val isIPM: Boolean? = null,
     val isOrganic: Boolean? = null,

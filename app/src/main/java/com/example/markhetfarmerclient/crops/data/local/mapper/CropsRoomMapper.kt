@@ -4,6 +4,10 @@ import com.example.markhetfarmerclient.crops.data.local.entity.BananaEntity
 import com.example.markhetfarmerclient.crops.data.local.entity.DryCoconutEntity
 import com.example.markhetfarmerclient.crops.data.local.entity.TenderCoconutEntity
 import com.example.markhetfarmerclient.crops.data.local.entity.TurmericEntity
+import com.example.markhetfarmerclient.crops.data.remote.dto.BananaDto
+import com.example.markhetfarmerclient.crops.data.remote.dto.DryCoconutDto
+import com.example.markhetfarmerclient.crops.data.remote.dto.TenderCoconutDto
+import com.example.markhetfarmerclient.crops.data.remote.dto.TurmericDto
 import com.example.markhetfarmerclient.crops.domain.modal.Banana
 import com.example.markhetfarmerclient.crops.domain.modal.DryCoconut
 import com.example.markhetfarmerclient.crops.domain.modal.TenderCoconut
@@ -36,7 +40,6 @@ fun DryCoconut.toDryCoconutEntity(): DryCoconutEntity {
 		name = "Dry Coconut",
 		farmId = "TODO()",
 		isReadyToHarvest = isReadyToHarvest,
-		variety = variety,
 		generalHarvestCycleInDays = generalHarvestCycleInDays,
 		images = images,
 		isHarvested = isHarvested,
@@ -89,3 +92,96 @@ fun Banana.toBananaEntity(): BananaEntity {
 	)
 }
 
+fun TenderCoconutDto.toTenderCoconutEntity(): TenderCoconutEntity {
+	return TenderCoconutEntity(
+		cropId = id,
+		name = "Tender Coconut",
+		farmId = "",
+		isReadyToHarvest = isReadyToHarvest,
+		variety = tenderCoconutVariety,
+		ageOfTree = ageOfTree,
+		chutePercentage = chutePercentage,
+		generalHarvestCycleInDays = generalHarvestCycleInDays,
+		heightOfTree = heightOfTree,
+		images = images,
+		isCropVerified = isVerified == true,
+		lastHarvestDate = lastHarvestDate,
+		nextHarvestDate = nextHarvestDate,
+		numberOfNuts = numberOfNuts,
+		numberOfTrees = numberOfTrees,
+		nutsFromLastHarvest = nutsFromLastHarvest,
+	)
+}
+
+fun DryCoconutDto.toDryCoconutEntity(): DryCoconutEntity {
+	return DryCoconutEntity(
+		cropId = id,
+		name = "Dry Coconut",
+		farmId = "TODO()",
+		isReadyToHarvest = isReadyToHarvest,
+		generalHarvestCycleInDays = generalHarvestCycleInDays,
+		images = images,
+		isHarvested = isHarvested,
+		isOnTree = isOnTree == true,
+		isVerified = isVerified == true,
+		isWithHusk = isWithHusk == true,
+		isWithSemiHusk = isWithSemiHusk == true,
+		numberOfNutsAvailable = numberOfNutsAvailable,
+		numberOfTrees = numberOfTrees,
+		nextHarvestDate = nextHarvestDate,
+	)
+}
+
+fun TurmericDto.toTurmericEntity(): TurmericEntity {
+	fun getPolishType(): String{
+		return if (isUnpolished == true) "Unpolished"
+		else if (isSinglePolished == true) "Single Polished"
+		else if (isDoublePolished == true) "Double Polished"
+		else if (isRaw == true) "Raw"
+		else ""
+	}
+	
+	fun getTurmericType(): String{
+		return if (isRegular == true) "Regular"
+		else if (isIPM == true) "IPM"
+		else if (isOrganic == true) "Organic"
+		else ""
+	}
+	
+	return TurmericEntity(
+		cropId = id,
+		name = "Turmeric",
+		farmId = "",
+		isReadyToHarvest = isReadyToHarvest,
+		variety = turmericVariety,
+		bulbQuantity = bulbQuantity,
+		fingerQuantity = fingerQuantity,
+		totalQuantity = totalQuantity,
+		images = images,
+		polishType = getPolishType(),
+		turmericType = getTurmericType(),
+		region = region,
+		isVerified = isVerified,
+		generalHarvestCycleInDays = generalHarvestCycleInDays,
+		nextHarvestDate = nextHarvestDate
+	)
+}
+
+fun BananaDto.toBananaEntity(): BananaEntity {
+	return BananaEntity(
+		cropId = id,
+		name = "Banana",
+		farmId = "",
+		isReadyToHarvest = isReadyToHarvest,
+		variety = bananaVariety,
+		cutCount = cutCount,
+		cutType = cutType,
+		generalHarvestCycleInDays = generalHarvestCycleInDays,
+		isVerified = isVerified == true,
+		numberOfTrees = numberOfTrees,
+		numberOfTreesRTH = numberOfTreesRTH,
+		nextHarvestDate = nextHarvestDate,
+		tarShape = tarShape,
+		tarWeight = tarWeight
+	)
+}
