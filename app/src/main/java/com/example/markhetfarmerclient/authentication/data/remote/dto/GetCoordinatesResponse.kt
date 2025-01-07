@@ -3,8 +3,8 @@ package com.example.markhetfarmerclient.authentication.data.remote.dto
 import kotlinx.serialization.Serializable
 
 @Serializable
-data class PinCodeResponseDto(
+data class GetCoordinatesResponse(
+	val data: CoordsDto,
 	val message: String,
-	val data: List<PincodeDto>,
-	val status: String
+	val status: Int
 )

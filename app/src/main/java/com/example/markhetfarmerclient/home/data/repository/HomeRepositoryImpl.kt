@@ -31,6 +31,32 @@ class HomeRepositoryImpl(
 ): HomeRepository {
 	
 	private val TAG = "HOME REPO"
+	
+	override suspend fun getFarmerDetails(): Flow<Farmer> {
+		return buyerDao.getFarmerDetails().map { it.toFarmer() }
+	}
+	
+	override suspend fun getCropById(id: String): Result<Crop, NetworkError> {
+		val cropType = cropTypeManager.getCropType()
+		val response = homeDataSource
+			.getCropById(
+				crop = getCropName(cropType),
+				id = id
+			)
+			.map { crop ->
+				when (crop.data) {
+					is TenderCoconutDto -> crop.data.toTenderCoconut()
+					is DryCoconutDto -> crop.data.toDryCoconut()
+					is TurmericDto -> crop.data.toTurmeric()
+					is BananaDto -> crop.data.toBanana()
+				}
+			}
+		
+		Log.d(TAG, "getTenderCoconuts: $response")
+		return response
+	}
+}
+
 //	override suspend fun getTenderCoconuts(
 //		page: Int,
 //		limit: Int
@@ -57,28 +83,3 @@ class HomeRepositoryImpl(
 //		Log.d(TAG, "getTenderCoconuts: $response")
 //		return response
 //	}
-	
-	override suspend fun getFarmerDetails(): Flow<Farmer> {
-		return buyerDao.getFarmerDetails().map { it.toFarmer() }
-	}
-	
-	override suspend fun getCropById(id: String): Result<Crop, NetworkError> {
-		val cropType = cropTypeManager.getCropType()
-		val response = homeDataSource
-			.getCropById(
-				crop = getCropName(cropType),
-				id = id
-			)
-			.map { crop ->
-				when (crop.data) {
-					is TenderCoconutDto -> crop.data.toTenderCoconut()
-					is DryCoconutDto -> crop.data.toDryCoconut()
-					is TurmericDto -> crop.data.toTurmeric()
-					is BananaDto -> crop.data.toBanana()
-				}
-			}
-		
-		Log.d(TAG, "getTenderCoconuts: $response")
-		return response
-	}
-}

@@ -1,11 +1,12 @@
 package com.example.markhetfarmerclient.authentication.data.remote.networking
 
-import com.example.markhetfarmerclient.authentication.data.remote.dto.AuthenticateDto
-import com.example.markhetfarmerclient.authentication.data.remote.dto.CreateFarmDto
-import com.example.markhetfarmerclient.authentication.data.remote.dto.GetCoordinatesDto
-import com.example.markhetfarmerclient.authentication.data.remote.dto.PinCodeResponseDto
+import com.example.markhetfarmerclient.authentication.data.remote.dto.AuthResponse
+import com.example.markhetfarmerclient.authentication.data.remote.dto.CreateFarmResponse
+import com.example.markhetfarmerclient.authentication.data.remote.dto.GetCoordinatesResponse
+import com.example.markhetfarmerclient.authentication.data.remote.dto.GetFarmsResponse
+import com.example.markhetfarmerclient.authentication.data.remote.dto.PinCodeResponse
 import com.example.markhetfarmerclient.authentication.data.remote.dto.RefreshTokenDto
-import com.example.markhetfarmerclient.authentication.data.remote.dto.SendOtpDto
+import com.example.markhetfarmerclient.authentication.data.remote.dto.SendOtpResponse
 import com.example.markhetfarmerclient.authentication.data.remote.mapper.toAuth
 import com.example.markhetfarmerclient.authentication.data.remote.mapper.toCoordinates
 import com.example.markhetfarmerclient.authentication.data.remote.mapper.toFarm
@@ -43,7 +44,7 @@ class AuthDataSource(
 ) {
 	val TAG = "AuthDataSource"
 	suspend fun sendOtp(request: SendOtpRequest): Result<SendOtp, NetworkError> {
-		return safeCall<SendOtpDto> {
+		return safeCall<SendOtpResponse> {
 			httpClient.post(
 				urlString = constructUrl("/otp/send")
 			) {
@@ -54,7 +55,7 @@ class AuthDataSource(
 	}
 	
 	suspend fun loginUser(request: LoginRequest): Result<Auth, NetworkError> {
-		return safeCall<AuthenticateDto> {
+		return safeCall<AuthResponse> {
 			httpClient.post(
 				urlString = constructUrl("/auth/login")
 			){
@@ -65,7 +66,7 @@ class AuthDataSource(
 	}
 	
 	suspend fun getPincodeInfo(pincode: String): Result<PincodeInfoList, NetworkError> {
-		return safeCall<PinCodeResponseDto> {
+		return safeCall<PinCodeResponse> {
 			httpClient.get(
 				urlString = constructUrl("/locations/$pincode")
 			){
@@ -77,7 +78,7 @@ class AuthDataSource(
 	}
 	
 	suspend fun signUpUser(request: SignUpRequest): Result<Auth, NetworkError> {
-		return safeCall<AuthenticateDto> {
+		return safeCall<AuthResponse> {
 			httpClient.post(
 				urlString = constructUrl("/auth/signup")
 			){
@@ -99,7 +100,7 @@ class AuthDataSource(
 	}
 	
 	suspend fun getCoordinates(address: String): Result<Coordinates, NetworkError>{
-		return safeCall<GetCoordinatesDto> {
+		return safeCall<GetCoordinatesResponse> {
 			httpClient.get(
 				urlString = constructUrl("/locations/coordinates")
 			){
@@ -109,13 +110,25 @@ class AuthDataSource(
 	}
 
 	suspend fun createFarms(request: CreateFarmRequest): Result<Farm, NetworkError> {
-		return safeCall<CreateFarmDto> {
+		return safeCall<CreateFarmResponse> {
 			httpClient.post(
 				urlString = constructUrl("/farms")
 			){
 				setBody(request)
 			}
 		}.map { it.data.toFarm() }
+	}
+	
+	suspend fun getFarms(): Result<Farm, NetworkError> {
+		return safeCall<GetFarmsResponse> {
+			httpClient.get(
+				urlString = constructUrl("/farms")
+			){
+				headers{
+					append("Accept-Language", "en")
+				}
+			}
+		}.map { it.data[0].toFarm() }
 	}
 	
 	suspend fun addExtraCrops(request: Map<String, List<ExtraCropsRequest>>, id: String): Result<Unit, NetworkError>{

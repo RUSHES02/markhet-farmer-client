@@ -18,5 +18,6 @@ data class DryCoconutDto(
     val isWithSemiHusk: Boolean? = null,
     val numberOfNutsAvailable: Int? = null,
     val nextHarvestDate: String? = null,
-    val updatedAt: String? = null
+    val updatedAt: String? = null,
+    val numberOfTrees: Int? = null,
 ): CropDto()

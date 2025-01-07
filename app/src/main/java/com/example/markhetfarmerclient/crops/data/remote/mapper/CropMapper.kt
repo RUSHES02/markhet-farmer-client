@@ -53,7 +53,7 @@ fun BananaDto.toBanana(): Banana {
 		cutCount = cutCount,
 		cutType = cutType,
 		generalHarvestCycleInDays = generalHarvestCycleInDays,
-		isVerified = isVerified,
+		isVerified = isVerified == true,
 		numberOfTrees = numberOfTrees,
 		numberOfTreesRTH = numberOfTreesRTH,
 		nextHarvestDate = nextHarvestDate,

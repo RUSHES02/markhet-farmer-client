@@ -1,12 +1,14 @@
 package com.example.markhetfarmerclient.crops.data.remote.networking
 
 import com.example.markhetfarmerclient.core.data.networking.constructUrl
+import com.example.markhetfarmerclient.core.data.networking.cropJson
 import com.example.markhetfarmerclient.core.data.networking.safeCall
 import com.example.markhetfarmerclient.core.domain.util.NetworkError
 import com.example.markhetfarmerclient.core.domain.util.Result
 import com.example.markhetfarmerclient.core.domain.util.map
 import com.example.markhetfarmerclient.crops.data.remote.dto.BananaDto
 import com.example.markhetfarmerclient.crops.data.remote.dto.DryCoconutDto
+import com.example.markhetfarmerclient.crops.data.remote.dto.GetCropDto
 import com.example.markhetfarmerclient.crops.data.remote.dto.TenderCoconutDto
 import com.example.markhetfarmerclient.crops.data.remote.dto.TurmericDto
 import com.example.markhetfarmerclient.crops.data.remote.mapper.toBanana
@@ -30,8 +32,8 @@ class CropsDataSource(
 	private val httpClient: HttpClient
 ){
 	
-	suspend fun createTenderCoconut(request: TenderCoconutRequest, farmId: String): Result<TenderCoconut, NetworkError> {
-		return safeCall<TenderCoconutDto> {
+	suspend fun createTenderCoconut(request: TenderCoconutRequest, farmId: String): Result<GetCropDto, NetworkError> {
+		return safeCall<String> {
 			httpClient.post(
 				urlString = constructUrl("/crops/${farmId}/tender-coconut")
 			) {
@@ -39,11 +41,13 @@ class CropsDataSource(
 					toNonNullMap(request)
 				)
 			}
-		}.map { it.toTenderCoconut() }
+		}.map {
+			cropJson.decodeFromString(GetCropDto.serializer(), it)
+		}
 	}
 	
-	suspend fun updateTenderCoconut(request: TenderCoconutRequest, cropId: String): Result<TenderCoconut, NetworkError> {
-		return safeCall<TenderCoconutDto> {
+	suspend fun updateTenderCoconut(request: TenderCoconutRequest, cropId: String): Result<GetCropDto, NetworkError> {
+		return safeCall<String> {
 			httpClient.post(
 				urlString = constructUrl("/crops/tender-coconut/${cropId}")
 			) {
@@ -51,11 +55,13 @@ class CropsDataSource(
 					toNonNullMap(request)
 				)
 			}
-		}.map { it.toTenderCoconut() }
+		}.map {
+			cropJson.decodeFromString(GetCropDto.serializer(), it)
+		}
 	}
 	
-	suspend fun createDryCoconut(request: DryCoconutRequest, farmId: String): Result<DryCoconut, NetworkError> {
-		return safeCall<DryCoconutDto> {
+	suspend fun createDryCoconut(request: DryCoconutRequest, farmId: String): Result<GetCropDto, NetworkError> {
+		return safeCall<String> {
 			httpClient.post(
 				urlString = constructUrl("/crops/${farmId}/dry-coconut")
 			) {
@@ -63,11 +69,13 @@ class CropsDataSource(
 					toNonNullMap(request)
 				)
 			}
-		}.map { it.toDryCoconut() }
+		}.map {
+			cropJson.decodeFromString(GetCropDto.serializer(), it)
+		}
 	}
 	
-	suspend fun updateDryCoconut(request: DryCoconutRequest, cropId: String): Result<DryCoconut, NetworkError> {
-		return safeCall<DryCoconutDto> {
+	suspend fun updateDryCoconut(request: DryCoconutRequest, cropId: String): Result<GetCropDto, NetworkError> {
+		return safeCall<String> {
 			httpClient.post(
 				urlString = constructUrl("/crops/dry-coconut/${cropId}")
 			) {
@@ -75,11 +83,13 @@ class CropsDataSource(
 					toNonNullMap(request)
 				)
 			}
-		}.map { it.toDryCoconut() }
+		}.map {
+			cropJson.decodeFromString(GetCropDto.serializer(), it)
+		}
 	}
 	
-	suspend fun createTurmeric(request: TurmericRequest, farmId: String): Result<Turmeric, NetworkError> {
-		return safeCall<TurmericDto> {
+	suspend fun createTurmeric(request: TurmericRequest, farmId: String): Result<GetCropDto, NetworkError> {
+		return safeCall<String> {
 			httpClient.post(
 				urlString = constructUrl("/crops/${farmId}/turmeric")
 			) {
@@ -87,11 +97,13 @@ class CropsDataSource(
 					toNonNullMap(request)
 				)
 			}
-		}.map { it.toTurmeric() }
+		}.map {
+			cropJson.decodeFromString(GetCropDto.serializer(), it)
+		}
 	}
 	
-	suspend fun updateTurmeric(request: TurmericRequest, cropId: String): Result<Turmeric, NetworkError> {
-		return safeCall<TurmericDto> {
+	suspend fun updateTurmeric(request: TurmericRequest, cropId: String): Result<GetCropDto, NetworkError> {
+		return safeCall<String> {
 			httpClient.post(
 				urlString = constructUrl("/crops/turmeric/${cropId}")
 			) {
@@ -99,11 +111,13 @@ class CropsDataSource(
 					toNonNullMap(request)
 				)
 			}
-		}.map { it.toTurmeric() }
+		}.map {
+			cropJson.decodeFromString(GetCropDto.serializer(), it)
+		}
 	}
 	
-	suspend fun createBanana(request: BananaRequest, farmId: String): Result<Banana, NetworkError> {
-		return safeCall<BananaDto> {
+	suspend fun createBanana(request: BananaRequest, farmId: String): Result<GetCropDto, NetworkError> {
+		return safeCall<String>{
 			httpClient.post(
 				urlString = constructUrl("/crops/${farmId}/banana")
 			) {
@@ -111,11 +125,13 @@ class CropsDataSource(
 					toNonNullMap(request)
 				)
 			}
-		}.map { it.toBanana() }
+		}.map {
+			cropJson.decodeFromString(GetCropDto.serializer(), it)
+		}
 	}
 	
-	suspend fun updateBanana(request: BananaRequest, cropId: String): Result<Banana, NetworkError> {
-		return safeCall<BananaDto> {
+	suspend fun updateBanana(request: BananaRequest, cropId: String): Result<GetCropDto, NetworkError> {
+		return safeCall<String> {
 			httpClient.post(
 				urlString = constructUrl("/crops/banana/${cropId}")
 			) {
@@ -123,6 +139,8 @@ class CropsDataSource(
 					toNonNullMap(request)
 				)
 			}
-		}.map { it.toBanana() }
+		}.map {
+			cropJson.decodeFromString(GetCropDto.serializer(), it)
+		}
 	}
 }

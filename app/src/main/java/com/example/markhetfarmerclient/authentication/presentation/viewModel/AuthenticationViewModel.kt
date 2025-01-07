@@ -4,7 +4,6 @@ import android.content.Context
 import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.markhetfarmerclient.home.domain.modal.Coordinates
 import com.example.markhetfarmerclient.authentication.domain.AuthenticationRepository
 import com.example.markhetfarmerclient.authentication.domain.modal.PincodeInfo
 import com.example.markhetfarmerclient.authentication.presentation.state.AuthenticationState
@@ -13,13 +12,13 @@ import com.example.markhetfarmerclient.authentication.presentation.state.OtpStat
 import com.example.markhetfarmerclient.authentication.presentation.state.SendOtpState
 import com.example.markhetfarmerclient.core.data.local.FarmerCoordinateManager
 import com.example.markhetfarmerclient.core.data.local.TokenManager
-import com.example.markhetfarmerclient.core.domain.CropTypes
 import com.example.markhetfarmerclient.core.domain.util.ErrorEvent
 import com.example.markhetfarmerclient.core.domain.util.onError
 import com.example.markhetfarmerclient.core.domain.util.onSuccess
 import com.example.markhetfarmerclient.core.presentation.utils.ChatHelper
-import com.example.markhetfarmerclient.core.presentation.utils.getCropName
 import com.example.markhetfarmerclient.crops.domain.CropsRepository
+import com.example.markhetfarmerclient.crops.domain.modal.Crop
+import com.example.markhetfarmerclient.home.domain.modal.Coordinates
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -301,6 +300,7 @@ class AuthenticationViewModel(
 							)
 							saveUser()
 							getCoordinates(auth.farmer.village!!)
+							getFarm()
 							Log.d(TAG, "Login: Success")
 							_authenticationState.update {
 								it.copy(
@@ -424,10 +424,10 @@ class AuthenticationViewModel(
 //		viewModelScope.launch(Dispatchers.IO){
 		authenticationRepository
 			.createFarm(
-				district = _onBoardingUserState.value.user.district!!,
-				taluk = _onBoardingUserState.value.user.taluk!!,
-				village = _onBoardingUserState.value.user.village!!,
-				pincode = _onBoardingUserState.value.user.pincode!!,
+				district = _onBoardingUserState.value.user.district,
+				taluk = _onBoardingUserState.value.user.taluk,
+				village = _onBoardingUserState.value.user.village,
+				pincode = _onBoardingUserState.value.user.pincode,
 				coordinates = _onBoardingUserState.value.user.coordinates,
 			)
 			.onSuccess {farm ->
@@ -444,23 +444,40 @@ class AuthenticationViewModel(
 	}
 	
 	private suspend fun createCrops(){
-		val farmId = _authenticationState.value.auth.farmer.farmId
+		val farmId = _onBoardingUserState.value.user.farmId
 		_authenticationState.value.auth.farmer.crops.forEach{ crop ->
-			when (crop){
-				CropTypes.TENDER_COCONUT -> {
-					cropsRepository.createTenderCoconut(farmId!!)
+			cropsRepository.createCrops(
+				farmId = farmId,
+				cropTypes = crop
+			)
+		}
+	}
+	
+	private suspend fun getFarm(){
+		authenticationRepository
+			.getFarm()
+			.onSuccess {farm ->
+				_onBoardingUserState.update { onBoardingUser ->
+					onBoardingUser.copy(
+						user = onBoardingUser.user.copy(
+							farmId = farm.farmId
+						)
+					)
 				}
-				CropTypes.DRY_COCONUT -> {
-					cropsRepository.createDryCoconut(farmId!!)
-				}
-				CropTypes.TURMERIC -> {
-					cropsRepository.createTurmeric(farmId!!)
-				}
-				CropTypes.BANANA -> {
-					cropsRepository.createBanana(farmId!!)
+				farm.crops.forEach {crop ->
+					addCrop(
+						crop = crop,
+						farmId = farm.farmId
+					)
 				}
 			}
-		}
+	}
+	
+	private suspend fun addCrop(crop: Crop, farmId: String){
+		cropsRepository.addCrop(
+			crop = crop,
+			farmId = farmId
+		)
 	}
 	private suspend fun addExtraCrops(){
 //		viewModelScope.launch(Dispatchers.IO){
