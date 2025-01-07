@@ -1,6 +1,7 @@
-package com.example.markhetfarmerclient.home.domain.modal
+package com.example.markhetfarmerclient.authentication.domain.modal
 
 import com.example.markhetfarmerclient.crops.domain.modal.Crop
+import com.example.markhetfarmerclient.home.domain.modal.Coordinates
 
 data class Farm(
 	val coordinates: Coordinates,

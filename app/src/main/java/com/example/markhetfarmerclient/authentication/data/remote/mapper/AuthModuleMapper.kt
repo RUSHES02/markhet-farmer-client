@@ -23,9 +23,8 @@ import com.example.markhetfarmerclient.crops.data.remote.mapper.toBanana
 import com.example.markhetfarmerclient.crops.data.remote.mapper.toDryCoconut
 import com.example.markhetfarmerclient.crops.data.remote.mapper.toTenderCoconut
 import com.example.markhetfarmerclient.crops.data.remote.mapper.toTurmeric
-import com.example.markhetfarmerclient.crops.domain.modal.Crop
 import com.example.markhetfarmerclient.home.domain.modal.Coordinates
-import com.example.markhetfarmerclient.home.domain.modal.Farm
+import com.example.markhetfarmerclient.authentication.domain.modal.Farm
 
 fun SendOtpResponse.toSendOtp(): SendOtp {
 	return SendOtp(

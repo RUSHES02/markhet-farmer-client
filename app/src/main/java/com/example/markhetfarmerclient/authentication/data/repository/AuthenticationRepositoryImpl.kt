@@ -19,13 +19,8 @@ import com.example.markhetfarmerclient.core.data.local.mapper.toFarmerEntity
 import com.example.markhetfarmerclient.core.domain.modal.Farmer
 import com.example.markhetfarmerclient.core.domain.util.NetworkError
 import com.example.markhetfarmerclient.core.domain.util.Result
-import com.example.markhetfarmerclient.crops.domain.modal.Banana
-import com.example.markhetfarmerclient.crops.domain.modal.Crop
-import com.example.markhetfarmerclient.crops.domain.modal.DryCoconut
-import com.example.markhetfarmerclient.crops.domain.modal.TenderCoconut
-import com.example.markhetfarmerclient.crops.domain.modal.Turmeric
 import com.example.markhetfarmerclient.home.domain.modal.Coordinates
-import com.example.markhetfarmerclient.home.domain.modal.Farm
+import com.example.markhetfarmerclient.authentication.domain.modal.Farm
 
 const val TAG = "AuthenticationRepository"
 

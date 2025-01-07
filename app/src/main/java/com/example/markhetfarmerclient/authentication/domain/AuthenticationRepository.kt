@@ -6,9 +6,8 @@ import com.example.markhetfarmerclient.authentication.domain.modal.SendOtp
 import com.example.markhetfarmerclient.core.domain.modal.Farmer
 import com.example.markhetfarmerclient.core.domain.util.NetworkError
 import com.example.markhetfarmerclient.core.domain.util.Result
-import com.example.markhetfarmerclient.crops.domain.modal.Crop
 import com.example.markhetfarmerclient.home.domain.modal.Coordinates
-import com.example.markhetfarmerclient.home.domain.modal.Farm
+import com.example.markhetfarmerclient.authentication.domain.modal.Farm
 
 interface AuthenticationRepository {
 	

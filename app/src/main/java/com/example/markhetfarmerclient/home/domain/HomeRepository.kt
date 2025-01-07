@@ -1,12 +1,15 @@
 package com.example.markhetfarmerclient.home.domain
 
+import com.example.markhetfarmerclient.core.domain.CropTypes
 import com.example.markhetfarmerclient.core.domain.modal.Farmer
 import com.example.markhetfarmerclient.core.domain.util.NetworkError
 import com.example.markhetfarmerclient.core.domain.util.Result
 import com.example.markhetfarmerclient.crops.domain.modal.Crop
+import com.example.markhetfarmerclient.home.domain.modal.Price
 import kotlinx.coroutines.flow.Flow
 
 interface HomeRepository {
 	suspend fun getFarmerDetails(): Flow<Farmer>
-	suspend fun getCropById(id: String): Result<Crop, NetworkError>
+	suspend fun getCropById(id: String, cropType: CropTypes): Result<Crop, NetworkError>
+	suspend fun getPrices(cropType: CropTypes): Result<List<Price>, NetworkError>
 }

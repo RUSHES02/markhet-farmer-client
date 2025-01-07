@@ -29,7 +29,7 @@ import com.example.markhetfarmerclient.core.domain.util.NetworkError
 import com.example.markhetfarmerclient.core.domain.util.Result
 import com.example.markhetfarmerclient.core.domain.util.map
 import com.example.markhetfarmerclient.home.domain.modal.Coordinates
-import com.example.markhetfarmerclient.home.domain.modal.Farm
+import com.example.markhetfarmerclient.authentication.domain.modal.Farm
 import io.ktor.client.HttpClient
 import io.ktor.client.request.get
 import io.ktor.client.request.headers
