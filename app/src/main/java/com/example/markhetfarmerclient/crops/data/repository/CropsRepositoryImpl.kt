@@ -9,16 +9,19 @@ import com.example.markhetfarmerclient.crops.data.local.dao.DryCoconutDao
 import com.example.markhetfarmerclient.crops.data.local.dao.TenderCoconutDao
 import com.example.markhetfarmerclient.crops.data.local.dao.TurmericDao
 import com.example.markhetfarmerclient.crops.data.local.entity.CropEntity
-import com.example.markhetfarmerclient.crops.data.local.entity.TenderCoconutEntity
+import com.example.markhetfarmerclient.crops.data.local.mapper.toBanana
 import com.example.markhetfarmerclient.crops.data.local.mapper.toBananaEntity
+import com.example.markhetfarmerclient.crops.data.local.mapper.toCrops
+import com.example.markhetfarmerclient.crops.data.local.mapper.toDryCoconut
 import com.example.markhetfarmerclient.crops.data.local.mapper.toDryCoconutEntity
+import com.example.markhetfarmerclient.crops.data.local.mapper.toTenderCoconut
 import com.example.markhetfarmerclient.crops.data.local.mapper.toTenderCoconutEntity
+import com.example.markhetfarmerclient.crops.data.local.mapper.toTurmeric
 import com.example.markhetfarmerclient.crops.data.local.mapper.toTurmericEntity
 import com.example.markhetfarmerclient.crops.data.remote.dto.BananaDto
 import com.example.markhetfarmerclient.crops.data.remote.dto.DryCoconutDto
 import com.example.markhetfarmerclient.crops.data.remote.dto.TenderCoconutDto
 import com.example.markhetfarmerclient.crops.data.remote.dto.TurmericDto
-import com.example.markhetfarmerclient.crops.data.remote.mapper.toTenderCoconut
 import com.example.markhetfarmerclient.crops.data.remote.networking.CropsDataSource
 import com.example.markhetfarmerclient.crops.data.remote.request.BananaRequest
 import com.example.markhetfarmerclient.crops.data.remote.request.DryCoconutRequest
@@ -27,9 +30,11 @@ import com.example.markhetfarmerclient.crops.data.remote.request.TurmericRequest
 import com.example.markhetfarmerclient.crops.domain.CropsRepository
 import com.example.markhetfarmerclient.crops.domain.modal.Banana
 import com.example.markhetfarmerclient.crops.domain.modal.Crop
+import com.example.markhetfarmerclient.crops.domain.modal.SuperCrop
 import com.example.markhetfarmerclient.crops.domain.modal.DryCoconut
 import com.example.markhetfarmerclient.crops.domain.modal.TenderCoconut
 import com.example.markhetfarmerclient.crops.domain.modal.Turmeric
+import kotlinx.coroutines.flow.map
 
 class CropsRepositoryImpl(
 	private val cropsDataSource: CropsDataSource,
@@ -135,56 +140,82 @@ class CropsRepositoryImpl(
 		}
 	}
 	
-	override suspend fun addCrop(crop: Crop, farmId: String) {
-		when (crop){
+	override suspend fun addCrop(superCrop: SuperCrop, farmId: String) {
+		when (superCrop){
 			is Banana -> {
 				cropsDao.upsertCrop(
 					crop = CropEntity(
-						cropId = crop.cropId,
+						cropId = superCrop.cropId,
 						name = "Banana",
 						farmId = farmId
 					)
 				)
 				bananaDao.upsertBanana(
-					banana = crop.toBananaEntity()
+					banana = superCrop.toBananaEntity()
 				)
 			}
 			is DryCoconut -> {
 				cropsDao.upsertCrop(
 					crop = CropEntity(
-						cropId = crop.cropId,
+						cropId = superCrop.cropId,
 						name = "Dry Coconut",
 						farmId = farmId
 					)
 				)
 				dryCoconutDao.upsertDryCoconut(
-					dryCoconut = crop.toDryCoconutEntity()
+					dryCoconut = superCrop.toDryCoconutEntity()
 				)
 			}
 			is TenderCoconut -> {
 				cropsDao.upsertCrop(
 					crop = CropEntity(
-						cropId = crop.cropId,
+						cropId = superCrop.cropId,
 						name = "Tender Coconut",
 						farmId = farmId
 					)
 				)
 				tenderCoconutDao.upsertTenderCoconut(
-					tenderCoconut = crop.toTenderCoconutEntity()
+					tenderCoconut = superCrop.toTenderCoconutEntity()
 				)
 			}
 			is Turmeric -> {
 				cropsDao.upsertCrop(
 					crop = CropEntity(
-						cropId = crop.cropId,
+						cropId = superCrop.cropId,
 						name = "Turmeric",
 						farmId = farmId
 					)
 				)
 				turmericDao.upsertTurmeric(
-					turmeric = crop.toTurmericEntity()
+					turmeric = superCrop.toTurmericEntity()
 				)
 			}
 		}
+	}
+	
+	override suspend fun getCropList(): List<Crop> {
+		return cropsDao.getAllCrops().map { it.toCrops() }
+	}
+	
+	override suspend fun getCropDetails(
+		cropType: CropTypes,
+		id: String
+	): SuperCrop {
+		val crop: SuperCrop = when (cropType) {
+			CropTypes.TENDER_COCONUT -> {
+				tenderCoconutDao.getTenderCoconutById(cropId = id).toTenderCoconut()
+			}
+			CropTypes.DRY_COCONUT -> {
+				dryCoconutDao.getDryCoconutById(cropId = id).toDryCoconut()
+			}
+			CropTypes.TURMERIC -> {
+				turmericDao.getTurmericById(cropId = id).toTurmeric()
+			}
+			CropTypes.BANANA -> {
+				bananaDao.getBananaById(cropId = id).toBanana()
+			}
+		}
+		
+		return crop
 	}
 }

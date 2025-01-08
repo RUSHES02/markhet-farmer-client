@@ -4,6 +4,7 @@ import androidx.room.Dao
 import androidx.room.Query
 import androidx.room.Upsert
 import com.example.markhetfarmerclient.crops.data.local.entity.CropEntity
+import kotlinx.coroutines.flow.Flow
 
 @Dao
 interface CropsDao {
@@ -12,7 +13,7 @@ interface CropsDao {
 	suspend fun upsertCrop(crop: CropEntity)
 	
 	@Query("SELECT * FROM cropentity")
-	suspend fun getAllCrops(): List<CropEntity>
+	fun getAllCrops(): List<CropEntity>
 	
 	@Query("SELECT * FROM cropentity WHERE cropId = :cropId")
 	suspend fun getCropById(cropId: String): CropEntity

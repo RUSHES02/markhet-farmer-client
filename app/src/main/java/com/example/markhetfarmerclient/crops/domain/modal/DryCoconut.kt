@@ -14,4 +14,4 @@ data class DryCoconut(
 	val numberOfNutsAvailable: Int? = null,
 	val numberOfTrees: Int? = null,
 	val nextHarvestDate: String? = "",
-): Crop()
+): SuperCrop()
