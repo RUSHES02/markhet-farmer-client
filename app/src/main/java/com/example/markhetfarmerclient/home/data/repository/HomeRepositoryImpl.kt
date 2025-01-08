@@ -17,12 +17,10 @@ import com.example.markhetfarmerclient.crops.data.remote.mapper.toBanana
 import com.example.markhetfarmerclient.crops.data.remote.mapper.toDryCoconut
 import com.example.markhetfarmerclient.crops.data.remote.mapper.toTenderCoconut
 import com.example.markhetfarmerclient.crops.data.remote.mapper.toTurmeric
+import com.example.markhetfarmerclient.crops.domain.modal.SuperCrop
 import com.example.markhetfarmerclient.home.data.remote.networking.HomeDataSource
 import com.example.markhetfarmerclient.home.domain.HomeRepository
-import com.example.markhetfarmerclient.crops.domain.modal.Crop
 import com.example.markhetfarmerclient.home.domain.modal.Price
-import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.map
 
 class HomeRepositoryImpl(
 	private val homeDataSource: HomeDataSource,
@@ -32,11 +30,11 @@ class HomeRepositoryImpl(
 	
 	private val TAG = "HOME REPO"
 	
-	override suspend fun getFarmerDetails(): Flow<Farmer> {
-		return buyerDao.getFarmerDetails().map { it.toFarmer() }
+	override suspend fun getFarmerDetails(): Farmer {
+		return buyerDao.getFarmerDetails().toFarmer()
 	}
 	
-	override suspend fun getCropById(id: String, cropType: CropTypes): Result<Crop, NetworkError> {
+	override suspend fun getCropById(id: String, cropType: CropTypes): Result<SuperCrop, NetworkError> {
 		val response = homeDataSource
 			.getCropById(
 				crop = getCropName(cropType),

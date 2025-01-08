@@ -15,4 +15,4 @@ data class TenderCoconut(
 	val numberOfNuts: Int? = null,
 	val numberOfTrees: Int? = null,
 	val nutsFromLastHarvest: Int? = null,
-): Crop()
+): SuperCrop()

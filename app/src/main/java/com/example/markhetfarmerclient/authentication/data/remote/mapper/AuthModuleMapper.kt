@@ -104,7 +104,7 @@ fun FarmDto.toFarm(): Farm {
 		isVerified = isVerified == true,
 		taluk = taluk ?: "",
 		village = village ?: "",
-		crops = crops.map { crop ->
+		superCrops = crops.map { crop ->
 			when(crop){
 				is TenderCoconutDto -> {
 					crop.toTenderCoconut()

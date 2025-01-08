@@ -17,7 +17,7 @@ import com.example.markhetfarmerclient.core.domain.util.onError
 import com.example.markhetfarmerclient.core.domain.util.onSuccess
 import com.example.markhetfarmerclient.core.presentation.utils.ChatHelper
 import com.example.markhetfarmerclient.crops.domain.CropsRepository
-import com.example.markhetfarmerclient.crops.domain.modal.Crop
+import com.example.markhetfarmerclient.crops.domain.modal.SuperCrop
 import com.example.markhetfarmerclient.home.domain.modal.Coordinates
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.channels.Channel
@@ -464,18 +464,18 @@ class AuthenticationViewModel(
 						)
 					)
 				}
-				farm.crops.forEach {crop ->
+				farm.superCrops.forEach { crop ->
 					addCrop(
-						crop = crop,
+						superCrop = crop,
 						farmId = farm.farmId
 					)
 				}
 			}
 	}
 	
-	private suspend fun addCrop(crop: Crop, farmId: String){
+	private suspend fun addCrop(superCrop: SuperCrop, farmId: String){
 		cropsRepository.addCrop(
-			crop = crop,
+			superCrop = superCrop,
 			farmId = farmId
 		)
 	}

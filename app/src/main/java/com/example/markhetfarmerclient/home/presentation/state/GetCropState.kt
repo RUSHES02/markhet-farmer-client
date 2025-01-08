@@ -1,9 +1,9 @@
 package com.example.markhetfarmerclient.home.presentation.state
 
-import com.example.markhetfarmerclient.crops.domain.modal.Crop
+import com.example.markhetfarmerclient.crops.domain.modal.SuperCrop
 
-data class GetCropState<crop: Crop> (
-	val loading: Boolean = false,
+data class GetCropState (
+	val loading: Boolean = true,
 	val success: Boolean = false,
-	val crop: crop? = null
+	val crop: SuperCrop? = null
 )

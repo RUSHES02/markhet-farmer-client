@@ -14,4 +14,4 @@ data class Turmeric(
 	val isVerified: Boolean = false,
 	val generalHarvestCycleInDays: Int? = null,
 	val nextHarvestDate: String? = null,
-): Crop()
+): SuperCrop()

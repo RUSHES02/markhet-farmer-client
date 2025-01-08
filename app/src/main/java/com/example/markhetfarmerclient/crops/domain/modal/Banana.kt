@@ -13,4 +13,4 @@ data class Banana(
 	val nextHarvestDate: String? = null,
 	val tarShape: String? = null,
 	val tarWeight: Double? = null,
-): Crop()
+): SuperCrop()

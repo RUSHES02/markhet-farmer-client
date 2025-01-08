@@ -1,6 +1,6 @@
 package com.example.markhetfarmerclient.authentication.domain.modal
 
-import com.example.markhetfarmerclient.crops.domain.modal.Crop
+import com.example.markhetfarmerclient.crops.domain.modal.SuperCrop
 import com.example.markhetfarmerclient.home.domain.modal.Coordinates
 
 data class Farm(
@@ -10,5 +10,5 @@ data class Farm(
 	val isVerified: Boolean = false,
 	val taluk: String = "",
 	val village: String = "",
-	val crops: List<Crop> = emptyList<Crop>()
+	val superCrops: List<SuperCrop> = emptyList<SuperCrop>()
 )
