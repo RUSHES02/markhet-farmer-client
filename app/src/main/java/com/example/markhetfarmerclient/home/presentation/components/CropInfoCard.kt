@@ -65,9 +65,12 @@ fun CropInfoCard(
 			bookingStatus = cropInfoUi.cropProfileStatus
 		)
 		
-		ConfirmationButton(
+		RTHButton(
 			modifier = Modifier
-				.fillMaxWidth()
+				.fillMaxWidth(),
+			initialConfirmationState = ConfirmationState.DEFAULT,
+			onConfirmed = {
+			}
 		)
 		
 		var sliderPosition by remember { mutableFloatStateOf(0.5f) }

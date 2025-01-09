@@ -7,7 +7,6 @@ import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.*
@@ -16,13 +15,12 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.shadow
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalDensity
@@ -34,64 +32,37 @@ import com.example.markhetfarmerclient.ui.theme.accentColor1
 import com.example.markhetfarmerclient.ui.theme.greySecondary2
 import com.example.markhetfarmerclient.ui.theme.primaryColor1
 import com.example.markhetfarmerclient.ui.theme.secondaryColor1
-import com.example.markhetfarmerclient.ui.theme.surfaceColor
 import kotlin.math.roundToInt
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Dp
+import com.example.markhetfarmerclient.ui.theme.surfaceColor
 
-@Composable
-fun RTHButton() {
-}
 enum class ConfirmationState {
 	DEFAULT,
 	CONFIRMED
 }
 
+@OptIn(ExperimentalMaterialApi::class)
 @Composable
-private fun DraggableControl(
-	modifier: Modifier,
-	progress: Float,
-	icon: Int,
-	confirmationState: ConfirmationState,
-	color: Color
+fun RTHButton(
+	modifier: Modifier = Modifier.fillMaxWidth(),
+	dragSize: Dp = 50.dp, // Height of the draggable control
+	initialConfirmationState: ConfirmationState = ConfirmationState.DEFAULT,
+	onConfirmed: () -> Unit = {}
 ) {
-	val state by remember(confirmationState) {
-		mutableStateOf(confirmationState)
-	}
+	val swipeableState = rememberSwipeableState(initialValue = initialConfirmationState)
+	val trackWidth = remember { mutableStateOf(0) }
 	
-	Box(
-		modifier = modifier
-			.padding(4.dp)
-			.shadow(
-				elevation = 2.dp,
-				CircleShape,
-				clip = false
-			)
-			.background(surfaceColor, CircleShape),
-		contentAlignment = Alignment.Center
-	) {
-		Icon(
-			imageVector = ImageVector.vectorResource(icon),
-			contentDescription = "Confirm Icon",
-			tint = color
-		)
-	}
-}
-
-@ExperimentalMaterialApi
-@Composable
-fun ConfirmationButton(
-	modifier: Modifier = Modifier
-) {
-	val width = 350.dp
-	val dragSize = 50.dp
-	val swipeableState = rememberSwipeableState(initialValue = ConfirmationState.DEFAULT)
-	val sizePx = with(LocalDensity.current) {
-		(width - dragSize).toPx()
-	}
+	val dragSizePx = with(LocalDensity.current) { dragSize.toPx() }
+	val sizePx = with(LocalDensity.current) { trackWidth.value - dragSizePx }
 	val anchors = mapOf(0f to ConfirmationState.DEFAULT, sizePx to ConfirmationState.CONFIRMED)
-	val progress = remember {
+	
+	val progress by remember {
 		derivedStateOf {
-			if (swipeableState.offset.value == 0f) 0f else swipeableState.offset.value / sizePx
+			(swipeableState.offset.value / sizePx).coerceIn(0f..1f)
 		}
 	}
 	
@@ -105,73 +76,94 @@ fun ConfirmationButton(
 	}
 	
 	val boxColor by animateColorAsState(
-		targetValue = when (swipeableState.currentValue) {
-			ConfirmationState.DEFAULT -> accentColor1
-			ConfirmationState.CONFIRMED -> secondaryColor1
-		},
-		animationSpec = tween(durationMillis = 500)
-	)
-	
-	val contentColor by animateColorAsState(
-		targetValue = when (swipeableState.currentValue) {
-			ConfirmationState.DEFAULT -> greySecondary2
-			ConfirmationState.CONFIRMED -> secondaryColor1
-		},
-		animationSpec = tween(durationMillis = 500)
+		targetValue = if (swipeableState.currentValue == ConfirmationState.CONFIRMED)
+			secondaryColor1
+		else
+			lerp(accentColor1, secondaryColor1, progress),
+		animationSpec = tween(durationMillis = 300)
 	)
 	
 	val textColor by animateColorAsState(
-		targetValue = when (swipeableState.currentValue) {
-			ConfirmationState.DEFAULT -> greySecondary2
-			ConfirmationState.CONFIRMED -> primaryColor1
-		},
-		animationSpec = tween(durationMillis = 500)
+		targetValue = if (swipeableState.currentValue == ConfirmationState.CONFIRMED)
+			primaryColor1
+		else
+			greySecondary2,
+		animationSpec = tween(durationMillis = 300)
 	)
 	
-	// Animate text content based on the current state
 	val confirmationText = when (swipeableState.currentValue) {
-		ConfirmationState.DEFAULT -> "Slide when farm is ready to harvest."
-		ConfirmationState.CONFIRMED -> "Ready for Harvest!"
+		ConfirmationState.DEFAULT -> "Slide to confirm action."
+		ConfirmationState.CONFIRMED -> "Confirmed!"
 	}
 	
 	Box(
 		modifier = modifier
-			.width(width)
+			.height(dragSize * 1.1f) // Adjusted height
+			.background(boxColor, RoundedCornerShape(100f))
+			.onSizeChanged { trackWidth.value = it.width } // Capture track width
 			.swipeable(
 				state = swipeableState,
 				anchors = anchors,
 				thresholds = { _, _ -> FractionalThreshold(0.5f) },
-				orientation = Orientation.Horizontal
-			)
-			.background(boxColor, RoundedCornerShape(dragSize))
+				orientation = Orientation.Horizontal,
+				resistance = null
+			),
 	) {
-		Column(
-			Modifier
-				.align(Alignment.Center) ,
-			horizontalAlignment = Alignment.CenterHorizontally
+		Text(
+			text = confirmationText,
+			modifier = Modifier
+				.align(Alignment.Center)
+				.padding(horizontal = 16.dp),
+			color = textColor,
+			style = MaterialTheme.typography.bodyMedium,
+			textAlign = TextAlign.Center
+		)
+		
+		Row(
+			modifier = Modifier
+				.fillMaxWidth()
+				.align(Alignment.Center),
+			verticalAlignment = Alignment.CenterVertically
 		) {
-			Text(
-				text = confirmationText,
-				color = textColor,
-				style = MaterialTheme.typography.bodyMedium
+			DraggableControl(
+				modifier = Modifier
+					.offset {
+						IntOffset(swipeableState.offset.value.roundToInt(), 0)
+					}
+					.size(dragSize),
+				icon = icon,
 			)
 		}
-		
-		DraggableControl(
-			modifier = Modifier
-				.offset {
-					IntOffset(swipeableState.offset.value.roundToInt(), 0)
-				}
-				.size(dragSize),
-			progress = progress.value,
-			confirmationState = swipeableState.currentValue,
-			icon = icon,
-			color = contentColor
-		)
+	}
+	
+	// Trigger onConfirmed callback when state changes to CONFIRMED
+	LaunchedEffect(swipeableState.currentValue) {
+		if (swipeableState.currentValue == ConfirmationState.CONFIRMED) {
+			onConfirmed()
+		}
 	}
 }
-fun calculateTrackColor(swipeFraction: Float): Color {
-	val endOfColorChangeFraction = 0.4f
-	val fraction = (swipeFraction / endOfColorChangeFraction).coerceIn(0f..1f)
-	return lerp(accentColor1, secondaryColor1, fraction)
+
+@Composable
+private fun DraggableControl(
+	modifier: Modifier,
+	icon: Int,
+) {
+	Box(
+		modifier = modifier
+			.padding(4.dp)
+			.shadow(
+				elevation = 6.dp,
+				shape = CircleShape,
+				clip = false
+			)
+			.background(surfaceColor, CircleShape),
+		contentAlignment = Alignment.Center
+	) {
+		Icon(
+			imageVector = ImageVector.vectorResource(id = icon),
+			contentDescription = "Confirmation Icon",
+			tint = greySecondary2
+		)
+	}
 }

@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -16,10 +15,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.CircularProgressIndicator
 import androidx.compose.material.ExperimentalMaterialApi
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Scaffold
@@ -38,6 +34,8 @@ import com.example.markhetfarmerclient.core.domain.CropTypes
 import com.example.markhetfarmerclient.core.presentation.components.ShimmerEffect
 import com.example.markhetfarmerclient.crops.domain.modal.Crop
 import com.example.markhetfarmerclient.crops.domain.modal.toCropInfoUi
+import com.example.markhetfarmerclient.home.presentation.components.RTHButton
+import com.example.markhetfarmerclient.home.presentation.components.ConfirmationState
 import com.example.markhetfarmerclient.home.presentation.components.CropInfoCard
 import com.example.markhetfarmerclient.home.presentation.components.HomeAppbar
 import com.example.markhetfarmerclient.home.presentation.components.HomeTabLayout
@@ -47,7 +45,6 @@ import com.example.markhetfarmerclient.home.presentation.state.GetCropListState
 import com.example.markhetfarmerclient.home.presentation.state.GetCropState
 import com.example.markhetfarmerclient.home.presentation.state.PriceState
 import com.example.markhetfarmerclient.ui.theme.secondaryColor2Trans2
-import com.example.markhetfarmerclient.ui.theme.surfaceColor
 import com.google.accompanist.permissions.ExperimentalPermissionsApi
 import kotlin.collections.firstOrNull
 
@@ -186,7 +183,7 @@ fun HomeScreen(
 						}
 					}
 				}else {
-				
+					Spacer(modifier = Modifier.size(20.dp))
 				}
 			}
 		}
