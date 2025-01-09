@@ -13,7 +13,7 @@ fun Price.toBuyerOverUi(): BuyerOverviewUI {
 	fun setPrice(): String {
 		val unitMap = mapOf(
 			CropTypes.TENDER_COCONUT to "nut",
-			CropTypes.DRY_COCONUT to "nut",
+			CropTypes.DRY_COCONUT to "kg",
 			CropTypes.TURMERIC to "kg",
 			CropTypes.BANANA to "kg"
 		)

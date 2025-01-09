@@ -14,6 +14,7 @@ import io.ktor.client.HttpClient
 import io.ktor.client.request.get
 import io.ktor.client.request.headers
 import io.ktor.client.request.parameter
+import java.net.URLEncoder
 
 class HomeDataSource(
 	private val httpClient: HttpClient
@@ -40,13 +41,17 @@ class HomeDataSource(
 	}
 	
 	suspend fun getBuyers(
-		crop: String
+		crop: String,
+		page: Int,
+		limit: Int
 	): Result<List<Price>, NetworkError> {
+		val encodedCropName = crop.replace(" ", "%20")
 		return safeCall<GetPricesDto> {
 			httpClient.get(
-				urlString = constructUrl("/daily-prices")
+				urlString = constructUrl("/daily-prices/crop/${encodedCropName}")
 			){
-				parameter("cropName", crop)
+				parameter("page", page)
+				parameter("limit", limit)
 				headers{
 					append("Accept-Language", "en")
 				}

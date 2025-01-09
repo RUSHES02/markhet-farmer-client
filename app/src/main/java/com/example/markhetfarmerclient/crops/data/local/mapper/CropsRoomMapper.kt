@@ -53,7 +53,7 @@ fun TenderCoconutEntity.toTenderCoconut(): TenderCoconut {
 		variety = variety,
 		ageOfTree = ageOfTree,
 		chutePercentage = chutePercentage,
-		generalHarvestCycleInDays = generalHarvestCycleInDays,
+		generalHarvestCycleInDays = generalHarvestCycleInDays ?: 0,
 		heightOfTree = heightOfTree,
 		images = images,
 		isCropVerified = isCropVerified,
@@ -88,7 +88,7 @@ fun DryCoconutEntity.toDryCoconut(): DryCoconut {
 	return DryCoconut(
 		cropId = cropId,
 		isReadyToHarvest = isReadyToHarvest,
-		generalHarvestCycleInDays = generalHarvestCycleInDays,
+		generalHarvestCycleInDays = generalHarvestCycleInDays ?: 0,
 		images = images,
 		isHarvested = isHarvested,
 		isOnTree = isOnTree,
@@ -134,7 +134,7 @@ fun TurmericEntity.toTurmeric(): Turmeric {
 		turmericType = turmericType,
 		region = region,
 		isVerified = isVerified,
-		generalHarvestCycleInDays = generalHarvestCycleInDays,
+		generalHarvestCycleInDays = generalHarvestCycleInDays ?: 0,
 		nextHarvestDate = nextHarvestDate
 	)
 }
@@ -165,7 +165,7 @@ fun BananaEntity.toBanana(): Banana {
 		variety = variety,
 		cutCount = cutCount,
 		cutType = cutType,
-		generalHarvestCycleInDays = generalHarvestCycleInDays,
+		generalHarvestCycleInDays = generalHarvestCycleInDays ?: 0,
 		isVerified = isVerified,
 		numberOfTrees = numberOfTrees,
 		numberOfTreesRTH = numberOfTreesRTH,

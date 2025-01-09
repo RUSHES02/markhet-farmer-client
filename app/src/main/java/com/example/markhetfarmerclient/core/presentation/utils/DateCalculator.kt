@@ -13,4 +13,10 @@ object DateCalculator {
 		return ChronoUnit.DAYS.between(givenDate, today)
 	}
 	
+	fun daysLeft(targetDate: String): Long {
+		val formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd")
+		val target = LocalDate.parse(targetDate, formatter)
+		val today = LocalDate.now()
+		return ChronoUnit.DAYS.between(today, target)
+	}
 }

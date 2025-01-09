@@ -13,7 +13,7 @@ interface CropsDao {
 	suspend fun upsertCrop(crop: CropEntity)
 	
 	@Query("SELECT * FROM cropentity")
-	fun getAllCrops(): List<CropEntity>
+	fun getAllCrops(): Flow<List<CropEntity>>
 	
 	@Query("SELECT * FROM cropentity WHERE cropId = :cropId")
 	suspend fun getCropById(cropId: String): CropEntity

@@ -1,7 +1,6 @@
 package com.example.markhetfarmerclient.crops.data.repository
 
 import com.example.markhetfarmerclient.core.domain.CropTypes
-import com.example.markhetfarmerclient.core.domain.util.NetworkError
 import com.example.markhetfarmerclient.core.domain.util.Result
 import com.example.markhetfarmerclient.crops.data.local.dao.BananaDao
 import com.example.markhetfarmerclient.crops.data.local.dao.CropsDao
@@ -30,11 +29,11 @@ import com.example.markhetfarmerclient.crops.data.remote.request.TurmericRequest
 import com.example.markhetfarmerclient.crops.domain.CropsRepository
 import com.example.markhetfarmerclient.crops.domain.modal.Banana
 import com.example.markhetfarmerclient.crops.domain.modal.Crop
-import com.example.markhetfarmerclient.crops.domain.modal.SuperCrop
 import com.example.markhetfarmerclient.crops.domain.modal.DryCoconut
+import com.example.markhetfarmerclient.crops.domain.modal.SuperCrop
 import com.example.markhetfarmerclient.crops.domain.modal.TenderCoconut
 import com.example.markhetfarmerclient.crops.domain.modal.Turmeric
-import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.first
 
 class CropsRepositoryImpl(
 	private val cropsDataSource: CropsDataSource,
@@ -194,7 +193,7 @@ class CropsRepositoryImpl(
 	}
 	
 	override suspend fun getCropList(): List<Crop> {
-		return cropsDao.getAllCrops().map { it.toCrops() }
+		return cropsDao.getAllCrops().first().map { it.toCrops() }
 	}
 	
 	override suspend fun getCropDetails(

@@ -1,5 +1,7 @@
 package com.example.markhetfarmerclient.crops.domain
 
-interface CropTransformer {
+import com.example.markhetfarmerclient.home.presentation.modals.CropInfoUi
 
+interface CropTransformer {
+	fun toCropInfoUi(): CropInfoUi
 }

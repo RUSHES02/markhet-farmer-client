@@ -21,6 +21,7 @@ import com.example.markhetfarmerclient.crops.domain.modal.SuperCrop
 import com.example.markhetfarmerclient.home.data.remote.networking.HomeDataSource
 import com.example.markhetfarmerclient.home.domain.HomeRepository
 import com.example.markhetfarmerclient.home.domain.modal.Price
+import kotlinx.coroutines.flow.first
 
 class HomeRepositoryImpl(
 	private val homeDataSource: HomeDataSource,
@@ -31,7 +32,7 @@ class HomeRepositoryImpl(
 	private val TAG = "HOME REPO"
 	
 	override suspend fun getFarmerDetails(): Farmer {
-		return buyerDao.getFarmerDetails().toFarmer()
+		return buyerDao.getFarmerDetails().first().toFarmer()
 	}
 	
 	override suspend fun getCropById(id: String, cropType: CropTypes): Result<SuperCrop, NetworkError> {
@@ -53,8 +54,16 @@ class HomeRepositoryImpl(
 		return response
 	}
 	
-	override suspend fun getPrices(cropType: CropTypes): Result<List<Price>, NetworkError> {
-		val response = homeDataSource.getBuyers(getCropName(cropType))
+	override suspend fun getPrices(
+		cropType: CropTypes,
+		page: Int,
+		limit: Int
+	): Result<List<Price>, NetworkError> {
+		val response = homeDataSource.getBuyers(
+			crop = getCropName(cropType),
+			page = page,
+			limit = limit
+		)
 		return  response
 	}
 }

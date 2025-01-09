@@ -40,6 +40,7 @@ import androidx.compose.ui.unit.dp
 import com.example.markhetfarmerclient.R
 import com.example.markhetfarmerclient.core.domain.CropTypes
 import com.example.markhetfarmerclient.core.presentation.components.CircularCropTile
+import com.example.markhetfarmerclient.crops.domain.modal.Crop
 import com.example.markhetfarmerclient.home.presentation.modals.HomeTabIUi
 import com.example.markhetfarmerclient.ui.theme.secondaryColor1
 import com.example.markhetfarmerclient.ui.theme.surfaceColor
@@ -47,8 +48,8 @@ import com.example.markhetfarmerclient.ui.theme.surfaceColor
 @Composable
 fun HomeTabLayout(
 	modifier: Modifier = Modifier,
-	 cropList: List<CropTypes>,
-	onClick: (CropTypes) -> Unit
+	cropList: List<Crop>,
+	onClick: (Crop) -> Unit
 ) {
 	
 	var selectedTab by remember {
@@ -75,7 +76,7 @@ fun HomeTabLayout(
 					.height(IntrinsicSize.Min)
 					.horizontalScroll(scrollState)
 			) {
-				cropList.forEachIndexed { i, cropType ->
+				cropList.forEachIndexed { i, crop ->
 					Column(
 						modifier = Modifier
 							.wrapContentSize()
@@ -84,14 +85,14 @@ fun HomeTabLayout(
 							modifier = Modifier
 								.padding(start = 0.dp),
 							tabUi = HomeTabIUi(
-								cropType = cropType,
-								selected = selectedTab == cropType
+								cropType = crop.cropType!!,
+								selected = selectedTab == crop
 							),
 							onClick = { isSelected ->
 								if (isSelected) {
-									selectedTab = cropType
+									selectedTab = crop
 									selectedIndex = i
-									onClick(cropType)
+									onClick(crop)
 								}
 							}
 						)
@@ -181,10 +182,26 @@ fun HomeTab(
 private fun HomeTabLayoutPreview() {
 	HomeTabLayout(
 		cropList = listOf(
-			CropTypes.TENDER_COCONUT,
-			CropTypes.TURMERIC,
-			CropTypes.DRY_COCONUT,
-			CropTypes.BANANA
+			Crop(
+				cropId = "44444",
+				cropType = CropTypes.TENDER_COCONUT,
+				farmId = "TODO()"
+			),
+			Crop(
+				cropId = "44444",
+				cropType = CropTypes.DRY_COCONUT,
+				farmId = "TODO()"
+			),
+			Crop(
+				cropId = "44444",
+				cropType = CropTypes.TURMERIC,
+				farmId = "TODO()"
+			),
+			Crop(
+				cropId = "44444",
+				cropType = CropTypes.BANANA,
+				farmId = "TODO()"
+			)
 		),
 		onClick = {}
 	)
