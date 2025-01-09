@@ -16,12 +16,12 @@ import kotlinx.coroutines.flow.map
 
 class ProfileRepositoryImpl(
 	private val profileDataSource: ProfileDataSource,
-	private val buyerDao: FarmerDao
+	private val farmerDao: FarmerDao
 ): ProfileRepository  {
 	override suspend fun updateMobileNumber(mobileNumber: String): Result<UpdateUser, NetworkError> {
 		var buyerEntity = getBuyerEntity().first()
 		buyerEntity = buyerEntity.copy(mobileNumber = mobileNumber)
-		buyerDao.updateFarmer(buyerEntity)
+		farmerDao.updateFarmer(buyerEntity)
 		val response = profileDataSource.updatePhoneNumber(mobileNumber, buyerEntity.farmerId)
 		return response
 	}
@@ -29,7 +29,7 @@ class ProfileRepositoryImpl(
 	override suspend fun updatePrice(price: Double): Result<UpdateUser, NetworkError> {
 		var buyerEntity = getBuyerEntity().first()
 //		buyerEntity = buyerEntity.copy(price = mobileNumber)
-		buyerDao.updateFarmer(buyerEntity)
+		farmerDao.updateFarmer(buyerEntity)
 		val response = profileDataSource.updatePrice(price, buyerEntity.farmerId)
 		return response
 	}
@@ -37,13 +37,13 @@ class ProfileRepositoryImpl(
 	override suspend fun updateLanguage(language: String): Result<UpdateUser, NetworkError> {
 		var buyerEntity = getBuyerEntity().first()
 		buyerEntity = buyerEntity.copy(language = language)
-		buyerDao.updateFarmer(buyerEntity)
+		farmerDao.updateFarmer(buyerEntity)
 		val response = profileDataSource.updateLanguage(language, buyerEntity.farmerId)
 		return response
 	}
 	
 	override suspend fun getBuyerDetails(): Flow<Farmer> {
-		return buyerDao.getFarmerDetails().map { it.toFarmer() }
+		return farmerDao.getFarmerDetails().map { it.toFarmer() }
 	}
 	
 	override suspend fun logoutUser(deviceId: String, userId: String): Result<Unit, NetworkError> {
@@ -56,6 +56,6 @@ class ProfileRepositoryImpl(
 	}
 	
 	fun getBuyerEntity(): Flow<FarmerEntity>{
-		return buyerDao.getFarmerDetails()
+		return farmerDao.getFarmerDetails()
 	}
 }

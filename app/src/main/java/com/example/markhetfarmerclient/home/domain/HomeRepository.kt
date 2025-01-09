@@ -12,5 +12,5 @@ import kotlinx.coroutines.flow.Flow
 interface HomeRepository {
 	suspend fun getFarmerDetails(): Farmer
 	suspend fun getCropById(id: String, cropType: CropTypes): Result<SuperCrop, NetworkError>
-	suspend fun getPrices(cropType: CropTypes): Result<List<Price>, NetworkError>
+	suspend fun getPrices(cropType: CropTypes, page: Int, limit: Int): Result<List<Price>, NetworkError>
 }

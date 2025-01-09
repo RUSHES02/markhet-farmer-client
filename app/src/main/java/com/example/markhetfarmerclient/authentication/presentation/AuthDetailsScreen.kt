@@ -164,6 +164,7 @@ fun AuthDetailsScreen(
 		if (errorCrops.isNotEmpty()) {
 			Text(
 				modifier = Modifier
+					.fillMaxWidth()
 					.wrapContentHeight()
 					.padding(),
 				text = errorCrops,
@@ -258,8 +259,8 @@ fun AuthDetailsScreen(
 						name,
 						pincode,
 						village,
-						cropList,
-						extraCrops
+						selectedCrops,
+						selectedExtraCrops
 					)
 				}
 			}

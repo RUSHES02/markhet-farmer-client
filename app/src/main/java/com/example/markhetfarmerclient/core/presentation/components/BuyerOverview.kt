@@ -34,9 +34,9 @@ import com.example.markhetfarmerclient.ui.theme.greySecondary3
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun CropOverview(
+fun BuyerOverview(
 	modifier: Modifier = Modifier,
-	priceOverviewUi: BuyerOverviewUI,
+	buyerOverviewUi: BuyerOverviewUI,
 ) {
 	Column (
 		modifier = modifier,
@@ -55,18 +55,18 @@ fun CropOverview(
 				verticalAlignment = Alignment.CenterVertically
 			) {
 				Text(
-					text = priceOverviewUi.name,
+					text = buyerOverviewUi.name,
 					style = MaterialTheme.typography.titleMedium,
 					color = greySecondary2
 				)
-				if (priceOverviewUi.isBuyerVerified) {
+				if (buyerOverviewUi.isBuyerVerified) {
 					Icon(
 						imageVector = ImageVector.vectorResource(id = R.drawable.ic_verify),
 						contentDescription = "Verified Farmer",
 						tint = greySecondary2
 					)
 				}
-				if (priceOverviewUi.taluk.isNotEmpty()) {
+				if (buyerOverviewUi.taluk.isNotEmpty()) {
 					VerticalDivider(
 						thickness = 2.dp,
 						color = greyPrimary3,
@@ -81,7 +81,7 @@ fun CropOverview(
 				horizontalArrangement = Arrangement.spacedBy(4.dp)
 			) {
 				Text(
-					text = priceOverviewUi.taluk,
+					text = buyerOverviewUi.taluk,
 					style = MaterialTheme.typography.titleMedium,
 					color = greySecondary2
 				)
@@ -95,7 +95,7 @@ fun CropOverview(
 			verticalAlignment = Alignment.CenterVertically
 		) {
 			Text(
-				text = priceOverviewUi.price,
+				text = buyerOverviewUi.price,
 				style = MaterialTheme.typography.labelLarge,
 				color = greyPrimary3
 			)
@@ -108,7 +108,7 @@ fun CropOverview(
 			)
 			
 			Text(
-				text = priceOverviewUi.lastUpdated,
+				text = buyerOverviewUi.lastUpdated,
 				style = MaterialTheme.typography.labelSmall,
 				color = greySecondary3
 			)
@@ -118,9 +118,9 @@ fun CropOverview(
 
 @Preview
 @Composable
-private fun CropOverviewPreview() {
-	CropOverview(
-		priceOverviewUi = BuyerOverviewUI(
+private fun BuyerOverviewPreview() {
+	BuyerOverview(
+		buyerOverviewUi = BuyerOverviewUI(
 			name = "Abhijaan",
 			isBuyerVerified = true,
 			price = "Rs. 26/nuts",

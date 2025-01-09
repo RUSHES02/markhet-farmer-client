@@ -14,7 +14,7 @@ fun TenderCoconutDto.toTenderCoconut(): TenderCoconut{
 		cropId = id,
 		ageOfTree = ageOfTree,
 		chutePercentage = chutePercentage,
-		generalHarvestCycleInDays = generalHarvestCycleInDays,
+		generalHarvestCycleInDays = generalHarvestCycleInDays ?: 0,
 		heightOfTree = heightOfTree,
 		images = images,
 		isReadyToHarvest = isReadyToHarvest == true,
@@ -32,7 +32,7 @@ fun DryCoconutDto.toDryCoconut(): DryCoconut {
 	return DryCoconut(
 		cropId = id,
 		isReadyToHarvest = isHarvested,
-		generalHarvestCycleInDays = generalHarvestCycleInDays,
+		generalHarvestCycleInDays = generalHarvestCycleInDays ?: 0,
 		images = images,
 		isHarvested = isHarvested == true,
 		isOnTree = isOnTree == true,
@@ -52,7 +52,7 @@ fun BananaDto.toBanana(): Banana {
 		variety = bananaVariety,
 		cutCount = cutCount,
 		cutType = cutType,
-		generalHarvestCycleInDays = generalHarvestCycleInDays,
+		generalHarvestCycleInDays = generalHarvestCycleInDays ?: 0,
 		isVerified = isVerified == true,
 		numberOfTrees = numberOfTrees,
 		numberOfTreesRTH = numberOfTreesRTH,
@@ -90,7 +90,7 @@ fun TurmericDto.toTurmeric(): Turmeric {
 		turmericType = getTurmericType(),
 		region = region,
 		isVerified = isVerified,
-		generalHarvestCycleInDays = generalHarvestCycleInDays,
+		generalHarvestCycleInDays = generalHarvestCycleInDays ?: 0,
 		nextHarvestDate = nextHarvestDate,
 	)
 }

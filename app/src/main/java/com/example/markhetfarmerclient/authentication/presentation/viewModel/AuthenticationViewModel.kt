@@ -16,6 +16,7 @@ import com.example.markhetfarmerclient.core.domain.util.ErrorEvent
 import com.example.markhetfarmerclient.core.domain.util.onError
 import com.example.markhetfarmerclient.core.domain.util.onSuccess
 import com.example.markhetfarmerclient.core.presentation.utils.ChatHelper
+import com.example.markhetfarmerclient.core.presentation.utils.getCropType
 import com.example.markhetfarmerclient.crops.domain.CropsRepository
 import com.example.markhetfarmerclient.crops.domain.modal.SuperCrop
 import com.example.markhetfarmerclient.home.domain.modal.Coordinates
@@ -445,10 +446,12 @@ class AuthenticationViewModel(
 	
 	private suspend fun createCrops(){
 		val farmId = _onBoardingUserState.value.user.farmId
-		_authenticationState.value.auth.farmer.crops.forEach{ crop ->
+		Log.d(TAG, " Farm Id: $farmId")
+		_onBoardingUserState.value.user.crops.forEach{ crop ->
+			Log.d(TAG, "Selected Crop: $crop")
 			cropsRepository.createCrops(
 				farmId = farmId,
-				cropTypes = crop
+				cropTypes = getCropType(crop)
 			)
 		}
 	}

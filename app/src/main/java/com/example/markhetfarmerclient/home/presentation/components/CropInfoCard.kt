@@ -28,7 +28,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.example.markhetfarmerclient.core.domain.CropTypes
 import com.example.markhetfarmerclient.home.domain.modal.CropProfileStatus
+import com.example.markhetfarmerclient.home.presentation.modals.CropInfoUi
 import com.example.markhetfarmerclient.ui.theme.colorTransparent
 import com.example.markhetfarmerclient.ui.theme.greyPrimary3
 import com.example.markhetfarmerclient.ui.theme.greySecondary2
@@ -40,6 +42,7 @@ import com.example.markhetfarmerclient.ui.theme.surfaceColor
 @Composable
 fun CropInfoCard(
 	modifier: Modifier = Modifier,
+	cropInfoUi: CropInfoUi
 ) {
 	Column(
 		modifier = modifier
@@ -59,7 +62,7 @@ fun CropInfoCard(
 		
 		CropCompletionBar(
 			modifier = Modifier,
-			bookingStatus = CropProfileStatus.GET_BUYERS
+			bookingStatus = cropInfoUi.cropProfileStatus
 		)
 		
 		ConfirmationButton(
@@ -113,7 +116,7 @@ fun CropInfoCard(
 			)
 			
 			Text(
-				text = sliderPosition.toString(),
+				text = "Farm ready in: ${cropInfoUi.daysLeftToHarvest} Days",
 				style = MaterialTheme.typography.bodyLarge,
 				color = greySecondary2
 			)
@@ -124,5 +127,15 @@ fun CropInfoCard(
 @Preview
 @Composable
 private fun CropInfoCardPreview() {
-	CropInfoCard()
+	CropInfoCard(
+		cropInfoUi = CropInfoUi(
+			cropProfileStatus = CropProfileStatus.FILL_FORM,
+			readyToHarvest = true,
+			cropType = CropTypes.TENDER_COCONUT,
+			nextHarvestDate = "2025-02-02",
+			cropId = "TODO()",
+			daysLeftToHarvest = 26,
+			generalHarvestCycle = 35,
+		)
+	)
 }
