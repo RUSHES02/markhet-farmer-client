@@ -299,10 +299,11 @@ class AuthenticationViewModel(
 							tokenManager.saveFcmToken(
 								fcmToken = fcmToken
 							)
-							saveUser()
+							
 							getCoordinates(auth.farmer.village!!)
 							getFarm()
 							Log.d(TAG, "Login: Success")
+							saveUser()
 							_authenticationState.update {
 								it.copy(
 									loading = false,
@@ -367,10 +368,10 @@ class AuthenticationViewModel(
 								auth = auth,
 							)
 						}
-						saveUser()
 						getCoordinates(village = auth.farmer.village ?: "")
 						createFarm()
 						addExtraCrops()
+						saveUser()
 						Log.d(TAG, "SignUp: Success")
 						_authenticationState.update {
 							it.copy(

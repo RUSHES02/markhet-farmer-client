@@ -21,6 +21,7 @@ fun Farmer.toFarmerEntity(): FarmerEntity{
 		village = village!!,
 		selectedCrops = crops.map { getCropName(it) },
 		extraCrops = extraCrops,
+		farmId = farmId!!
 	)
 }
 
@@ -36,7 +37,8 @@ fun FarmerEntity.toFarmer(): Farmer{
 		name = name,
 		pincode = pincode,
 		taluk = taluk,
-		village = village
+		village = village,
+		farmId = farmId
 	)
 }
 

@@ -12,6 +12,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.navigation
 import com.example.markhetfarmerclient.core.presentation.navigation.sharedViewModel
 import com.example.markhetfarmerclient.home.presentation.HomeScreen
+import com.example.markhetfarmerclient.home.presentation.ManageCropsScreen
 import com.example.markhetfarmerclient.home.presentation.state.GetCropState
 import com.example.markhetfarmerclient.home.presentation.state.PriceState
 import com.example.markhetfarmerclient.home.presentation.viewModel.HomeViewModel
@@ -28,7 +29,7 @@ fun NavGraphBuilder.homeNavGraph(
 	){
 		composable<HomeScreen> { entry ->
 			val homeViewModel: HomeViewModel = entry.sharedViewModel<HomeViewModel>(navController)
-			val farmerDetails = homeViewModel.farmerFlow.value
+			val farmerDetails = homeViewModel.farmerDetails.value
 			val savedCropListState = homeViewModel.savedCropListState.collectAsState().value
 			val firstCrop = savedCropListState.cropList.firstOrNull()
 			val cropState = if (firstCrop != null) {
@@ -52,15 +53,9 @@ fun NavGraphBuilder.homeNavGraph(
 				mutableStateOf(PriceState())
 			}
 			
-			LaunchedEffect(currentPriceList) {
-				Log.d(TAG, "Get Price: $priceState")
-			}
-			LaunchedEffect(farmerDetails) {
-				Log.d("HomeNavGraph", "homeNavGraph: $farmerDetails")
-			}
-			
 			LaunchedEffect(Unit) {
 				homeViewModel.getSavedCrops()
+				homeViewModel.getFarmerDetails()
 			}
 			HomeScreen(
 				savedCropListState = savedCropListState,
@@ -75,6 +70,22 @@ fun NavGraphBuilder.homeNavGraph(
 				loadNextPrices = { cropType ->
 					homeViewModel.loadNextPrices(cropType)
 				},
+				toManageCropScreen = {
+					navController.navigate(ManageCrops)
+				}
+			)
+		}
+		
+		composable<ManageCrops>{ entry ->
+			val homeViewModel: HomeViewModel = entry.sharedViewModel<HomeViewModel>(navController)
+			val savedCropListState = homeViewModel.savedCropListState.collectAsState().value
+			ManageCropsScreen(
+				savedCropList = savedCropListState.cropList,
+				onDelete = {  },
+				addCrops = { newCrop ->
+					homeViewModel.createCrops(newCrop)
+				},
+				navController = navController
 			)
 		}
 	}
@@ -82,3 +93,6 @@ fun NavGraphBuilder.homeNavGraph(
 
 @Serializable
 object HomeScreen
+
+@Serializable
+object ManageCrops

@@ -1,7 +1,6 @@
 package com.example.markhetfarmerclient.home.presentation.viewModel
 
 import android.util.Log
-import androidx.compose.runtime.collectAsState
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.markhetfarmerclient.core.data.local.LastSessionManager
@@ -20,9 +19,12 @@ import com.example.markhetfarmerclient.home.presentation.state.PriceState
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.receiveAsFlow
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
@@ -39,13 +41,22 @@ class HomeViewModel (
 	private val _events = Channel<ErrorEvent>()
 	val events = _events.receiveAsFlow()
 	
-	var farmerFlow = MutableStateFlow(Farmer())
-		private set
+	private val _farmerDetails = MutableStateFlow(Farmer())
+	val farmerDetails = _farmerDetails
+		.onStart {
+			isFirstSession()
+			getFarmerDetails()
+		}
+		.stateIn(
+			scope = viewModelScope,
+			started = SharingStarted.WhileSubscribed(1000L),
+			initialValue = Farmer()
+		)
 	
 	fun getFarmerDetails(){
 		viewModelScope.launch(Dispatchers.IO) {
-			farmerFlow.value = homeRepository.getFarmerDetails()
-			Log.d(TAG, "getBuyerDetails: ${farmerFlow.value}")
+			_farmerDetails.value = homeRepository.getFarmerDetails()
+			Log.d(TAG, "getBuyerDetails: ${_farmerDetails.value}")
 		}
 	}
 	
@@ -106,44 +117,7 @@ class HomeViewModel (
 			}
 		}
 	}
-	
-//	private val _priceState = mutableMapOf<CropTypes, MutableStateFlow<PriceState>>()
-//	fun getPricesByCrop(cropName: CropTypes): StateFlow<PriceState> {
-//		if (!_priceState.containsKey(cropName)) {
-//			_priceState[cropName] = MutableStateFlow(PriceState(loading = true))
-//			fetchPricesByCrop(cropName)
-//		}
-//		return _priceState[cropName]!!
-//	}
-//
-//	private fun fetchPricesByCrop(cropName: CropTypes) {
-//		viewModelScope.launch(Dispatchers.IO) {
-//			val cropState = _priceState[cropName] ?: return@launch
-//			cropState.value = PriceState(loading = true)
-//
-//			homeRepository.getPrices(
-//				cropType = cropName,
-//				limit = 10,
-//				page = 1
-//			)
-//				.onSuccess { priceList ->
-//					cropState.value = PriceState(
-//						loading = false,
-//						success = true,
-//						priceList = priceList
-//					)
-//				}
-//				.onError { error ->
-//					cropState.value = PriceState(
-//						loading = false,
-//						success = false,
-//						priceList = emptyList()
-//					)
-//					_events.send(ErrorEvent.Error(error))
-//				}
-//		}
-//	}
-	
+
 	private val _priceState = mutableMapOf<CropTypes, MutableStateFlow<PriceState>>()
 	private val pricePaginators = mutableMapOf<CropTypes, GetBuyersPaginator<Int, Price>>()
 	private val _currentPriceList = MutableStateFlow(PriceState())
@@ -217,9 +191,22 @@ class HomeViewModel (
 	}
 	
 	fun loadNextPrices(cropName: CropTypes) {
-		viewModelScope.launch {
+		viewModelScope.launch(Dispatchers.IO) {
 			pricePaginators[cropName]?.loadNextItems()
 		}
 	}
 	
+	fun createCrops(cropTypes: List<CropTypes>){
+		viewModelScope.launch(Dispatchers.IO) {
+			val farmId = _farmerDetails.value.farmId
+			Log.d(TAG, " Farm Id: $farmId")
+			cropTypes.forEach { cropType ->
+				cropsRepository.createCrops(
+					farmId = farmId!!,
+					cropTypes = cropType
+				)
+				getSavedCrops()
+			}
+		}
+	}
 }

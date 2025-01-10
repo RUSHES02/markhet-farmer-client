@@ -60,7 +60,8 @@ fun HomeScreen(
 	cropState: GetCropState,
 	getPrices: (CropTypes) -> Unit,
 	priceState: PriceState,
-	loadNextPrices: (CropTypes) -> Unit
+	loadNextPrices: (CropTypes) -> Unit,
+	toManageCropScreen: () -> Unit,
 ) {
 	val TAG = "HomeScreen"
 	var selectedTab by remember(savedCropListState) {
@@ -123,15 +124,18 @@ fun HomeScreen(
 			verticalArrangement = Arrangement.spacedBy(16.dp),
 		) {
 			if (!isLoading) {
+				HomeTabLayout(
+					modifier = Modifier
+						.fillMaxWidth(),
+					cropList = savedCropListState.cropList,
+					onClick = {
+						selectedTab = it
+					},
+					addCrop = {
+						toManageCropScreen()
+					}
+				)
 				if (savedCropListState.cropList.isNotEmpty()) {
-					HomeTabLayout(
-						modifier = Modifier
-							.fillMaxWidth(),
-						cropList = savedCropListState.cropList,
-						onClick = {
-							selectedTab = it
-						}
-					)
 					
 					Box(
 						modifier = Modifier
@@ -201,6 +205,7 @@ private fun HomeScreenPreview() {
 		modifier = Modifier,
 		cropState = GetCropState(),
 		priceState = PriceState(),
-		loadNextPrices = {  },
+		loadNextPrices = { },
+		toManageCropScreen = {  },
 	)
 }
