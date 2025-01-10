@@ -6,6 +6,7 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -39,6 +40,7 @@ import com.example.markhetfarmerclient.ui.theme.dangerColor
 fun CustomTextField(
 	modifier: Modifier = Modifier,
 	label: String,
+	mandatoryField: Boolean = false,
 	placeholder: String,
 	description: String = "",
 	error: String = "",
@@ -70,14 +72,27 @@ fun CustomTextField(
 		verticalArrangement = Arrangement.spacedBy(4.dp),
 		horizontalAlignment = Alignment.Start
 	) {
-		Text(
-			modifier = Modifier
-				.wrapContentHeight()
-				.padding(),
-			text = label,
-			style = MaterialTheme.typography.bodyMedium,
-			color = greySecondary1
-		)
+		Row (
+			horizontalArrangement = Arrangement.spacedBy(4.dp),
+		){
+			Text(
+				modifier = Modifier
+					.wrapContentHeight()
+					.padding(),
+				text = label,
+				style = MaterialTheme.typography.bodyMedium,
+				color = greySecondary1
+			)
+			if (mandatoryField) {
+				Text(
+					modifier = Modifier
+						.wrapContentHeight(),
+					text = "*",
+					style = MaterialTheme.typography.bodyMedium,
+					color = dangerColor
+				)
+			}
+		}
 		
 		if (description.isNotEmpty()) {
 			Text(
@@ -147,6 +162,7 @@ private fun CustomTextFieldPreview() {
 		value = "",
 		onValueChange = {},
 		label = "Label",
+		mandatoryField = true,
 		placeholder = "Placeholder")
 }
 

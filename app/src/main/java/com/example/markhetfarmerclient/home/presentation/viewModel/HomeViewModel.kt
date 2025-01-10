@@ -96,6 +96,8 @@ class HomeViewModel (
 	}
 	
 	private val _cropDetailsStates: MutableMap<CropTypes, MutableStateFlow<GetCropState>> = mutableMapOf()
+	private val _cropDetail = MutableStateFlow(GetCropState())
+	val cropDetailsState = _cropDetail.asStateFlow()
 	fun getCropState(cropType: CropTypes, id: String): StateFlow<GetCropState> {
 		if (!_cropDetailsStates.containsKey(cropType)) {
 			_cropDetailsStates[cropType] = MutableStateFlow(GetCropState(loading = true))
@@ -115,17 +117,25 @@ class HomeViewModel (
 					crop = cropDetail
 				)
 			}
+			_cropDetail.update {
+				it.copy(
+					loading = false,
+					success = true,
+					crop = cropDetail
+				)
+			}
 		}
 	}
 
 	private val _priceState = mutableMapOf<CropTypes, MutableStateFlow<PriceState>>()
 	private val pricePaginators = mutableMapOf<CropTypes, GetBuyersPaginator<Int, Price>>()
+	
 	private val _currentPriceList = MutableStateFlow(PriceState())
 	val currentPriceList = _currentPriceList.asStateFlow()
 	fun getPricesByCrop(cropName: CropTypes): StateFlow<PriceState> {
 		Log.d(TAG, "Get Prices2.1: ${_priceState[cropName]?.value?.priceList}")
+		Log.d(TAG, "Get Prices2.2: ${!_priceState.containsKey(cropName)}")
 		if (!_priceState.containsKey(cropName)) {
-			Log.d(TAG, "Get Prices2.2: ${_priceState.containsKey(cropName)}")
 			_priceState[cropName] = MutableStateFlow(PriceState())
 			initializePricePaginator(cropName)
 			loadNextPrices(cropName)
@@ -149,6 +159,7 @@ class HomeViewModel (
 			},
 			onRequest = { nextPage ->
 				Log.d(TAG, "Get Prices3.2: $cropName")
+				_currentPriceList.update { it.copy(isLoading = true) }
 				homeRepository.getPrices(
 					cropType = cropName,
 					page = nextPage,
@@ -162,6 +173,7 @@ class HomeViewModel (
 				val priceState = _priceState[cropName] ?: return@GetBuyersPaginator
 				result
 					.onSuccess { items ->
+						Log.d(TAG,"loaded data: ${ items}")
 						priceState.update { priceState ->
 							priceState.copy(
 								priceList = ( priceState.priceList + items).distinctBy { it.id },
@@ -171,10 +183,7 @@ class HomeViewModel (
 								success = true
 							)
 						}
-						_currentPriceList.update {
-							it.copy(
-								priceList = priceState.value.priceList
-							) }
+						_currentPriceList.value = priceState.value
 					}
 					.onError { error ->
 						priceState.update {
@@ -184,6 +193,8 @@ class HomeViewModel (
 								success = false
 							)
 						}
+						_currentPriceList.value = priceState.value
+						
 						_events.send(ErrorEvent.Error(error))
 					}
 			}
@@ -196,17 +207,31 @@ class HomeViewModel (
 		}
 	}
 	
-	fun createCrops(cropTypes: List<CropTypes>){
+	fun createCrops(cropType: CropTypes){
 		viewModelScope.launch(Dispatchers.IO) {
 			val farmId = _farmerDetails.value.farmId
 			Log.d(TAG, " Farm Id: $farmId")
-			cropTypes.forEach { cropType ->
-				cropsRepository.createCrops(
+			cropsRepository
+				.createCrops(
 					farmId = farmId!!,
 					cropTypes = cropType
 				)
-				getSavedCrops()
-			}
+				.onSuccess {
+					getSavedCrops()
+				}
+		}
+	}
+	
+	fun deleteCrop(cropType: CropTypes, cropId: String){
+		viewModelScope.launch(Dispatchers.IO) {
+			cropsRepository
+				.deleteCrop(
+					cropType = cropType,
+					id = cropId
+				)
+				.onSuccess {
+					getSavedCrops()
+				}
 		}
 	}
 }

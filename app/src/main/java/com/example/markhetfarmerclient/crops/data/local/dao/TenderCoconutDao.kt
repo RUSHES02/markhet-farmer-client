@@ -13,4 +13,7 @@ interface TenderCoconutDao {
 	
 	@Query("SELECT * FROM tendercoconutentity WHERE cropId = :cropId")
 	suspend fun getTenderCoconutById(cropId: String): TenderCoconutEntity
+	
+	@Query("DELETE FROM tendercoconutentity WHERE cropId = :cropId")
+	suspend fun deleteTenderCoconutById(cropId: String)
 }

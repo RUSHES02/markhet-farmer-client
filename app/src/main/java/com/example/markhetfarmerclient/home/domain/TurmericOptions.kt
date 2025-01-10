@@ -1,14 +1,7 @@
 package com.example.markhetfarmerclient.home.domain
 
-class TurmericFilters {
+class TurmericOptions {
 	companion object{
-		val districtList = listOf(
-			"Chamrasnager",
-		)
-		val talukList = listOf(
-			"Talvandi",
-			"Gundlupete",
-		)
 		val varietyList = listOf(
 			"Erode",
 			"Salem",

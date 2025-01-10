@@ -1,5 +1,6 @@
 package com.example.markhetfarmerclient.home.presentation.components
 
+import android.util.Log
 import androidx.compose.foundation.background
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
@@ -44,6 +45,7 @@ fun CropInfoCard(
 	modifier: Modifier = Modifier,
 	cropInfoUi: CropInfoUi
 ) {
+	Log.d("CropInfoCard", "Crop Type: ${cropInfoUi.cropType}")
 	Column(
 		modifier = modifier
 			.wrapContentHeight()
@@ -73,56 +75,60 @@ fun CropInfoCard(
 			}
 		)
 		
-		var sliderPosition by remember { mutableFloatStateOf(0.5f) }
-		val interactionSource: MutableInteractionSource = remember { MutableInteractionSource() }
-		
-		Column {
-			Slider(
-				modifier = Modifier
-					.fillMaxWidth()
-					.height(40.dp),
-				enabled = false,
-				value = sliderPosition,
-				onValueChange = { sliderPosition = it },
-				colors = SliderDefaults.colors(
-					thumbColor = colorTransparent,
-					activeTrackColor = secondaryColor1,
-					inactiveTrackColor = secondaryColor2
-				),
-				interactionSource = interactionSource,
-				thumb = {
-					Box(
-						modifier = Modifier
-							.size(15.dp)
-							.background(
-								secondaryColor1,
-								shape = CircleShape
-							),
-						contentAlignment = Alignment.Center
-					){}
-				},
-				track = {
-					Box(
-						modifier = Modifier
-							.fillMaxWidth()
-							.height(5.dp)
-							.background(secondaryColor2, shape = RoundedCornerShape(50f))
-					) {
+		if (cropInfoUi.nextHarvestDate.isNotBlank()) {
+			val harvestProgress = (cropInfoUi.generalHarvestCycle - cropInfoUi.daysLeftToHarvest) / cropInfoUi.generalHarvestCycle.toFloat()
+			var sliderPosition by remember { mutableFloatStateOf((harvestProgress)) }
+			val interactionSource: MutableInteractionSource =
+				remember { MutableInteractionSource() }
+			
+			Column {
+				Slider(
+					modifier = Modifier
+						.fillMaxWidth()
+						.height(40.dp),
+					enabled = false,
+					value = sliderPosition,
+					onValueChange = { sliderPosition = it },
+					colors = SliderDefaults.colors(
+						thumbColor = colorTransparent,
+						activeTrackColor = secondaryColor1,
+						inactiveTrackColor = secondaryColor2
+					),
+					interactionSource = interactionSource,
+					thumb = {
 						Box(
 							modifier = Modifier
-								.fillMaxWidth(fraction = it.value)
+								.size(15.dp)
+								.background(
+									secondaryColor1,
+									shape = CircleShape
+								),
+							contentAlignment = Alignment.Center
+						) {}
+					},
+					track = {
+						Box(
+							modifier = Modifier
+								.fillMaxWidth()
 								.height(5.dp)
-								.background(secondaryColor1, shape = RoundedCornerShape(50f))
-						)
+								.background(secondaryColor2, shape = RoundedCornerShape(50f))
+						) {
+							Box(
+								modifier = Modifier
+									.fillMaxWidth(fraction = it.value)
+									.height(5.dp)
+									.background(secondaryColor1, shape = RoundedCornerShape(50f))
+							)
+						}
 					}
-				}
-			)
-			
-			Text(
-				text = "Farm ready in: ${cropInfoUi.daysLeftToHarvest} Days",
-				style = MaterialTheme.typography.bodyLarge,
-				color = greySecondary2
-			)
+				)
+				
+				Text(
+					text = "Farm ready in: ${cropInfoUi.daysLeftToHarvest} Days",
+					style = MaterialTheme.typography.bodyLarge,
+					color = greySecondary2
+				)
+			}
 		}
 	}
 }

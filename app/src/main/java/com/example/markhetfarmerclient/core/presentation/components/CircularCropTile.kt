@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -41,7 +42,9 @@ fun CircularCropTile(
 	var isSelected by remember(selected) {
 		mutableStateOf(selected)
 	}
-	
+	LaunchedEffect(selected) {
+		isSelected = selected
+	}
 	Box(
 		modifier = modifier
 			.clip(CircleShape)
@@ -64,7 +67,6 @@ fun CircularCropTile(
 				shape = CircleShape
 			)
 			.clickable {
-				isSelected = !isSelected
 				onClick(isSelected)
 			}
 			.padding(10.dp),

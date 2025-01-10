@@ -40,17 +40,19 @@ fun BuyerOverview(
 ) {
 	Column (
 		modifier = modifier,
+		verticalArrangement = Arrangement.spacedBy(4.dp),
 	){
 		
 		FlowRow  (
 			modifier = Modifier
 				.height(IntrinsicSize.Min),
 			horizontalArrangement = Arrangement.spacedBy(4.dp),
-			verticalArrangement = Arrangement.spacedBy(4.dp),
+			verticalArrangement = Arrangement.spacedBy(8.dp),
 			overflow = FlowRowOverflow.Clip
 		) {
 			Row(
-				modifier = Modifier,
+				modifier = Modifier
+					.height(IntrinsicSize.Min),
 				horizontalArrangement = Arrangement.spacedBy(4.dp),
 				verticalAlignment = Alignment.CenterVertically
 			) {

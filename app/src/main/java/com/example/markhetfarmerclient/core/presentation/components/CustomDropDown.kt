@@ -3,7 +3,9 @@ package com.example.markhetfarmerclient.core.presentation.components
 import android.util.Log
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -48,6 +50,7 @@ import kotlin.collections.forEach
 fun CustomDropDown(
 	modifier: Modifier = Modifier,
 	label: String,
+	mandatoryField: Boolean = false,
 	error: String = "",
 	placeholder: String? = null,
 	menuList: List<String>,
@@ -66,17 +69,31 @@ fun CustomDropDown(
 	}
 	
 	Log.d("CustomDropDown", "completeList: $menuList")
-	Column(modifier = modifier) {
-		Text(
-			modifier = Modifier
-				.wrapContentHeight()
-				.padding(),
-			text = label,
-			style = MaterialTheme.typography.bodyMedium,
-			color = greySecondary1
-		)
-		
-		Spacer(modifier = Modifier.size(10.dp))
+	Column(
+		modifier = modifier,
+		verticalArrangement = Arrangement.spacedBy(8.dp),
+	) {
+		Row (
+			horizontalArrangement = Arrangement.spacedBy(4.dp),
+		){
+			Text(
+				modifier = Modifier
+					.wrapContentHeight()
+					.padding(),
+				text = label,
+				style = MaterialTheme.typography.bodyMedium,
+				color = greySecondary1
+			)
+			if (mandatoryField) {
+				Text(
+					modifier = Modifier
+						.wrapContentHeight(),
+					text = "*",
+					style = MaterialTheme.typography.bodyMedium,
+					color = dangerColor
+				)
+			}
+		}
 		
 		ExposedDropdownMenuBox(
 			expanded = menuExpanded,

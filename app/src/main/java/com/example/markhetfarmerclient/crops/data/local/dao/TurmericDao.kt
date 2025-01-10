@@ -13,4 +13,7 @@ interface TurmericDao {
 	
 	@Query("SELECT * FROM turmericentity WHERE cropId = :cropId")
 	suspend fun getTurmericById(cropId: String): TurmericEntity
+	
+	@Query("DELETE FROM turmericentity WHERE cropId = :cropId")
+	suspend fun deleteTurmericById(cropId: String)
 }

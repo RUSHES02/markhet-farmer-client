@@ -6,25 +6,15 @@ import com.example.markhetfarmerclient.core.data.networking.safeCall
 import com.example.markhetfarmerclient.core.domain.util.NetworkError
 import com.example.markhetfarmerclient.core.domain.util.Result
 import com.example.markhetfarmerclient.core.domain.util.map
-import com.example.markhetfarmerclient.crops.data.remote.dto.BananaDto
-import com.example.markhetfarmerclient.crops.data.remote.dto.DryCoconutDto
 import com.example.markhetfarmerclient.crops.data.remote.dto.GetCropDto
-import com.example.markhetfarmerclient.crops.data.remote.dto.TenderCoconutDto
-import com.example.markhetfarmerclient.crops.data.remote.dto.TurmericDto
-import com.example.markhetfarmerclient.crops.data.remote.mapper.toBanana
-import com.example.markhetfarmerclient.crops.data.remote.mapper.toDryCoconut
-import com.example.markhetfarmerclient.crops.data.remote.mapper.toTenderCoconut
-import com.example.markhetfarmerclient.crops.data.remote.mapper.toTurmeric
 import com.example.markhetfarmerclient.crops.data.remote.request.BananaRequest
 import com.example.markhetfarmerclient.crops.data.remote.request.DryCoconutRequest
 import com.example.markhetfarmerclient.crops.data.remote.request.TenderCoconutRequest
 import com.example.markhetfarmerclient.crops.data.remote.request.TurmericRequest
 import com.example.markhetfarmerclient.crops.data.util.toNonNullMap
-import com.example.markhetfarmerclient.crops.domain.modal.Banana
-import com.example.markhetfarmerclient.crops.domain.modal.DryCoconut
-import com.example.markhetfarmerclient.crops.domain.modal.TenderCoconut
-import com.example.markhetfarmerclient.crops.domain.modal.Turmeric
 import io.ktor.client.HttpClient
+import io.ktor.client.request.delete
+import io.ktor.client.request.parameter
 import io.ktor.client.request.post
 import io.ktor.client.request.setBody
 
@@ -141,6 +131,16 @@ class CropsDataSource(
 			}
 		}.map {
 			cropJson.decodeFromString(GetCropDto.serializer(), it)
+		}
+	}
+	
+	suspend fun deleteCrop(cropId: String, cropName: String): Result<Unit, NetworkError> {
+		return safeCall {
+			httpClient.delete(
+				urlString = constructUrl("/crops/${cropId}")
+			) {
+				parameter("cropName", cropName)
+			}
 		}
 	}
 }

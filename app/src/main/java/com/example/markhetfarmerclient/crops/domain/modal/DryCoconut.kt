@@ -25,7 +25,7 @@ data class DryCoconut(
 		return CropInfoUi(
 			cropProfileStatus = CropProfileStatus.FILL_FORM,
 			readyToHarvest = isReadyToHarvest,
-			cropType = CropTypes.TENDER_COCONUT,
+			cropType = CropTypes.DRY_COCONUT,
 			nextHarvestDate = nextHarvestDate ?: "",
 			cropId = cropId,
 			daysLeftToHarvest = if (nextHarvestDate.isNullOrEmpty()) 0

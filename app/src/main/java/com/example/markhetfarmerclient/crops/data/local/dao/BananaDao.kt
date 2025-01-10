@@ -13,4 +13,7 @@ interface BananaDao {
 	
 	@Query("SELECT * FROM bananaentity WHERE cropId = :cropId")
 	suspend fun getBananaById(cropId: String): BananaEntity
+	
+	@Query("DELETE FROM bananaentity WHERE cropId = :cropId")
+	suspend fun deleteBananaById(cropId: String)
 }

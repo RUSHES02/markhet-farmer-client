@@ -1,7 +1,7 @@
 package com.example.markhetfarmerclient.crops.data.remote.request
 
 data class BananaRequest(
-    val bananaVariety: String = "Yelakki",
+    val bananaVariety: String = "Nendra",
     val cutCount: Int? = null,
     val cutType: String? = null,
     val generalHarvestCycleInDays: Int? = null,

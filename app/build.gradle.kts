@@ -1,4 +1,3 @@
-import org.gradle.kotlin.dsl.android
 import java.util.Properties
 
 plugins {

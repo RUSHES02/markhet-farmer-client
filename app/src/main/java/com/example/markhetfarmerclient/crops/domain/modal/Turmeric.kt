@@ -25,7 +25,7 @@ data class Turmeric(
 		return CropInfoUi(
 			cropProfileStatus = CropProfileStatus.FILL_FORM,
 			readyToHarvest = isReadyToHarvest,
-			cropType = CropTypes.TENDER_COCONUT,
+			cropType = CropTypes.TURMERIC,
 			nextHarvestDate = nextHarvestDate ?: "",
 			cropId = cropId,
 			daysLeftToHarvest = if (nextHarvestDate.isNullOrEmpty()) 0
