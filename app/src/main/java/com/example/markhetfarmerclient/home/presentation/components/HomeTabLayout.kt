@@ -100,11 +100,9 @@ fun HomeTabLayout(
 							selected = selectedTab == crop
 						),
 						onClick = { isSelected ->
-							if (isSelected) {
-								selectedTab = crop
-								selectedIndex = i
-								onClick(crop)
-							}
+							selectedTab = crop
+							selectedIndex = i
+							onClick(crop)
 						}
 					)
 				}
@@ -189,7 +187,7 @@ fun HomeTab(
 			.width(IntrinsicSize.Min)
 			.pointerInput(Unit) {
 				detectTapGestures(onTap = {
-					isSelected = !isSelected
+					isSelected = true
 					onClick(isSelected)
 				})
 			}
@@ -206,10 +204,8 @@ fun HomeTab(
 				cropType = tabUi.cropType,
 				selected = isSelected,
 				onClick = { selected ->
-					if (selected) {
-						isSelected = !isSelected
-						onClick(isSelected)
-					}
+					isSelected = true
+					onClick(isSelected)
 				}
 			)
 			if (isSelected) {

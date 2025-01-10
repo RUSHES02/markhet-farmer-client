@@ -38,6 +38,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
+import com.example.markhetfarmerclient.core.presentation.components.ShimmerEffect
 import com.example.markhetfarmerclient.ui.theme.surfaceColor
 
 enum class ConfirmationState {
@@ -98,9 +99,9 @@ fun RTHButton(
 	
 	Box(
 		modifier = modifier
-			.height(dragSize * 1.1f) // Adjusted height
+			.height(dragSize * 1.1f)
 			.background(boxColor, RoundedCornerShape(100f))
-			.onSizeChanged { trackWidth.value = it.width } // Capture track width
+			.onSizeChanged { trackWidth.value = it.width }
 			.swipeable(
 				state = swipeableState,
 				anchors = anchors,

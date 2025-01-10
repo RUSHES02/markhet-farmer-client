@@ -16,7 +16,6 @@ fun SuperCrop.toCropInfoUi(): CropInfoUi {
 		throw UnsupportedOperationException("Transformation not implemented for ${this::class.simpleName}")
 	}
 }
-//
 
 //
 //fun Crop.toCropHolderUi(): FarmOptHolderUi {

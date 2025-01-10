@@ -8,8 +8,9 @@ import com.example.markhetfarmerclient.crops.domain.modal.SuperCrop
 import kotlinx.coroutines.flow.Flow
 
 interface CropsRepository {
-	suspend fun createCrops(farmId: String, cropTypes: CropTypes)
+	suspend fun createCrops(farmId: String, cropTypes: CropTypes): Result<Unit, NetworkError>
 	suspend fun addCrop(superCrop: SuperCrop, farmId: String)
 	suspend fun getCropList(): List<Crop>
 	suspend fun getCropDetails(cropType: CropTypes, id: String): SuperCrop
+	suspend fun deleteCrop(cropType: CropTypes, id: String): Result<Unit, NetworkError>
 }

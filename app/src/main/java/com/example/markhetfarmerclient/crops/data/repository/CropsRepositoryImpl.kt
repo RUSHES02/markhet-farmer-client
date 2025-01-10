@@ -1,7 +1,9 @@
 package com.example.markhetfarmerclient.crops.data.repository
 
 import com.example.markhetfarmerclient.core.domain.CropTypes
+import com.example.markhetfarmerclient.core.domain.util.NetworkError
 import com.example.markhetfarmerclient.core.domain.util.Result
+import com.example.markhetfarmerclient.core.presentation.utils.getCropName
 import com.example.markhetfarmerclient.crops.data.local.dao.BananaDao
 import com.example.markhetfarmerclient.crops.data.local.dao.CropsDao
 import com.example.markhetfarmerclient.crops.data.local.dao.DryCoconutDao
@@ -46,7 +48,7 @@ class CropsRepositoryImpl(
 	override suspend fun createCrops(
 		farmId: String,
 		cropTypes: CropTypes
-	) {
+	): Result<Unit, NetworkError> {
 		val response = when (cropTypes){
 			CropTypes.TENDER_COCONUT -> {
 				cropsDataSource
@@ -78,8 +80,10 @@ class CropsRepositoryImpl(
 			}
 		}
 		
-		when (response){
-			is Result.Error -> {}
+		return when (response){
+			is Result.Error -> {
+				response
+			}
 			is Result.Success -> {
 				when (response.data.data){
 					is BananaDto -> {
@@ -135,6 +139,7 @@ class CropsRepositoryImpl(
 						)
 					}
 				}
+				Result.Success(Unit)
 			}
 		}
 	}
@@ -216,5 +221,35 @@ class CropsRepositoryImpl(
 		}
 		
 		return crop
+	}
+	
+	override suspend fun deleteCrop(
+		cropType: CropTypes,
+		id: String
+	): Result<Unit, NetworkError> {
+		val response = cropsDataSource.deleteCrop(cropName = getCropName(cropType), cropId = id)
+		
+		when (response){
+			is Result.Error -> {}
+			is Result.Success -> {
+				cropsDao.deleteCropById(id)
+				when (cropType){
+					CropTypes.TENDER_COCONUT -> {
+						tenderCoconutDao.deleteTenderCoconutById(id)
+					}
+					CropTypes.DRY_COCONUT -> {
+						dryCoconutDao.deleteDryCoconutById(id)
+					}
+					CropTypes.TURMERIC -> {
+						turmericDao.deleteTurmericById(id)
+					}
+					CropTypes.BANANA -> {
+						bananaDao.deleteBananaById(id)
+					}
+				}
+			}
+		}
+		
+		return response
 	}
 }

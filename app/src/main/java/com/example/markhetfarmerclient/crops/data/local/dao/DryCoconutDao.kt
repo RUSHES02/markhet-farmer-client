@@ -13,4 +13,7 @@ interface DryCoconutDao {
 	
 	@Query("SELECT * FROM drycoconutentity WHERE cropId = :cropId")
 	suspend fun getDryCoconutById(cropId: String): DryCoconutEntity
+	
+	@Query("DELETE FROM drycoconutentity WHERE cropId = :cropId")
+	suspend fun deleteDryCoconutById(cropId: String)
 }

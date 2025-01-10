@@ -72,22 +72,14 @@ fun HomeScreen(
 	}
 	LaunchedEffect(savedCropListState) {
 		if (savedCropListState.loading){
-			Log.d(TAG, "loading")
 			isLoading = true
 		}else {
-			Log.d(TAG, "loading complete")
 			isLoading = false
-			Log.d(TAG, "SelectedCrops: ${savedCropListState}")
 			selectedTab = savedCropListState.cropList.firstOrNull() ?: Crop()
-			Log.d(TAG, "SelectedTab${selectedTab}")
 		}
 	}
 	var cropDetails by remember(cropState) {
-		mutableStateOf(GetCropState(
-			loading = false,
-			success = true,
-			crop = cropState.crop
-		))
+		mutableStateOf(cropState)
 	}
 	var cropPricesState by remember(priceState) {
 		mutableStateOf(priceState)
@@ -101,14 +93,13 @@ fun HomeScreen(
 		getPrices(selectedTab.cropType!!)
 	}
 	
-	LaunchedEffect(priceState) {
-		Log.d(TAG, "Get Prices4: ${priceState.priceList}")
-		if (priceState.success){
-			cropPricesState = priceState
-			Log.d(TAG, "Get Prices4.2: ${cropPricesState.priceList}")
+	LaunchedEffect(cropState) {
+		if (cropState.success) {
+			cropDetails = cropState
 		}
 	}
-	Scaffold (
+	
+	Scaffold(
 		topBar = {
 			HomeAppbar(
 				name = "Abhijaan",
@@ -145,12 +136,14 @@ fun HomeScreen(
 						LazyColumn(
 							verticalArrangement = Arrangement.spacedBy(16.dp),
 						) {
-							item {
-								CropInfoCard(
-									modifier = Modifier
-										.fillMaxWidth(),
-									cropInfoUi = cropDetails.crop!!.toCropInfoUi(),
-								)
+							if (!cropDetails.loading) {
+								item {
+									CropInfoCard(
+										modifier = Modifier
+											.fillMaxWidth(),
+										cropInfoUi = cropDetails.crop!!.toCropInfoUi(),
+									)
+								}
 							}
 							
 							items(cropPricesState.priceList.size) { i ->
@@ -167,21 +160,15 @@ fun HomeScreen(
 							}
 							
 							if (cropPricesState.isLoading) {
+								Log.d(TAG, "priceLoading: ${cropPricesState.isLoading}")
 								item {
 									Box(
 										modifier = Modifier
+											.height(50.dp)
 											.fillMaxWidth()
-											.padding(16.dp),
-										contentAlignment = Alignment.Center
-									) {
-										Box(
-											modifier = Modifier
-												.height(12.dp)
-												.width(120.dp)
-												.clip(RoundedCornerShape(4.dp))
-												.then(ShimmerEffect())
-										)
-									}
+											.clip(RoundedCornerShape(4.dp))
+											.then(ShimmerEffect())
+									)
 								}
 							}
 						}

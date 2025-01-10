@@ -19,7 +19,7 @@ interface CropsDao {
 	suspend fun getCropById(cropId: String): CropEntity
 	
 	@Query("DELETE FROM cropentity WHERE cropId = :cropId")
-	suspend fun deleteCropById(cropId: Int)
+	suspend fun deleteCropById(cropId: String)
 	
 	@Query("DELETE FROM cropentity")
 	suspend fun clearAllCrops()

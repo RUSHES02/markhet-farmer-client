@@ -1,5 +1,6 @@
 package com.example.markhetfarmerclient.home.presentation.components
 
+import android.util.Log
 import androidx.compose.foundation.background
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
@@ -44,6 +45,7 @@ fun CropInfoCard(
 	modifier: Modifier = Modifier,
 	cropInfoUi: CropInfoUi
 ) {
+	Log.d("CropInfoCard", "Crop Type: ${cropInfoUi.cropType}")
 	Column(
 		modifier = modifier
 			.wrapContentHeight()

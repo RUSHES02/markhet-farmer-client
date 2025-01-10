@@ -24,7 +24,7 @@ data class Banana(
 		return CropInfoUi(
 			cropProfileStatus = CropProfileStatus.FILL_FORM,
 			readyToHarvest = isReadyToHarvest,
-			cropType = CropTypes.TENDER_COCONUT,
+			cropType = CropTypes.BANANA,
 			nextHarvestDate = nextHarvestDate ?: "",
 			cropId = cropId,
 			daysLeftToHarvest = if (nextHarvestDate.isNullOrEmpty()) 0

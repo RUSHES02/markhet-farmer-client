@@ -40,31 +40,19 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.navigation.NavController
 import com.example.markhetfarmerclient.home.presentation.components.AddCropsDialog
+import com.example.markhetfarmerclient.ui.theme.greyPrimary1
+import com.example.markhetfarmerclient.ui.theme.secondaryColor1
+import com.example.markhetfarmerclient.ui.theme.secondaryColor2Trans1
 
 @Composable
 fun ManageCropsScreen(
 	savedCropList: List<Crop> = emptyList<Crop>(),
-	onDelete: (String) -> Unit,
-	addCrops: (List<CropTypes>) -> Unit,
+	onDelete: (CropTypes, String) -> Unit,
+	addCrop: (CropTypes) -> Unit,
 	navController: NavController
 ) {
 	val addedCropTypes = savedCropList.map { it.cropType }
 	val cropsNotAdded = CropTypes.entries.filterNot { it in addedCropTypes }
-	
-	var addCropsDialog by remember {
-		mutableStateOf(false)
-	}
-	if (addCropsDialog){
-		AddCropsDialog(
-			cropList = cropsNotAdded,
-			onDismiss = {
-				addCropsDialog = false
-			},
-			onSubmit = { newCrops ->
-				addCrops(newCrops)
-			}
-		)
-	}
 	
 	Scaffold(
 		topBar = {
@@ -86,24 +74,36 @@ fun ManageCropsScreen(
 			horizontalAlignment = Alignment.CenterHorizontally,
 			verticalArrangement = Arrangement.spacedBy(16.dp)
 		) {
-			savedCropList.forEach { crop ->
-				CropItem(
-					modifier = Modifier
-						.fillMaxWidth(),
-					crop = crop,
-					onDelete = { cropId ->
-						onDelete(cropId)
+			Text(
+				modifier = Modifier
+					.fillMaxWidth(),
+				text = "Add More Crops",
+				style = MaterialTheme.typography.labelMedium,
+				color = greyPrimary1
+			)
+			cropsNotAdded.forEach { crop ->
+				AddCropItem(
+					cropType = crop,
+					onAdd = { newCrop ->
+						addCrop(newCrop)
 					}
 				)
 			}
 			
-			if (savedCropList.size < 4) {
-				CustomButton(
+			Text(
+				modifier = Modifier
+					.fillMaxWidth(),
+				text = "Crops You're Growing",
+				style = MaterialTheme.typography.labelMedium,
+				color = greyPrimary1
+			)
+			savedCropList.forEach { crop ->
+				SavedCropItem(
 					modifier = Modifier
 						.fillMaxWidth(),
-					text = "Add Another Crop",
-					onClick = {
-						addCropsDialog = true
+					crop = crop,
+					onDelete = { cropType, cropId ->
+						onDelete(cropType, cropId)
 					}
 				)
 			}
@@ -112,9 +112,9 @@ fun ManageCropsScreen(
 }
 
 @Composable
-private fun CropItem(
+private fun SavedCropItem(
 	crop: Crop,
-	onDelete: (String) -> Unit,
+	onDelete: (CropTypes, String) -> Unit,
 	modifier: Modifier = Modifier
 ){
 	Row (
@@ -143,13 +143,57 @@ private fun CropItem(
 				.clip(CircleShape)
 				.background(dangerColor.copy(alpha = 0.2f)),
 			onClick = {
-				onDelete(crop.cropId!!)
+				onDelete(crop.cropType, crop.cropId!!)
 			}
 		) {
 			Icon(
 				imageVector = ImageVector.vectorResource(id = R.drawable.ic_delete),
 				contentDescription = "Call",
 				tint = dangerColor
+			)
+		}
+	}
+}
+
+@Composable
+private fun AddCropItem(
+	cropType: CropTypes,
+	onAdd: (CropTypes) -> Unit,
+	modifier: Modifier = Modifier
+){
+	Row (
+		modifier = modifier
+			.clip(RoundedCornerShape(20f))
+			.background(primaryColor1)
+			.padding(
+				horizontal = 16.dp,
+				vertical = 8.dp
+			),
+		horizontalArrangement = Arrangement.spacedBy(8.dp),
+		verticalAlignment = Alignment.CenterVertically
+	){
+		CircularCropTile(
+			cropType = cropType,
+		)
+		Text(
+			text = getCropName(cropType),
+			modifier = Modifier.weight(1f),
+			style = MaterialTheme.typography.labelMedium,
+			color = greyPrimary3
+		)
+		
+		IconButton(
+			modifier = Modifier
+				.clip(CircleShape)
+				.background(secondaryColor2Trans1),
+			onClick = {
+				onAdd(cropType)
+			}
+		) {
+			Icon(
+				imageVector = ImageVector.vectorResource(id = R.drawable.ic_add),
+				contentDescription = "Call",
+				tint = secondaryColor1
 			)
 		}
 	}
