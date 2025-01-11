@@ -12,5 +12,5 @@ interface CropsRepository {
 	suspend fun getCropList(): List<Crop>
 	suspend fun getCropDetails(cropType: CropTypes, id: String): SuperCrop
 	suspend fun deleteCrop(cropType: CropTypes, cropId: String): Result<Unit, NetworkError>
-	suspend fun updateCrop(superCrop: SuperCrop, cropId: String): Result<Unit, NetworkError>
+	suspend fun updateCrop(superCrop: SuperCrop): Result<Unit, NetworkError>
 }

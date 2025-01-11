@@ -22,6 +22,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -29,9 +30,15 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.example.markhetfarmerclient.core.domain.CropTypes
+import com.example.markhetfarmerclient.core.presentation.components.CustomButton
+import com.example.markhetfarmerclient.crops.domain.modal.Banana
+import com.example.markhetfarmerclient.crops.domain.modal.DryCoconut
+import com.example.markhetfarmerclient.crops.domain.modal.SuperCrop
+import com.example.markhetfarmerclient.crops.domain.modal.TenderCoconut
+import com.example.markhetfarmerclient.crops.domain.modal.Turmeric
+import com.example.markhetfarmerclient.crops.domain.modal.toCropInfoUi
 import com.example.markhetfarmerclient.home.domain.modal.CropProfileStatus
-import com.example.markhetfarmerclient.home.presentation.modals.CropInfoUi
+import com.example.markhetfarmerclient.home.presentation.questions.QuestionsDialog
 import com.example.markhetfarmerclient.ui.theme.colorTransparent
 import com.example.markhetfarmerclient.ui.theme.greyPrimary3
 import com.example.markhetfarmerclient.ui.theme.greySecondary2
@@ -43,9 +50,27 @@ import com.example.markhetfarmerclient.ui.theme.surfaceColor
 @Composable
 fun CropInfoCard(
 	modifier: Modifier = Modifier,
-	cropInfoUi: CropInfoUi
+	superCrop: SuperCrop,
+	updateCrop: (SuperCrop) -> Unit
 ) {
+	val cropInfoUi = superCrop.toCropInfoUi()
 	Log.d("CropInfoCard", "Crop Type: ${cropInfoUi.cropType}")
+	
+	var questionDialog by remember {
+		mutableStateOf(false)
+	}
+	if (questionDialog){
+		QuestionsDialog(
+			onDismiss = {
+				questionDialog = false
+			},
+			superCrop = superCrop,
+			updateCrop = {crop ->
+				updateCrop(superCrop)
+			}
+		)
+	}
+	
 	Column(
 		modifier = modifier
 			.wrapContentHeight()
@@ -62,20 +87,53 @@ fun CropInfoCard(
 			color = greyPrimary3
 		)
 		
-		CropCompletionBar(
-			modifier = Modifier,
-			bookingStatus = cropInfoUi.cropProfileStatus
-		)
+		Column(
+			modifier = Modifier
+			,
+			verticalArrangement = Arrangement.spacedBy(8.dp),
+			horizontalAlignment = Alignment.CenterHorizontally
+		) {
+			CropCompletionBar(
+				modifier = Modifier,
+				bookingStatus = cropInfoUi.cropProfileStatus
+			)
+			
+			if (cropInfoUi.cropProfileStatus == CropProfileStatus.FILL_FORM){
+				CustomButton(
+					text = "Fill Form",
+					onClick = {
+						questionDialog = true
+					},
+					modifier = Modifier
+						.fillMaxWidth(),
+				)
+			}
+		}
 		
 		RTHButton(
 			modifier = Modifier
 				.fillMaxWidth(),
 			initialConfirmationState = ConfirmationState.DEFAULT,
-			onConfirmed = {
+			onConfirmed = {rth ->
+				when (superCrop){
+					is Banana -> {
+						updateCrop(superCrop.copy(isReadyToHarvest = rth))
+					}
+					is DryCoconut -> {
+						updateCrop(superCrop.copy(isReadyToHarvest = rth))
+					}
+					is TenderCoconut -> {
+						updateCrop(superCrop.copy(isReadyToHarvest = rth))
+					}
+					is Turmeric -> {
+						updateCrop(superCrop.copy(isReadyToHarvest = rth))
+					}
+				}
+				
 			}
 		)
 		
-		if (cropInfoUi.nextHarvestDate.isNotBlank()) {
+		if (cropInfoUi.nextHarvestDate.isNotBlank() && cropInfoUi.generalHarvestCycle != null) {
 			val harvestProgress = (cropInfoUi.generalHarvestCycle - cropInfoUi.daysLeftToHarvest) / cropInfoUi.generalHarvestCycle.toFloat()
 			var sliderPosition by remember { mutableFloatStateOf((harvestProgress)) }
 			val interactionSource: MutableInteractionSource =
@@ -137,14 +195,10 @@ fun CropInfoCard(
 @Composable
 private fun CropInfoCardPreview() {
 	CropInfoCard(
-		cropInfoUi = CropInfoUi(
-			cropProfileStatus = CropProfileStatus.FILL_FORM,
-			readyToHarvest = true,
-			cropType = CropTypes.TENDER_COCONUT,
-			nextHarvestDate = "2025-02-02",
+		superCrop = TenderCoconut(
 			cropId = "TODO()",
-			daysLeftToHarvest = 26,
-			generalHarvestCycle = 35,
-		)
+			generalHarvestCycleInDays = 35
+		),
+		updateCrop = {  },
 	)
 }

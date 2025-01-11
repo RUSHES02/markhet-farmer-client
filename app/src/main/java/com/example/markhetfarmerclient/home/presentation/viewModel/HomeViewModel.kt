@@ -10,6 +10,7 @@ import com.example.markhetfarmerclient.core.domain.util.ErrorEvent
 import com.example.markhetfarmerclient.core.domain.util.onError
 import com.example.markhetfarmerclient.core.domain.util.onSuccess
 import com.example.markhetfarmerclient.crops.domain.CropsRepository
+import com.example.markhetfarmerclient.crops.domain.modal.SuperCrop
 import com.example.markhetfarmerclient.home.data.repository.GetBuyersPaginator
 import com.example.markhetfarmerclient.home.domain.HomeRepository
 import com.example.markhetfarmerclient.home.domain.modal.Price
@@ -95,22 +96,21 @@ class HomeViewModel (
 		}
 	}
 	
-	private val _cropDetailsStates: MutableMap<CropTypes, MutableStateFlow<GetCropState>> = mutableMapOf()
+//	private val _cropDetailsStates: MutableMap<CropTypes, MutableStateFlow<GetCropState>> = mutableMapOf()
 	private val _cropDetail = MutableStateFlow(GetCropState())
 	val cropDetailsState = _cropDetail.asStateFlow()
-	fun getCropState(cropType: CropTypes, id: String): StateFlow<GetCropState> {
-		if (!_cropDetailsStates.containsKey(cropType)) {
-			_cropDetailsStates[cropType] = MutableStateFlow(GetCropState(loading = true))
-			getCropById(cropType = cropType, id = id)
-		}
-		return _cropDetailsStates[cropType]!!
-	}
+//	fun getCropState(cropType: CropTypes, id: String): StateFlow<GetCropState> {
+//		if (!_cropDetailsStates.containsKey(cropType)) {
+//			_cropDetailsStates[cropType] = MutableStateFlow(GetCropState(loading = true))
+//			getCropById(cropType = cropType, id = id)
+//		}
+//		return _cropDetailsStates[cropType]!!
+//	}
 	fun getCropById(cropType: CropTypes, id: String){
 		viewModelScope.launch(Dispatchers.IO){
-			val cropState = _cropDetailsStates[cropType] ?: return@launch
-			cropState.value = GetCropState(loading = true)
+			_cropDetail.value = GetCropState(loading = true)
 			val cropDetail = cropsRepository.getCropDetails(cropType, id)
-			cropState.update {
+			_cropDetail.update {
 				it.copy(
 					loading = false,
 					success = true,
@@ -231,6 +231,19 @@ class HomeViewModel (
 				)
 				.onSuccess {
 					getSavedCrops()
+				}
+		}
+	}
+	
+	fun updateCrop(superCrop: SuperCrop){
+		viewModelScope.launch(Dispatchers.IO){
+			cropsRepository
+				.updateCrop(superCrop)
+				.onSuccess {
+					getCropById(
+						cropType = superCrop.cropType,
+						id = superCrop.cropId
+					)
 				}
 		}
 	}

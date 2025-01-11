@@ -32,7 +32,8 @@ import com.example.markhetfarmerclient.core.presentation.components.CustomTextFi
 import com.example.markhetfarmerclient.core.presentation.components.NumController
 import com.example.markhetfarmerclient.core.presentation.utils.DateCalculator
 import com.example.markhetfarmerclient.crops.domain.modal.Banana
-import com.example.markhetfarmerclient.home.domain.BananaOptions
+import com.example.markhetfarmerclient.crops.domain.modal.SuperCrop
+import com.example.markhetfarmerclient.crops.domain.BananaOptions
 import com.example.markhetfarmerclient.home.presentation.components.RadioSelectContainer
 import com.example.markhetfarmerclient.ui.theme.dangerColor
 import com.example.markhetfarmerclient.ui.theme.greyPrimary1
@@ -42,7 +43,8 @@ import com.example.markhetfarmerclient.ui.theme.secondaryColor1
 
 @Composable
 fun BananaQuestionContainer(
-	banana: Banana
+	banana: Banana,
+	updateCrop: (SuperCrop) -> Unit
 ){
 	var bananaObject by remember {
 		mutableStateOf(banana)
@@ -73,6 +75,7 @@ fun BananaQuestionContainer(
 						cutCount = cutCount,
 						cutType = cutType,
 					)
+					updateCrop(bananaObject)
 				},
 				onBack = {
 					slide = 1

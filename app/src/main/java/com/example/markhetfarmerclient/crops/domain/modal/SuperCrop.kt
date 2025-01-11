@@ -1,11 +1,13 @@
 package com.example.markhetfarmerclient.crops.domain.modal
 
+import com.example.markhetfarmerclient.core.domain.CropTypes
 import com.example.markhetfarmerclient.crops.domain.CropTransformer
 import com.example.markhetfarmerclient.home.presentation.modals.CropInfoUi
 
 abstract class SuperCrop{
 	abstract val cropId: String
 	abstract val variety: String?
+	abstract val cropType: CropTypes
 	abstract val isReadyToHarvest: Boolean
 }
 

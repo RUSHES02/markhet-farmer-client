@@ -10,5 +10,5 @@ data class CropInfoUi(
 	val nextHarvestDate: String,
 	val cropId: String,
 	val daysLeftToHarvest: Long,
-	val generalHarvestCycle: Long
+	val generalHarvestCycle: Long?
 )

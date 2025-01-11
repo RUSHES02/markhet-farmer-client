@@ -43,6 +43,8 @@ fun TenderCoconut.toTenderCoconutEntity(): TenderCoconutEntity {
 		numberOfNuts = numberOfNuts,
 		numberOfTrees = numberOfTrees,
 		nutsFromLastHarvest = nutsFromLastHarvest,
+		hasSpots = hasSpots,
+		price = price,
 	)
 }
 
@@ -62,6 +64,8 @@ fun TenderCoconutEntity.toTenderCoconut(): TenderCoconut {
 		numberOfNuts = numberOfNuts,
 		numberOfTrees = numberOfTrees,
 		nutsFromLastHarvest = nutsFromLastHarvest,
+		hasSpots = hasSpots,
+		price = price,
 	)
 }
 
@@ -69,7 +73,7 @@ fun DryCoconut.toDryCoconutEntity(): DryCoconutEntity {
 	return DryCoconutEntity(
 		cropId = cropId,
 		name = "Dry Coconut",
-		farmId = "TODO()",
+		farmId = "",
 		isReadyToHarvest = isReadyToHarvest,
 		generalHarvestCycleInDays = generalHarvestCycleInDays,
 		images = images,
@@ -81,6 +85,8 @@ fun DryCoconut.toDryCoconutEntity(): DryCoconutEntity {
 		numberOfNutsAvailable = numberOfNutsAvailable,
 		numberOfTrees = numberOfTrees,
 		nextHarvestDate = nextHarvestDate,
+		price = price,
+		variety = variety
 	)
 }
 
@@ -98,6 +104,8 @@ fun DryCoconutEntity.toDryCoconut(): DryCoconut {
 		numberOfNutsAvailable = numberOfNutsAvailable,
 		numberOfTrees = numberOfTrees,
 		nextHarvestDate = nextHarvestDate,
+		price = price,
+		variety = variety
 	)
 }
 
@@ -117,7 +125,8 @@ fun Turmeric.toTurmericEntity(): TurmericEntity {
 		region = region,
 		isVerified = isVerified,
 		generalHarvestCycleInDays = generalHarvestCycleInDays,
-		nextHarvestDate = nextHarvestDate
+		nextHarvestDate = nextHarvestDate,
+		price = price
 	)
 }
 
@@ -135,7 +144,8 @@ fun TurmericEntity.toTurmeric(): Turmeric {
 		region = region,
 		isVerified = isVerified,
 		generalHarvestCycleInDays = generalHarvestCycleInDays ?: 0,
-		nextHarvestDate = nextHarvestDate
+		nextHarvestDate = nextHarvestDate,
+		price = price
 	)
 }
 
@@ -154,7 +164,8 @@ fun Banana.toBananaEntity(): BananaEntity {
 		numberOfTreesRTH = numberOfTreesRTH,
 		nextHarvestDate = nextHarvestDate,
 		tarShape = tarShape,
-		tarWeight = tarWeight
+		tarWeight = tarWeight,
+		price = price
 	)
 }
 
@@ -172,15 +183,16 @@ fun BananaEntity.toBanana(): Banana {
 		nextHarvestDate = nextHarvestDate,
 		tarShape = tarShape,
 		tarWeight = tarWeight,
+		price = price
 	)
 }
 
 fun TenderCoconutDto.toTenderCoconutEntity(): TenderCoconutEntity {
 	return TenderCoconutEntity(
-		cropId = id,
+		cropId = id!!,
 		name = "Tender Coconut",
 		farmId = "",
-		isReadyToHarvest = isReadyToHarvest,
+		isReadyToHarvest = isReadyToHarvest == true,
 		variety = tenderCoconutVariety,
 		ageOfTree = ageOfTree,
 		chutePercentage = chutePercentage,
@@ -193,15 +205,17 @@ fun TenderCoconutDto.toTenderCoconutEntity(): TenderCoconutEntity {
 		numberOfNuts = numberOfNuts,
 		numberOfTrees = numberOfTrees,
 		nutsFromLastHarvest = nutsFromLastHarvest,
+		hasSpots = hasSpots,
+		price = price,
 	)
 }
 
 fun DryCoconutDto.toDryCoconutEntity(): DryCoconutEntity {
 	return DryCoconutEntity(
-		cropId = id,
+		cropId = id!!,
 		name = "Dry Coconut",
 		farmId = "TODO()",
-		isReadyToHarvest = isReadyToHarvest,
+		isReadyToHarvest = isReadyToHarvest == true,
 		generalHarvestCycleInDays = generalHarvestCycleInDays,
 		images = images,
 		isHarvested = isHarvested,
@@ -212,6 +226,8 @@ fun DryCoconutDto.toDryCoconutEntity(): DryCoconutEntity {
 		numberOfNutsAvailable = numberOfNutsAvailable,
 		numberOfTrees = numberOfTrees,
 		nextHarvestDate = nextHarvestDate,
+		price = price,
+		variety = dryCoconutVariety
 	)
 }
 
@@ -232,10 +248,10 @@ fun TurmericDto.toTurmericEntity(): TurmericEntity {
 	}
 	
 	return TurmericEntity(
-		cropId = id,
+		cropId = id!!,
 		name = "Turmeric",
 		farmId = "",
-		isReadyToHarvest = isReadyToHarvest,
+		isReadyToHarvest = isReadyToHarvest == true,
 		variety = turmericVariety,
 		bulbQuantity = bulbQuantity,
 		fingerQuantity = fingerQuantity,
@@ -244,18 +260,19 @@ fun TurmericDto.toTurmericEntity(): TurmericEntity {
 		polishType = getPolishType(),
 		turmericType = getTurmericType(),
 		region = region,
-		isVerified = isVerified,
+		isVerified = isVerified == true,
 		generalHarvestCycleInDays = generalHarvestCycleInDays,
-		nextHarvestDate = nextHarvestDate
+		nextHarvestDate = nextHarvestDate,
+		price = price
 	)
 }
 
 fun BananaDto.toBananaEntity(): BananaEntity {
 	return BananaEntity(
-		cropId = id,
+		cropId = id!!,
 		name = "Banana",
 		farmId = "",
-		isReadyToHarvest = isReadyToHarvest,
+		isReadyToHarvest = isReadyToHarvest == true,
 		variety = bananaVariety,
 		cutCount = cutCount,
 		cutType = cutType,
@@ -265,6 +282,7 @@ fun BananaDto.toBananaEntity(): BananaEntity {
 		numberOfTreesRTH = numberOfTreesRTH,
 		nextHarvestDate = nextHarvestDate,
 		tarShape = tarShape,
-		tarWeight = tarWeight
+		tarWeight = tarWeight,
+		price = price
 	)
 }

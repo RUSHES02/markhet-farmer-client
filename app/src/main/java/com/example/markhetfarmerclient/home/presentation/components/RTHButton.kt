@@ -52,7 +52,7 @@ fun RTHButton(
 	modifier: Modifier = Modifier.fillMaxWidth(),
 	dragSize: Dp = 50.dp, // Height of the draggable control
 	initialConfirmationState: ConfirmationState = ConfirmationState.DEFAULT,
-	onConfirmed: () -> Unit = {}
+	onConfirmed: (Boolean) -> Unit = {}
 ) {
 	val swipeableState = rememberSwipeableState(initialValue = initialConfirmationState)
 	val trackWidth = remember { mutableStateOf(0) }
@@ -139,9 +139,7 @@ fun RTHButton(
 	
 	// Trigger onConfirmed callback when state changes to CONFIRMED
 	LaunchedEffect(swipeableState.currentValue) {
-		if (swipeableState.currentValue == ConfirmationState.CONFIRMED) {
-			onConfirmed()
-		}
+		onConfirmed(swipeableState.currentValue == ConfirmationState.CONFIRMED)
 	}
 }
 

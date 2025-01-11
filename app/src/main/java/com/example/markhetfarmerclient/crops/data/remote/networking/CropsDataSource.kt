@@ -11,10 +11,12 @@ import com.example.markhetfarmerclient.crops.data.remote.request.BananaRequest
 import com.example.markhetfarmerclient.crops.data.remote.request.DryCoconutRequest
 import com.example.markhetfarmerclient.crops.data.remote.request.TenderCoconutRequest
 import com.example.markhetfarmerclient.crops.data.remote.request.TurmericRequest
+import com.example.markhetfarmerclient.crops.data.remote.request.toJsonObject
 import com.example.markhetfarmerclient.crops.data.util.toNonNullMap
 import io.ktor.client.HttpClient
 import io.ktor.client.request.delete
 import io.ktor.client.request.parameter
+import io.ktor.client.request.patch
 import io.ktor.client.request.post
 import io.ktor.client.request.setBody
 
@@ -28,7 +30,7 @@ class CropsDataSource(
 				urlString = constructUrl("/crops/${farmId}/tender-coconut")
 			) {
 				setBody(
-					toNonNullMap(request)
+					request.toJsonObject()
 				)
 			}
 		}.map {
@@ -38,11 +40,11 @@ class CropsDataSource(
 	
 	suspend fun updateTenderCoconut(request: TenderCoconutRequest, cropId: String): Result<GetCropDto, NetworkError> {
 		return safeCall<String> {
-			httpClient.post(
+			httpClient.patch(
 				urlString = constructUrl("/crops/tender-coconut/${cropId}")
 			) {
 				setBody(
-					toNonNullMap(request)
+					request.toJsonObject()
 				)
 			}
 		}.map {
@@ -56,7 +58,7 @@ class CropsDataSource(
 				urlString = constructUrl("/crops/${farmId}/dry-coconut")
 			) {
 				setBody(
-					toNonNullMap(request)
+					request.toJsonObject()
 				)
 			}
 		}.map {
@@ -66,11 +68,11 @@ class CropsDataSource(
 	
 	suspend fun updateDryCoconut(request: DryCoconutRequest, cropId: String): Result<GetCropDto, NetworkError> {
 		return safeCall<String> {
-			httpClient.post(
+			httpClient.patch(
 				urlString = constructUrl("/crops/dry-coconut/${cropId}")
 			) {
 				setBody(
-					toNonNullMap(request)
+					request.toJsonObject()
 				)
 			}
 		}.map {
@@ -84,7 +86,7 @@ class CropsDataSource(
 				urlString = constructUrl("/crops/${farmId}/turmeric")
 			) {
 				setBody(
-					toNonNullMap(request)
+					request.toJsonObject()
 				)
 			}
 		}.map {
@@ -94,11 +96,11 @@ class CropsDataSource(
 	
 	suspend fun updateTurmeric(request: TurmericRequest, cropId: String): Result<GetCropDto, NetworkError> {
 		return safeCall<String> {
-			httpClient.post(
+			httpClient.patch(
 				urlString = constructUrl("/crops/turmeric/${cropId}")
 			) {
 				setBody(
-					toNonNullMap(request)
+					request.toJsonObject()
 				)
 			}
 		}.map {
@@ -112,7 +114,7 @@ class CropsDataSource(
 				urlString = constructUrl("/crops/${farmId}/banana")
 			) {
 				setBody(
-					toNonNullMap(request)
+					request.toJsonObject()
 				)
 			}
 		}.map {
@@ -122,11 +124,11 @@ class CropsDataSource(
 	
 	suspend fun updateBanana(request: BananaRequest, cropId: String): Result<GetCropDto, NetworkError> {
 		return safeCall<String> {
-			httpClient.post(
+			httpClient.patch(
 				urlString = constructUrl("/crops/banana/${cropId}")
 			) {
 				setBody(
-					toNonNullMap(request)
+					request.toJsonObject()
 				)
 			}
 		}.map {

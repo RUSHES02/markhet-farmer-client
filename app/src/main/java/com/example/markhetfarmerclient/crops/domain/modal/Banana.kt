@@ -11,6 +11,7 @@ data class Banana(
 	override val cropId: String,
 	override val isReadyToHarvest: Boolean = false,
 	override val variety: String? = null,
+	override val cropType: CropTypes = CropTypes.BANANA,
 	val isVerified: Boolean = false,
 	val cutCount: Int? = null,
 	val cutType: String? = null,
@@ -20,6 +21,7 @@ data class Banana(
 	val nextHarvestDate: String? = null,
 	val tarShape: String? = null,
 	val tarWeight: Double? = null,
+	val price: Float? = null,
 ): SuperCrop(), CropTransformer {
 	override fun toCropInfoUi(): CropInfoUi {
 		return CropInfoUi(

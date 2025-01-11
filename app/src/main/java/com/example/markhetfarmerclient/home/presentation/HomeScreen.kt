@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.ExperimentalMaterialApi
@@ -25,7 +24,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.tooling.preview.Preview
@@ -33,9 +31,8 @@ import androidx.compose.ui.unit.dp
 import com.example.markhetfarmerclient.core.domain.CropTypes
 import com.example.markhetfarmerclient.core.presentation.components.ShimmerEffect
 import com.example.markhetfarmerclient.crops.domain.modal.Crop
+import com.example.markhetfarmerclient.crops.domain.modal.SuperCrop
 import com.example.markhetfarmerclient.crops.domain.modal.toCropInfoUi
-import com.example.markhetfarmerclient.home.presentation.components.RTHButton
-import com.example.markhetfarmerclient.home.presentation.components.ConfirmationState
 import com.example.markhetfarmerclient.home.presentation.components.CropInfoCard
 import com.example.markhetfarmerclient.home.presentation.components.HomeAppbar
 import com.example.markhetfarmerclient.home.presentation.components.HomeTabLayout
@@ -57,6 +54,7 @@ fun HomeScreen(
 	modifier: Modifier = Modifier,
 	savedCropListState: GetCropListState,
 	getCropDetails: (CropTypes, String) -> Unit,
+	updateCrop: (SuperCrop) -> Unit,
 	cropState: GetCropState,
 	getPrices: (CropTypes) -> Unit,
 	priceState: PriceState,
@@ -78,7 +76,7 @@ fun HomeScreen(
 			selectedTab = savedCropListState.cropList.firstOrNull() ?: Crop()
 		}
 	}
-	var cropDetails by remember(cropState) {
+	var cropDetailsState by remember(cropState) {
 		mutableStateOf(cropState)
 	}
 	var cropPricesState by remember(priceState) {
@@ -95,7 +93,7 @@ fun HomeScreen(
 	
 	LaunchedEffect(cropState) {
 		if (cropState.success) {
-			cropDetails = cropState
+			cropDetailsState = cropState
 		}
 	}
 	
@@ -136,12 +134,15 @@ fun HomeScreen(
 						LazyColumn(
 							verticalArrangement = Arrangement.spacedBy(16.dp),
 						) {
-							if (!cropDetails.loading) {
+							if (!cropDetailsState.loading) {
 								item {
 									CropInfoCard(
 										modifier = Modifier
 											.fillMaxWidth(),
-										cropInfoUi = cropDetails.crop!!.toCropInfoUi(),
+										superCrop = cropDetailsState.crop!!,
+										updateCrop = { crop ->
+											updateCrop(crop)
+										}
 									)
 								}
 							}
@@ -193,6 +194,7 @@ private fun HomeScreenPreview() {
 		cropState = GetCropState(),
 		priceState = PriceState(),
 		loadNextPrices = { },
-		toManageCropScreen = {  },
+		toManageCropScreen = { },
+		updateCrop = {  },
 	)
 }

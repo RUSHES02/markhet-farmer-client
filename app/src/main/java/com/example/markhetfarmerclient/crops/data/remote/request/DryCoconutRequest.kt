@@ -1,6 +1,9 @@
 package com.example.markhetfarmerclient.crops.data.remote.request
 
 import com.example.markhetfarmerclient.crops.domain.modal.DryCoconut
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.buildJsonObject
 
 data class DryCoconutRequest(
     val generalHarvestCycleInDays: Int? = null,
@@ -12,7 +15,9 @@ data class DryCoconutRequest(
     val isWithSemiHusk: Boolean? = null,
     val nextHarvestDate: String? = null,
     val numberOfNutsAvailable: Int? = null,
-    val numberOfTrees: Int? = null
+    val numberOfTrees: Int? = null,
+    val price: Float? = null,
+    val dryCoconutVariety: String? = null,
 )
 
 fun DryCoconut.toDryCoconutRequest(): DryCoconutRequest {
@@ -26,6 +31,26 @@ fun DryCoconut.toDryCoconutRequest(): DryCoconutRequest {
         isWithSemiHusk = isWithSemiHusk,
         nextHarvestDate = nextHarvestDate,
         numberOfNutsAvailable = numberOfNutsAvailable,
-        numberOfTrees = numberOfTrees
+        numberOfTrees = numberOfTrees,
+        price = price,
+        dryCoconutVariety = variety ?: "Naati"
     )
+}
+
+fun DryCoconutRequest.toJsonObject(): JsonObject {
+    return buildJsonObject {
+        generalHarvestCycleInDays?.let { put("generalHarvestCycleInDays", JsonPrimitive(it)) }
+        isHarvested?.let { put("isHarvested", JsonPrimitive(it)) }
+        isOnTree?.let { put("isOnTree", JsonPrimitive(it)) }
+        isReadyToHarvest?.let { put("isReadyToHarvest", JsonPrimitive(it)) }
+        isVerified?.let { put("isVerified", JsonPrimitive(it)) }
+        isWithHusk?.let { put("isWithHusk", JsonPrimitive(it)) }
+        isWithSemiHusk?.let { put("isWithSemiHusk", JsonPrimitive(it)) }
+        nextHarvestDate?.let { put("nextHarvestDate", JsonPrimitive(it)) }
+        numberOfNutsAvailable?.let { put("numberOfNutsAvailable", JsonPrimitive(it)) }
+        numberOfTrees?.let { put("numberOfTrees", JsonPrimitive(it)) }
+        price?.let { put("price", JsonPrimitive(it)) }
+        put("dryCoconutVariety", JsonPrimitive(dryCoconutVariety))
+        
+    }
 }

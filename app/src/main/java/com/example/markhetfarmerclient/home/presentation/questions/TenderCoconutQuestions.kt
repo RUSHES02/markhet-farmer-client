@@ -31,8 +31,9 @@ import com.example.markhetfarmerclient.core.presentation.components.CustomDropDo
 import com.example.markhetfarmerclient.core.presentation.components.CustomTextField
 import com.example.markhetfarmerclient.core.presentation.components.NumController
 import com.example.markhetfarmerclient.core.presentation.utils.DateCalculator
+import com.example.markhetfarmerclient.crops.domain.modal.SuperCrop
 import com.example.markhetfarmerclient.crops.domain.modal.TenderCoconut
-import com.example.markhetfarmerclient.home.domain.TenderCocOptions
+import com.example.markhetfarmerclient.crops.domain.TenderCocOptions
 import com.example.markhetfarmerclient.home.presentation.components.RadioSelectContainer
 import com.example.markhetfarmerclient.ui.theme.dangerColor
 import com.example.markhetfarmerclient.ui.theme.greyPrimary1
@@ -42,7 +43,8 @@ import com.example.markhetfarmerclient.ui.theme.secondaryColor1
 
 @Composable
 fun TenderCoconutQuestionContainer(
-	tenderCoconut: TenderCoconut
+	tenderCoconut: TenderCoconut,
+	updateCrop: (SuperCrop) -> Unit
 ){
 	var tenderCoconutObject by remember {
 		mutableStateOf(tenderCoconut)
@@ -55,25 +57,26 @@ fun TenderCoconutQuestionContainer(
 	
 	){
 		if (slide == 1){
-			DryCoconutStep1Questions(
+			TenderCoconutStep1Questions(
 				onNext = { variety, trees, ready, days, cutCycle ->
 					tenderCoconutObject = tenderCoconutObject.copy(
 						variety = variety,
 						numberOfTrees = trees,
 						nextHarvestDate = DateCalculator.addDaysToToday(days.toLong()),
-						generalHarvestCycleInDays = cutCycle
+						generalHarvestCycleInDays = if (cutCycle == 0) null else cutCycle
 					)
 					slide = 2
 				},
 				tenderCoconut = tenderCoconutObject
 			)
 		}else if (slide == 2){
-			DryCoconutStep2Questions(
+			TenderCoconutStep2Questions(
 				onSubmit = { height, nuts, spots, price ->
 					tenderCoconutObject = tenderCoconutObject.copy(
 						heightOfTree = height,
 						nutsFromLastHarvest = nuts,
 					)
+					updateCrop(tenderCoconutObject)
 				},
 				onBack = {
 					slide = 1
@@ -85,9 +88,9 @@ fun TenderCoconutQuestionContainer(
 }
 
 @Composable
-fun DryCoconutStep1Questions(
+private fun TenderCoconutStep1Questions(
 	onNext: (String, Int, Boolean, Int, Int) -> Unit,
-	tenderCoconut: TenderCoconut
+	tenderCoconut: TenderCoconut,
 ){
 	
 	val TAG = "TCStep1Questions"
@@ -119,7 +122,7 @@ fun DryCoconutStep1Questions(
 		mutableStateOf("")
 	}
 	var cutCycle by remember {
-		mutableIntStateOf(tenderCoconut.generalHarvestCycleInDays)
+		mutableIntStateOf(tenderCoconut.generalHarvestCycleInDays ?: 0)
 	}
 	var errorCutCycle by remember {
 		mutableStateOf("")
@@ -297,8 +300,8 @@ fun DryCoconutStep1Questions(
 
 @Preview(showBackground = true)
 @Composable
-private fun BananaStep1QuestionsPreview(){
-	DryCoconutStep1Questions(
+private fun TenderCoconutStep1QuestionsPreview(){
+	TenderCoconutStep1Questions(
 		onNext = { a, b, c, d, e -> },
 		tenderCoconut = TenderCoconut(
 			cropId = "TODO()",
@@ -308,7 +311,7 @@ private fun BananaStep1QuestionsPreview(){
 }
 
 @Composable
-fun DryCoconutStep2Questions(
+private fun TenderCoconutStep2Questions(
 	onSubmit: (Int, Int, Boolean, Int) -> Unit,
 	onBack: () -> Unit,
 	tenderCoconut: TenderCoconut

@@ -11,7 +11,7 @@ import com.example.markhetfarmerclient.crops.domain.modal.Turmeric
 
 fun TenderCoconutDto.toTenderCoconut(): TenderCoconut{
 	return TenderCoconut(
-		cropId = id,
+		cropId = id!!,
 		ageOfTree = ageOfTree,
 		chutePercentage = chutePercentage,
 		generalHarvestCycleInDays = generalHarvestCycleInDays ?: 0,
@@ -25,15 +25,18 @@ fun TenderCoconutDto.toTenderCoconut(): TenderCoconut{
 		numberOfTrees = numberOfTrees,
 		nutsFromLastHarvest = nutsFromLastHarvest,
 		variety = tenderCoconutVariety,
+		price = price,
+		hasSpots = hasSpots
 	)
 }
 
 fun DryCoconutDto.toDryCoconut(): DryCoconut {
 	return DryCoconut(
-		cropId = id,
+		cropId = id!!,
 		isReadyToHarvest = isHarvested,
 		generalHarvestCycleInDays = generalHarvestCycleInDays ?: 0,
 		images = images,
+		variety = dryCoconutVariety,
 		isHarvested = isHarvested == true,
 		isOnTree = isOnTree == true,
 		isVerified = isVerified == true,
@@ -42,13 +45,14 @@ fun DryCoconutDto.toDryCoconut(): DryCoconut {
 		numberOfNutsAvailable = numberOfNutsAvailable,
 		numberOfTrees = 0,
 		nextHarvestDate = nextHarvestDate,
+		price = price,
 	)
 }
 
 fun BananaDto.toBanana(): Banana {
 	return Banana(
-		cropId = id,
-		isReadyToHarvest = isReadyToHarvest,
+		cropId = id!!,
+		isReadyToHarvest = isReadyToHarvest == true,
 		variety = bananaVariety,
 		cutCount = cutCount,
 		cutType = cutType,
@@ -59,6 +63,7 @@ fun BananaDto.toBanana(): Banana {
 		nextHarvestDate = nextHarvestDate,
 		tarShape = tarShape,
 		tarWeight = tarWeight,
+		price = price,
 	)
 }
 
@@ -79,9 +84,9 @@ fun TurmericDto.toTurmeric(): Turmeric {
 	}
 	
 	return Turmeric(
-		cropId = id,
+		cropId = id!!,
 		variety = turmericVariety,
-		isReadyToHarvest = isHarvested,
+		isReadyToHarvest = isHarvested == true,
 		bulbQuantity = bulbQuantity,
 		fingerQuantity = fingerQuantity,
 		totalQuantity = totalQuantity,
@@ -89,8 +94,9 @@ fun TurmericDto.toTurmeric(): Turmeric {
 		polishType = getPolishType(),
 		turmericType = getTurmericType(),
 		region = region,
-		isVerified = isVerified,
+		isVerified = isVerified == true,
 		generalHarvestCycleInDays = generalHarvestCycleInDays ?: 0,
 		nextHarvestDate = nextHarvestDate,
+		price = price,
 	)
 }

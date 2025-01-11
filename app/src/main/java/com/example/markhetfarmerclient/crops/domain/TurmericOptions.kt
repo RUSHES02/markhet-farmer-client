@@ -1,12 +1,12 @@
-package com.example.markhetfarmerclient.home.domain
+package com.example.markhetfarmerclient.crops.domain
 
 class TurmericOptions {
 	companion object{
 		val varietyList = listOf(
 			"Erode",
 			"Salem",
-			"Pratibha",
-			"Sangeli Selam",
+			"Chamarajanagar",
+			"Sangli",
 		)
 		val polishTypeList = listOf(
 			"Unpolished",

@@ -1,6 +1,6 @@
-package com.example.markhetfarmerclient.home.domain
+package com.example.markhetfarmerclient.crops.domain
 
-class DryCoconutOptions {
+class TenderCocOptions {
 	companion object{
 		val varietyList = listOf(
 			"Naati",
@@ -15,10 +15,6 @@ class DryCoconutOptions {
 			"Tiptur Tall",
 			"MOD",
 			"AGT"
-		)
-		val huskType = listOf(
-			"With Husk",
-			"With Semi Husk"
 		)
 	}
 }

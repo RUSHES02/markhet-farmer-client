@@ -1,5 +1,6 @@
 package com.example.markhetfarmerclient.crops.data.repository
 
+import android.util.Log
 import com.example.markhetfarmerclient.core.domain.CropTypes
 import com.example.markhetfarmerclient.core.domain.util.NetworkError
 import com.example.markhetfarmerclient.core.domain.util.Result
@@ -30,8 +31,10 @@ import com.example.markhetfarmerclient.crops.data.remote.request.TenderCoconutRe
 import com.example.markhetfarmerclient.crops.data.remote.request.TurmericRequest
 import com.example.markhetfarmerclient.crops.data.remote.request.toBananaRequest
 import com.example.markhetfarmerclient.crops.data.remote.request.toDryCoconutRequest
+import com.example.markhetfarmerclient.crops.data.remote.request.toJsonObject
 import com.example.markhetfarmerclient.crops.data.remote.request.toTenderCoconutRequest
 import com.example.markhetfarmerclient.crops.data.remote.request.toTurmericRequest
+import com.example.markhetfarmerclient.crops.data.util.toNonNullMap
 import com.example.markhetfarmerclient.crops.domain.CropsRepository
 import com.example.markhetfarmerclient.crops.domain.modal.Banana
 import com.example.markhetfarmerclient.crops.domain.modal.Crop
@@ -93,7 +96,7 @@ class CropsRepositoryImpl(
 					is BananaDto -> {
 						cropsDao.upsertCrop(
 							crop = CropEntity(
-								cropId = response.data.data.id,
+								cropId = response.data.data.id!!,
 								name = "Banana",
 								farmId = farmId
 							)
@@ -106,7 +109,7 @@ class CropsRepositoryImpl(
 					is DryCoconutDto -> {
 						cropsDao.upsertCrop(
 							crop = CropEntity(
-								cropId = response.data.data.id,
+								cropId = response.data.data.id!!,
 								name = "Dry Coconut",
 								farmId = farmId
 							)
@@ -119,7 +122,7 @@ class CropsRepositoryImpl(
 					is TenderCoconutDto -> {
 						cropsDao.upsertCrop(
 							crop = CropEntity(
-								cropId = response.data.data.id,
+								cropId = response.data.data.id!!,
 								name = "Tender Coconut",
 								farmId = farmId
 							)
@@ -132,7 +135,7 @@ class CropsRepositoryImpl(
 					is TurmericDto -> {
 						cropsDao.upsertCrop(
 							crop = CropEntity(
-								cropId = response.data.data.id,
+								cropId = response.data.data.id!!,
 								name = "Turmeric",
 								farmId = farmId
 							)
@@ -142,6 +145,9 @@ class CropsRepositoryImpl(
 							turmeric = response.data.data.toTurmericEntity().copy(farmId = farmId)
 						)
 					}
+					
+					null -> {
+					}
 				}
 				Result.Success(Unit)
 			}
@@ -150,41 +156,49 @@ class CropsRepositoryImpl(
 	
 	override suspend fun updateCrop(
 		superCrop: SuperCrop,
-		cropId: String
 	): Result<Unit, NetworkError> {
 		val response = when (superCrop){
 			is Banana -> {
+				Log.d("CropRepo", "UpdateRequest: ${toNonNullMap(superCrop.toBananaRequest())}")
 				cropsDataSource.updateBanana(
 					request = superCrop.toBananaRequest(),
-					cropId = cropId
+					cropId = superCrop.cropId
 				)
 			}
 			
 			is DryCoconut -> {
+				Log.d("CropRepo", "UpdateRequest: ${toNonNullMap(superCrop.toDryCoconutRequest())}")
+				
 				cropsDataSource.updateDryCoconut(
 					request = superCrop.toDryCoconutRequest(),
-					cropId = cropId
+					cropId = superCrop.cropId
 				)
 			}
 			
 			is TenderCoconut -> {
+				Log.d("CropRepo", "UpdateRequest: ${superCrop.toTenderCoconutRequest().toJsonObject()}")
+				
 				cropsDataSource.updateTenderCoconut(
 					request = superCrop.toTenderCoconutRequest(),
-					cropId = cropId
+					cropId = superCrop.cropId
 				)
 			}
 			
 			is Turmeric -> {
+				Log.d("CropRepo", "UpdateRequest: ${toNonNullMap(superCrop.toTurmericRequest())}")
+				
 				cropsDataSource.updateTurmeric(
 					request = superCrop.toTurmericRequest(),
-					cropId = cropId
+					cropId = superCrop.cropId
 				)
 			}
 			
 			else -> {
+				Log.d("CropRepo", "UpdateRequest: ${superCrop}")
+				
 				cropsDataSource.updateTenderCoconut(
 					request = TenderCoconutRequest(),
-					cropId = cropId
+					cropId = superCrop.cropId
 				)
 			}
 		}
@@ -214,6 +228,10 @@ class CropsRepositoryImpl(
 						turmericDao.upsertTurmeric(
 							turmeric = response.data.data.toTurmericEntity()
 						)
+					}
+					
+					null -> {
+					
 					}
 				}
 				Result.Success(Unit)

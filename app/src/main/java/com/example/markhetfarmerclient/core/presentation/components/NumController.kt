@@ -54,7 +54,7 @@ fun NumController(
 			tint = greySecondary1,
 			modifier = Modifier
 				.clickable{
-					numValue = (numValue.toDoubleOrNull()?.plus(1) ?: 0).toString()
+					numValue = (numValue.toIntOrNull()?.plus(1) ?: 0).toString()
 				}
 		)
 		
@@ -86,7 +86,7 @@ fun NumController(
 			tint = greySecondary1,
 			modifier = Modifier
 				.clickable{
-					numValue = (numValue.toDoubleOrNull()?.plus(1) ?: 0).toString()
+					numValue = (numValue.toIntOrNull()?.plus(1) ?: 0).toString()
 				}
 		)
 	}

@@ -1,6 +1,9 @@
 package com.example.markhetfarmerclient.crops.data.remote.request
 
 import com.example.markhetfarmerclient.crops.domain.modal.Banana
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.buildJsonObject
 
 data class BananaRequest(
     val bananaVariety: String = "Nendra",
@@ -13,7 +16,8 @@ data class BananaRequest(
     val numberOfTrees: Int? = null,
     val numberOfTreesRTH: Int? = null,
     val tarShape: String? = null,
-    val tarWeight: Double? = null
+    val tarWeight: Double? = null,
+    val price: Float? = null,
 )
 
 fun Banana.toBananaRequest(): BananaRequest {
@@ -28,6 +32,25 @@ fun Banana.toBananaRequest(): BananaRequest {
         numberOfTrees = numberOfTrees,
         numberOfTreesRTH = numberOfTreesRTH,
         tarShape = tarShape,
-        tarWeight = tarWeight
+        tarWeight = tarWeight,
+        price = price,
     )
+}
+
+fun BananaRequest.toJsonObject(): JsonObject {
+    return buildJsonObject {
+        put("bananaVariety", JsonPrimitive(bananaVariety)) // Default value always included
+        cutCount?.let { put("cutCount", JsonPrimitive(it)) }
+        cutType?.let { put("cutType", JsonPrimitive(it)) }
+        generalHarvestCycleInDays?.let { put("generalHarvestCycleInDays", JsonPrimitive(it)) }
+        isReadyToHarvest?.let { put("isReadyToHarvest", JsonPrimitive(it)) }
+        isVerified?.let { put("isVerified", JsonPrimitive(it)) }
+        nextHarvestDate?.let { put("nextHarvestDate", JsonPrimitive(it)) }
+        numberOfTrees?.let { put("numberOfTrees", JsonPrimitive(it)) }
+        numberOfTreesRTH?.let { put("numberOfTreesRTH", JsonPrimitive(it)) }
+        tarShape?.let { put("tarShape", JsonPrimitive(it)) }
+        tarWeight?.let { put("tarWeight", JsonPrimitive(it)) }
+        price?.let { put("price", JsonPrimitive(it)) }
+        put("bananaVariety", JsonPrimitive(bananaVariety))
+    }
 }

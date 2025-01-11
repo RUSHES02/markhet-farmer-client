@@ -42,7 +42,10 @@ fun NavGraphBuilder.homeNavGraph(
 			HomeScreen(
 				savedCropListState = savedCropListState,
 				getCropDetails = { cropType, cropId ->
-					homeViewModel.getCropState(cropType, cropId)
+					homeViewModel.getCropById(cropType, cropId)
+				},
+				updateCrop = { crop ->
+					homeViewModel.updateCrop(crop)
 				},
 				cropState = cropState.value,
 				getPrices = { cropType ->

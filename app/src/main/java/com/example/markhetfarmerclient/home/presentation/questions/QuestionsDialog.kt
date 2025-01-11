@@ -18,12 +18,18 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
+import com.example.markhetfarmerclient.crops.domain.modal.Banana
+import com.example.markhetfarmerclient.crops.domain.modal.DryCoconut
+import com.example.markhetfarmerclient.crops.domain.modal.SuperCrop
+import com.example.markhetfarmerclient.crops.domain.modal.TenderCoconut
+import com.example.markhetfarmerclient.crops.domain.modal.Turmeric
 import com.example.markhetfarmerclient.ui.theme.surfaceColor
 
 @Composable
 fun QuestionsDialog(
 	onDismiss:() -> Unit,
-	
+	superCrop: SuperCrop,
+	updateCrop: (SuperCrop) -> Unit
 ) {
 	Dialog(
 		onDismissRequest = {
@@ -55,7 +61,38 @@ fun QuestionsDialog(
 				)
 			}
 			
-			
+			when (superCrop){
+				is Banana -> {
+					BananaQuestionContainer(
+						banana = superCrop,
+						updateCrop = {crop ->
+							updateCrop(crop)
+						}
+					)
+				}
+				
+				is Turmeric -> {
+				
+				}
+				
+				is DryCoconut -> {
+					DryCoconutQuestionContainer(
+						dryCoconut = superCrop,
+						updateCrop = {crop ->
+							updateCrop(crop)
+						}
+					)
+				}
+				
+				is TenderCoconut -> {
+					TenderCoconutQuestionContainer(
+						tenderCoconut = superCrop,
+						updateCrop = {crop ->
+							updateCrop(crop)
+						}
+					)
+				}
+			}
 		}
 	}
 }

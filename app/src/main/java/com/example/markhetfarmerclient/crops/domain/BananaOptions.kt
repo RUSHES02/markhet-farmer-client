@@ -1,4 +1,4 @@
-package com.example.markhetfarmerclient.home.domain
+package com.example.markhetfarmerclient.crops.domain
 
 class BananaOptions {
 	companion object{

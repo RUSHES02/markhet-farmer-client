@@ -32,8 +32,8 @@ import com.example.markhetfarmerclient.core.presentation.components.CustomTextFi
 import com.example.markhetfarmerclient.core.presentation.components.NumController
 import com.example.markhetfarmerclient.core.presentation.utils.DateCalculator
 import com.example.markhetfarmerclient.crops.domain.modal.DryCoconut
-import com.example.markhetfarmerclient.crops.domain.modal.TenderCoconut
-import com.example.markhetfarmerclient.home.domain.DryCoconutOptions
+import com.example.markhetfarmerclient.crops.domain.modal.SuperCrop
+import com.example.markhetfarmerclient.crops.domain.DryCoconutOptions
 import com.example.markhetfarmerclient.home.presentation.components.RadioSelectContainer
 import com.example.markhetfarmerclient.ui.theme.dangerColor
 import com.example.markhetfarmerclient.ui.theme.greyPrimary1
@@ -43,7 +43,8 @@ import com.example.markhetfarmerclient.ui.theme.secondaryColor1
 
 @Composable
 fun DryCoconutQuestionContainer(
-	dryCoconut: DryCoconut
+	dryCoconut: DryCoconut,
+	updateCrop: (SuperCrop) -> Unit
 ){
 	var dryCoconutObject by remember {
 		mutableStateOf(dryCoconut)
@@ -63,7 +64,7 @@ fun DryCoconutQuestionContainer(
 						numberOfTrees = trees,
 						numberOfNutsAvailable = nuts,
 						nextHarvestDate = DateCalculator.addDaysToToday(days.toLong()),
-						generalHarvestCycleInDays = cutCycle
+						generalHarvestCycleInDays = if (cutCycle == 0) null else cutCycle
 					)
 					slide = 2
 				},
@@ -76,6 +77,7 @@ fun DryCoconutQuestionContainer(
 						isWithHusk = withHusk,
 						isWithSemiHusk = !withHusk,
 					)
+					updateCrop(dryCoconut)
 				},
 				onBack = {
 					slide = 1
@@ -87,7 +89,7 @@ fun DryCoconutQuestionContainer(
 }
 
 @Composable
-fun DryCoconutStep1Questions(
+private fun DryCoconutStep1Questions(
 	onNext: (String, Boolean, Int,  Int, Int, Int) -> Unit,
 	dryCoconut: DryCoconut
 ){
@@ -127,7 +129,7 @@ fun DryCoconutStep1Questions(
 		mutableStateOf("")
 	}
 	var cutCycle by remember {
-		mutableIntStateOf(dryCoconut.generalHarvestCycleInDays)
+		mutableIntStateOf(dryCoconut.generalHarvestCycleInDays ?: 0)
 	}
 	var errorCutCycle by remember {
 		mutableStateOf("")
@@ -323,18 +325,18 @@ fun DryCoconutStep1Questions(
 
 @Preview(showBackground = true)
 @Composable
-private fun BananaStep1QuestionsPreview(){
+private fun DryCoconutStep1QuestionsPreview(){
 	DryCoconutStep1Questions(
-		onNext = { a, b, c, d, e -> },
-		tenderCoconut = TenderCoconut(
+		onNext = { a, b, c, d, e, f -> },
+		dryCoconut = DryCoconut(
 			cropId = "TODO()",
-			generalHarvestCycleInDays = 35
+			generalHarvestCycleInDays = 25
 		)
 	)
 }
 
 @Composable
-fun DryCoconutStep2Questions(
+private fun DryCoconutStep2Questions(
 	onSubmit: (Boolean, Int) -> Unit,
 	onBack: () -> Unit,
 	dryCoconut: DryCoconut
