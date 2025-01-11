@@ -73,9 +73,9 @@ fun BananaQuestionContainer(
 			BananaStep2Questions(
 				onSubmit = { cutCount, cutType, price ->
 					bananaObject = bananaObject.copy(
-						cutCount = cutCount,
-						cutType = cutType,
-						price = price
+						cutCount = if (cutCount == 0) null else cutCount,
+						cutType = if (cutType.isEmpty()) null else cutType,
+						price = if (price == 0) null else price
 					)
 					updateCrop(bananaObject)
 					Log.d("BananaQuestionContainer", "updateCrop: $bananaObject")
@@ -97,7 +97,7 @@ private fun BananaStep1Questions(
 	
 	val TAG = "BananaStep1Questions"
 	var bananaVariety by remember {
-		mutableStateOf("")
+		mutableStateOf(if(banana.variety == null) "" else banana.variety)
 	}
 	var errorVariety by remember {
 		mutableStateOf("")
@@ -112,7 +112,7 @@ private fun BananaStep1Questions(
 		"Yes", "No"
 	)
 	var harvestReady by remember {
-		mutableIntStateOf(0)
+		mutableIntStateOf(-1)
 	}
 	var errorHarvestReady by remember {
 		mutableStateOf("")
@@ -168,10 +168,10 @@ private fun BananaStep1Questions(
 			modifier = Modifier
 				.fillMaxWidth(),
 			mandatoryField = true,
-			label = "Select Banana Variety",
+			label = "Crop Variety",
 			menuList = BananaOptions.varietyList,
 			error = errorVariety,
-			placeholder = "Banana Variety",
+			placeholder = "eg. Nendra",
 			onValueChange = {
 				bananaVariety = it
 			},
@@ -187,24 +187,24 @@ private fun BananaStep1Questions(
 			error = errorTrees,
 			mandatoryField = true,
 			label = "Number of Trees",
-			placeholder = "Enter the total number of trees",
+			placeholder = "\"eg. 400",
 			keyboardOptions = KeyboardOptions.Default.copy(
 				keyboardType = KeyboardType.Number
 			),
 		)
 		
 		RadioSelectContainer(
-			label = "Is the harvest ready now?",
+			label = "Crop Ready?",
 			mandatoryField = true,
 			options = harvestReadyOptions,
-			selectedIndex = harvestReady,
+			selectedIndex = if (harvestReady == -1) null else harvestReady,
 			onOptionSelected = {
 				harvestReady = it
 			},
 			error = errorHarvestReady
 		)
 		
-		if (harvestReadyOptions[harvestReady] == "No"){
+		if (harvestReady == 1){
 			Column(
 				verticalArrangement = Arrangement.spacedBy(8.dp),
 				horizontalAlignment = Alignment.Start
@@ -245,7 +245,8 @@ private fun BananaStep1Questions(
 			onClick = {
 				errorVariety = if (bananaVariety.isEmpty()) "Please select a variety" else ""
 				errorTrees = if (numberOfTrees.isEmpty()) "Please enter the number of trees" else ""
-				errorDays = if (harvestReadyOptions[harvestReady] == "No" && readyInDays == 0) "Please enter the number of days" else ""
+				errorHarvestReady = if (harvestReady == -1) "Please select an option" else ""
+				errorDays = if (harvestReady == 1 && readyInDays == 0) "Please enter the number of days" else ""
 				if (errorVariety.isEmpty() && errorTrees.isEmpty() && errorHarvestReady.isEmpty() && errorDays.isEmpty()){
 					Log.d(TAG, "BananaStep1Questions: Next")
 					onNext(
@@ -282,7 +283,9 @@ private fun BananaStep2Questions(
 		mutableIntStateOf(banana.cutCount ?: 0)
 	}
 	var cutType by remember {
-		mutableStateOf(if(banana.cutType == null) "" else banana.cutType)
+		mutableIntStateOf(banana.cutType?.let { cutType ->
+			BananaOptions.cutType.indexOf(cutType).takeIf { it != -1 }
+		} ?: -1)
 	}
 	var price by remember {
 		mutableStateOf("")
@@ -331,19 +334,20 @@ private fun BananaStep2Questions(
 		CustomDropDown(
 			modifier = Modifier
 				.fillMaxWidth(),
-			label = "Cut Count",
+			label = "Which Cut",
 			menuList = BananaOptions.cutCount,
-			placeholder = "Enter the cut cycle",
+			placeholder = "eg. 4",
 			onValueChange = {
 				cutCycle = it.toInt()
 			},
 		)
 		
 		RadioSelectContainer(
-			label = "Select the cut type",
+			label = "Cut Type",
 			options = BananaOptions.cutType,
+			selectedIndex =  if (cutType == -1) null else cutType,
 			onOptionSelected = {
-				cutType = BananaOptions.cutType[it]
+				cutType = it
 			},
 		)
 		
@@ -355,7 +359,8 @@ private fun BananaStep2Questions(
 				price = it
 			},
 			label = "Expected Price",
-			placeholder = "Enter the price per unit",
+			placeholder = "eg. 35",
+			trailing = "₹",
 			keyboardOptions = KeyboardOptions.Default.copy(
 				keyboardType = KeyboardType.Number
 			),
@@ -379,7 +384,8 @@ private fun BananaStep2Questions(
 				onClick = {
 					onSubmit(
 						cutCycle,
-						cutType,
+						if (cutType == -1) "" else
+						BananaOptions.cutType[cutType],
 						if (price.isEmpty()) 0 else price.toInt()
 					)
 				},

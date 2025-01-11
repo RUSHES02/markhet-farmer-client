@@ -67,7 +67,7 @@ fun TenderCoconutQuestionContainer(
 				onNext = { variety, trees, ready, days, cutCycle ->
 					tenderCoconutObject = tenderCoconutObject.copy(
 						variety = variety,
-						numberOfTrees = trees,
+						numberOfTrees = if (trees == 0) null else trees,
 						nextHarvestDate = DateCalculator.addDaysToToday(days.toLong()),
 						generalHarvestCycleInDays = if (cutCycle == 0) null else cutCycle
 					)
@@ -79,8 +79,10 @@ fun TenderCoconutQuestionContainer(
 			TenderCoconutStep2Questions(
 				onSubmit = { height, nuts, spots, price ->
 					tenderCoconutObject = tenderCoconutObject.copy(
-						heightOfTree = height,
-						nutsFromLastHarvest = nuts,
+						heightOfTree = if (height == 0) null else height,
+						nutsFromLastHarvest = if (nuts == 0) null else nuts,
+						price = if (price == 0) null else price,
+						hasSpots = spots
 					)
 					updateCrop(tenderCoconutObject)
 				},
