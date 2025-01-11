@@ -4,16 +4,11 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.aspectRatio
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.wrapContentHeight
-import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.MaterialTheme
@@ -44,7 +39,6 @@ import com.example.markhetfarmerclient.ui.theme.dangerColor
 import com.example.markhetfarmerclient.ui.theme.greyPrimary1
 import com.example.markhetfarmerclient.ui.theme.greySecondary1
 import com.example.markhetfarmerclient.ui.theme.greyTertiary2
-import com.example.markhetfarmerclient.ui.theme.primaryColor3
 import com.example.markhetfarmerclient.ui.theme.secondaryColor1
 
 @Composable
@@ -63,7 +57,7 @@ fun TenderCoconutQuestionContainer(
 	
 	){
 		if (slide == 1){
-			TenderCoconutStep1Questions(
+			TurmericStep1Questions(
 				onNext = { variety, trees, ready, days, cutCycle ->
 					tenderCoconutObject = tenderCoconutObject.copy(
 						variety = variety,
@@ -96,7 +90,7 @@ fun TenderCoconutQuestionContainer(
 }
 
 @Composable
-private fun TenderCoconutStep1Questions(
+private fun TurmericStep1Questions(
 	onNext: (String, Int, Boolean, Int, Int) -> Unit,
 	tenderCoconut: TenderCoconut,
 ){
@@ -331,7 +325,7 @@ private fun TenderCoconutStep1Questions(
 @Preview(showBackground = true)
 @Composable
 private fun TenderCoconutStep1QuestionsPreview(){
-	TenderCoconutStep1Questions(
+	TurmericStep1Questions(
 		onNext = { a, b, c, d, e -> },
 		tenderCoconut = TenderCoconut(
 			cropId = "TODO()",

@@ -75,7 +75,12 @@ fun QuestionsDialog(
 				}
 				
 				is Turmeric -> {
-				
+					TurmericQuestionContainer(
+						turmeric = superCrop,
+						updateCrop = {crop ->
+							updateCrop(crop)
+						}
+					)
 				}
 				
 				is DryCoconut -> {
