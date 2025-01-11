@@ -57,10 +57,11 @@ fun DryCoconutQuestionContainer(
 	){
 		if (slide == 1){
 			DryCoconutStep1Questions(
-				onNext = { variety, trees, ready, days, cutCycle ->
+				onNext = { variety, ready, trees, nuts, days, cutCycle ->
 					dryCoconutObject = dryCoconutObject.copy(
 						variety = variety,
 						numberOfTrees = trees,
+						numberOfNutsAvailable = nuts,
 						nextHarvestDate = DateCalculator.addDaysToToday(days.toLong()),
 						generalHarvestCycleInDays = cutCycle
 					)
@@ -87,21 +88,15 @@ fun DryCoconutQuestionContainer(
 
 @Composable
 fun DryCoconutStep1Questions(
-	onNext: (String, Int, Boolean, Int, Int) -> Unit,
+	onNext: (String, Boolean, Int,  Int, Int, Int) -> Unit,
 	dryCoconut: DryCoconut
 ){
 	
-	val TAG = "TCStep1Questions"
+	val TAG = "DCStep1Questions"
 	var tcVariety by remember {
 		mutableStateOf("")
 	}
 	var errorVariety by remember {
-		mutableStateOf("")
-	}
-	var numberOfTrees by remember {
-		mutableStateOf(if(dryCoconut.numberOfTrees == null) "" else dryCoconut.numberOfTrees.toString())
-	}
-	var errorTrees by remember {
 		mutableStateOf("")
 	}
 	val harvestReadyOptions = listOf(
@@ -111,6 +106,18 @@ fun DryCoconutStep1Questions(
 		mutableStateOf("No")
 	}
 	var errorHarvestReady by remember {
+		mutableStateOf("")
+	}
+	var numberOfTrees by remember {
+		mutableStateOf(if(dryCoconut.numberOfTrees == null) "" else dryCoconut.numberOfTrees.toString())
+	}
+	var errorTrees by remember {
+		mutableStateOf("")
+	}
+	var numberOfNuts by remember {
+		mutableStateOf(if(dryCoconut.numberOfTrees == null) "" else dryCoconut.numberOfTrees.toString())
+	}
+	var errorNuts by remember {
 		mutableStateOf("")
 	}
 	var readyInDays by remember {
@@ -179,22 +186,6 @@ fun DryCoconutStep1Questions(
 			},
 		)
 		
-		CustomTextField(
-			modifier = Modifier
-				.fillMaxWidth(),
-			value = numberOfTrees,
-			onValueChange = {
-				numberOfTrees = it
-			},
-			error = errorTrees,
-			mandatoryField = true,
-			label = "Number of Trees",
-			placeholder = "Enter the total number of trees",
-			keyboardOptions = KeyboardOptions.Default.copy(
-				keyboardType = KeyboardType.Number
-			),
-		)
-		
 		RadioSelectContainer(
 			label = "Is the harvest ready now?",
 			mandatoryField = true,
@@ -205,6 +196,39 @@ fun DryCoconutStep1Questions(
 			error = errorHarvestReady
 		)
 		
+		if (harvestReady == "No"){
+			CustomTextField(
+				modifier = Modifier
+					.fillMaxWidth(),
+				value = numberOfTrees,
+				onValueChange = {
+					numberOfTrees = it
+				},
+				error = errorTrees,
+				mandatoryField = true,
+				label = "Number of Trees",
+				placeholder = "Enter the total number of trees",
+				keyboardOptions = KeyboardOptions.Default.copy(
+					keyboardType = KeyboardType.Number
+				),
+			)
+		}else {
+			CustomTextField(
+				modifier = Modifier
+					.fillMaxWidth(),
+				value = numberOfNuts,
+				onValueChange = {
+					numberOfNuts = it
+				},
+				error = errorNuts,
+				mandatoryField = true,
+				label = "Number of Nuts",
+				placeholder = "Enter the number of nuts",
+				keyboardOptions = KeyboardOptions.Default.copy(
+					keyboardType = KeyboardType.Number
+				),
+			)
+		}
 		if (harvestReady == "No"){
 			Column(
 				verticalArrangement = Arrangement.spacedBy(8.dp),
@@ -282,11 +306,12 @@ fun DryCoconutStep1Questions(
 				errorHarvestReady = if (harvestReady.isEmpty()) "Please select an option" else ""
 				errorDays = if (harvestReady == "No" && readyInDays == 0) "Please enter the number of days" else ""
 				errorCutCycle = if (cutCycle == 0) "Please enter the cut cycle" else ""
-				if (errorVariety.isEmpty() && errorTrees.isEmpty() && errorHarvestReady.isEmpty() && errorDays.isEmpty() && errorCutCycle.isEmpty()){
+				if (errorVariety.isEmpty() && errorHarvestReady.isEmpty() && errorTrees.isEmpty() && errorNuts.isEmpty() && errorDays.isEmpty() && errorCutCycle.isEmpty()){
 					onNext(
 						tcVariety,
-						numberOfTrees.toInt(),
 						harvestReady == "Yes",
+						numberOfTrees.toInt(),
+						numberOfNuts.toInt(),
 						readyInDays,
 						cutCycle
 					)
