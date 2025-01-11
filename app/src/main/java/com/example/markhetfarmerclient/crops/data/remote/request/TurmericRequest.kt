@@ -1,5 +1,7 @@
 package com.example.markhetfarmerclient.crops.data.remote.request
 
+import com.example.markhetfarmerclient.crops.domain.modal.Turmeric
+
 data class TurmericRequest(
     val bulbQuantity: Double? = null,
     val fingerQuantity: Double? = null,
@@ -17,3 +19,23 @@ data class TurmericRequest(
     val totalQuantity: Double? = null,
     val turmericVariety: String = "Erode"
 )
+fun Turmeric.toTurmericRequest(): TurmericRequest {
+    return TurmericRequest(
+        bulbQuantity = bulbQuantity,
+        fingerQuantity = fingerQuantity,
+        generalHarvestCycleInDays = generalHarvestCycleInDays,
+        isDoublePolished = polishType == "Double Polished",
+        isSinglePolished = polishType == "Single Polished",
+        isUnpolished = polishType == "Unpolished",
+        isRaw = polishType == "Raw",
+        isHarvested = isReadyToHarvest,
+        isIPM = turmericType == "IPM",
+        isOrganic = turmericType == "Organic",
+        isPolished = polishType == "Single Polished" || polishType == "Double Polished",
+        nextHarvestDate = nextHarvestDate,
+        region = region,
+        totalQuantity = totalQuantity,
+        turmericVariety = variety ?: "Erode"
+    )
+}
+

@@ -227,7 +227,7 @@ class HomeViewModel (
 			cropsRepository
 				.deleteCrop(
 					cropType = cropType,
-					id = cropId
+					cropId = cropId
 				)
 				.onSuccess {
 					getSavedCrops()

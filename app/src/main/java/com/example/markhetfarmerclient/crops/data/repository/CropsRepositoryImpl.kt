@@ -28,6 +28,10 @@ import com.example.markhetfarmerclient.crops.data.remote.request.BananaRequest
 import com.example.markhetfarmerclient.crops.data.remote.request.DryCoconutRequest
 import com.example.markhetfarmerclient.crops.data.remote.request.TenderCoconutRequest
 import com.example.markhetfarmerclient.crops.data.remote.request.TurmericRequest
+import com.example.markhetfarmerclient.crops.data.remote.request.toBananaRequest
+import com.example.markhetfarmerclient.crops.data.remote.request.toDryCoconutRequest
+import com.example.markhetfarmerclient.crops.data.remote.request.toTenderCoconutRequest
+import com.example.markhetfarmerclient.crops.data.remote.request.toTurmericRequest
 import com.example.markhetfarmerclient.crops.domain.CropsRepository
 import com.example.markhetfarmerclient.crops.domain.modal.Banana
 import com.example.markhetfarmerclient.crops.domain.modal.Crop
@@ -144,6 +148,79 @@ class CropsRepositoryImpl(
 		}
 	}
 	
+	override suspend fun updateCrop(
+		superCrop: SuperCrop,
+		cropId: String
+	): Result<Unit, NetworkError> {
+		val response = when (superCrop){
+			is Banana -> {
+				cropsDataSource.updateBanana(
+					request = superCrop.toBananaRequest(),
+					cropId = cropId
+				)
+			}
+			
+			is DryCoconut -> {
+				cropsDataSource.updateDryCoconut(
+					request = superCrop.toDryCoconutRequest(),
+					cropId = cropId
+				)
+			}
+			
+			is TenderCoconut -> {
+				cropsDataSource.updateTenderCoconut(
+					request = superCrop.toTenderCoconutRequest(),
+					cropId = cropId
+				)
+			}
+			
+			is Turmeric -> {
+				cropsDataSource.updateTurmeric(
+					request = superCrop.toTurmericRequest(),
+					cropId = cropId
+				)
+			}
+			
+			else -> {
+				cropsDataSource.updateTenderCoconut(
+					request = TenderCoconutRequest(),
+					cropId = cropId
+				)
+			}
+		}
+		
+		return when (response){
+			is Result.Error -> {
+				response
+			}
+			is Result.Success -> {
+				when (response.data.data){
+					is BananaDto -> {
+						bananaDao.upsertBanana(
+							banana = response.data.data.toBananaEntity()
+						)
+					}
+					is DryCoconutDto -> {
+						dryCoconutDao.upsertDryCoconut(
+							dryCoconut = response.data.data.toDryCoconutEntity()
+						)
+					}
+					is TenderCoconutDto -> {
+						tenderCoconutDao.upsertTenderCoconut(
+							tenderCoconut = response.data.data.toTenderCoconutEntity()
+						)
+					}
+					is TurmericDto -> {
+						turmericDao.upsertTurmeric(
+							turmeric = response.data.data.toTurmericEntity()
+						)
+					}
+				}
+				Result.Success(Unit)
+			}
+		}
+	}
+	
 	override suspend fun addCrop(superCrop: SuperCrop, farmId: String) {
 		when (superCrop){
 			is Banana -> {
@@ -225,26 +302,26 @@ class CropsRepositoryImpl(
 	
 	override suspend fun deleteCrop(
 		cropType: CropTypes,
-		id: String
+		cropId: String
 	): Result<Unit, NetworkError> {
-		val response = cropsDataSource.deleteCrop(cropName = getCropName(cropType), cropId = id)
+		val response = cropsDataSource.deleteCrop(cropName = getCropName(cropType), cropId = cropId)
 		
 		when (response){
 			is Result.Error -> {}
 			is Result.Success -> {
-				cropsDao.deleteCropById(id)
+				cropsDao.deleteCropById(cropId)
 				when (cropType){
 					CropTypes.TENDER_COCONUT -> {
-						tenderCoconutDao.deleteTenderCoconutById(id)
+						tenderCoconutDao.deleteTenderCoconutById(cropId)
 					}
 					CropTypes.DRY_COCONUT -> {
-						dryCoconutDao.deleteDryCoconutById(id)
+						dryCoconutDao.deleteDryCoconutById(cropId)
 					}
 					CropTypes.TURMERIC -> {
-						turmericDao.deleteTurmericById(id)
+						turmericDao.deleteTurmericById(cropId)
 					}
 					CropTypes.BANANA -> {
-						bananaDao.deleteBananaById(id)
+						bananaDao.deleteBananaById(cropId)
 					}
 				}
 			}
