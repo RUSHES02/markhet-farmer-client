@@ -236,6 +236,16 @@ private fun BananaStep1Questions(
 						readyInDays = it
 					},
 				)
+				if (errorDays.isNotEmpty()) {
+					Text(
+						modifier = Modifier
+							.wrapContentHeight()
+							.padding(),
+						text = errorDays,
+						style = MaterialTheme.typography.bodySmall,
+						color = dangerColor
+					)
+				}
 			}
 		}
 		CustomButton(

@@ -61,8 +61,7 @@ fun DryCoconutQuestionContainer(
 				onNext = { variety, ready, trees, nuts, days, cutCycle ->
 					dryCoconutObject = dryCoconutObject.copy(
 						variety = variety,
-						numberOfTrees = trees,
-						numberOfNutsAvailable = nuts,
+						numberOfTrees = if (trees == 0) null else trees,
 						nextHarvestDate = DateCalculator.addDaysToToday(days.toLong()),
 						generalHarvestCycleInDays = if (cutCycle == 0) null else cutCycle
 					)
@@ -76,6 +75,7 @@ fun DryCoconutQuestionContainer(
 					dryCoconutObject = dryCoconutObject.copy(
 						isWithHusk = withHusk,
 						isWithSemiHusk = !withHusk,
+						price = if (price == 0) null else price,
 					)
 					updateCrop(dryCoconut)
 				},
@@ -96,7 +96,7 @@ private fun DryCoconutStep1Questions(
 	
 	val TAG = "DCStep1Questions"
 	var tcVariety by remember {
-		mutableStateOf("")
+		mutableStateOf(if(dryCoconut.variety == null) "" else dryCoconut.variety)
 	}
 	var errorVariety by remember {
 		mutableStateOf("")
@@ -105,7 +105,7 @@ private fun DryCoconutStep1Questions(
 		"Yes", "No"
 	)
 	var harvestReady by remember {
-		mutableStateOf("No")
+		mutableIntStateOf(-1)
 	}
 	var errorHarvestReady by remember {
 		mutableStateOf("")
@@ -179,26 +179,27 @@ private fun DryCoconutStep1Questions(
 			modifier = Modifier
 				.fillMaxWidth(),
 			mandatoryField = true,
-			label = "Select Dry Coconut Variety",
+			label = "Crop Variety",
 			menuList = DryCoconutOptions.varietyList,
 			error = errorVariety,
-			placeholder = "Dry Coconut Variety",
+			placeholder = "eg. Naati",
 			onValueChange = {
 				tcVariety = it
 			},
 		)
 		
 		RadioSelectContainer(
-			label = "Is the harvest ready now?",
+			label = "Crop Ready?",
 			mandatoryField = true,
 			options = harvestReadyOptions,
+			selectedIndex = if (harvestReady >= 0) harvestReady else null,
 			onOptionSelected = {
-				harvestReady = harvestReadyOptions[it]
+				harvestReady = it
 			},
 			error = errorHarvestReady
 		)
 		
-		if (harvestReady == "No"){
+		if (harvestReady == 1){
 			CustomTextField(
 				modifier = Modifier
 					.fillMaxWidth(),
@@ -231,7 +232,7 @@ private fun DryCoconutStep1Questions(
 				),
 			)
 		}
-		if (harvestReady == "No"){
+		if (harvestReady == 1){
 			Column(
 				verticalArrangement = Arrangement.spacedBy(8.dp),
 				horizontalAlignment = Alignment.Start
@@ -263,6 +264,16 @@ private fun DryCoconutStep1Questions(
 						readyInDays = it
 					},
 				)
+				if (errorDays.isNotEmpty()) {
+					Text(
+						modifier = Modifier
+							.wrapContentHeight()
+							.padding(),
+						text = errorDays,
+						style = MaterialTheme.typography.bodySmall,
+						color = dangerColor
+					)
+				}
 			}
 		}
 		
@@ -305,13 +316,13 @@ private fun DryCoconutStep1Questions(
 			onClick = {
 				errorVariety = if (tcVariety.isEmpty()) "Please select a variety" else ""
 				errorTrees = if (numberOfTrees.isEmpty()) "Please enter the number of trees" else ""
-				errorHarvestReady = if (harvestReady.isEmpty()) "Please select an option" else ""
-				errorDays = if (harvestReady == "No" && readyInDays == 0) "Please enter the number of days" else ""
+				errorHarvestReady = if (harvestReady == -1) "Please select if it is ready" else ""
+				errorDays = if (harvestReady == 1 && readyInDays == 0) "Please enter the number of days" else ""
 				errorCutCycle = if (cutCycle == 0) "Please enter the cut cycle" else ""
 				if (errorVariety.isEmpty() && errorHarvestReady.isEmpty() && errorTrees.isEmpty() && errorNuts.isEmpty() && errorDays.isEmpty() && errorCutCycle.isEmpty()){
 					onNext(
 						tcVariety,
-						harvestReady == "Yes",
+						harvestReadyOptions[harvestReady] == "Yes",
 						numberOfTrees.toInt(),
 						numberOfNuts.toInt(),
 						readyInDays,
@@ -342,7 +353,11 @@ private fun DryCoconutStep2Questions(
 	dryCoconut: DryCoconut
 ){
 	var huskType by remember {
-		mutableStateOf("")
+		mutableIntStateOf(
+			if (dryCoconut.isWithHusk) 0
+			else if (dryCoconut.isWithSemiHusk) 1
+			else -1
+		)
 	}
 	var errorHuskType by remember {
 		mutableStateOf("")
@@ -395,8 +410,10 @@ private fun DryCoconutStep2Questions(
 			label = "Husk type",
 			options = DryCoconutOptions.huskType,
 			mandatoryField = true,
+			selectedIndex = if (huskType >= 0) huskType else null,
+			error = errorHuskType,
 			onOptionSelected = {
-				huskType = DryCoconutOptions.huskType[it]
+				huskType = it
 			},
 		)
 		
@@ -408,7 +425,8 @@ private fun DryCoconutStep2Questions(
 				price = it
 			},
 			label = "Expected Price",
-			placeholder = "Enter the price per unit",
+			placeholder = "eg. 35",
+			trailing = "₹",
 			keyboardOptions = KeyboardOptions.Default.copy(
 				keyboardType = KeyboardType.Number
 			),
@@ -430,10 +448,10 @@ private fun DryCoconutStep2Questions(
 			CustomButton(
 				text = "Submit",
 				onClick = {
-					errorHuskType = if (huskType.isEmpty()) "Please select an option" else ""
+					errorHuskType = if (huskType == -1) "Please select an option" else ""
 					if (errorHuskType.isEmpty()){
 						onSubmit(
-							huskType == DryCoconutOptions.huskType[0],
+							huskType == 0,
 							price.toInt()
 						)
 					}

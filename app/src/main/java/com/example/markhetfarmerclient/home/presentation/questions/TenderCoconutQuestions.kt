@@ -313,7 +313,7 @@ private fun TenderCoconutStep1Questions(
 				errorTrees = if (numberOfTrees.isEmpty()) "Please enter the number of trees" else ""
 				errorCutCycle = if (cutCycle == 0) "Please enter the cut cycle" else ""
 				errorHarvestReady = if (harvestReady == -1) "Please select if it is ready" else ""
-				errorDays = if (harvestReady != -1 && harvestReadyOptions[harvestReady] == "No" && readyInDays == 0) "Please enter the number of days" else ""
+				errorDays = if (harvestReady == 1 && readyInDays == 0) "Please enter the number of days" else ""
 				if (errorVariety.isEmpty() && errorTrees.isEmpty() && errorHarvestReady.isEmpty() && errorDays.isEmpty() && errorCutCycle.isEmpty()){
 					onNext(
 						tcVariety,
