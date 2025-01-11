@@ -141,6 +141,7 @@ fun HomeScreen(
 											.fillMaxWidth(),
 										superCrop = cropDetailsState.crop!!,
 										updateCrop = { crop ->
+											Log.d(TAG, "updateCrop: $crop")
 											updateCrop(crop)
 										}
 									)

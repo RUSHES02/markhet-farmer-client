@@ -149,7 +149,8 @@ fun AuthDetailsScreen(
 				village = it
 			},
 			error = errorVillage,
-			label = "Village"
+			label = "Village",
+			search = true
 		)
 		
 		

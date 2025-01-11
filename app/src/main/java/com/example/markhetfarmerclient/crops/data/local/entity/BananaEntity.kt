@@ -28,7 +28,7 @@ data class BananaEntity(
 	val nextHarvestDate: String? = null,
 	val tarShape: String? = null,
 	val tarWeight: Double? = null,
-	val price: Float? = null,
+	val price: Int? = null,
 ): CropEntity(
 	cropId = cropId,
 	name = "Banana",

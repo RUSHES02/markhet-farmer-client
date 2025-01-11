@@ -6,13 +6,16 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.wrapContentHeight
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.selection.TextSelectionColors
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.KeyboardArrowDown
 import androidx.compose.material.icons.outlined.KeyboardArrowUp
@@ -25,6 +28,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -43,7 +47,6 @@ import com.example.markhetfarmerclient.ui.theme.primaryColor3
 import com.example.markhetfarmerclient.ui.theme.secondaryColor1
 import com.example.markhetfarmerclient.ui.theme.secondaryColor2
 import com.example.markhetfarmerclient.ui.theme.secondaryColor2Trans1
-import kotlin.collections.forEach
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -54,14 +57,20 @@ fun CustomDropDown(
 	error: String = "",
 	placeholder: String? = null,
 	menuList: List<String>,
+	search: Boolean = false,
 	readOnly: Boolean = false,
 	value: String = "",
 	onValueChange: (String) -> Unit,
 ) {
 	var menuExpanded by remember { mutableStateOf(false) }
 	var textFieldValue by remember { mutableStateOf(value) } // Manage user input locally
+	var isInitialLaunch by remember { mutableStateOf(true) }
 	
-	val filteredMenuList = menuList.filter {
+	LaunchedEffect (textFieldValue) {
+		isInitialLaunch = false
+	}
+	val filteredMenuList = if (isInitialLaunch) menuList else
+		menuList.filter {
 		it.contains(textFieldValue, ignoreCase = true) // Filter based on user input
 	}
 	val errorLabel by remember(error) {
@@ -176,26 +185,35 @@ fun CustomDropDown(
 				expanded = menuExpanded,
 				onDismissRequest = { menuExpanded = false }
 			) {
-				filteredMenuList.forEach { option ->
-					DropdownMenuItem(
-						text = {
-							Text(
-								text = option,
-								color = greySecondary1,
-								style = MaterialTheme.typography.titleSmall,
-								maxLines = 1,
-								overflow = TextOverflow.Ellipsis
-							)
-						},
-						onClick = {
-							textFieldValue = option
-							menuExpanded = false
-							onValueChange(option)
-						},
-						modifier = Modifier
-							.background(Color.White)
-							.fillMaxWidth()
-					)
+				val list = if (search) filteredMenuList else menuList
+				Column(
+					modifier = Modifier
+						.background(Color.White)
+						.fillMaxWidth()
+						.heightIn(max = 200.dp)  // Limit the maximum height of the dropdown
+						.verticalScroll(rememberScrollState()) // Make it scrollable
+				) {
+					list.forEach { option ->
+						DropdownMenuItem(
+							text = {
+								Text(
+									text = option,
+									color = greySecondary1,
+									style = MaterialTheme.typography.titleSmall,
+									maxLines = 1,
+									overflow = TextOverflow.Ellipsis
+								)
+							},
+							onClick = {
+								textFieldValue = option
+								menuExpanded = false
+								onValueChange(option)
+							},
+							modifier = Modifier
+								.background(Color.White)
+								.fillMaxWidth()
+						)
+					}
 				}
 			}
 		}

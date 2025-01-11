@@ -22,7 +22,7 @@ data class Turmeric(
 	val isVerified: Boolean = false,
 	val generalHarvestCycleInDays: Int,
 	val nextHarvestDate: String? = null,
-	val price: Float? = null,
+	val price: Int? = null,
 ): SuperCrop(), CropTransformer {
 	override fun toCropInfoUi(): CropInfoUi {
 		return CropInfoUi(

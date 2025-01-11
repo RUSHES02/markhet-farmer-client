@@ -22,7 +22,7 @@ data class TenderCoconut(
 	val nextHarvestDate: String? = null,
 	val numberOfNuts: Int? = null,
 	val numberOfTrees: Int? = null,
-	val price: Float? = null,
+	val price: Int? = null,
 	val hasSpots: Boolean? = null,
 	val nutsFromLastHarvest: Int? = null,
 ): SuperCrop(), CropTransformer{

@@ -33,7 +33,7 @@ fun TenderCoconutDto.toTenderCoconut(): TenderCoconut{
 fun DryCoconutDto.toDryCoconut(): DryCoconut {
 	return DryCoconut(
 		cropId = id!!,
-		isReadyToHarvest = isHarvested,
+		isReadyToHarvest = isHarvested == true,
 		generalHarvestCycleInDays = generalHarvestCycleInDays ?: 0,
 		images = images,
 		variety = dryCoconutVariety,

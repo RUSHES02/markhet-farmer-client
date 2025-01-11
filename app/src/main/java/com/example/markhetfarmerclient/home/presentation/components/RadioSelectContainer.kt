@@ -5,6 +5,8 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.wrapContentHeight
@@ -27,17 +29,19 @@ import com.example.markhetfarmerclient.ui.theme.greySecondary1
 import com.example.markhetfarmerclient.ui.theme.primaryColor3
 import com.example.markhetfarmerclient.ui.theme.secondaryColor1
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun RadioSelectContainer(
 	label: String,
 	mandatoryField: Boolean = false,
 	error: String = "",
 	options: List<String>,
+	selectedIndex: Int? = null,
 	onOptionSelected: (Int) -> Unit
 ) {
-	var selectedOption by remember {
-		mutableStateOf(options[1])
-	}
+//	var selectedOption by remember {
+//		mutableStateOf(options[selectedIndex])
+//	}
 	val errorLabel by remember(error) {
 		mutableStateOf(error)
 	}
@@ -68,14 +72,13 @@ fun RadioSelectContainer(
 			}
 		}
 		
-		Row(
+		FlowRow(
 			horizontalArrangement = Arrangement.spacedBy(8.dp),
-			verticalAlignment = Alignment.CenterVertically
 		) {
 			options.forEachIndexed {i, option ->
 				RadioChip(
 					text = option,
-					selected = selectedOption == option,
+					selected = selectedIndex == i,
 					onSelected = {
 						onOptionSelected(i)
 					}
@@ -102,7 +105,7 @@ fun RadioChip(
 	selected: Boolean,
 	onSelected: () -> Unit,
 ) {
-	var isSelected by remember {
+	var isSelected by remember(selected) {
 		mutableStateOf(selected)
 	}
 	val bgColor = if (isSelected) secondaryColor1
@@ -137,6 +140,7 @@ private fun RadioSelectContainerPreview() {
 		label = "Have you already harvested?*",
 		mandatoryField = true,
 		options = listOf("Yes", "No"),
-		onOptionSelected = {  }
+		onOptionSelected = {  },
+		selectedIndex = 0
 	)
 }

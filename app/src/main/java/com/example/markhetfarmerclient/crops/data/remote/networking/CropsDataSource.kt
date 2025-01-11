@@ -12,7 +12,6 @@ import com.example.markhetfarmerclient.crops.data.remote.request.DryCoconutReque
 import com.example.markhetfarmerclient.crops.data.remote.request.TenderCoconutRequest
 import com.example.markhetfarmerclient.crops.data.remote.request.TurmericRequest
 import com.example.markhetfarmerclient.crops.data.remote.request.toJsonObject
-import com.example.markhetfarmerclient.crops.data.util.toNonNullMap
 import io.ktor.client.HttpClient
 import io.ktor.client.request.delete
 import io.ktor.client.request.parameter

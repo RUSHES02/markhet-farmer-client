@@ -1,17 +1,28 @@
 package com.example.markhetfarmerclient.core.presentation.components
 
 import android.util.Log
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.wrapContentHeight
+import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.selection.TextSelectionColors
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
@@ -34,7 +45,12 @@ import com.example.markhetfarmerclient.ui.theme.secondaryColor1
 import com.example.markhetfarmerclient.ui.theme.secondaryColor2Trans1
 import com.example.markhetfarmerclient.ui.theme.surfaceColor
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.vectorResource
 import com.example.markhetfarmerclient.ui.theme.dangerColor
+import com.example.markhetfarmerclient.R
+import com.example.markhetfarmerclient.ui.theme.primaryColor3
 
 @Composable
 fun CustomTextField(
@@ -46,6 +62,7 @@ fun CustomTextField(
 	error: String = "",
 	maxLines: Int = 1,
 	value: String,
+	trailing: String? = null,
 	readOnly: Boolean = false,
 	onValueChange: (String) -> Unit,
 	keyboardOptions: KeyboardOptions? = null,
@@ -105,42 +122,69 @@ fun CustomTextField(
 			)
 		}
 		
-		OutlinedTextField(
+		Row(
 			modifier = modifier
-				.wrapContentHeight()
-				.pointerHoverIcon(icon = PointerIcon.Companion.Default),
-			interactionSource = source,
-			shape = RoundedCornerShape(20f),
-			minLines = maxLines,
-			maxLines = maxLines,
-			value = value,
-			readOnly = readOnly,
-			textStyle = MaterialTheme.typography.titleSmall.copy(color = greyPrimary1),
-			onValueChange = { onValueChange(it) },
-			placeholder = {
-				Text(
-					modifier = Modifier
-						.wrapContentHeight(),
-					text = placeholder,
-					style = MaterialTheme.typography.titleSmall,
-					color = greyTertiary1
+				.height(IntrinsicSize.Min),
+		) {
+			OutlinedTextField(
+				modifier = Modifier
+					.weight(1f)
+					.wrapContentHeight()
+					.pointerHoverIcon(icon = PointerIcon.Companion.Default),
+				interactionSource = source,
+				shape = RoundedCornerShape(20f),
+				minLines = maxLines,
+				maxLines = maxLines,
+				value = value,
+				readOnly = readOnly,
+				textStyle = MaterialTheme.typography.titleSmall.copy(color = greyPrimary1),
+				onValueChange = { onValueChange(it) },
+				placeholder = {
+					Text(
+						modifier = Modifier
+							.wrapContentHeight(),
+						text = placeholder,
+						style = MaterialTheme.typography.titleSmall,
+						color = greyTertiary1
+					)
+				},
+				colors = OutlinedTextFieldDefaults.colors(
+					unfocusedContainerColor = surfaceColor,
+					unfocusedBorderColor = greyTertiary1,
+					unfocusedPlaceholderColor = greyTertiary1,
+					focusedContainerColor = surfaceColor,
+					focusedBorderColor = secondaryColor1,
+					cursorColor = secondaryColor1,
+					selectionColors = TextSelectionColors(
+						handleColor = secondaryColor1,
+						backgroundColor = secondaryColor2Trans1
+					)
+				),
+				keyboardOptions = keyboardOptions?.copy(
+					imeAction = if (actions == ImeActions.NEXT) ImeAction.Next else ImeAction.Done
+				) ?: KeyboardOptions.Default.copy(
+					imeAction = if (actions == ImeActions.NEXT) ImeAction.Next else ImeAction.Done
 				)
-			},
-			colors = OutlinedTextFieldDefaults.colors(
-				unfocusedContainerColor = surfaceColor,
-				unfocusedBorderColor = greyTertiary1,
-				unfocusedPlaceholderColor = greyTertiary1,
-				focusedContainerColor = surfaceColor,
-				focusedBorderColor = secondaryColor1,
-				cursorColor = secondaryColor1,
-				selectionColors = TextSelectionColors(handleColor = secondaryColor1, backgroundColor = secondaryColor2Trans1)
-			),
-			keyboardOptions = keyboardOptions?.copy(
-				imeAction = if(actions == ImeActions.NEXT)ImeAction.Next else ImeAction.Done
-			) ?: KeyboardOptions.Default.copy(
-				imeAction = if(actions == ImeActions.NEXT)ImeAction.Next else ImeAction.Done
 			)
-		)
+			
+			if (trailing != null) {
+				Box(
+					modifier = Modifier
+						.fillMaxHeight()
+						.aspectRatio(0.7f)
+						.clip(RoundedCornerShape(20f))
+						.background(secondaryColor1),
+					contentAlignment = Alignment.Center
+				) {
+					Text(
+						modifier = Modifier,
+						text = trailing,
+						style = MaterialTheme.typography.bodyLarge,
+						color = primaryColor3
+					)
+				}
+			}
+		}
 		
 		if (errorLabel.isNotEmpty()) {
 			Text(
@@ -163,7 +207,11 @@ private fun CustomTextFieldPreview() {
 		onValueChange = {},
 		label = "Label",
 		mandatoryField = true,
-		placeholder = "Placeholder")
+		placeholder = "Placeholder",
+		trailing = "KG",
+		modifier = Modifier
+			.fillMaxWidth()
+	)
 }
 
 enum class ImeActions{

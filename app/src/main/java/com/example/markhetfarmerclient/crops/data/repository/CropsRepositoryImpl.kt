@@ -34,7 +34,6 @@ import com.example.markhetfarmerclient.crops.data.remote.request.toDryCoconutReq
 import com.example.markhetfarmerclient.crops.data.remote.request.toJsonObject
 import com.example.markhetfarmerclient.crops.data.remote.request.toTenderCoconutRequest
 import com.example.markhetfarmerclient.crops.data.remote.request.toTurmericRequest
-import com.example.markhetfarmerclient.crops.data.util.toNonNullMap
 import com.example.markhetfarmerclient.crops.domain.CropsRepository
 import com.example.markhetfarmerclient.crops.domain.modal.Banana
 import com.example.markhetfarmerclient.crops.domain.modal.Crop
@@ -52,10 +51,13 @@ class CropsRepositoryImpl(
 	private val turmericDao: TurmericDao,
 	private val bananaDao: BananaDao
 ): CropsRepository{
+	private val TAG = "CropRepo"
+	
 	override suspend fun createCrops(
 		farmId: String,
 		cropTypes: CropTypes
 	): Result<Unit, NetworkError> {
+		
 		val response = when (cropTypes){
 			CropTypes.TENDER_COCONUT -> {
 				cropsDataSource
@@ -159,7 +161,7 @@ class CropsRepositoryImpl(
 	): Result<Unit, NetworkError> {
 		val response = when (superCrop){
 			is Banana -> {
-				Log.d("CropRepo", "UpdateRequest: ${toNonNullMap(superCrop.toBananaRequest())}")
+				Log.d("CropRepo", "UpdateRequest: ${superCrop.toBananaRequest().toJsonObject()}")
 				cropsDataSource.updateBanana(
 					request = superCrop.toBananaRequest(),
 					cropId = superCrop.cropId
@@ -167,7 +169,7 @@ class CropsRepositoryImpl(
 			}
 			
 			is DryCoconut -> {
-				Log.d("CropRepo", "UpdateRequest: ${toNonNullMap(superCrop.toDryCoconutRequest())}")
+				Log.d("CropRepo", "UpdateRequest: ${superCrop.toDryCoconutRequest().toJsonObject()}")
 				
 				cropsDataSource.updateDryCoconut(
 					request = superCrop.toDryCoconutRequest(),
@@ -185,7 +187,7 @@ class CropsRepositoryImpl(
 			}
 			
 			is Turmeric -> {
-				Log.d("CropRepo", "UpdateRequest: ${toNonNullMap(superCrop.toTurmericRequest())}")
+				Log.d("CropRepo", "UpdateRequest: ${superCrop.toTurmericRequest().toJsonObject()}")
 				
 				cropsDataSource.updateTurmeric(
 					request = superCrop.toTurmericRequest(),
@@ -210,6 +212,7 @@ class CropsRepositoryImpl(
 			is Result.Success -> {
 				when (response.data.data){
 					is BananaDto -> {
+						Log.d(TAG, "updated Crop: ${response.data.data.toBananaEntity()}")
 						bananaDao.upsertBanana(
 							banana = response.data.data.toBananaEntity()
 						)
@@ -311,6 +314,7 @@ class CropsRepositoryImpl(
 				turmericDao.getTurmericById(cropId = id).toTurmeric()
 			}
 			CropTypes.BANANA -> {
+				Log.d(TAG, "getCropDetails: ${bananaDao.getBananaById(cropId = id).toBanana()}")
 				bananaDao.getBananaById(cropId = id).toBanana()
 			}
 		}

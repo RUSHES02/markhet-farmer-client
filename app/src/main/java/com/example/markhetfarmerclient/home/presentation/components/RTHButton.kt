@@ -38,8 +38,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
-import com.example.markhetfarmerclient.core.presentation.components.ShimmerEffect
 import com.example.markhetfarmerclient.ui.theme.surfaceColor
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 
 enum class ConfirmationState {
 	DEFAULT,
@@ -55,6 +56,7 @@ fun RTHButton(
 	onConfirmed: (Boolean) -> Unit = {}
 ) {
 	val swipeableState = rememberSwipeableState(initialValue = initialConfirmationState)
+	var isInitialLaunch by remember { mutableStateOf(true) }
 	val trackWidth = remember { mutableStateOf(0) }
 	
 	val dragSizePx = with(LocalDensity.current) { dragSize.toPx() }
@@ -70,8 +72,8 @@ fun RTHButton(
 	val icon by remember {
 		derivedStateOf {
 			when (swipeableState.currentValue) {
-				ConfirmationState.DEFAULT -> R.drawable.ic_arrow_right // Replace with your icon
-				ConfirmationState.CONFIRMED -> R.drawable.ic_correct // Replace with your icon
+				ConfirmationState.DEFAULT -> R.drawable.ic_arrow_right
+				ConfirmationState.CONFIRMED -> R.drawable.ic_correct
 			}
 		}
 	}
@@ -139,7 +141,11 @@ fun RTHButton(
 	
 	// Trigger onConfirmed callback when state changes to CONFIRMED
 	LaunchedEffect(swipeableState.currentValue) {
-		onConfirmed(swipeableState.currentValue == ConfirmationState.CONFIRMED)
+		if (isInitialLaunch) {
+			isInitialLaunch = false
+		} else {
+			onConfirmed(swipeableState.currentValue == ConfirmationState.CONFIRMED)
+		}
 	}
 }
 

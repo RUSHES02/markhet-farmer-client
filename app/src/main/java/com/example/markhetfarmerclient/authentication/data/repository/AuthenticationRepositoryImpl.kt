@@ -22,7 +22,6 @@ import com.example.markhetfarmerclient.core.domain.util.Result
 import com.example.markhetfarmerclient.home.domain.modal.Coordinates
 import com.example.markhetfarmerclient.authentication.domain.modal.Farm
 
-const val TAG = "AuthenticationRepository"
 
 class AuthenticationRepositoryImpl(
 	private val authDataSource: AuthDataSource,
@@ -30,7 +29,7 @@ class AuthenticationRepositoryImpl(
 	private val farmDao: FarmDao
 ) : AuthenticationRepository {
 	
-	val TAG = "AuthenticationRepository"
+	private val TAG = "AuthenticationRepository"
 	
 	override suspend fun sendOtp(mobileNumber: String): Result<SendOtp, NetworkError> {
 		val response = authDataSource.sendOtp(

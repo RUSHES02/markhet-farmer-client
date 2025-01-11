@@ -21,7 +21,7 @@ data class TurmericRequest(
     val region: String? = null,
     val totalQuantity: Double? = null,
     val turmericVariety: String = "Erode",
-    val price: Float? = null,
+    val price: Int? = null,
 )
 
 fun Turmeric.toTurmericRequest(): TurmericRequest {

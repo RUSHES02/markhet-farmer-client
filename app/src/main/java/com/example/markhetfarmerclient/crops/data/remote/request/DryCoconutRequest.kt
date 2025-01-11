@@ -16,8 +16,8 @@ data class DryCoconutRequest(
     val nextHarvestDate: String? = null,
     val numberOfNutsAvailable: Int? = null,
     val numberOfTrees: Int? = null,
-    val price: Float? = null,
-    val dryCoconutVariety: String? = null,
+    val price: Int? = null,
+    val dryCoconutVariety: String = "Naati",
 )
 
 fun DryCoconut.toDryCoconutRequest(): DryCoconutRequest {
@@ -51,6 +51,5 @@ fun DryCoconutRequest.toJsonObject(): JsonObject {
         numberOfTrees?.let { put("numberOfTrees", JsonPrimitive(it)) }
         price?.let { put("price", JsonPrimitive(it)) }
         put("dryCoconutVariety", JsonPrimitive(dryCoconutVariety))
-        
     }
 }

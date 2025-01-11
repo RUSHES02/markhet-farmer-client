@@ -12,7 +12,7 @@ data class DryCoconutDto(
     val dryCoconutVariety: String? = null,
     val generalHarvestCycleInDays: Int? = null,
     val images: List<String>? = emptyList<String>(),
-    val isHarvested: Boolean = false,
+    val isHarvested: Boolean? = null,
     val isOnTree: Boolean? = null,
     val isVerified: Boolean? = null,
     val isWithHusk: Boolean? = null,
@@ -21,5 +21,5 @@ data class DryCoconutDto(
     val nextHarvestDate: String? = null,
     val updatedAt: String? = null,
     val numberOfTrees: Int? = null,
-    val price: Float? = null,
+    val price: Int? = null,
 ): CropDto()

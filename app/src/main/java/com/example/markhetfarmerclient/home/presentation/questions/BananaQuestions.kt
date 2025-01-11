@@ -1,5 +1,6 @@
 package com.example.markhetfarmerclient.home.presentation.questions
 
+import android.util.Log
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -61,7 +62,7 @@ fun BananaQuestionContainer(
 				onNext = { variety, trees, ready, days ->
 					bananaObject = bananaObject.copy(
 						variety = variety,
-						numberOfTrees = trees,
+						numberOfTrees = if(trees == 0) null else trees,
 						nextHarvestDate = DateCalculator.addDaysToToday(days.toLong())
 					)
 					slide = 2
@@ -74,8 +75,10 @@ fun BananaQuestionContainer(
 					bananaObject = bananaObject.copy(
 						cutCount = cutCount,
 						cutType = cutType,
+						price = price
 					)
 					updateCrop(bananaObject)
+					Log.d("BananaQuestionContainer", "updateCrop: $bananaObject")
 				},
 				onBack = {
 					slide = 1
@@ -109,7 +112,7 @@ private fun BananaStep1Questions(
 		"Yes", "No"
 	)
 	var harvestReady by remember {
-		mutableStateOf("No")
+		mutableIntStateOf(0)
 	}
 	var errorHarvestReady by remember {
 		mutableStateOf("")
@@ -194,13 +197,14 @@ private fun BananaStep1Questions(
 			label = "Is the harvest ready now?",
 			mandatoryField = true,
 			options = harvestReadyOptions,
+			selectedIndex = harvestReady,
 			onOptionSelected = {
-				harvestReady = harvestReadyOptions[it]
+				harvestReady = it
 			},
 			error = errorHarvestReady
 		)
 		
-		if (harvestReady == "No"){
+		if (harvestReadyOptions[harvestReady] == "No"){
 			Column(
 				verticalArrangement = Arrangement.spacedBy(8.dp),
 				horizontalAlignment = Alignment.Start
@@ -233,27 +237,26 @@ private fun BananaStep1Questions(
 					},
 				)
 			}
-			
-			CustomButton(
-				modifier = Modifier
-					.fillMaxWidth(),
-				text = "Next",
-				onClick = {
-					errorVariety = if (bananaVariety.isEmpty()) "Please select a variety" else ""
-					errorTrees = if (numberOfTrees.isEmpty()) "Please enter the number of trees" else ""
-					errorHarvestReady = if (harvestReady.isEmpty()) "Please select an option" else ""
-					errorDays = if (harvestReady == "No" && readyInDays == 0) "Please enter the number of days" else ""
-					if (errorVariety.isEmpty() && errorTrees.isEmpty() && errorHarvestReady.isEmpty() && errorDays.isEmpty()){
-						onNext(
-							bananaVariety,
-							numberOfTrees.toInt(),
-							harvestReady == "Yes",
-							readyInDays
-						)
-					}
-				}
-			)
 		}
+		CustomButton(
+			modifier = Modifier
+				.fillMaxWidth(),
+			text = "Next",
+			onClick = {
+				errorVariety = if (bananaVariety.isEmpty()) "Please select a variety" else ""
+				errorTrees = if (numberOfTrees.isEmpty()) "Please enter the number of trees" else ""
+				errorDays = if (harvestReadyOptions[harvestReady] == "No" && readyInDays == 0) "Please enter the number of days" else ""
+				if (errorVariety.isEmpty() && errorTrees.isEmpty() && errorHarvestReady.isEmpty() && errorDays.isEmpty()){
+					Log.d(TAG, "BananaStep1Questions: Next")
+					onNext(
+						bananaVariety,
+						numberOfTrees.toInt(),
+						harvestReadyOptions[harvestReady] == "Yes",
+						readyInDays
+					)
+				}
+			}
+		)
 	}
 }
 
@@ -377,7 +380,7 @@ private fun BananaStep2Questions(
 					onSubmit(
 						cutCycle,
 						cutType,
-						price.toInt()
+						if (price.isEmpty()) 0 else price.toInt()
 					)
 				},
 				modifier = Modifier

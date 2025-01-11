@@ -22,7 +22,7 @@ data class DryCoconut(
 	val numberOfNutsAvailable: Int? = null,
 	val numberOfTrees: Int? = null,
 	val nextHarvestDate: String? = "",
-	val price: Float? = null,
+	val price: Int? = null,
 ): SuperCrop(), CropTransformer {
 	override fun toCropInfoUi(): CropInfoUi {
 		return CropInfoUi(

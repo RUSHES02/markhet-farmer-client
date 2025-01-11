@@ -4,11 +4,16 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.wrapContentHeight
+import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.MaterialTheme
@@ -39,6 +44,7 @@ import com.example.markhetfarmerclient.ui.theme.dangerColor
 import com.example.markhetfarmerclient.ui.theme.greyPrimary1
 import com.example.markhetfarmerclient.ui.theme.greySecondary1
 import com.example.markhetfarmerclient.ui.theme.greyTertiary2
+import com.example.markhetfarmerclient.ui.theme.primaryColor3
 import com.example.markhetfarmerclient.ui.theme.secondaryColor1
 
 @Composable
@@ -95,7 +101,7 @@ private fun TenderCoconutStep1Questions(
 	
 	val TAG = "TCStep1Questions"
 	var tcVariety by remember {
-		mutableStateOf("")
+		mutableStateOf(if(tenderCoconut.variety == null) "" else tenderCoconut.variety)
 	}
 	var errorVariety by remember {
 		mutableStateOf("")
@@ -110,7 +116,7 @@ private fun TenderCoconutStep1Questions(
 		"Yes", "No"
 	)
 	var harvestReady by remember {
-		mutableStateOf("No")
+		mutableIntStateOf(-1)
 	}
 	var errorHarvestReady by remember {
 		mutableStateOf("")
@@ -172,10 +178,11 @@ private fun TenderCoconutStep1Questions(
 			modifier = Modifier
 				.fillMaxWidth(),
 			mandatoryField = true,
-			label = "Select Tender Coconut Variety",
+			label = "Crop Variety",
 			menuList = TenderCocOptions.varietyList,
 			error = errorVariety,
-			placeholder = "Dry Coconut Variety",
+			value = tcVariety,
+			placeholder = "eg. Naati",
 			onValueChange = {
 				tcVariety = it
 			},
@@ -191,23 +198,24 @@ private fun TenderCoconutStep1Questions(
 			error = errorTrees,
 			mandatoryField = true,
 			label = "Number of Trees",
-			placeholder = "Enter the total number of trees",
+			placeholder = "eg. 400",
 			keyboardOptions = KeyboardOptions.Default.copy(
 				keyboardType = KeyboardType.Number
 			),
 		)
 		
 		RadioSelectContainer(
-			label = "Is the harvest ready now?",
+			label = "Crop Ready?",
 			mandatoryField = true,
 			options = harvestReadyOptions,
+			selectedIndex = if (harvestReady >= 0) harvestReady else null,
 			onOptionSelected = {
-				harvestReady = harvestReadyOptions[it]
+				harvestReady = it
 			},
 			error = errorHarvestReady
 		)
 		
-		if (harvestReady == "No"){
+		if (harvestReady == 1){
 			Column(
 				verticalArrangement = Arrangement.spacedBy(8.dp),
 				horizontalAlignment = Alignment.Start
@@ -219,7 +227,7 @@ private fun TenderCoconutStep1Questions(
 						modifier = Modifier
 							.wrapContentHeight()
 							.padding(),
-						text = "In How many days wil it be ready",
+						text = "Ready in how many Days?",
 						style = MaterialTheme.typography.bodyMedium,
 						color = greySecondary1
 					)
@@ -236,9 +244,19 @@ private fun TenderCoconutStep1Questions(
 						.fillMaxWidth(),
 					value = readyInDays,
 					onValueChange = {
-						readyInDays = it
+						cutCycle = it
 					},
 				)
+				if (errorDays.isNotEmpty()) {
+					Text(
+						modifier = Modifier
+							.wrapContentHeight()
+							.padding(),
+						text = errorDays,
+						style = MaterialTheme.typography.bodySmall,
+						color = dangerColor
+					)
+				}
 			}
 		}
 		
@@ -268,11 +286,21 @@ private fun TenderCoconutStep1Questions(
 			NumController(
 				modifier = Modifier
 					.fillMaxWidth(),
-				value = readyInDays,
+				value = cutCycle,
 				onValueChange = {
-					readyInDays = it
+					cutCycle = it
 				},
 			)
+			if (errorCutCycle.isNotEmpty()) {
+				Text(
+					modifier = Modifier
+						.wrapContentHeight()
+						.padding(),
+					text = errorCutCycle,
+					style = MaterialTheme.typography.bodySmall,
+					color = dangerColor
+				)
+			}
 		}
 		CustomButton(
 			modifier = Modifier
@@ -281,14 +309,14 @@ private fun TenderCoconutStep1Questions(
 			onClick = {
 				errorVariety = if (tcVariety.isEmpty()) "Please select a variety" else ""
 				errorTrees = if (numberOfTrees.isEmpty()) "Please enter the number of trees" else ""
-				errorHarvestReady = if (harvestReady.isEmpty()) "Please select an option" else ""
-				errorDays = if (harvestReady == "No" && readyInDays == 0) "Please enter the number of days" else ""
 				errorCutCycle = if (cutCycle == 0) "Please enter the cut cycle" else ""
+				errorHarvestReady = if (harvestReady == -1) "Please select if it is ready" else ""
+				errorDays = if (harvestReady != -1 && harvestReadyOptions[harvestReady] == "No" && readyInDays == 0) "Please enter the number of days" else ""
 				if (errorVariety.isEmpty() && errorTrees.isEmpty() && errorHarvestReady.isEmpty() && errorDays.isEmpty() && errorCutCycle.isEmpty()){
 					onNext(
 						tcVariety,
 						numberOfTrees.toInt(),
-						harvestReady == "Yes",
+						harvestReadyOptions[harvestReady] == "Yes",
 						readyInDays,
 						cutCycle
 					)
@@ -329,7 +357,7 @@ private fun TenderCoconutStep2Questions(
 		"Yes", "No"
 	)
 	var hasSpots by remember {
-		mutableStateOf("")
+		mutableIntStateOf(-1)
 	}
 	var errorHasSpots by remember {
 		mutableStateOf("")
@@ -385,8 +413,8 @@ private fun TenderCoconutStep2Questions(
 			onValueChange = {
 				height = it
 			},
-			label = "Height of trees",
-			placeholder = "Enter the height of the tress",
+			label = "Tree Height",
+			placeholder = "eg. 400",
 			keyboardOptions = KeyboardOptions.Default.copy(
 				keyboardType = KeyboardType.Number
 			),
@@ -401,8 +429,8 @@ private fun TenderCoconutStep2Questions(
 			},
 			mandatoryField = true,
 			error = errorNuts,
-			label = "Nuts from Last Harvest",
-			placeholder = "Enter the number of nuts",
+			label = "Number of Nuts from Last Harvest",
+			placeholder = "eg. 1000",
 			keyboardOptions = KeyboardOptions.Default.copy(
 				keyboardType = KeyboardType.Number
 			),
@@ -413,8 +441,9 @@ private fun TenderCoconutStep2Questions(
 			options = hasSpotsList,
 			mandatoryField = true,
 			error = errorHasSpots,
+			selectedIndex = if (hasSpots >= 0) hasSpots else null,
 			onOptionSelected = {
-				hasSpots = hasSpotsList[it]
+				hasSpots = it
 			},
 		)
 		
@@ -425,8 +454,9 @@ private fun TenderCoconutStep2Questions(
 			onValueChange = {
 				price = it
 			},
-			label = "Expected Price",
-			placeholder = "Enter the price per unit",
+			label = "Expected Rate",
+			placeholder = "eg. 35",
+			trailing = "₹",
 			keyboardOptions = KeyboardOptions.Default.copy(
 				keyboardType = KeyboardType.Number
 			),
@@ -449,12 +479,12 @@ private fun TenderCoconutStep2Questions(
 				text = "Submit",
 				onClick = {
 					errorNuts = if (numberOfNuts.isEmpty()) "Please enter the number of nuts" else ""
-					errorHasSpots = if (hasSpots.isEmpty()) "Please select an option" else ""
+					errorHasSpots = if (hasSpots == -1) "Please select if it has spots" else ""
 					if (errorNuts.isEmpty() && errorHasSpots.isEmpty()){
 						onSubmit(
 							height.toInt(),
 							numberOfNuts.toInt(),
-							hasSpots == "Yes",
+							hasSpotsList[hasSpots] == "Yes",
 							price.toInt()
 						)
 					}

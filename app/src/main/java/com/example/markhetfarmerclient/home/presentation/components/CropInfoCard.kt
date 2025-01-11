@@ -53,6 +53,7 @@ fun CropInfoCard(
 	superCrop: SuperCrop,
 	updateCrop: (SuperCrop) -> Unit
 ) {
+	val TAG = "CropInfoCard"
 	val cropInfoUi = superCrop.toCropInfoUi()
 	Log.d("CropInfoCard", "Crop Type: ${cropInfoUi.cropType}")
 	
@@ -67,6 +68,7 @@ fun CropInfoCard(
 			superCrop = superCrop,
 			updateCrop = {crop ->
 				updateCrop(superCrop)
+				Log.d(TAG, "updateCrop: $crop")
 			}
 		)
 	}
@@ -113,11 +115,12 @@ fun CropInfoCard(
 		RTHButton(
 			modifier = Modifier
 				.fillMaxWidth(),
-			initialConfirmationState = ConfirmationState.DEFAULT,
+			initialConfirmationState = if (superCrop.isReadyToHarvest) ConfirmationState.CONFIRMED else ConfirmationState.DEFAULT,
 			onConfirmed = {rth ->
 				when (superCrop){
 					is Banana -> {
 						updateCrop(superCrop.copy(isReadyToHarvest = rth))
+						Log.d(TAG, "updateCrop: $rth")
 					}
 					is DryCoconut -> {
 						updateCrop(superCrop.copy(isReadyToHarvest = rth))

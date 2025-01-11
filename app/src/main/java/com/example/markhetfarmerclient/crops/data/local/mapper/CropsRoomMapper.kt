@@ -218,7 +218,7 @@ fun DryCoconutDto.toDryCoconutEntity(): DryCoconutEntity {
 		isReadyToHarvest = isReadyToHarvest == true,
 		generalHarvestCycleInDays = generalHarvestCycleInDays,
 		images = images,
-		isHarvested = isHarvested,
+		isHarvested = isHarvested == true,
 		isOnTree = isOnTree == true,
 		isVerified = isVerified == true,
 		isWithHusk = isWithHusk == true,

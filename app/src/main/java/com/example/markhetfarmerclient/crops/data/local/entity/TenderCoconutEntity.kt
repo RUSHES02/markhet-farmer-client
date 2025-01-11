@@ -31,7 +31,7 @@ data class TenderCoconutEntity(
 	val numberOfTrees: Int? = null,
 	val nutsFromLastHarvest: Int? = null,
 	val hasSpots: Boolean? = null,
-	val price: Float? = null,
+	val price: Int? = null,
 ): CropEntity(
 	cropId = cropId,
 	name = "Tender Coconut",

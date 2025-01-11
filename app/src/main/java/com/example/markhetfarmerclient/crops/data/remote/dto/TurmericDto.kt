@@ -28,5 +28,5 @@ data class TurmericDto(
     val totalQuantity: Double? = null,
     val turmericVariety: String? = null,
     val updatedAt: String? = null,
-    val price: Float? = null,
+    val price: Int? = null,
 ): CropDto()

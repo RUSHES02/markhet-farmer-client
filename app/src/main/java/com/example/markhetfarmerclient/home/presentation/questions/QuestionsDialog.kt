@@ -1,5 +1,6 @@
 package com.example.markhetfarmerclient.home.presentation.questions
 
+import android.util.Log
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -31,6 +32,7 @@ fun QuestionsDialog(
 	superCrop: SuperCrop,
 	updateCrop: (SuperCrop) -> Unit
 ) {
+	val TAG = "QuestionsDialog"
 	Dialog(
 		onDismissRequest = {
 			onDismiss()
@@ -67,6 +69,7 @@ fun QuestionsDialog(
 						banana = superCrop,
 						updateCrop = {crop ->
 							updateCrop(crop)
+							Log.d(TAG, "updateCrop: $crop")
 						}
 					)
 				}

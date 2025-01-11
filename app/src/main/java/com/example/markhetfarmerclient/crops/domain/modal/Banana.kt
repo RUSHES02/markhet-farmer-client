@@ -21,7 +21,7 @@ data class Banana(
 	val nextHarvestDate: String? = null,
 	val tarShape: String? = null,
 	val tarWeight: Double? = null,
-	val price: Float? = null,
+	val price: Int? = null,
 ): SuperCrop(), CropTransformer {
 	override fun toCropInfoUi(): CropInfoUi {
 		return CropInfoUi(

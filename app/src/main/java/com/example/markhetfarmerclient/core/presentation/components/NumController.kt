@@ -23,8 +23,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
@@ -54,12 +52,14 @@ fun NumController(
 			tint = greySecondary1,
 			modifier = Modifier
 				.clickable{
-					numValue = (numValue.toIntOrNull()?.plus(1) ?: 0).toString()
+					if (numValue.toInt() > 0) {
+						numValue = (numValue.toIntOrNull()?.minus(1) ?: 0).toString()
+					}
 				}
 		)
 		
 		BasicTextField(
-			value = numValue,
+			value = if(numValue == "0") "" else numValue,
 			onValueChange = {
 				if (it.isNotEmpty()) {
 					numValue = it

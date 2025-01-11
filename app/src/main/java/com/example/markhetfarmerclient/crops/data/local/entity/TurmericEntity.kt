@@ -29,7 +29,7 @@ data class TurmericEntity(
 	val isVerified: Boolean = false,
 	val generalHarvestCycleInDays: Int? = null,
 	val nextHarvestDate: String? = null,
-	val price: Float? = null,
+	val price: Int? = null,
 ): CropEntity(
 	cropId = cropId,
 	name = "Turmeric",

@@ -29,7 +29,7 @@ data class DryCoconutEntity(
 	val numberOfNutsAvailable: Int? = null,
 	val numberOfTrees: Int? = null,
 	val nextHarvestDate: String? = "",
-	val price: Float? = null,
+	val price: Int? = null,
 ): CropEntity(
 	cropId = cropId,
 	name = "Dry Coconut",
