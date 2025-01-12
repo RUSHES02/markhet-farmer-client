@@ -17,7 +17,7 @@ data class TenderCoconutEntity(
 	override val cropId: String,
 	override val name: String,
 	override val farmId: String,
-	val isReadyToHarvest: Boolean = false,
+	override val isReadyToHarvest: Boolean = false,
 	val variety: String? = null,
 	val ageOfTree: Int? = null,
 	val chutePercentage: Int? = null,
@@ -35,5 +35,6 @@ data class TenderCoconutEntity(
 ): CropEntity(
 	cropId = cropId,
 	name = "Tender Coconut",
-	farmId = farmId
+	farmId = farmId,
+	isReadyToHarvest = isReadyToHarvest
 )

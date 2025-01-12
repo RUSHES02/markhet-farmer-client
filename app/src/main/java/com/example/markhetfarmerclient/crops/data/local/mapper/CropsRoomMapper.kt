@@ -21,7 +21,8 @@ fun CropEntity.toCrops(): Crop {
 	return Crop(
 		cropId = cropId,
 		cropType = getCropType(name),
-		farmId = farmId
+		farmId = farmId,
+		isReadyToHarvest = isReadyToHarvest
 	)
 }
 

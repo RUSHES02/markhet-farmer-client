@@ -18,7 +18,7 @@ data class DryCoconutEntity(
 	override val name: String,
 	override val farmId: String,
 	val variety: String? = null,
-	val isReadyToHarvest: Boolean = false,
+	override val isReadyToHarvest: Boolean = false,
 	val generalHarvestCycleInDays: Int? = null,
 	val images: List<String>? = emptyList<String>(),
 	val isHarvested: Boolean = false,
@@ -33,6 +33,6 @@ data class DryCoconutEntity(
 ): CropEntity(
 	cropId = cropId,
 	name = "Dry Coconut",
-	farmId = farmId
-
+	farmId = farmId,
+	isReadyToHarvest = isReadyToHarvest
 )

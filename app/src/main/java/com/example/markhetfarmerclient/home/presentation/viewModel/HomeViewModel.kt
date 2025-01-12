@@ -244,6 +244,7 @@ class HomeViewModel (
 						cropType = superCrop.cropType,
 						id = superCrop.cropId
 					)
+					getSavedCrops()
 				}
 		}
 	}

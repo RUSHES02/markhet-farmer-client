@@ -17,5 +17,6 @@ open class CropEntity(
 	@PrimaryKey
 	open val cropId: String,
 	open val name: String,
-	open val farmId: String
+	open val farmId: String,
+	open val isReadyToHarvest: Boolean,
 )

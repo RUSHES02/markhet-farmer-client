@@ -17,7 +17,7 @@ data class TurmericEntity(
 	override val cropId: String,
 	override val name: String,
 	override val farmId: String,
-	val isReadyToHarvest: Boolean = false,
+	override val isReadyToHarvest: Boolean = false,
 	val variety: String? = null,
 	val bulbQuantity: Double? = null,
 	val fingerQuantity: Double? = null,
@@ -33,5 +33,6 @@ data class TurmericEntity(
 ): CropEntity(
 	cropId = cropId,
 	name = "Turmeric",
-	farmId = farmId
+	farmId = farmId,
+	isReadyToHarvest = isReadyToHarvest
 )

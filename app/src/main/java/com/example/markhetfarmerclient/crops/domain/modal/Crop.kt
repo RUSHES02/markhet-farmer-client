@@ -6,4 +6,5 @@ data class Crop(
 	val cropId: String? = null,
 	val cropType: CropTypes? = null,
 	val farmId: String? = null,
+	val isReadyToHarvest: Boolean? = null
 )

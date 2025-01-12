@@ -17,7 +17,7 @@ data class BananaEntity(
 	override val cropId: String,
 	override val name: String,
 	override val farmId: String,
-	val isReadyToHarvest: Boolean = false,
+	override val isReadyToHarvest: Boolean = false,
 	val variety: String? = null,
 	val cutCount: Int? = null,
 	val cutType: String? = null,
@@ -32,5 +32,6 @@ data class BananaEntity(
 ): CropEntity(
 	cropId = cropId,
 	name = "Banana",
-	farmId = farmId
+	farmId = farmId,
+	isReadyToHarvest = isReadyToHarvest
 )

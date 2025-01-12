@@ -23,4 +23,7 @@ interface CropsDao {
 	
 	@Query("DELETE FROM cropentity")
 	suspend fun clearAllCrops()
+	
+	@Query("UPDATE CropEntity SET isReadyToHarvest = :isReadyToHarvest WHERE cropId = :cropId")
+	suspend fun updateIsReadyToHarvest(cropId: String, isReadyToHarvest: Boolean)
 }

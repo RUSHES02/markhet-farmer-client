@@ -100,7 +100,8 @@ class CropsRepositoryImpl(
 							crop = CropEntity(
 								cropId = response.data.data.id!!,
 								name = "Banana",
-								farmId = farmId
+								farmId = farmId,
+								isReadyToHarvest = response.data.data.isReadyToHarvest == true
 							)
 						)
 						
@@ -113,7 +114,8 @@ class CropsRepositoryImpl(
 							crop = CropEntity(
 								cropId = response.data.data.id!!,
 								name = "Dry Coconut",
-								farmId = farmId
+								farmId = farmId,
+								isReadyToHarvest = response.data.data.isReadyToHarvest == true
 							)
 						)
 						
@@ -126,7 +128,8 @@ class CropsRepositoryImpl(
 							crop = CropEntity(
 								cropId = response.data.data.id!!,
 								name = "Tender Coconut",
-								farmId = farmId
+								farmId = farmId,
+								isReadyToHarvest = response.data.data.isReadyToHarvest == true
 							)
 						)
 						
@@ -139,7 +142,8 @@ class CropsRepositoryImpl(
 							crop = CropEntity(
 								cropId = response.data.data.id!!,
 								name = "Turmeric",
-								farmId = farmId
+								farmId = farmId,
+								isReadyToHarvest = response.data.data.isReadyToHarvest == true
 							)
 						)
 						
@@ -210,6 +214,10 @@ class CropsRepositoryImpl(
 				response
 			}
 			is Result.Success -> {
+				cropsDao.updateIsReadyToHarvest(
+					cropId = superCrop.cropId,
+					isReadyToHarvest = response.data.data.isReadyToHarvest == true
+				)
 				when (response.data.data){
 					is BananaDto -> {
 						Log.d(TAG, "updated Crop: ${response.data.data.toBananaEntity()}")
@@ -249,7 +257,8 @@ class CropsRepositoryImpl(
 					crop = CropEntity(
 						cropId = superCrop.cropId,
 						name = "Banana",
-						farmId = farmId
+						farmId = farmId,
+						isReadyToHarvest = superCrop.isReadyToHarvest == true
 					)
 				)
 				bananaDao.upsertBanana(
@@ -261,7 +270,8 @@ class CropsRepositoryImpl(
 					crop = CropEntity(
 						cropId = superCrop.cropId,
 						name = "Dry Coconut",
-						farmId = farmId
+						farmId = farmId,
+						isReadyToHarvest = superCrop.isReadyToHarvest == true
 					)
 				)
 				dryCoconutDao.upsertDryCoconut(
@@ -273,7 +283,8 @@ class CropsRepositoryImpl(
 					crop = CropEntity(
 						cropId = superCrop.cropId,
 						name = "Tender Coconut",
-						farmId = farmId
+						farmId = farmId,
+						isReadyToHarvest = superCrop.isReadyToHarvest == true
 					)
 				)
 				tenderCoconutDao.upsertTenderCoconut(
@@ -285,7 +296,8 @@ class CropsRepositoryImpl(
 					crop = CropEntity(
 						cropId = superCrop.cropId,
 						name = "Turmeric",
-						farmId = farmId
+						farmId = farmId,
+						isReadyToHarvest = superCrop.isReadyToHarvest == true
 					)
 				)
 				turmericDao.upsertTurmeric(

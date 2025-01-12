@@ -7,6 +7,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
@@ -20,9 +21,9 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -50,9 +51,12 @@ import com.example.markhetfarmerclient.core.presentation.components.CircularCrop
 import com.example.markhetfarmerclient.crops.domain.modal.Crop
 import com.example.markhetfarmerclient.home.presentation.modals.HomeTabIUi
 import com.example.markhetfarmerclient.ui.theme.colorTransparent
+import com.example.markhetfarmerclient.ui.theme.dangerColor
+import com.example.markhetfarmerclient.ui.theme.greyDark
 import com.example.markhetfarmerclient.ui.theme.greyPrimary3
 import com.example.markhetfarmerclient.ui.theme.greySecondary2
 import com.example.markhetfarmerclient.ui.theme.greyTertiary2
+import com.example.markhetfarmerclient.ui.theme.primaryColor3
 import com.example.markhetfarmerclient.ui.theme.secondaryColor1
 import com.example.markhetfarmerclient.ui.theme.secondaryColor2Trans1
 import com.example.markhetfarmerclient.ui.theme.surfaceColor
@@ -77,7 +81,10 @@ fun HomeTabLayout(
 	val scrollOffset = scrollState.value.toDp()
 	val indicatorOffset = selectedTabOffset - scrollOffset
 	
-	Box {
+	Box(
+		modifier = Modifier
+		
+	) {
 		Column(
 			modifier = modifier
 				.fillMaxWidth()
@@ -89,7 +96,8 @@ fun HomeTabLayout(
 					.fillMaxWidth()
 					.height(IntrinsicSize.Min)
 					.horizontalScroll(scrollState)
-					.padding(horizontal = 8.dp)
+					.padding(horizontal = 8.dp),
+				verticalAlignment = Alignment.CenterVertically,
 			) {
 				cropList.forEachIndexed { i, crop ->
 					HomeTab(
@@ -97,7 +105,8 @@ fun HomeTabLayout(
 							.padding(start = 0.dp),
 						tabUi = HomeTabIUi(
 							cropType = crop.cropType!!,
-							selected = selectedTab == crop
+							selected = selectedTab == crop,
+							isReadyToHarvest = crop.isReadyToHarvest == true
 						),
 						onClick = { isSelected ->
 							selectedTab = crop
@@ -107,7 +116,12 @@ fun HomeTabLayout(
 					)
 				}
 				
-				Column {
+				Column(
+					modifier = Modifier,
+					verticalArrangement = Arrangement.spacedBy(4.dp),
+					horizontalAlignment = Alignment.CenterHorizontally
+				) {
+					Spacer(modifier = Modifier.size(10.dp))
 					Box(
 						modifier = modifier
 							.clip(CircleShape)
@@ -160,15 +174,20 @@ fun HomeTabLayout(
 			}
 		}
 		
-		Image(
-			painter = painterResource(R.drawable.img_tab_indicator),
-			contentDescription = null,
+		Row(
 			modifier = Modifier
 				.align(Alignment.BottomStart)
-				.offset(x = indicatorOffset)
-				.width(95.dp),
-			contentScale = ContentScale.Crop
-		)
+				.padding(horizontal = 8.dp)
+		) {
+			Image(
+				painter = painterResource(R.drawable.img_tab_indicator),
+				contentDescription = null,
+				modifier = Modifier
+					.offset(x = indicatorOffset)
+					.width(95.dp),
+				contentScale = ContentScale.Crop
+			)
+		}
 	}
 }
 
@@ -198,16 +217,25 @@ fun HomeTab(
 				.border(1.dp, surfaceColor)
 				.padding(10.dp)
 		) {
-			CircularCropTile(
+			Column(
 				modifier = Modifier
 					.align(Alignment.Center),
-				cropType = tabUi.cropType,
-				selected = isSelected,
-				onClick = { selected ->
-					isSelected = true
-					onClick(isSelected)
-				}
-			)
+				verticalArrangement = Arrangement.spacedBy(4.dp),
+				horizontalAlignment = Alignment.CenterHorizontally
+			) {
+				RTHTag(
+					isReadyToHarvest = tabUi.isReadyToHarvest
+				)
+				CircularCropTile(
+					modifier = Modifier,
+					cropType = tabUi.cropType,
+					selected = isSelected,
+					onClick = { selected ->
+						isSelected = true
+						onClick(isSelected)
+					}
+				)
+			}
 			if (isSelected) {
 				Icon(
 					modifier = Modifier
@@ -228,6 +256,31 @@ fun HomeTab(
 	}
 }
 
+@Composable
+private fun RTHTag(
+	isReadyToHarvest: Boolean
+){
+	Row (
+		modifier = Modifier
+			.clip(RoundedCornerShape(20f))
+			.background(if (isReadyToHarvest) secondaryColor1 else dangerColor)
+			.padding(2.dp),
+		verticalAlignment = Alignment.CenterVertically,
+		horizontalArrangement = Arrangement.spacedBy(2.dp)
+	){
+		Box(
+			modifier = Modifier
+				.size(5.dp)
+				.background(color = primaryColor3, shape = CircleShape)
+		)
+		
+		Text(
+			text = if (isReadyToHarvest) "ON" else "OFF",
+			style = MaterialTheme.typography.labelSmall,
+			color = primaryColor3
+		)
+	}
+}
 @Preview
 @Composable
 private fun HomeTabLayoutPreview() {

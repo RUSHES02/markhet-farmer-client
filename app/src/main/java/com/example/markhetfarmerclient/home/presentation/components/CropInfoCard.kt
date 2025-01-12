@@ -2,6 +2,7 @@ package com.example.markhetfarmerclient.home.presentation.components
 
 import android.util.Log
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -98,7 +99,12 @@ fun CropInfoCard(
 			horizontalAlignment = Alignment.CenterHorizontally
 		) {
 			CropCompletionBar(
-				modifier = Modifier,
+				modifier = Modifier
+					.clickable{
+						if (cropInfoUi.cropProfileStatus == CropProfileStatus.FILL_FORM){
+							questionDialog = true
+						}
+					},
 				bookingStatus = cropInfoUi.cropProfileStatus
 			)
 			
