@@ -40,6 +40,7 @@ fun NavGraphBuilder.homeNavGraph(
 				Log.d(TAG, "PriceState: $currentPriceList")
 			}
 			HomeScreen(
+				farmer = farmerDetails,
 				savedCropListState = savedCropListState,
 				getCropDetails = { cropType, cropId ->
 					homeViewModel.getCropById(cropType, cropId)

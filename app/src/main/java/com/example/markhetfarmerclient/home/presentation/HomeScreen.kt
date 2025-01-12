@@ -29,6 +29,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.markhetfarmerclient.core.domain.CropTypes
+import com.example.markhetfarmerclient.core.domain.modal.Farmer
 import com.example.markhetfarmerclient.core.presentation.components.ShimmerEffect
 import com.example.markhetfarmerclient.crops.domain.modal.Crop
 import com.example.markhetfarmerclient.crops.domain.modal.SuperCrop
@@ -52,6 +53,7 @@ import kotlin.collections.firstOrNull
 @Composable
 fun HomeScreen(
 	modifier: Modifier = Modifier,
+	farmer: Farmer,
 	savedCropListState: GetCropListState,
 	getCropDetails: (CropTypes, String) -> Unit,
 	updateCrop: (SuperCrop) -> Unit,
@@ -100,7 +102,7 @@ fun HomeScreen(
 	Scaffold(
 		topBar = {
 			HomeAppbar(
-				name = "Abhijaan",
+				name = farmer.name ?: "",
 				toNotifications = {}
 			)
 		}
@@ -197,5 +199,6 @@ private fun HomeScreenPreview() {
 		loadNextPrices = { },
 		toManageCropScreen = { },
 		updateCrop = {  },
+		farmer = Farmer()
 	)
 }
