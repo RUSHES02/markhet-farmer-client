@@ -25,7 +25,7 @@ fun Banana.toBananaRequest(): BananaRequest {
         bananaVariety = variety ?: "Nendra",
         cutCount = cutCount,
         cutType = cutType,
-        generalHarvestCycleInDays = generalHarvestCycleInDays,
+        generalHarvestCycleInDays = if(generalHarvestCycleInDays == 0) null else generalHarvestCycleInDays,
         isReadyToHarvest = isReadyToHarvest,
         isVerified = isVerified,
         nextHarvestDate = nextHarvestDate,

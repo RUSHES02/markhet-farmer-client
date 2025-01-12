@@ -22,7 +22,7 @@ data class DryCoconutRequest(
 
 fun DryCoconut.toDryCoconutRequest(): DryCoconutRequest {
     return DryCoconutRequest(
-        generalHarvestCycleInDays = generalHarvestCycleInDays,
+        generalHarvestCycleInDays = if(generalHarvestCycleInDays == 0) null else generalHarvestCycleInDays,
         isHarvested = isHarvested,
         isOnTree = isOnTree,
         isReadyToHarvest = isReadyToHarvest,

@@ -6,10 +6,12 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -55,7 +57,7 @@ fun CropInfoCard(
 ) {
 	val TAG = "CropInfoCard"
 	val cropInfoUi = superCrop.toCropInfoUi()
-	Log.d("CropInfoCard", "Crop Type: ${cropInfoUi.cropType}")
+	Log.d(TAG, "Crop Type: ${cropInfoUi.cropProfileStatus}")
 	
 	var questionDialog by remember {
 		mutableStateOf(false)
@@ -91,7 +93,7 @@ fun CropInfoCard(
 		
 		Column(
 			modifier = Modifier
-			,
+				.width(IntrinsicSize.Min),
 			verticalArrangement = Arrangement.spacedBy(8.dp),
 			horizontalAlignment = Alignment.CenterHorizontally
 		) {

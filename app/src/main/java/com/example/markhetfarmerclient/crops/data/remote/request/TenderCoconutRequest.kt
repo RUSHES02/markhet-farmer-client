@@ -26,9 +26,8 @@ fun TenderCoconut.toTenderCoconutRequest(): TenderCoconutRequest {
     return TenderCoconutRequest(
         ageOfTree = ageOfTree,
         chutePercentage = chutePercentage,
-        generalHarvestCycleInDays = generalHarvestCycleInDays,
+        generalHarvestCycleInDays = if(generalHarvestCycleInDays == 0) null else generalHarvestCycleInDays,
         heightOfTree = heightOfTree,
-        isOrganic = false,
         isReadyToHarvest = isReadyToHarvest,
         lastHarvestDate = lastHarvestDate,
         nextHarvestDate = nextHarvestDate,

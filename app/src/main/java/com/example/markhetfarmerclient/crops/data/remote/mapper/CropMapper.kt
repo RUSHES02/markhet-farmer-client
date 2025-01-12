@@ -76,11 +76,11 @@ fun TurmericDto.toTurmeric(): Turmeric {
 		else ""
 	}
 	
-	fun getTurmericType(): String{
+	fun getTurmericType(): String? {
 		return if (isRegular == true) "Regular"
 		else if (isIPM == true) "IPM"
 		else if (isOrganic == true) "Organic"
-		else ""
+		else null
 	}
 	
 	return Turmeric(

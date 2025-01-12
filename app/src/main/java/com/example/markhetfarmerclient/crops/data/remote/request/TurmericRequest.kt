@@ -6,6 +6,7 @@ import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.buildJsonObject
 
 data class TurmericRequest(
+    val isReadyToHarvest: Boolean? = null,
     val bulbQuantity: Double? = null,
     val fingerQuantity: Double? = null,
     val generalHarvestCycleInDays: Int? = null,
@@ -26,17 +27,18 @@ data class TurmericRequest(
 
 fun Turmeric.toTurmericRequest(): TurmericRequest {
     return TurmericRequest(
+        isReadyToHarvest = isReadyToHarvest,
         bulbQuantity = bulbQuantity,
         fingerQuantity = fingerQuantity,
-        generalHarvestCycleInDays = generalHarvestCycleInDays,
-        isDoublePolished = polishType == "Double Polished",
-        isSinglePolished = polishType == "Single Polished",
-        isUnpolished = polishType == "Unpolished",
-        isRaw = polishType == "Raw",
+        generalHarvestCycleInDays = if(generalHarvestCycleInDays == 0) null else generalHarvestCycleInDays,
+        isDoublePolished = if (polishType == "Double Polished") true else null,
+        isSinglePolished = if (polishType == "Single Polished") true else null,
+        isUnpolished = if (polishType == "Unpolished") true else null,
+        isRaw = if (polishType == "Raw") true else null,
+        isPolished = if (polishType == "Single Polished" || polishType == "Double Polished") true else null,
         isHarvested = isReadyToHarvest,
-        isIPM = turmericType == "IPM",
-        isOrganic = turmericType == "Organic",
-        isPolished = polishType == "Single Polished" || polishType == "Double Polished",
+        isIPM = if (turmericType == "IPM") true else null,
+        isOrganic = if (turmericType == "Organic") true else null,
         nextHarvestDate = nextHarvestDate,
         region = region,
         totalQuantity = totalQuantity,
@@ -47,6 +49,7 @@ fun Turmeric.toTurmericRequest(): TurmericRequest {
 
 fun TurmericRequest.toJsonObject(): JsonObject {
     return buildJsonObject {
+        isReadyToHarvest?.let { put("isReadyToHarvest", JsonPrimitive(it)) }
         bulbQuantity?.let { put("bulbQuantity", JsonPrimitive(it)) }
         fingerQuantity?.let { put("fingerQuantity", JsonPrimitive(it)) }
         generalHarvestCycleInDays?.let { put("generalHarvestCycleInDays", JsonPrimitive(it)) }

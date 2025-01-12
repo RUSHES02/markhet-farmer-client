@@ -33,7 +33,6 @@ import com.example.markhetfarmerclient.core.presentation.components.ButtonType
 import com.example.markhetfarmerclient.core.presentation.components.CustomButton
 import com.example.markhetfarmerclient.core.presentation.components.CustomDropDown
 import com.example.markhetfarmerclient.core.presentation.components.CustomTextField
-import com.example.markhetfarmerclient.crops.domain.TenderCocOptions
 import com.example.markhetfarmerclient.crops.domain.TurmericOptions
 import com.example.markhetfarmerclient.crops.domain.modal.SuperCrop
 import com.example.markhetfarmerclient.crops.domain.modal.Turmeric
@@ -173,7 +172,7 @@ private fun TurmericStep1Questions(
 				.fillMaxWidth(),
 			mandatoryField = true,
 			label = "Crop Variety",
-			menuList = TenderCocOptions.varietyList,
+			menuList = TurmericOptions.varietyList,
 			error = errorVariety,
 			value = turmericVariety,
 			placeholder = "eg. Naati",
