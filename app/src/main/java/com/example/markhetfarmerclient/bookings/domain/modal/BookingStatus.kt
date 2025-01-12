@@ -1,4 +1,4 @@
-package com.example.markhetbuyerclient.bookings.domain.modal
+package com.example.markhetfarmerclient.bookings.domain.modal
 
 enum class BookingStatus {
     INITIATED,

@@ -46,15 +46,15 @@ fun CropCompletionBar(
 	) {
 		CropStatusList.forEachIndexed { index, progress ->
 			if (found){
-				StatusTab(status = progress.copy(barType = StatusBarType.INCOMPLETE))
+				StatusTab(status = progress.copy(barType = CropStatusBarType.INCOMPLETE))
 			}else {
 				if (progress.status == bookingStatus) {
-					StatusTab(status = progress.copy(barType = StatusBarType.CURRENT))
+					StatusTab(status = progress.copy(barType = CropStatusBarType.CURRENT))
 					found = true
 				}
 			}
 			if (!found) {
-				StatusTab(status = progress.copy(barType = StatusBarType.COMPLETED))
+				StatusTab(status = progress.copy(barType = CropStatusBarType.COMPLETED))
 			}
 		}
 	}
@@ -107,7 +107,7 @@ private fun StatusTab(status: CropStatusUi){
 }
 
 @Composable
-private fun StatusLine(type: StatusBarType){
+private fun StatusLine(type: CropStatusBarType){
 	Box(
 		modifier = Modifier
 			.height(40.dp),
@@ -116,7 +116,7 @@ private fun StatusLine(type: StatusBarType){
 		Icon(
 			imageVector = ImageVector.vectorResource(R.drawable.status_line),
 			contentDescription = "",
-			tint = if (type != StatusBarType.INCOMPLETE) secondaryColor1
+			tint = if (type != CropStatusBarType.INCOMPLETE) secondaryColor1
 			else greyTertiary1
 		)
 	}
@@ -125,7 +125,7 @@ private fun StatusLine(type: StatusBarType){
 @Composable
 private fun StatusStop(
 	icon: Int,
-	type: StatusBarType,
+	type: CropStatusBarType,
 ){
 	Box(
 		modifier = Modifier
@@ -133,12 +133,12 @@ private fun StatusStop(
 			.border(
 				width = 1.dp,
 				shape = CircleShape,
-				color = if (type != StatusBarType.INCOMPLETE) secondaryColor1
+				color = if (type != CropStatusBarType.INCOMPLETE) secondaryColor1
 				else colorTransparent
 			)
 			.padding(3.dp)
 			.background(
-				if (type != StatusBarType.INCOMPLETE) secondaryColor1
+				if (type != CropStatusBarType.INCOMPLETE) secondaryColor1
 				else greyTertiary2,
 				shape = CircleShape
 			)
@@ -146,16 +146,16 @@ private fun StatusStop(
 		contentAlignment = Alignment.Center
 	) {
 		Icon(
-			imageVector = if (type == StatusBarType.COMPLETED) ImageVector.vectorResource(R.drawable.ic_correct)
+			imageVector = if (type == CropStatusBarType.COMPLETED) ImageVector.vectorResource(R.drawable.ic_correct)
 			else ImageVector.vectorResource(icon),
 			contentDescription = "",
-			tint = if (type != StatusBarType.INCOMPLETE) primaryColor1
+			tint = if (type != CropStatusBarType.INCOMPLETE) primaryColor1
 			else greySecondary3
 		)
 	}
 }
 
-enum class StatusBarType {
+enum class CropStatusBarType {
 	COMPLETED,
 	INCOMPLETE,
 	CURRENT,

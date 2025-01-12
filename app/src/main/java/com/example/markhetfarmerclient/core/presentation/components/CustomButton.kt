@@ -17,10 +17,12 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.markhetfarmerclient.R
+import com.example.markhetfarmerclient.ui.theme.dangerColor
 import com.example.markhetfarmerclient.ui.theme.greyTertiary1
 import com.example.markhetfarmerclient.ui.theme.greyTertiary2
 import com.example.markhetfarmerclient.ui.theme.primaryColor3
@@ -32,6 +34,7 @@ fun CustomButton(
 	text: String,
 	icon: Int? = null,
 	onClick: () -> Unit,
+	color: Color = secondaryColor1,
 	buttonType: ButtonType = ButtonType.PRIMARY,
 	modifier: Modifier = Modifier,
 	disabled: Boolean = false
@@ -42,17 +45,17 @@ fun CustomButton(
 	val containerColor =
 		if (buttonType == ButtonType.PRIMARY) {
 			if (buttonDisabled) greyTertiary2
-			else secondaryColor1
+			else color
 		}else {
 			surfaceColor
 		}
 	val borderColor =
 		if (buttonType == ButtonType.PRIMARY) {
 			if (buttonDisabled) greyTertiary2
-			else secondaryColor1
+			else color
 		}else {
 			if (buttonDisabled) greyTertiary1
-			else secondaryColor1
+			else color
 		}
 	val contentColor =
 		if (buttonType == ButtonType.PRIMARY) {
@@ -60,12 +63,11 @@ fun CustomButton(
 			else primaryColor3
 		}else {
 			if (buttonDisabled) greyTertiary1
-			else secondaryColor1
+			else color
 		}
 	Button(
 		onClick = onClick,
-		modifier = modifier
-			.padding(vertical = 8.dp),
+		modifier = modifier,
 		shape = RoundedCornerShape(20f),
 		colors = ButtonDefaults.buttonColors(
 			containerColor = containerColor,
@@ -101,9 +103,10 @@ private fun CustomButtonPreview() {
 	CustomButton(
 		text = "Button",
 		onClick = {},
-		buttonType = ButtonType.PRIMARY,
+		buttonType = ButtonType.SECONDARY,
 		icon = R.drawable.ic_customer_sup,
-		disabled = true
+		disabled = false,
+		color = dangerColor
 	)
 }
 
