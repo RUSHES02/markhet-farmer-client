@@ -74,6 +74,7 @@ fun RadioSelectContainer(
 		
 		FlowRow(
 			horizontalArrangement = Arrangement.spacedBy(8.dp),
+			verticalArrangement = Arrangement.spacedBy(4.dp)
 		) {
 			options.forEachIndexed {i, option ->
 				RadioChip(

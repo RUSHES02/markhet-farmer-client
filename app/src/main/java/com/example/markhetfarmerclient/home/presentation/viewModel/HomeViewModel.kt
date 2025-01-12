@@ -240,11 +240,24 @@ class HomeViewModel (
 			cropsRepository
 				.updateCrop(superCrop)
 				.onSuccess {
+//					getSavedCrops()
 					getCropById(
 						cropType = superCrop.cropType,
 						id = superCrop.cropId
 					)
-					getSavedCrops()
+					_savedCropListState.update { currentState ->
+						val updatedCropList = currentState.cropList.map { crop ->
+							if (crop.cropId == superCrop.cropId) {
+								crop.copy(
+									cropType = superCrop.cropType,
+									isReadyToHarvest = superCrop.isReadyToHarvest,
+								)
+							} else {
+								crop
+							}
+						}
+						currentState.copy(cropList = updatedCropList)
+					}
 				}
 		}
 	}

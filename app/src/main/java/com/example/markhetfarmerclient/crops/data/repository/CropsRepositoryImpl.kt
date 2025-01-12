@@ -214,10 +214,6 @@ class CropsRepositoryImpl(
 				response
 			}
 			is Result.Success -> {
-				cropsDao.updateIsReadyToHarvest(
-					cropId = superCrop.cropId,
-					isReadyToHarvest = response.data.data.isReadyToHarvest == true
-				)
 				when (response.data.data){
 					is BananaDto -> {
 						Log.d(TAG, "updated Crop: ${response.data.data.toBananaEntity()}")
@@ -245,6 +241,10 @@ class CropsRepositoryImpl(
 					
 					}
 				}
+				cropsDao.updateIsReadyToHarvest(
+					cropId = superCrop.cropId,
+					isReadyToHarvest = response.data.data.isReadyToHarvest == true
+				)
 				Result.Success(Unit)
 			}
 		}

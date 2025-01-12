@@ -65,6 +65,6 @@ fun HomeAppbar(
 private fun HomeAppbarPreview() {
 	HomeAppbar(
 		name = "Abhijaan",
-		toNotifications = {}
+		toNotifications = {},
 	)
 }

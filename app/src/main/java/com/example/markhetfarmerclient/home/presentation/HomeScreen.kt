@@ -33,7 +33,6 @@ import com.example.markhetfarmerclient.core.domain.modal.Farmer
 import com.example.markhetfarmerclient.core.presentation.components.ShimmerEffect
 import com.example.markhetfarmerclient.crops.domain.modal.Crop
 import com.example.markhetfarmerclient.crops.domain.modal.SuperCrop
-import com.example.markhetfarmerclient.crops.domain.modal.toCropInfoUi
 import com.example.markhetfarmerclient.home.presentation.components.CropInfoCard
 import com.example.markhetfarmerclient.home.presentation.components.HomeAppbar
 import com.example.markhetfarmerclient.home.presentation.components.HomeTabLayout
@@ -64,18 +63,19 @@ fun HomeScreen(
 	toManageCropScreen: () -> Unit,
 ) {
 	val TAG = "HomeScreen"
-	var selectedTab by remember(savedCropListState) {
+	var selectedTab by remember() {
 		mutableStateOf(savedCropListState.cropList.firstOrNull() ?: Crop())
 	}
 	var isLoading by remember {
 		mutableStateOf(true)
 	}
-	LaunchedEffect(savedCropListState) {
+	LaunchedEffect(savedCropListState.cropList.size) {
 		if (savedCropListState.loading){
 			isLoading = true
 		}else {
 			isLoading = false
 			selectedTab = savedCropListState.cropList.firstOrNull() ?: Crop()
+			Log.d(TAG, "SavedCrops: ${savedCropListState.cropList}")
 		}
 	}
 	var cropDetailsState by remember(cropState) {
@@ -103,7 +103,7 @@ fun HomeScreen(
 		topBar = {
 			HomeAppbar(
 				name = farmer.name ?: "",
-				toNotifications = {}
+				toNotifications = {},
 			)
 		}
 	) { innerPadding ->

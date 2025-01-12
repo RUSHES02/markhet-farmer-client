@@ -123,7 +123,7 @@ fun CropInfoCard(
 		RTHButton(
 			modifier = Modifier
 				.fillMaxWidth(),
-			initialConfirmationState = if (superCrop.isReadyToHarvest) ConfirmationState.CONFIRMED else ConfirmationState.DEFAULT,
+			initialConfirmationState = if (cropInfoUi.readyToHarvest) ConfirmationState.CONFIRMED else ConfirmationState.DEFAULT,
 			onConfirmed = {rth ->
 				when (superCrop){
 					is Banana -> {
