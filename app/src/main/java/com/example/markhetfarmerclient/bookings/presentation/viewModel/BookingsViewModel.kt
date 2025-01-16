@@ -7,6 +7,9 @@ import com.example.markhetfarmerclient.bookings.domain.BookingsRepository
 import com.example.markhetfarmerclient.bookings.domain.modal.BookingStatus
 import com.example.markhetfarmerclient.bookings.presentation.state.BookingListState
 import com.example.markhetfarmerclient.bookings.presentation.state.BookingState
+import com.example.markhetfarmerclient.calls.domain.CallsRepository
+import com.example.markhetfarmerclient.calls.presentation.state.CreateCallState
+import com.example.markhetfarmerclient.calls.presentation.state.ServiceNumState
 import com.example.markhetfarmerclient.core.domain.CropTypes
 import com.example.markhetfarmerclient.core.domain.modal.Farmer
 import com.example.markhetfarmerclient.core.domain.util.onError
@@ -29,6 +32,7 @@ class BookingsViewModel(
 	private val bookingsRepository: BookingsRepository,
 	private val homeRepository: HomeRepository,
 	private val cropsRepository: CropsRepository,
+	private val callsRepository: CallsRepository
 ): ViewModel() {
 	
 	private val TAG = "BookingsVM"
@@ -150,6 +154,79 @@ class BookingsViewModel(
 						)
 					}
 				}
+		}
+	}
+	
+	private val _callState = MutableStateFlow(CreateCallState())
+	fun createCall(
+		toId: String,
+		cropType: CropTypes,
+		cropId: String
+	) {
+		viewModelScope.launch(Dispatchers.IO) {
+			_callState.update { it.copy(loading = true) }
+			callsRepository
+				.createCall(
+					fromId = _farmerDetails.value.farmerId!!,
+					toId = toId,
+					cropType = cropType,
+					cropId = cropId
+				)
+				.onSuccess {call ->
+					_callState.update {
+						it.copy(
+							loading = false,
+							success = true,
+							data = call
+						)
+					}
+					getServiceNum()
+				}
+				.onError {
+					_callState.update {
+						it.copy(
+							loading = false,
+							success = false
+						)
+					}
+				}
+		}
+	}
+	
+	private val _serviceCallState = MutableStateFlow(ServiceNumState())
+	val serviceCallState = _serviceCallState.asStateFlow()
+	private fun getServiceNum(){
+		viewModelScope.launch(Dispatchers.IO) {
+			_serviceCallState.update { it.copy(loading = true) }
+			callsRepository
+				.getServiceNumber()
+				.onSuccess { number ->
+					_serviceCallState.update {
+						it.copy(
+							loading = false,
+							success = true,
+							data = number
+						)
+					}
+				}
+				.onError {
+					_serviceCallState.update {
+						it.copy(
+							loading = false,
+							success = false
+						)
+					}
+				}
+		}
+	}
+	
+	fun clearServiceState(){
+		_serviceCallState.update {
+			it.copy(
+				loading = false,
+				success = false,
+				data = ""
+			)
 		}
 	}
 }

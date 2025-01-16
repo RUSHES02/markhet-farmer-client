@@ -48,6 +48,7 @@ fun BookingsHolder(
 	modifier: Modifier = Modifier,
 	bookingUi : BookingUi,
 	updateReservation: (String, BookingStatus) -> Unit,
+	createCall: (String, CropTypes, String) -> Unit,
 ) {
 	var acceptBookingDialog by remember {
 		mutableStateOf(false)
@@ -145,7 +146,13 @@ fun BookingsHolder(
 						modifier = Modifier
 							.clip(CircleShape)
 							.background(secondaryColor2Trans1),
-						onClick = { }
+						onClick = {
+							createCall(
+								bookingUi.buyer.buyerId,
+								bookingUi.buyer.cropTypes,
+								bookingUi.buyer.cropId!!
+							)
+						}
 					) {
 						Icon(
 							imageVector = ImageVector.vectorResource(id = R.drawable.ic_call),
@@ -228,6 +235,7 @@ private fun BookingHolderPreview() {
 				cropTypes = CropTypes.TENDER_COCONUT
 			)
 		),
-		updateReservation = {a, b -> }
+		updateReservation = { a, b -> },
+		createCall = { a,b,c  -> },
 	)
 }

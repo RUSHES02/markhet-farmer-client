@@ -1,5 +1,7 @@
 package com.example.markhetfarmerclient.bookings.presentation
 
+import android.content.Intent
+import android.net.Uri
 import android.util.Log
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -24,6 +26,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
@@ -39,6 +42,7 @@ import com.example.markhetfarmerclient.bookings.presentation.mapper.toBookingUi
 import com.example.markhetfarmerclient.bookings.presentation.modals.BookingUi
 import com.example.markhetfarmerclient.bookings.presentation.state.BookingListState
 import com.example.markhetfarmerclient.bookings.presentation.state.BookingState
+import com.example.markhetfarmerclient.calls.presentation.state.ServiceNumState
 import com.example.markhetfarmerclient.core.domain.CropTypes
 import com.example.markhetfarmerclient.core.presentation.components.CustomAppBar
 import com.example.markhetfarmerclient.core.presentation.components.LoadingOverlay
@@ -55,9 +59,13 @@ fun BookingsScreen(
 	bookingsListState: BookingListState,
 	getBookings: (CropTypes) -> Unit,
 	updateReservation: (String, BookingStatus) -> Unit,
-	updateReservationState: BookingState
+	updateReservationState: BookingState,
+	serviceNumberState: ServiceNumState,
+	createCall: (String, CropTypes, String) -> Unit,
+	clearServiceNumState: () -> Unit
 ) {
 	val TAG = "BookingsScreen"
+	val context = LocalContext.current
 	var selectedTab by remember {
 		mutableStateOf(savedCropListState.cropList.firstOrNull() ?: Crop())
 	}
@@ -130,6 +138,23 @@ fun BookingsScreen(
 		}
 	}
 	
+	var serviceNumber by remember(serviceNumberState) {
+		mutableStateOf(serviceNumberState.data)
+	}
+	LaunchedEffect(serviceNumberState) {
+		if (serviceNumberState.success) {
+			serviceNumber = serviceNumberState.data
+			val dialIntent = Intent(Intent.ACTION_DIAL).apply {
+				data = Uri.parse("tel:$serviceNumber")
+			}
+			context.startActivity(dialIntent)
+			clearServiceNumState()
+		}
+	}
+	LaunchedEffect(serviceNumberState.loading) {
+		loadingIndicator = serviceNumberState.loading
+	}
+	
 	Scaffold(
 		topBar = {
 			CustomAppBar(
@@ -183,6 +208,9 @@ fun BookingsScreen(
 								modifier = Modifier,
 								updateReservation = { reservationId, status ->
 									updateReservation(reservationId, status)
+								},
+								createCall = { toId, cropType, cropId ->
+									createCall(toId, cropType, cropId)
 								},
 							)
 						}
