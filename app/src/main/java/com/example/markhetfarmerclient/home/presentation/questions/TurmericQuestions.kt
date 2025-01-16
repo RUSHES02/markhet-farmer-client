@@ -247,6 +247,43 @@ private fun Turmeric2Questions(
 		verticalArrangement = Arrangement.spacedBy(8.dp),
 		horizontalAlignment = Alignment.Start
 	){
+		Text(
+			text = "More Information, More Buyers !",
+			style = MaterialTheme.typography.headlineLarge,
+			color = greyPrimary1
+		)
+		
+		Column(
+			verticalArrangement = Arrangement.spacedBy(4.dp),
+			horizontalAlignment = Alignment.Start
+		) {
+			Text(
+				text = "2 of 2 steps",
+				style = MaterialTheme.typography.bodySmall,
+				color = greySecondary1
+			)
+			Row(
+				modifier = Modifier
+					.fillMaxWidth(),
+				horizontalArrangement = Arrangement.spacedBy(8.dp),
+			) {
+				Box(
+					modifier = Modifier
+						.clip(RoundedCornerShape(50f))
+						.background(secondaryColor1)
+						.height(8.dp)
+						.weight(1f)
+				)
+				Box(
+					modifier = Modifier
+						.clip(RoundedCornerShape(50f))
+						.background(secondaryColor1)
+						.height(8.dp)
+						.weight(1f)
+				)
+			}
+		}
+		
 		UnitSelector(
 			modifier = Modifier,
 			units = units,

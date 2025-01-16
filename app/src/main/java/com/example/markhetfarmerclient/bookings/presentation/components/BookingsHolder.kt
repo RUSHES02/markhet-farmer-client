@@ -18,6 +18,10 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -43,13 +47,55 @@ import com.example.markhetfarmerclient.ui.theme.dangerColor
 fun BookingsHolder(
 	modifier: Modifier = Modifier,
 	bookingUi : BookingUi,
-	onClick: (String) -> Unit
+	updateReservation: (String, BookingStatus) -> Unit,
 ) {
+	var acceptBookingDialog by remember {
+		mutableStateOf(false)
+	}
+	if (acceptBookingDialog){
+		ConfirmationDialogue(
+			heading = "Accept Booking",
+			message = "Are you sure you want to accept this booking?",
+			confirmTag = "Accept",
+			onDismiss = { acceptBookingDialog = false },
+			onConfirm = {
+				updateReservation(bookingUi.reservationId, BookingStatus.BOOKED)
+			}
+		)
+	}
+	
+	var rejectBookingDialog by remember {
+		mutableStateOf(false)
+	}
+	if (rejectBookingDialog){
+		ConfirmationDialogue(
+			heading = "Reject Booking",
+			message = "Are you sure you want to reject this booking?",
+			confirmTag = "Reject",
+			onDismiss = { rejectBookingDialog = false },
+			onConfirm = {
+				updateReservation(bookingUi.reservationId, BookingStatus.REJECTED)
+			}
+		)
+	}
+	
+	var cancelBookingDialog by remember {
+		mutableStateOf(false)
+	}
+	if (cancelBookingDialog){
+		ConfirmationDialogue(
+			heading = "Cancel Booking",
+			message = "Are you sure you want to cancel this booking?",
+			confirmTag = "Cancel",
+			onDismiss = { cancelBookingDialog = false },
+			onConfirm = {
+				updateReservation(bookingUi.reservationId, BookingStatus.CANCELLED)
+			}
+		)
+	}
+	
 	Column(
-		modifier = modifier
-			.clickable {
-				onClick(bookingUi.reservationId)
-			},
+		modifier = modifier,
 		verticalArrangement = Arrangement.spacedBy(8.dp)
 	) {
 		Row(
@@ -61,7 +107,7 @@ fun BookingsHolder(
 			StatusTag(status = bookingUi.status)
 			
 			Text(
-				text = "Booking ID: ${bookingUi.reservationId}",
+				text = "Booking ID: ${bookingUi.reservationId.slice(0..5)}",
 				style = MaterialTheme.typography.bodySmall,
 				color = greySecondary4
 			)
@@ -120,7 +166,7 @@ fun BookingsHolder(
 						CustomButton(
 							text = "Reject",
 							onClick = {
-							
+								rejectBookingDialog = true
 							},
 							buttonType = ButtonType.SECONDARY,
 							color = dangerColor,
@@ -131,7 +177,7 @@ fun BookingsHolder(
 						CustomButton(
 							text = "Accept",
 							onClick = {
-							
+								acceptBookingDialog = true
 							},
 							modifier = Modifier
 								.weight(1f)
@@ -142,7 +188,7 @@ fun BookingsHolder(
 						CustomButton(
 							text = "Cancel",
 							onClick = {
-							
+								cancelBookingDialog = true
 							},
 							buttonType = ButtonType.SECONDARY,
 							color = dangerColor,
@@ -167,7 +213,6 @@ private fun BookingHolderPreview() {
 		bookingUi = BookingUi(
 			createdAt = "TODO()",
 			reservationId = "TODO()",
-			price = "@ 26.23",
 			reservationDate = "TODO()",
 			status = BookingStatus.BOOKED,
 			updatedAt = "TODO()",
@@ -183,6 +228,6 @@ private fun BookingHolderPreview() {
 				cropTypes = CropTypes.TENDER_COCONUT
 			)
 		),
-		onClick = {  }
+		updateReservation = {a, b -> }
 	)
 }

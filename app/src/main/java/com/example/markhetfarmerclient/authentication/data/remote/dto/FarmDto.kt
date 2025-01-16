@@ -1,7 +1,7 @@
 package com.example.markhetfarmerclient.authentication.data.remote.dto
 
+import com.example.markhetfarmerclient.core.data.networking.CropDtoSerializer
 import com.example.markhetfarmerclient.crops.data.remote.dto.CropDto
-import kotlinx.serialization.Polymorphic
 import kotlinx.serialization.Serializable
 
 @Serializable
@@ -17,5 +17,5 @@ data class FarmDto(
 	val user: FarmerDto? = null,
 	val village: String? = null,
 	val weather: String? = null,
-	val crops: List<@Polymorphic CropDto> = emptyList<CropDto>()
+	val crops: List< @Serializable(with = CropDtoSerializer::class) CropDto> = emptyList<CropDto>()
 )

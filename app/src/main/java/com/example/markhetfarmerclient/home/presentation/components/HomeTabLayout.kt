@@ -192,7 +192,7 @@ fun HomeTabLayout(
 }
 
 @Composable
-fun HomeTab(
+private fun HomeTab(
 	modifier: Modifier = Modifier,
 	tabUi: HomeTabIUi,
 	onClick: (Boolean) -> Unit

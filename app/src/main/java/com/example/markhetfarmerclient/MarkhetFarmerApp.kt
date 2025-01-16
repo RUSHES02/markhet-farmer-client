@@ -2,6 +2,7 @@ package com.example.markhetfarmerclient
 
 import android.app.Application
 import com.example.markhetfarmerclient.authentication.di.authModule
+import com.example.markhetfarmerclient.bookings.di.bookingsModule
 import com.example.markhetfarmerclient.core.di.appModule
 import com.example.markhetfarmerclient.crops.di.cropModule
 import com.example.markhetfarmerclient.home.di.homeModule
@@ -25,7 +26,8 @@ class MarkhetFarmerApp: Application() {
 				profileModule,
 				homeModule,
 				splashModule,
-				cropModule
+				cropModule,
+				bookingsModule
 			)
 		}
 	}

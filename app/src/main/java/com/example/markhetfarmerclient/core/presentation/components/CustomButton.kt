@@ -22,6 +22,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.markhetfarmerclient.R
+import com.example.markhetfarmerclient.ui.theme.colorTransparent
 import com.example.markhetfarmerclient.ui.theme.dangerColor
 import com.example.markhetfarmerclient.ui.theme.greyTertiary1
 import com.example.markhetfarmerclient.ui.theme.greyTertiary2
@@ -47,7 +48,7 @@ fun CustomButton(
 			if (buttonDisabled) greyTertiary2
 			else color
 		}else {
-			surfaceColor
+			colorTransparent
 		}
 	val borderColor =
 		if (buttonType == ButtonType.PRIMARY) {

@@ -2,8 +2,11 @@ package com.example.markhetfarmerclient.bookings.data.repository
 
 import com.example.markhetfarmerclient.bookings.data.remote.mapper.toReservation
 import com.example.markhetfarmerclient.bookings.data.remote.networking.BookingsDataSource
+import com.example.markhetfarmerclient.bookings.data.remote.request.UpdateReservationRequest
 import com.example.markhetfarmerclient.bookings.domain.BookingsRepository
 import com.example.markhetfarmerclient.bookings.domain.modal.Booking
+import com.example.markhetfarmerclient.bookings.domain.modal.BookingStatus
+import com.example.markhetfarmerclient.bookings.domain.modal.getBookingStatusName
 import com.example.markhetfarmerclient.core.domain.CropTypes
 import com.example.markhetfarmerclient.core.domain.util.NetworkError
 import com.example.markhetfarmerclient.core.domain.util.Result
@@ -15,8 +18,15 @@ class BookingsRepositoryImpl(
 	private val bookingsDataSource: BookingsDataSource,
 ): BookingsRepository {
 	
-	override suspend fun updateBooking(): Result<Booking, NetworkError> {
-		TODO("Not yet implemented")
+	override suspend fun updateBooking(reservationId: String, status: BookingStatus): Result<Booking, NetworkError> {
+		val response = bookingsDataSource.updateReservation(
+			id = reservationId,
+			request = UpdateReservationRequest(
+				status = getBookingStatusName(status)
+			)
+		).map { it.data.toReservation() }
+		
+		return response
 	}
 	
 	override suspend fun getBookingById(

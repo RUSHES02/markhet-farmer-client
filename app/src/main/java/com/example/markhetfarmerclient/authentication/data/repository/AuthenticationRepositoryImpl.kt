@@ -8,6 +8,7 @@ import com.example.markhetfarmerclient.authentication.data.remote.request.ExtraC
 import com.example.markhetfarmerclient.authentication.data.remote.request.LoginRequest
 import com.example.markhetfarmerclient.authentication.data.remote.request.SendOtpRequest
 import com.example.markhetfarmerclient.authentication.data.remote.request.SignUpRequest
+import com.example.markhetfarmerclient.authentication.data.remote.request.UpdateFcmRequest
 import com.example.markhetfarmerclient.authentication.domain.AuthenticationRepository
 import com.example.markhetfarmerclient.authentication.domain.modal.Auth
 import com.example.markhetfarmerclient.authentication.domain.modal.PincodeInfoList
@@ -99,6 +100,20 @@ class AuthenticationRepositoryImpl(
 	override suspend fun getCoordinates(address: String): Result<Coordinates, NetworkError> {
 		val response = authDataSource.getCoordinates(address = address)
 		return  response
+	}
+	
+	override suspend fun updateFcmToken(
+		farmerId: String,
+		fcmToken: String
+	): Result<Unit, NetworkError> {
+		val response = authDataSource
+			.updateFcmToken(
+				id = farmerId,
+				request = UpdateFcmRequest(
+					fcmToken = fcmToken
+				)
+			)
+		return response
 	}
 	
 	override suspend fun createFarm(

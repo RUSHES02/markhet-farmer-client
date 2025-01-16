@@ -44,10 +44,15 @@ class BookingsDataSource(
 	}
 
 	suspend fun getReservationsByCrop(cropName: String): Result<BookingListDto, NetworkError> {
+		val encodedCropName = cropName.replace(" ", "%20")
 		return safeCall<BookingListDto> {
 			httpClient.get(
-				urlString = constructUrl("/reservations/crop/${cropName}")
-			)
+				urlString = constructUrl("/reservations/crop/${encodedCropName}")
+			){
+				headers{
+					append("Accept-Language", "en")
+				}
+			}
 		}
 	}
 }

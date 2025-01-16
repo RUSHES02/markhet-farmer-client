@@ -18,6 +18,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -27,13 +28,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -211,24 +212,18 @@ fun MobileNumScreen(
 						CustomTextField(
 							modifier = Modifier
 								.fillMaxWidth()
-								.focusRequester(focusRequester)
-								.onFocusChanged { newFocusState ->
-									if (newFocusState.isFocused) {
-										getPhoneNumberHint()
-									}
-								},
+								.focusRequester(focusRequester),
 							label = "Mobile No.",
 							placeholder = "Enter your number here",
 							description = "You will receive calls from farmers on this number",
 							value = mobileNumber,
 							onValueChange = {
-							
+								if (it.length <= 10)
+									mobileNumber = it
 							},
-							readOnly = true,
-							onClick = {
-								keyboardController?.hide()
-								getPhoneNumberHint()
-							}
+							keyboardOptions = KeyboardOptions.Default.copy(
+								keyboardType = KeyboardType.Number
+							),
 						)
 						
 						CustomButton(

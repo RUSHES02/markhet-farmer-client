@@ -127,7 +127,6 @@ fun HomeScreen(
 					}
 				)
 				if (savedCropListState.cropList.isNotEmpty()) {
-					
 					Box(
 						modifier = Modifier
 							.fillMaxWidth()

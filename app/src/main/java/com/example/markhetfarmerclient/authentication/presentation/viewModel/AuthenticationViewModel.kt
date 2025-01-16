@@ -274,7 +274,7 @@ class AuthenticationViewModel(
 					.loginUser(
 						mobileNumber = loginUser.mobileNumber,
 						otp = otp,
-						deviceId = deviceId
+						deviceId = deviceId,
 					)
 					.onSuccess { auth ->
 						Log.d(TAG, "checkUser $auth")
@@ -304,6 +304,7 @@ class AuthenticationViewModel(
 							getFarm()
 							Log.d(TAG, "Login: Success")
 							saveUser()
+							updateFcmToken(fcmToken = fcmToken)
 							_authenticationState.update {
 								it.copy(
 									loading = false,
@@ -445,6 +446,14 @@ class AuthenticationViewModel(
 //		}
 	}
 	
+	private suspend fun updateFcmToken(fcmToken: String){
+		authenticationRepository
+			.updateFcmToken(
+				farmerId = _authenticationState.value.auth.farmer.farmerId!!,
+				fcmToken = fcmToken
+			)
+	}
+	
 	private suspend fun createCrops(){
 		val farmId = _onBoardingUserState.value.user.farmId
 		Log.d(TAG, " Farm Id: $farmId")
@@ -460,7 +469,7 @@ class AuthenticationViewModel(
 	private suspend fun getFarm(){
 		authenticationRepository
 			.getFarm()
-			.onSuccess {farm ->
+			.onSuccess { farm ->
 				_onBoardingUserState.update { onBoardingUser ->
 					onBoardingUser.copy(
 						user = onBoardingUser.user.copy(

@@ -8,8 +8,9 @@ data class BuyerOverviewUI(
 	val price: String,
 	val lastUpdated: String,
 	val taluk: String = "",
+	val cropId: String? = null,
 	val buyerId: String,
-	val priceId: String,
+	val priceId: String? = null,
 	val mobileNumber: String? = null,
 	val cropTypes: CropTypes
 )
