@@ -1,7 +1,7 @@
-package com.example.markhetbuyerclient.calls.data.remote.dto
+package com.example.markhetfarmerclient.calls.data.remote.dto
 
-import com.example.markhetbuyerclient.core.data.networking.CropDtoSerializer
-import com.example.markhetbuyerclient.home.data.remote.dto.CropDto
+import com.example.markhetfarmerclient.core.data.networking.CropDtoSerializer
+import com.example.markhetfarmerclient.crops.data.remote.dto.CropDto
 import kotlinx.serialization.Serializable
 
 @Serializable

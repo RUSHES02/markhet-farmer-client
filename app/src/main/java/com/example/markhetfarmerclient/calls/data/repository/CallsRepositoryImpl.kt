@@ -1,19 +1,18 @@
-package com.example.markhetbuyerclient.calls.data.repository
+package com.example.markhetfarmerclient.calls.data.repository
 
 import android.util.Log
 import androidx.appcompat.app.AppCompatDelegate
-import com.example.markhetbuyerclient.calls.data.remote.mapper.toCall
-import com.example.markhetbuyerclient.calls.data.remote.networking.CallDataSource
-import com.example.markhetbuyerclient.calls.data.remote.request.CreateCallRequest
-import com.example.markhetbuyerclient.calls.domain.CallsRepository
-import com.example.markhetbuyerclient.calls.domain.modal.Call
-import com.example.markhetbuyerclient.core.domain.CropTypes
-import com.example.markhetbuyerclient.core.domain.util.NetworkError
-import com.example.markhetbuyerclient.core.domain.util.Result
-import com.example.markhetbuyerclient.core.domain.util.map
-import com.example.markhetbuyerclient.core.presentation.utils.getCropName
-import com.example.markhetbuyerclient.home.domain.modal.Crop
-import io.ktor.http.ContentType
+import com.example.markhetfarmerclient.calls.domain.CallsRepository
+import com.example.markhetfarmerclient.calls.data.remote.mapper.toCall
+import com.example.markhetfarmerclient.calls.data.remote.networking.CallDataSource
+import com.example.markhetfarmerclient.calls.data.remote.request.CreateCallRequest
+import com.example.markhetfarmerclient.calls.domain.modal.Call
+import com.example.markhetfarmerclient.core.domain.CropTypes
+import com.example.markhetfarmerclient.core.domain.util.NetworkError
+import com.example.markhetfarmerclient.core.domain.util.Result
+import com.example.markhetfarmerclient.core.domain.util.map
+import com.example.markhetfarmerclient.core.presentation.utils.getCropName
+import com.example.markhetfarmerclient.crops.domain.modal.SuperCrop
 
 class CallsRepositoryImpl(
 	private val callDataSource: CallDataSource
@@ -24,7 +23,7 @@ class CallsRepositoryImpl(
 		toId: String,
 		cropType: CropTypes,
 		cropId: String
-	): Result<Call<out Crop>, NetworkError> {
+	): Result<Call<out SuperCrop>, NetworkError> {
 		val response = callDataSource.createCall(
 			request = CreateCallRequest(
 				fromId = fromId,
@@ -37,7 +36,7 @@ class CallsRepositoryImpl(
 		return response
 	}
 	
-	override suspend fun getCallRecords(page: Int, limit: Int): Result<List<Call<out Crop>>, NetworkError> {
+	override suspend fun getCallRecords(page: Int, limit: Int): Result<List<Call<out SuperCrop>>, NetworkError> {
 		val language = AppCompatDelegate.getApplicationLocales().toLanguageTags()
 		val response = callDataSource
 			.getCallLogs(page, limit, language = language)

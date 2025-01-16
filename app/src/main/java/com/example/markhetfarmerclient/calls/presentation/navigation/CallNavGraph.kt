@@ -1,14 +1,14 @@
-package com.example.markhetbuyerclient.calls.presentation.navigation
+package com.example.markhetfarmerclient.calls.presentation.navigation
 
 import androidx.compose.runtime.collectAsState
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.composable
 import androidx.navigation.navigation
-import com.example.markhetbuyerclient.calls.presentation.CallLogScreen
-import com.example.markhetbuyerclient.calls.presentation.viewModel.CallsViewModel
-import com.example.markhetbuyerclient.core.presentation.navigation.sharedViewModel
-import com.example.markhetbuyerclient.mainContainer.presentation.navigation.CallNavGraph
+import com.example.markhetfarmerclient.calls.presentation.CallLogScreen
+import com.example.markhetfarmerclient.mainContainer.presentation.navigation.CallNavGraph
+import com.example.markhetfarmerclient.calls.presentation.viewModel.CallsViewModel
+import com.example.markhetfarmerclient.core.presentation.navigation.sharedViewModel
 import kotlinx.serialization.Serializable
 
 fun NavGraphBuilder.callNavGraph(

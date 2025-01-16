@@ -1,4 +1,4 @@
-package com.example.markhetbuyerclient.calls.presentation
+package com.example.markhetfarmerclient.calls.presentation
 
 import android.content.Intent
 import android.net.Uri
@@ -22,24 +22,19 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import com.example.markhetbuyerclient.R
-import com.example.markhetbuyerclient.calls.presentation.components.CallHolder
-import com.example.markhetbuyerclient.calls.presentation.components.CallHolderLoader
-import com.example.markhetbuyerclient.calls.presentation.mapper.toCallHolderUi
-import com.example.markhetbuyerclient.calls.presentation.state.CallRecordState
-import com.example.markhetbuyerclient.calls.presentation.state.ServiceNumState
-import com.example.markhetbuyerclient.core.domain.CropTypes
-import com.example.markhetbuyerclient.core.presentation.components.CustomAppBar
-import com.example.markhetbuyerclient.core.presentation.components.CustomButton
-import com.example.markhetbuyerclient.core.presentation.components.LoadingOverlay
-import com.example.markhetbuyerclient.home.presentation.components.FarmOptHolderLoading
-import com.example.markhetbuyerclient.ui.theme.greyPrimary1
-import com.example.markhetbuyerclient.ui.theme.surfaceColor
-import com.mixpanel.android.mpmetrics.MixpanelAPI
-import org.json.JSONObject
-import org.koin.compose.koinInject
+import com.example.markhetfarmerclient.R
+import com.example.markhetfarmerclient.calls.presentation.components.CallHolder
+import com.example.markhetfarmerclient.calls.presentation.components.CallHolderLoader
+import com.example.markhetfarmerclient.calls.presentation.mapper.toCallHolderUi
+import com.example.markhetfarmerclient.calls.presentation.state.CallRecordState
+import com.example.markhetfarmerclient.calls.presentation.state.ServiceNumState
+import com.example.markhetfarmerclient.core.domain.CropTypes
+import com.example.markhetfarmerclient.core.presentation.components.CustomAppBar
+import com.example.markhetfarmerclient.core.presentation.components.CustomButton
+import com.example.markhetfarmerclient.core.presentation.components.LoadingOverlay
+import com.example.markhetfarmerclient.ui.theme.greyPrimary1
+import com.example.markhetfarmerclient.ui.theme.surfaceColor
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 
@@ -53,12 +48,9 @@ fun CallLogScreen(
 ) {
 	val TAG = "CallLogScreen"
 	val context = LocalContext.current
-	val mixPanel: MixpanelAPI = koinInject()
 	
 	LaunchedEffect(Unit) {
-		mixPanel.track("Page", JSONObject().apply {
-			put("name", "Calls")
-		})
+	
 	}
 	var callRecordList = remember(callRecordsState.calls) {
 		mutableStateOf(
@@ -93,7 +85,7 @@ fun CallLogScreen(
 	Scaffold(
 		topBar = {
 			CustomAppBar(
-				title = stringResource(R.string.calls),
+				title = "Calls",
 				onBackClick = {
 				
 				},
@@ -116,7 +108,7 @@ fun CallLogScreen(
 					CustomButton(
 						modifier = Modifier
 							.fillMaxWidth(),
-						text = stringResource(R.string.problem_call_us),
+						text = "Problem Call Us",
 						onClick = {},
 						icon = R.drawable.ic_customer_sup
 					)
@@ -129,8 +121,8 @@ fun CallLogScreen(
 					if (i == 0 || callRecordList.value[i - 1].toCallHolderUi(context).date != callDate) {
 						Text(
 							text = when (callDate) {
-								today -> stringResource(R.string.today)
-								yesterday -> stringResource(R.string.yesterday)
+								today -> "Today"
+								yesterday -> "Yesterday"
 								else -> callDate!!.format(DateTimeFormatter.ofPattern("MMMM dd, yyyy"))
 							},
 							style = MaterialTheme.typography.titleSmall,
@@ -152,9 +144,6 @@ fun CallLogScreen(
 						callHolderUi = call,
 						createCall = { toId, cropType, cropId ->
 							createCall(toId, cropType, cropId)
-							mixPanel.track("Call", JSONObject().apply {
-								put("source", "CallHolder")
-							})
 						},
 					)
 				}

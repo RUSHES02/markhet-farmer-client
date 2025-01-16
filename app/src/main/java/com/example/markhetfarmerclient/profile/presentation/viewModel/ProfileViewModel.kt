@@ -42,7 +42,7 @@ class ProfileViewModel(
 	
 	fun getBuyerDetails(){
 		viewModelScope.launch(Dispatchers.IO) {
-			profileRepository.getBuyerDetails().collect { buyer ->
+			profileRepository.getFarmerDetails().collect { buyer ->
 				farmerFlow.value = buyer
 			}
 			Log.d(TAG, "getBuyerDetails: ${farmerFlow.value}")

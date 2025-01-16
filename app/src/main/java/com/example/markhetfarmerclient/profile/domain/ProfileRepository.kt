@@ -13,7 +13,7 @@ interface ProfileRepository {
 	
 	suspend fun updateLanguage(language: String): Result<UpdateUser, NetworkError>
 	
-	suspend fun getBuyerDetails(): Flow<Farmer>
+	suspend fun getFarmerDetails(): Flow<Farmer>
 	
 	suspend fun logoutUser(deviceId: String, userId: String): Result<Unit, NetworkError>
 }

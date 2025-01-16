@@ -1,4 +1,4 @@
-package com.example.markhetbuyerclient.calls.data.remote.request
+package com.example.markhetfarmerclient.calls.data.remote.request
 
 import kotlinx.serialization.Serializable
 

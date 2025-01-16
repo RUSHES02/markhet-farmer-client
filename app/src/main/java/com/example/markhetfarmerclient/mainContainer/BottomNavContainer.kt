@@ -32,18 +32,16 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.example.markhetfarmerclient.bookings.presentation.navigation.bookingsNavGraph
-import com.example.markhetfarmerclient.calls.presentation.CallLogScreen
+import com.example.markhetfarmerclient.calls.presentation.navigation.callNavGraph
 import com.example.markhetfarmerclient.core.presentation.navigation.AuthenticationGraph
 import com.example.markhetfarmerclient.core.presentation.navigation.sharedViewModel
 import com.example.markhetfarmerclient.home.presentation.navigation.homeNavGraph
-import com.example.markhetfarmerclient.mainContainer.presentation.navigation.BookingsNavGraph
 import com.example.markhetfarmerclient.mainContainer.presentation.navigation.BottomNavScreens
-import com.example.markhetfarmerclient.mainContainer.presentation.navigation.BottomNavScreens.Bookings
-import com.example.markhetfarmerclient.mainContainer.presentation.navigation.CallLogScreen
 import com.example.markhetfarmerclient.mainContainer.presentation.navigation.HomeNavGraph
 import com.example.markhetfarmerclient.mainContainer.presentation.navigation.MainContainer
-import com.example.markhetfarmerclient.mainContainer.presentation.navigation.ProfileScreen
+import com.example.markhetfarmerclient.mainContainer.presentation.navigation.ProfileNavGraph
 import com.example.markhetfarmerclient.profile.presentation.ProfileScreen
+import com.example.markhetfarmerclient.profile.presentation.navigation.profileNavGraph
 import com.example.markhetfarmerclient.profile.presentation.viewModel.ProfileViewModel
 import com.example.markhetfarmerclient.ui.theme.greyPrimary1
 import com.example.markhetfarmerclient.ui.theme.greySecondary2
@@ -124,43 +122,21 @@ fun BottomNavContainer(parentNavHost: NavHostController){
 				startDestination = HomeNavGraph
 			) {
 				homeNavGraph(navController)
-				
-				composable<CallLogScreen> {
-					CallLogScreen()
-				}
-				
+				callNavGraph(navController)
 				bookingsNavGraph(navController)
-				
-				composable<ProfileScreen> { entry ->
-					val profileViewModel: ProfileViewModel =
-						entry.sharedViewModel<ProfileViewModel>(navController)
-					val mobileState = profileViewModel.updatePhoneNumber.collectAsState()
-					val languageState = profileViewModel.updateLanguage.collectAsState()
-					val buyerDetails = profileViewModel.farmerFlow.value
-					val logoutState = profileViewModel.logoutState.collectAsState().value
-					LaunchedEffect(logoutState) {
-						if (logoutState.success){
-							Log.d(TAG, "logout: success")
-							parentNavHost.navigate(AuthenticationGraph){
-								popUpTo(MainContainer){
-									inclusive = true
-								}
+				profileNavGraph(
+					navController = navController,
+					parentNavHost = parentNavHost,
+					toBookings = {
+						navController.navigate(bottomNavScreenList[2].route) {
+							popUpTo(navController.graph.findStartDestination().id) {
+								saveState = true
 							}
+							launchSingleTop = true
+							restoreState = true
 						}
 					}
-					
-					ProfileScreen(
-						updateMobileNumber = profileViewModel::updateMobileNumber,
-						mobileState = mobileState.value,
-						updateLanguage = profileViewModel::updateLanguage,
-						languageState = languageState.value,
-						farmerDetails = buyerDetails,
-						logout = {
-							profileViewModel.logout(context)
-						 },
-						getBuyerDetails = profileViewModel::getBuyerDetails
-					)
-				}
+				)
 			}
 		}
 	}

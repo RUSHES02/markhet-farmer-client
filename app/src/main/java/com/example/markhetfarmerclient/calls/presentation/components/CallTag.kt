@@ -1,4 +1,4 @@
-package com.example.markhetbuyerclient.calls.presentation.components
+package com.example.markhetfarmerclient.calls.presentation.components
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
@@ -8,23 +8,22 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.unit.dp
-import com.example.markhetbuyerclient.R
-import com.example.markhetbuyerclient.calls.domain.modal.CallType
-import com.example.markhetbuyerclient.ui.theme.dangerColor
-import com.example.markhetbuyerclient.ui.theme.greySecondary1
-import com.example.markhetbuyerclient.ui.theme.secondaryColor1
+import com.example.markhetfarmerclient.R
+import com.example.markhetfarmerclient.calls.domain.modal.CallType
+import com.example.markhetfarmerclient.ui.theme.dangerColor
+import com.example.markhetfarmerclient.ui.theme.greySecondary1
+import com.example.markhetfarmerclient.ui.theme.secondaryColor1
 
 @Composable
 fun CallTag(
 	callType: CallType,
 ) {
 	val text = when(callType){
-		CallType.MISSED -> stringResource(R.string.missed)
-		CallType.DIALED -> stringResource(R.string.outgoing)
-		CallType.RECEIVED -> stringResource(R.string.incoming)
+		CallType.MISSED -> "Missed"
+		CallType.DIALED -> "Outgoing"
+		CallType.RECEIVED -> "Incoming"
 	}
 	val icon = when(callType){
 		CallType.MISSED -> R.drawable.ic_missed

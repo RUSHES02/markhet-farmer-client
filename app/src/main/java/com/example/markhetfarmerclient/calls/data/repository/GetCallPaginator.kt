@@ -1,17 +1,17 @@
-package com.example.markhetbuyerclient.calls.data.repository
+package com.example.markhetfarmerclient.calls.data.repository
 
-import com.example.markhetbuyerclient.calls.domain.modal.Call
-import com.example.markhetbuyerclient.core.domain.util.NetworkError
-import com.example.markhetbuyerclient.core.domain.util.Result
-import com.example.markhetbuyerclient.home.domain.Paginator
-import com.example.markhetbuyerclient.home.domain.modal.Crop
+import com.example.markhetfarmerclient.calls.domain.modal.Call
+import com.example.markhetfarmerclient.core.domain.util.NetworkError
+import com.example.markhetfarmerclient.core.domain.util.Result
+import com.example.markhetfarmerclient.crops.domain.modal.SuperCrop
+import com.example.markhetfarmerclient.home.domain.Paginator
 
 class GetCallPaginator<Key, Item>(
 	private val initialKey: Key,
 	private val onLoadUpdated: (Boolean) -> Unit,
-	private val onRequest: suspend (nextKey: Key) -> Result<List<Call<Crop>>, NetworkError>,
-	private val getNextKey: suspend (List<Call<Crop>>) -> Key,
-	private val onResult: suspend (Result<List<Call<Crop>>, NetworkError>) -> Unit
+	private val onRequest: suspend (nextKey: Key) -> Result<List<Call<SuperCrop>>, NetworkError>,
+	private val getNextKey: suspend (List<Call<SuperCrop>>) -> Key,
+	private val onResult: suspend (Result<List<Call<SuperCrop>>, NetworkError>) -> Unit
 ): Paginator<Key, Item> {
 	
 	private var currentKey = initialKey

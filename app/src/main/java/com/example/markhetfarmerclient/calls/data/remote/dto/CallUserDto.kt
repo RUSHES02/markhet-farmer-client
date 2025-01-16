@@ -1,6 +1,5 @@
-package com.example.markhetbuyerclient.calls.data.remote.dto
+package com.example.markhetfarmerclient.calls.data.remote.dto
 
-import com.example.markhetbuyerclient.priceControl.data.remote.dto.PriceDto
 import kotlinx.serialization.Serializable
 
 @Serializable

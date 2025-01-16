@@ -5,7 +5,6 @@ import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.composable
 import androidx.navigation.navigation
-import com.example.markhetfarmerclient.mainContainer.presentation.navigation.BottomNavGraph
 import kotlinx.serialization.Serializable
 
 fun NavGraphBuilder.bottomNavGraph(
@@ -20,7 +19,7 @@ fun NavGraphBuilder.bottomNavGraph(
 		Text(text = "Home")
 	}
 	
-	composable<CallLogScreen> {
+	composable<CallNavGraph> {
 		Text(text = "Call Log")
 	}
 	
@@ -28,7 +27,7 @@ fun NavGraphBuilder.bottomNavGraph(
 		Text(text = "Bookings")
 	}
 	
-	composable<ProfileScreen> {
+	composable<ProfileNavGraph> {
 		Text(text = "Profile")
 	}
 }
@@ -37,10 +36,10 @@ fun NavGraphBuilder.bottomNavGraph(
 object HomeNavGraph
 
 @Serializable
-object CallLogScreen
+object CallNavGraph
 
 @Serializable
 object BookingsNavGraph
 
 @Serializable
-object ProfileScreen
+object ProfileNavGraph

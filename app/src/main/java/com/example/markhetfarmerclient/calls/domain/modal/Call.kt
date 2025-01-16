@@ -1,10 +1,10 @@
-package com.example.markhetbuyerclient.calls.domain.modal
+package com.example.markhetfarmerclient.calls.domain.modal
 
-import com.example.markhetbuyerclient.core.domain.CropTypes
-import com.example.markhetbuyerclient.home.domain.modal.Coordinates
-import com.example.markhetbuyerclient.home.domain.modal.Crop
+import com.example.markhetfarmerclient.core.domain.CropTypes
+import com.example.markhetfarmerclient.crops.domain.modal.SuperCrop
+import com.example.markhetfarmerclient.home.domain.modal.Coordinates
 
-data class Call<crop: Crop>(
+data class Call<crop: SuperCrop>(
 	val from: Caller = Caller(),
 	val to: Caller = Caller(),
 	val cropId: String = "",

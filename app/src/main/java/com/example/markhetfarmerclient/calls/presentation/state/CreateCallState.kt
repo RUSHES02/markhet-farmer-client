@@ -1,11 +1,10 @@
-package com.example.markhetbuyerclient.calls.presentation.state
+package com.example.markhetfarmerclient.calls.presentation.state
 
-import com.example.markhetbuyerclient.calls.domain.modal.Call
-import com.example.markhetbuyerclient.home.domain.modal.Crop
-
+import com.example.markhetfarmerclient.calls.domain.modal.Call
+import com.example.markhetfarmerclient.crops.domain.modal.SuperCrop
 
 data class CreateCallState(
 	val loading: Boolean = false,
 	val success: Boolean = false,
-	val data: Call<out Crop> = Call()
+	val data: Call<out SuperCrop> = Call()
 )

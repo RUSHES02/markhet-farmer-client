@@ -1,23 +1,22 @@
-package com.example.markhetbuyerclient.calls.data.remote.mapper
+package com.example.markhetfarmerclient.calls.data.remote.mapper
 
-import com.example.markhetbuyerclient.calls.data.remote.dto.CallDto
-import com.example.markhetbuyerclient.calls.data.remote.dto.CallUserDto
-import com.example.markhetbuyerclient.calls.domain.modal.Call
-import com.example.markhetbuyerclient.calls.domain.modal.CallType
-import com.example.markhetbuyerclient.calls.domain.modal.Caller
-import com.example.markhetbuyerclient.core.domain.CropTypes
-import com.example.markhetbuyerclient.home.data.remote.dto.BananaDto
-import com.example.markhetbuyerclient.home.data.remote.dto.DryCoconutDto
-import com.example.markhetbuyerclient.home.data.remote.dto.TenderCoconutDto
-import com.example.markhetbuyerclient.home.data.remote.dto.TurmericDto
-import com.example.markhetbuyerclient.home.data.remote.mapper.toBanana
-import com.example.markhetbuyerclient.home.data.remote.mapper.toCoordinates
-import com.example.markhetbuyerclient.home.data.remote.mapper.toDryCoconut
-import com.example.markhetbuyerclient.home.data.remote.mapper.toTenderCoconut
-import com.example.markhetbuyerclient.home.data.remote.mapper.toTurmeric
-import com.example.markhetbuyerclient.home.domain.modal.Crop
+import com.example.markhetfarmerclient.calls.domain.modal.Call
+import com.example.markhetfarmerclient.calls.domain.modal.CallType
+import com.example.markhetfarmerclient.calls.domain.modal.Caller
+import com.example.markhetfarmerclient.calls.data.remote.dto.CallDto
+import com.example.markhetfarmerclient.calls.data.remote.dto.CallUserDto
+import com.example.markhetfarmerclient.core.domain.CropTypes
+import com.example.markhetfarmerclient.crops.data.remote.dto.BananaDto
+import com.example.markhetfarmerclient.crops.data.remote.dto.DryCoconutDto
+import com.example.markhetfarmerclient.crops.data.remote.dto.TenderCoconutDto
+import com.example.markhetfarmerclient.crops.data.remote.dto.TurmericDto
+import com.example.markhetfarmerclient.crops.data.remote.mapper.toBanana
+import com.example.markhetfarmerclient.crops.data.remote.mapper.toDryCoconut
+import com.example.markhetfarmerclient.crops.data.remote.mapper.toTenderCoconut
+import com.example.markhetfarmerclient.crops.data.remote.mapper.toTurmeric
+import com.example.markhetfarmerclient.crops.domain.modal.SuperCrop
 
-fun CallDto.toCall(): Call<out Crop> {
+fun CallDto.toCall(): Call<out SuperCrop> {
 	
 	fun getCallType(): CallType {
 		return if(answered == true){
@@ -38,9 +37,8 @@ fun CallDto.toCall(): Call<out Crop> {
 	return Call(
 		from = from!!.toCaller(),
 		to = to!!.toCaller(),
-		cropId = crop!!.id,
+		cropId = crop.id!!,
 		cropType = getCropType(),
-		farmCoords = crop.farm!!.coordinates.toCoordinates(),
 		answered = answered == true,
 		callId = callId,
 		createdAt = createdAt,

@@ -1,4 +1,4 @@
-package com.example.markhetbuyerclient.calls.presentation.state
+package com.example.markhetfarmerclient.calls.presentation.state
 
 data class ServiceNumState(
 	val loading: Boolean = false,

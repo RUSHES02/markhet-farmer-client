@@ -1,22 +1,21 @@
-package com.example.markhetbuyerclient.calls.presentation.mapper
+package com.example.markhetfarmerclient.calls.presentation.mapper
 
 import android.content.Context
-import com.example.markhetbuyerclient.R
-import com.example.markhetbuyerclient.calls.domain.modal.Call
-import com.example.markhetbuyerclient.calls.domain.modal.CallType
-import com.example.markhetbuyerclient.calls.presentation.modals.CallHolderUi
-import com.example.markhetbuyerclient.home.domain.modal.Banana
-import com.example.markhetbuyerclient.home.domain.modal.Crop
-import com.example.markhetbuyerclient.home.domain.modal.DryCoconut
-import com.example.markhetbuyerclient.home.domain.modal.TenderCoconut
-import com.example.markhetbuyerclient.home.domain.modal.Turmeric
+import com.example.markhetfarmerclient.calls.domain.modal.Call
+import com.example.markhetfarmerclient.calls.domain.modal.CallType
+import com.example.markhetfarmerclient.calls.presentation.modals.CallHolderUi
+import com.example.markhetfarmerclient.crops.domain.modal.Banana
+import com.example.markhetfarmerclient.crops.domain.modal.DryCoconut
+import com.example.markhetfarmerclient.crops.domain.modal.SuperCrop
+import com.example.markhetfarmerclient.crops.domain.modal.TenderCoconut
+import com.example.markhetfarmerclient.crops.domain.modal.Turmeric
 import java.text.SimpleDateFormat
 import java.time.LocalDate
 import java.time.ZonedDateTime
 import java.util.Locale
 import java.util.TimeZone
 
-fun Call<Crop>.toCallHolderUi(context: Context): CallHolderUi {
+fun Call<SuperCrop>.toCallHolderUi(context: Context): CallHolderUi {
 	fun extractName(): String {
 		return when(callType){
 			CallType.MISSED -> from.name?.split(" ")[0] ?: "--"
@@ -27,19 +26,19 @@ fun Call<Crop>.toCallHolderUi(context: Context): CallHolderUi {
 	fun getQty(): String {
 		return when(crop){
 			is Banana -> {
-				if (crop.numberOfTreesRTH != null) "${crop.numberOfTreesRTH} " + context.getString(R.string.plants)
+				if (crop.numberOfTreesRTH != null) "${crop.numberOfTreesRTH} " + "Plants"
 				else "--"
 			}
 			is DryCoconut -> {
-				if (crop.isHarvested) "${crop.numberOfNutsAvailable} "+ context.getString(R.string.nuts)
-				else if (crop.numberOfTrees != null) "${crop.numberOfTrees} " + context.getString(R.string.trees)
+				if (crop.isHarvested) "${crop.numberOfNutsAvailable} "+ "Nuts"
+				else if (crop.numberOfTrees != null) "${crop.numberOfTrees} " + "Trees"
 				else "--"
 			}
 			is TenderCoconut -> {
 				if (crop.numberOfTrees != null) {
-					"${crop.numberOfTrees} " + context.getString(R.string.trees)
+					"${crop.numberOfTrees} " + "Trees"
 				} else if (crop.numberOfNuts != null) {
-					"${crop.numberOfNuts} " + context.getString(R.string.nuts)
+					"${crop.numberOfNuts} " + "Nuts"
 				} else {
 					"----"
 				}
@@ -54,6 +53,7 @@ fun Call<Crop>.toCallHolderUi(context: Context): CallHolderUi {
 				}
 			}
 			null -> "--"
+			else -> ""
 		}
 	}
 	fun getVillage(): String {

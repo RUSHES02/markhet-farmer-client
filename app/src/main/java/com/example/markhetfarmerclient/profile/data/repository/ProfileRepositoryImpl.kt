@@ -42,7 +42,7 @@ class ProfileRepositoryImpl(
 		return response
 	}
 	
-	override suspend fun getBuyerDetails(): Flow<Farmer> {
+	override suspend fun getFarmerDetails(): Flow<Farmer> {
 		return farmerDao.getFarmerDetails().map { it.toFarmer() }
 	}
 	
