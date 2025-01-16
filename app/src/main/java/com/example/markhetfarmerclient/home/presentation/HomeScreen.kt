@@ -1,5 +1,7 @@
 package com.example.markhetfarmerclient.home.presentation
 
+import android.content.Intent
+import android.net.Uri
 import android.os.Build
 import android.util.Log
 import androidx.annotation.RequiresApi
@@ -26,8 +28,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.example.markhetfarmerclient.calls.presentation.state.ServiceNumState
 import com.example.markhetfarmerclient.core.domain.CropTypes
 import com.example.markhetfarmerclient.core.domain.modal.Farmer
 import com.example.markhetfarmerclient.core.presentation.components.ShimmerEffect
@@ -61,8 +65,12 @@ fun HomeScreen(
 	priceState: PriceState,
 	loadNextPrices: (CropTypes) -> Unit,
 	toManageCropScreen: () -> Unit,
+	serviceNumberState: ServiceNumState,
+	createCall: (String, CropTypes, String) -> Unit,
+	clearServiceNumState: () -> Unit
 ) {
 	val TAG = "HomeScreen"
+	val context = LocalContext.current
 	var selectedTab by remember() {
 		mutableStateOf(savedCropListState.cropList.firstOrNull() ?: Crop())
 	}
@@ -97,6 +105,26 @@ fun HomeScreen(
 		if (cropState.success) {
 			cropDetailsState = cropState
 		}
+	}
+	
+	var loadingIndicator by remember {
+		mutableStateOf(false)
+	}
+	var serviceNumber by remember(serviceNumberState) {
+		mutableStateOf(serviceNumberState.data)
+	}
+	LaunchedEffect(serviceNumberState) {
+		if (serviceNumberState.success) {
+			serviceNumber = serviceNumberState.data
+			val dialIntent = Intent(Intent.ACTION_DIAL).apply {
+				data = Uri.parse("tel:$serviceNumber")
+			}
+			context.startActivity(dialIntent)
+			clearServiceNumState()
+		}
+	}
+	LaunchedEffect(serviceNumberState.loading) {
+		loadingIndicator = serviceNumberState.loading
 	}
 	
 	Scaffold(
@@ -158,7 +186,9 @@ fun HomeScreen(
 									modifier = Modifier
 										.fillMaxWidth(),
 									buyerOverviewUI = priceUi,
-									onClick = { }
+									onCall = {toId, cropType, cropId ->
+										createCall(toId, cropType, cropId)
+									}
 								)
 							}
 							
@@ -197,7 +227,10 @@ private fun HomeScreenPreview() {
 		priceState = PriceState(),
 		loadNextPrices = { },
 		toManageCropScreen = { },
-		updateCrop = {  },
-		farmer = Farmer()
+		updateCrop = { },
+		farmer = Farmer(),
+		serviceNumberState = ServiceNumState(),
+		createCall = { a, b, c -> },
+		clearServiceNumState = { },
 	)
 }

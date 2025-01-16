@@ -14,7 +14,6 @@ import com.example.markhetfarmerclient.core.domain.util.NetworkError
 import com.example.markhetfarmerclient.core.domain.util.Result
 import com.example.markhetfarmerclient.core.domain.util.onError
 import com.example.markhetfarmerclient.core.domain.util.onSuccess
-import com.example.markhetfarmerclient.crops.domain.modal.SuperCrop
 import com.example.markhetfarmerclient.profile.domain.ProfileRepository
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -34,10 +33,10 @@ class CallsViewModel(
 	
 	private val TAG = "CallsVM"
 	
-	private val _buyerFlow = MutableStateFlow(Farmer())
+	private val _farmerFlow = MutableStateFlow(Farmer())
 	fun getBuyerDetails(){
 		viewModelScope.launch(Dispatchers.IO) {
-			_buyerFlow.value = profileRepository.getFarmerDetails().first()
+			_farmerFlow.value = profileRepository.getFarmerDetails().first()
 		}
 	}
 	
@@ -54,13 +53,13 @@ class CallsViewModel(
 		)
 	
 	
-	private val paginator: GetCallPaginator<Int, Call<SuperCrop>> = GetCallPaginator(
+	private val paginator: GetCallPaginator<Int, Call> = GetCallPaginator(
 		initialKey = _callRecordState.value.page,
 		onLoadUpdated = { loading ->
 			_callRecordState.update { it.copy(isLoading = loading)}
 		},
 		onRequest = { nextPage ->
-			callsRepository.getCallRecords(nextPage, 10) as Result<List<Call<SuperCrop>>, NetworkError>
+			callsRepository.getCallRecords(nextPage, 10) as Result<List<Call>, NetworkError>
 		},
 		getNextKey = {
 			_callRecordState.value.page + 1
@@ -107,7 +106,7 @@ class CallsViewModel(
 			_callState.update { it.copy(loading = true) }
 			callsRepository
 				.createCall(
-					fromId = _buyerFlow.value.farmerId!!,
+					fromId = _farmerFlow.value.farmerId!!,
 					toId = toId,
 					cropType = cropType,
 					cropId = cropId

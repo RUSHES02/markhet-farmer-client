@@ -1,10 +1,12 @@
 package com.example.markhetfarmerclient.calls.data.remote.mapper
 
+import com.example.markhetfarmerclient.calls.data.remote.dto.CallDto
+import com.example.markhetfarmerclient.calls.data.remote.dto.CallUserDto
+import com.example.markhetfarmerclient.calls.data.remote.dto.DailyPriceDto
 import com.example.markhetfarmerclient.calls.domain.modal.Call
 import com.example.markhetfarmerclient.calls.domain.modal.CallType
 import com.example.markhetfarmerclient.calls.domain.modal.Caller
-import com.example.markhetfarmerclient.calls.data.remote.dto.CallDto
-import com.example.markhetfarmerclient.calls.data.remote.dto.CallUserDto
+import com.example.markhetfarmerclient.calls.domain.modal.DailyPrice
 import com.example.markhetfarmerclient.core.domain.CropTypes
 import com.example.markhetfarmerclient.crops.data.remote.dto.BananaDto
 import com.example.markhetfarmerclient.crops.data.remote.dto.DryCoconutDto
@@ -14,13 +16,12 @@ import com.example.markhetfarmerclient.crops.data.remote.mapper.toBanana
 import com.example.markhetfarmerclient.crops.data.remote.mapper.toDryCoconut
 import com.example.markhetfarmerclient.crops.data.remote.mapper.toTenderCoconut
 import com.example.markhetfarmerclient.crops.data.remote.mapper.toTurmeric
-import com.example.markhetfarmerclient.crops.domain.modal.SuperCrop
 
-fun CallDto.toCall(): Call<out SuperCrop> {
+fun CallDto.toCall(): Call {
 	
 	fun getCallType(): CallType {
 		return if(answered == true){
-			if (to?.identity.equals("BUYER")) CallType.DIALED
+			if (to?.identity.equals("FARMER")) CallType.DIALED
 			else CallType.RECEIVED
 		}else CallType.MISSED
 	}
@@ -34,9 +35,19 @@ fun CallDto.toCall(): Call<out SuperCrop> {
 			null -> CropTypes.TENDER_COCONUT
 		}
 	}
+	
+	fun getBuyer(): Caller {
+		return if (to?.identity.equals("FARMER")) from!!.toCaller()
+		else to!!.toCaller()
+	}
+	fun getFarmer(): Caller {
+		return if (to?.identity.equals("FARMER")) to!!.toCaller()
+		else to!!.toCaller()
+	}
+	
 	return Call(
-		from = from!!.toCaller(),
-		to = to!!.toCaller(),
+		buyer = getBuyer(),
+		farmer = getFarmer(),
 		cropId = crop.id!!,
 		cropType = getCropType(),
 		answered = answered == true,
@@ -66,11 +77,21 @@ fun CallDto.toCall(): Call<out SuperCrop> {
 fun CallUserDto.toCaller(): Caller {
 	return Caller(
 		createdAt = createdAt ?: "",
-		dailyPrices = dailyPrices,
+		dailyPrices = dailyPrices.map { it.toDailyPrice() },
 		id = id ?: "",
 		identity = identity ?: "",
 		name = name,
-		village = village ?: ""
+		taluk = taluk ?: ""
+	)
+}
+
+fun DailyPriceDto.toDailyPrice(): DailyPrice {
+	return DailyPrice(
+		updatedAt = updatedAt,
+		cropType = CropTypes.valueOf(cropName),
+		cropVariety = cropVariety,
+		id = id,
+		price = price
 	)
 }
 

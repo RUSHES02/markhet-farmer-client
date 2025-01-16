@@ -6,13 +6,14 @@ import java.time.LocalDate
 
 data class CallHolderUi(
 	val name: String,
-	val qty: String,
-	val village: String = "",
+	val taluk: String = "",
 	val distance: String = "",
 	val callType: CallType,
 	val timeStamp: String,
 	val date: LocalDate?,
 	val cropId: String,
 	val cropType: CropTypes,
-	val farmerId: String
+	val buyerId: String,
+	val price: String,
+	val lastUpdated: String,
 )

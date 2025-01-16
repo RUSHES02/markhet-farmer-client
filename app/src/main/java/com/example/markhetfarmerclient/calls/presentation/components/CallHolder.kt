@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -29,12 +28,12 @@ import com.example.markhetfarmerclient.R
 import com.example.markhetfarmerclient.calls.domain.modal.CallType
 import com.example.markhetfarmerclient.calls.presentation.modals.CallHolderUi
 import com.example.markhetfarmerclient.core.domain.CropTypes
+import com.example.markhetfarmerclient.core.presentation.components.CircularCropTile
 import com.example.markhetfarmerclient.ui.theme.greyPrimary3
 import com.example.markhetfarmerclient.ui.theme.greySecondary2
 import com.example.markhetfarmerclient.ui.theme.greySecondary4
 import com.example.markhetfarmerclient.ui.theme.secondaryColor1
 import com.example.markhetfarmerclient.ui.theme.secondaryColor2Trans1
-import com.example.markhetfarmerclient.ui.theme.secondaryColor2Trans2
 
 @Composable
 fun CallHolder(
@@ -48,20 +47,7 @@ fun CallHolder(
 		verticalAlignment = Alignment.CenterVertically,
 		horizontalArrangement = Arrangement.spacedBy(4.dp)
 	) {
-		Box(
-			modifier = Modifier
-				.clip(CircleShape)
-				.aspectRatio(1f)
-				.background(secondaryColor2Trans2)
-				.padding(6.dp),
-			contentAlignment = Alignment.Center
-		){
-			Text(
-				text = callHolderUi.name[0].toString(),
-				style = MaterialTheme.typography.headlineMedium,
-				color = secondaryColor1
-			)
-		}
+		CircularCropTile(cropType = callHolderUi.cropType)
 		
 		Column(
 			modifier = Modifier
@@ -79,13 +65,13 @@ fun CallHolder(
 					style = MaterialTheme.typography.labelMedium,
 					color = greyPrimary3
 				)
-				if (callHolderUi.qty.isNotEmpty()) {
+				if (callHolderUi.taluk.isNotEmpty()) {
 					VerticalDivider(
 						thickness = 2.dp,
 						color = greyPrimary3,
 					)
 					Text(
-						text = callHolderUi.qty,
+						text = callHolderUi.taluk,
 						style = MaterialTheme.typography.titleMedium,
 						color = greyPrimary3
 					)
@@ -99,7 +85,7 @@ fun CallHolder(
 				verticalAlignment = Alignment.CenterVertically
 			) {
 				Text(
-					text = callHolderUi.village,
+					text = callHolderUi.price,
 					style = MaterialTheme.typography.titleMedium,
 					color = greySecondary2
 				)
@@ -112,7 +98,7 @@ fun CallHolder(
 				)
 				
 				Text(
-					text = callHolderUi.distance,
+					text = callHolderUi.lastUpdated,
 					style = MaterialTheme.typography.titleMedium,
 					color = greySecondary2
 				)
@@ -148,7 +134,7 @@ fun CallHolder(
 					.background(secondaryColor2Trans1),
 				onClick = {
 					createCall(
-						callHolderUi.farmerId,
+						callHolderUi.buyerId,
 						callHolderUi.cropType,
 						callHolderUi.cropId
 					)
@@ -170,15 +156,16 @@ private fun CallHolderPreview() {
 	CallHolder(
 		callHolderUi = CallHolderUi(
 			name = "Abhijaan",
-			qty = "500 Trees",
-			village = "Village",
+			taluk = "Village",
 			distance = "26 km",
 			callType = CallType.MISSED,
 			timeStamp = "55:55:55",
 			cropId = "TODO()",
 			cropType = CropTypes.TENDER_COCONUT,
-			farmerId = "TODO()",
-			date = null
+			buyerId = "TODO()",
+			date = null,
+			price = "26/nut",
+			lastUpdated = "TODO()",
 		),
 		createCall = {b, c, d -> },
 	)

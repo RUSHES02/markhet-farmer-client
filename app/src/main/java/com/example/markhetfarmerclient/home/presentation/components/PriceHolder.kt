@@ -30,16 +30,13 @@ import com.example.markhetfarmerclient.core.domain.CropTypes
 fun PriceHolder(
 	modifier: Modifier = Modifier,
 	buyerOverviewUI: BuyerOverviewUI,
-	onClick: () -> Unit
+	onCall: (String, CropTypes, String) -> Unit
 ) {
 	Log.d("PriceHolder", "PriceHolder: $buyerOverviewUI")
 	Row (
 		modifier = modifier
 			.clip(RoundedCornerShape(20f))
 			.background(primaryColor1)
-			.clickable {
-				onClick()
-			}
 			.padding(
 				horizontal = 16.dp,
 				vertical = 8.dp
@@ -57,7 +54,13 @@ fun PriceHolder(
 			modifier = Modifier
 				.clip(CircleShape)
 				.background(secondaryColor2Trans1),
-			onClick = { }
+			onClick = {
+				onCall(
+					buyerOverviewUI.buyerId,
+					buyerOverviewUI.cropTypes,
+					buyerOverviewUI.cropId!!
+				)
+			}
 		) {
 			Icon(
 				imageVector = ImageVector.vectorResource(id = R.drawable.ic_call),
@@ -83,6 +86,6 @@ private fun PriceHolderPreview() {
 			mobileNumber = "TODO()",
 			cropTypes = CropTypes.TENDER_COCONUT
 		),
-		onClick = {}
+		onCall = {a, b, c -> }
 	)
 }

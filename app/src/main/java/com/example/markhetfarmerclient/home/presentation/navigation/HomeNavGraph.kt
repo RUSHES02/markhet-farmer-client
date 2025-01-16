@@ -31,6 +31,7 @@ fun NavGraphBuilder.homeNavGraph(
 			val firstCrop = savedCropListState.cropList.firstOrNull()
 			val cropState = homeViewModel.cropDetailsState.collectAsState()
 			val currentPriceList = homeViewModel.currentPriceList.collectAsState().value
+			val serviceNumberState = homeViewModel.serviceCallState.collectAsState().value
 			LaunchedEffect(Unit) {
 				homeViewModel.getSavedCrops()
 				homeViewModel.getFarmerDetails()
@@ -58,7 +59,16 @@ fun NavGraphBuilder.homeNavGraph(
 				},
 				toManageCropScreen = {
 					navController.navigate(ManageCrops)
-				}
+				},
+				serviceNumberState = serviceNumberState,
+				createCall = { toId, cropType, cropId ->
+					homeViewModel.createCall(
+						toId = toId,
+						cropType = cropType,
+						cropId = cropId
+					)
+				},
+				clearServiceNumState = homeViewModel::clearServiceState
 			)
 		}
 		

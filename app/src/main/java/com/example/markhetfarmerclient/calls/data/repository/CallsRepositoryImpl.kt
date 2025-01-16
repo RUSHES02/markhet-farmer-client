@@ -23,7 +23,7 @@ class CallsRepositoryImpl(
 		toId: String,
 		cropType: CropTypes,
 		cropId: String
-	): Result<Call<out SuperCrop>, NetworkError> {
+	): Result<Call, NetworkError> {
 		val response = callDataSource.createCall(
 			request = CreateCallRequest(
 				fromId = fromId,
@@ -36,7 +36,7 @@ class CallsRepositoryImpl(
 		return response
 	}
 	
-	override suspend fun getCallRecords(page: Int, limit: Int): Result<List<Call<out SuperCrop>>, NetworkError> {
+	override suspend fun getCallRecords(page: Int, limit: Int): Result<List<Call>, NetworkError> {
 		val language = AppCompatDelegate.getApplicationLocales().toLanguageTags()
 		val response = callDataSource
 			.getCallLogs(page, limit, language = language)

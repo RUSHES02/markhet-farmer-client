@@ -4,9 +4,9 @@ import com.example.markhetfarmerclient.core.domain.CropTypes
 import com.example.markhetfarmerclient.crops.domain.modal.SuperCrop
 import com.example.markhetfarmerclient.home.domain.modal.Coordinates
 
-data class Call<crop: SuperCrop>(
-	val from: Caller = Caller(),
-	val to: Caller = Caller(),
+data class Call (
+	val buyer: Caller = Caller(),
+	val farmer: Caller = Caller(),
 	val cropId: String = "",
 	val distance: Double = 0.0,
 	val cropType: CropTypes = CropTypes.TENDER_COCONUT,
@@ -17,5 +17,5 @@ data class Call<crop: SuperCrop>(
 	val endStamp: String? = null,
 	val id: String? = null,
 	val callType: CallType = CallType.MISSED,
-	val crop: crop? = null
+	val crop: SuperCrop? = null
 )

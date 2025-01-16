@@ -3,6 +3,9 @@ package com.example.markhetfarmerclient.home.presentation.viewModel
 import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.markhetfarmerclient.calls.domain.CallsRepository
+import com.example.markhetfarmerclient.calls.presentation.state.CreateCallState
+import com.example.markhetfarmerclient.calls.presentation.state.ServiceNumState
 import com.example.markhetfarmerclient.core.data.local.LastSessionManager
 import com.example.markhetfarmerclient.core.domain.CropTypes
 import com.example.markhetfarmerclient.core.domain.modal.Farmer
@@ -36,6 +39,7 @@ class HomeViewModel (
 	private val homeRepository: HomeRepository,
 	private val cropsRepository: CropsRepository,
 	private val lastSessionManager: LastSessionManager,
+	private val callsRepository: CallsRepository
 ): ViewModel() {
 	
 	private val TAG = "HOME VIEW MODEL"
@@ -96,16 +100,9 @@ class HomeViewModel (
 		}
 	}
 	
-//	private val _cropDetailsStates: MutableMap<CropTypes, MutableStateFlow<GetCropState>> = mutableMapOf()
 	private val _cropDetail = MutableStateFlow(GetCropState())
 	val cropDetailsState = _cropDetail.asStateFlow()
-//	fun getCropState(cropType: CropTypes, id: String): StateFlow<GetCropState> {
-//		if (!_cropDetailsStates.containsKey(cropType)) {
-//			_cropDetailsStates[cropType] = MutableStateFlow(GetCropState(loading = true))
-//			getCropById(cropType = cropType, id = id)
-//		}
-//		return _cropDetailsStates[cropType]!!
-//	}
+
 	fun getCropById(cropType: CropTypes, id: String){
 		viewModelScope.launch(Dispatchers.IO){
 			_cropDetail.value = GetCropState(loading = true)
@@ -259,6 +256,79 @@ class HomeViewModel (
 						currentState.copy(cropList = updatedCropList)
 					}
 				}
+		}
+	}
+	
+	private val _callState = MutableStateFlow(CreateCallState())
+	fun createCall(
+		toId: String,
+		cropType: CropTypes,
+		cropId: String
+	) {
+		viewModelScope.launch(Dispatchers.IO) {
+			_callState.update { it.copy(loading = true) }
+			callsRepository
+				.createCall(
+					fromId = _farmerDetails.value.farmerId!!,
+					toId = toId,
+					cropType = cropType,
+					cropId = cropId
+				)
+				.onSuccess {call ->
+					_callState.update {
+						it.copy(
+							loading = false,
+							success = true,
+							data = call
+						)
+					}
+					getServiceNum()
+				}
+				.onError {
+					_callState.update {
+						it.copy(
+							loading = false,
+							success = false
+						)
+					}
+				}
+		}
+	}
+	
+	private val _serviceCallState = MutableStateFlow(ServiceNumState())
+	val serviceCallState = _serviceCallState.asStateFlow()
+	private fun getServiceNum(){
+		viewModelScope.launch(Dispatchers.IO) {
+			_serviceCallState.update { it.copy(loading = true) }
+			callsRepository
+				.getServiceNumber()
+				.onSuccess { number ->
+					_serviceCallState.update {
+						it.copy(
+							loading = false,
+							success = true,
+							data = number
+						)
+					}
+				}
+				.onError {
+					_serviceCallState.update {
+						it.copy(
+							loading = false,
+							success = false
+						)
+					}
+				}
+		}
+	}
+	
+	fun clearServiceState(){
+		_serviceCallState.update {
+			it.copy(
+				loading = false,
+				success = false,
+				data = ""
+			)
 		}
 	}
 }
