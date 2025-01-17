@@ -32,6 +32,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
@@ -193,7 +194,7 @@ fun MobileNumScreen(
 						Text(
 							modifier = Modifier
 								.fillMaxWidth(),
-							text = "Welcome to Markhet Buyer App",
+							text = stringResource(R.string.mobile_heading),
 							style = MaterialTheme.typography.headlineMedium,
 							color = greyPrimary1,
 							textAlign = TextAlign.Center
@@ -202,7 +203,7 @@ fun MobileNumScreen(
 						Text(
 							modifier = Modifier
 								.fillMaxWidth(),
-							text = "Log in to get access to nearby farmers",
+							text = stringResource(R.string.mobile_subheading),
 							color = greySecondary4,
 							style = MaterialTheme.typography.headlineSmall,
 							textAlign = TextAlign.Center
@@ -213,9 +214,9 @@ fun MobileNumScreen(
 							modifier = Modifier
 								.fillMaxWidth()
 								.focusRequester(focusRequester),
-							label = "Mobile No.",
-							placeholder = "Enter your number here",
-							description = "You will receive calls from farmers on this number",
+							label = stringResource(R.string.mobile_label),
+							placeholder = stringResource(R.string.mobile_ph),
+							description = stringResource(R.string.mobile_des),
 							value = mobileNumber,
 							onValueChange = {
 								if (it.length <= 10)
@@ -229,7 +230,7 @@ fun MobileNumScreen(
 						CustomButton(
 							modifier = Modifier
 								.fillMaxWidth(),
-							text = "Submit",
+							text = stringResource(R.string.submit),
 							onClick = {
 								onSendOtp(mobileNumber)
 							}
@@ -239,12 +240,12 @@ fun MobileNumScreen(
 							horizontalArrangement = Arrangement.spacedBy(4.dp)
 						) {
 							Text(
-								text = "Want to get Farmer App?",
+								text = stringResource(R.string.change_to_buyer),
 								style = MaterialTheme.typography.bodyMedium,
 								color = greySecondary1
 							)
 							Text(
-								text = "Click here",
+								text = stringResource(R.string.click_here),
 								style = MaterialTheme.typography.bodyMedium,
 								fontWeight = FontWeight.SemiBold,
 								color = secondaryColor1

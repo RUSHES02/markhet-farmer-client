@@ -22,6 +22,7 @@ import com.example.markhetfarmerclient.core.domain.util.NetworkError
 import com.example.markhetfarmerclient.core.domain.util.Result
 import com.example.markhetfarmerclient.home.domain.modal.Coordinates
 import com.example.markhetfarmerclient.authentication.domain.modal.Farm
+import java.net.URLEncoder
 
 
 class AuthenticationRepositoryImpl(
@@ -33,9 +34,11 @@ class AuthenticationRepositoryImpl(
 	private val TAG = "AuthenticationRepository"
 	
 	override suspend fun sendOtp(mobileNumber: String): Result<SendOtp, NetworkError> {
+		val encodedTemplate = URLEncoder.encode("Markhet+Farmer", "UTF-8")
 		val response = authDataSource.sendOtp(
 			SendOtpRequest(
-				mobileNumber = mobileNumber
+				mobileNumber = mobileNumber,
+				template = encodedTemplate
 			)
 		)
 		Log.d(TAG, "SendOtp: $response")

@@ -304,7 +304,7 @@ class AuthenticationViewModel(
 							getFarm()
 							Log.d(TAG, "Login: Success")
 							saveUser()
-							updateFcmToken(fcmToken = fcmToken)
+							updateFcmToken(farmerId = auth.farmer.farmerId!!, fcmToken = fcmToken)
 							_authenticationState.update {
 								it.copy(
 									loading = false,
@@ -446,10 +446,11 @@ class AuthenticationViewModel(
 //		}
 	}
 	
-	private suspend fun updateFcmToken(fcmToken: String){
+	private suspend fun updateFcmToken(farmerId: String, fcmToken: String){
+		Log.d(TAG, "fcmToken: $farmerId || $fcmToken")
 		authenticationRepository
 			.updateFcmToken(
-				farmerId = _authenticationState.value.auth.farmer.farmerId!!,
+				farmerId = farmerId,
 				fcmToken = fcmToken
 			)
 	}

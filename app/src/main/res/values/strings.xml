@@ -1,3 +1,25 @@
 <resources>
-    <string name="app_name">MarkhetFarmerClient</string>
+    <string name="app_name">Markhet</string>
+    <string name="auth_details_heading">Enter your personal details</string>
+    <string name="auth_details_subheading">We will use these details to create your account</string>
+    <string name="name_label">Name</string>
+    <string name="name_ph">eg. Ramesh</string>
+    <string name="pincode_label">Pin Code</string>
+    <string name="eg_560100">eg. 560100</string>
+    <string name="village">Village</string>
+    <string name="crop_label">Select the crops you grow</string>
+    <string name="other_crops_label">Select other crops from the list below</string>
+    <string name="register">Register</string>
+    <string name="language_heading">Please select your preferred language</string>
+    <string name="submit">Submit</string>
+    <string name="error_name">Please enter your name</string>
+    <string name="error_village">Please enter the farm village</string>
+    <string name="eroor_crop">Please select a crop that you grow</string>
+    <string name="mobile_heading">Welcome to Markhet Farmer App</string>
+    <string name="mobile_subheading">Log in to get access to nearby buyers</string>
+    <string name="mobile_label">Mobile No.</string>
+    <string name="mobile_des">You will receive calls from buyers on this number</string>
+    <string name="mobile_ph">eg. 9185137249</string>
+    <string name="click_here">Click here</string>
+    <string name="change_to_buyer">Want to get Buyer App?</string>
 </resources>

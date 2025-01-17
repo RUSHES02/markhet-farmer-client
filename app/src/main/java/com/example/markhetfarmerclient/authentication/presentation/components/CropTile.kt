@@ -36,13 +36,15 @@ import com.example.markhetfarmerclient.ui.theme.greyTertiary2
 import com.example.markhetfarmerclient.ui.theme.secondaryColor1
 import com.example.markhetfarmerclient.ui.theme.secondaryColor2Trans1
 import com.example.markhetfarmerclient.R
+import com.example.markhetfarmerclient.core.presentation.utils.getOtherCropPic
 import com.example.markhetfarmerclient.ui.theme.greySecondary2
 
 @Composable
 fun CropTile(
 	onClick: (Boolean) -> Unit,
 	selected: Boolean = false,
-	name: String
+	name: String,
+	other: Boolean = false
 ) {
 	var isSelected by remember(selected) {
 		mutableStateOf(selected)
@@ -79,13 +81,23 @@ fun CropTile(
 				},
 		) {
 			if (name != "Other") {
-				Image(
-					modifier = Modifier
-						.fillMaxSize(),
-					painter = painterResource(id = getCropsPic(getCropType(name))),
-					contentScale = ContentScale.Crop,
-					contentDescription = name
-				)
+				if (!other) {
+					Image(
+						modifier = Modifier
+							.fillMaxSize(),
+						painter = painterResource(id = getCropsPic(getCropType(name))),
+						contentScale = ContentScale.Crop,
+						contentDescription = name
+					)
+				} else {
+					Image(
+						modifier = Modifier
+							.fillMaxSize(),
+						painter = painterResource(getOtherCropPic(name)),
+						contentScale = ContentScale.Crop,
+						contentDescription = name
+					)
+				}
 			}else {
 				Icon(
 					modifier = Modifier
