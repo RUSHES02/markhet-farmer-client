@@ -41,6 +41,7 @@ import androidx.compose.ui.unit.Dp
 import com.example.markhetfarmerclient.ui.theme.surfaceColor
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.res.stringResource
 
 enum class ConfirmationState {
 	DEFAULT,
@@ -95,8 +96,8 @@ fun RTHButton(
 	)
 	
 	val confirmationText = when (swipeableState.currentValue) {
-		ConfirmationState.DEFAULT -> "Slide to confirm action."
-		ConfirmationState.CONFIRMED -> "Confirmed!"
+		ConfirmationState.DEFAULT -> stringResource(R.string.slide_to_rth)
+		ConfirmationState.CONFIRMED -> stringResource(R.string.confirmed)
 	}
 	
 	Box(

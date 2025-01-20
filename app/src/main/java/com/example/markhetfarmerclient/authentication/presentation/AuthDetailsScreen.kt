@@ -266,6 +266,7 @@ fun AuthDetailsScreen(
 				}
 				
 				if (errorName.isEmpty() && errorVillage.isEmpty() && errorCrops.isEmpty()) {
+					if (selectedCrops.contains("Other")) selectedCrops.remove("Other")
 					onRegisterClick(
 						name,
 						pincode,

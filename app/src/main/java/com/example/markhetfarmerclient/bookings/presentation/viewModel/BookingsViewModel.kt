@@ -22,6 +22,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
@@ -41,7 +42,7 @@ class BookingsViewModel(
 	
 	fun getFarmerDetails(){
 		viewModelScope.launch(Dispatchers.IO) {
-			_farmerDetails.value = homeRepository.getFarmerDetails()
+			_farmerDetails.value = homeRepository.getFarmerDetails().first()
 			Log.d(TAG, "getBuyerDetails: ${_farmerDetails.value}")
 		}
 	}
@@ -170,7 +171,7 @@ class BookingsViewModel(
 					fromId = _farmerDetails.value.farmerId!!,
 					toId = toId,
 					cropType = cropType,
-					cropId = cropId
+//					cropId = cropId
 				)
 				.onSuccess {call ->
 					_callState.update {

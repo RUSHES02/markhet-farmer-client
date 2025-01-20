@@ -11,7 +11,6 @@ interface CallsRepository {
 		fromId: String,
 		toId: String,
 		cropType: CropTypes,
-		cropId: String
 	): Result<Call, NetworkError>
 	
 	suspend fun getCallRecords(page: Int, limit: Int): Result<List<Call>, NetworkError>

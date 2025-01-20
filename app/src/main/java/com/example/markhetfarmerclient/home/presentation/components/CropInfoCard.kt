@@ -31,8 +31,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.example.markhetfarmerclient.R
 import com.example.markhetfarmerclient.core.presentation.components.CustomButton
 import com.example.markhetfarmerclient.crops.domain.modal.Banana
 import com.example.markhetfarmerclient.crops.domain.modal.DryCoconut
@@ -87,7 +89,7 @@ fun CropInfoCard(
 	) {
 		Text(
 			modifier = Modifier,
-			text = "Complete the details, find more buyers !",
+			text = stringResource(R.string.complete_details),
 			style = MaterialTheme.typography.titleSmall,
 			color = greyPrimary3
 		)
@@ -110,7 +112,7 @@ fun CropInfoCard(
 			
 			if (cropInfoUi.cropProfileStatus == CropProfileStatus.FILL_FORM){
 				CustomButton(
-					text = "Fill Form",
+					text = stringResource(R.string.fill_farm),
 					onClick = {
 						questionDialog = true
 					},
@@ -193,7 +195,7 @@ fun CropInfoCard(
 				)
 				
 				Text(
-					text = "Farm ready in: ${cropInfoUi.daysLeftToHarvest} Days",
+					text = stringResource(R.string.farm_ready_in, cropInfoUi.daysLeftToHarvest),
 					style = MaterialTheme.typography.bodyLarge,
 					color = greySecondary2
 				)

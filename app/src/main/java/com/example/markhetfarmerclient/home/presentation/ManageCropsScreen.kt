@@ -2,6 +2,7 @@ package com.example.markhetfarmerclient.home.presentation
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -17,6 +18,9 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -37,70 +41,90 @@ import com.example.markhetfarmerclient.ui.theme.primaryColor1
 import com.example.markhetfarmerclient.ui.theme.secondaryColor1
 import com.example.markhetfarmerclient.ui.theme.secondaryColor2Trans1
 import com.example.markhetfarmerclient.ui.theme.surfaceColor
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.res.stringResource
+import com.example.markhetfarmerclient.core.presentation.components.LoadingOverlay
+import com.example.markhetfarmerclient.home.presentation.state.CropState
 
 @Composable
 fun ManageCropsScreen(
 	savedCropList: List<Crop> = emptyList<Crop>(),
 	onDelete: (CropTypes, String) -> Unit,
 	addCrop: (CropTypes) -> Unit,
-	navController: NavController
+	navController: NavController,
+	createCropState: CropState,
+	deleteCropState: CropState
 ) {
 	val addedCropTypes = savedCropList.map { it.cropType }
 	val cropsNotAdded = CropTypes.entries.filterNot { it in addedCropTypes }
+	var loadingIndicator by remember {
+		mutableStateOf(false)
+	}
+	LaunchedEffect(deleteCropState.loading) {
+		loadingIndicator = deleteCropState.loading
+	}
+	LaunchedEffect(createCropState.loading) {
+		loadingIndicator = createCropState.loading
+	}
 	
 	Scaffold(
 		topBar = {
 			CustomAppBar(
-				title = "Your Crops",
+				title = stringResource(R.string.your_crops),
 				onBackClick = {
 					navController.popBackStack()
 				},
 			)
 		}
 	){innerPadding ->
-		Column(
-			modifier = Modifier
-				.fillMaxSize()
-				.background(surfaceColor)
-				.padding(innerPadding)
-				.padding(16.dp)
-				.verticalScroll(rememberScrollState()),
-			horizontalAlignment = Alignment.CenterHorizontally,
-			verticalArrangement = Arrangement.spacedBy(16.dp)
-		) {
-			Text(
+		Box {
+			Column(
 				modifier = Modifier
-					.fillMaxWidth(),
-				text = "Add More Crops",
-				style = MaterialTheme.typography.labelMedium,
-				color = greyPrimary1
-			)
-			cropsNotAdded.forEach { crop ->
-				AddCropItem(
-					cropType = crop,
-					onAdd = { newCrop ->
-						addCrop(newCrop)
-					}
-				)
-			}
-			
-			Text(
-				modifier = Modifier
-					.fillMaxWidth(),
-				text = "Crops You're Growing",
-				style = MaterialTheme.typography.labelMedium,
-				color = greyPrimary1
-			)
-			savedCropList.forEach { crop ->
-				SavedCropItem(
+					.fillMaxSize()
+					.background(surfaceColor)
+					.padding(innerPadding)
+					.padding(16.dp)
+					.verticalScroll(rememberScrollState()),
+				horizontalAlignment = Alignment.CenterHorizontally,
+				verticalArrangement = Arrangement.spacedBy(16.dp)
+			) {
+				Text(
 					modifier = Modifier
 						.fillMaxWidth(),
-					crop = crop,
-					onDelete = { cropType, cropId ->
-						onDelete(cropType, cropId)
-					}
+					text = stringResource(R.string.add_more_crops),
+					style = MaterialTheme.typography.labelMedium,
+					color = greyPrimary1
 				)
+				cropsNotAdded.forEach { crop ->
+					AddCropItem(
+						cropType = crop,
+						onAdd = { newCrop ->
+							addCrop(newCrop)
+						}
+					)
+				}
+				
+				Text(
+					modifier = Modifier
+						.fillMaxWidth(),
+					text = stringResource(R.string.crops_you_growing),
+					style = MaterialTheme.typography.labelMedium,
+					color = greyPrimary1
+				)
+				savedCropList.forEach { crop ->
+					SavedCropItem(
+						modifier = Modifier
+							.fillMaxWidth(),
+						crop = crop,
+						onDelete = { cropType, cropId ->
+							onDelete(cropType, cropId)
+						}
+					)
+				}
 			}
+			
+			LoadingOverlay(loadingIndicator)
 		}
 	}
 }

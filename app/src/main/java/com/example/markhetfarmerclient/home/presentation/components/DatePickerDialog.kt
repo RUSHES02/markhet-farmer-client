@@ -29,9 +29,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
+import com.example.markhetfarmerclient.R
 import com.example.markhetfarmerclient.core.presentation.components.ButtonType
 import com.example.markhetfarmerclient.core.presentation.components.CustomButton
 import com.example.markhetfarmerclient.ui.theme.colorText
@@ -99,7 +101,7 @@ fun DatePickerDialog(
 						Text(
 							modifier = Modifier
 								.fillMaxWidth(),
-							text = "Choose a date to Book farm",
+							text = stringResource(R.string.calener_heading),
 							style = MaterialTheme.typography.headlineLarge,
 							color = greyPrimary1
 						)
@@ -140,7 +142,7 @@ fun DatePickerDialog(
 			)
 			if ( datePickerState.selectedDateMillis!! < today) {
 				Text(
-					text = "Error! This date is unavailable",
+					text = stringResource(R.string.calender_error),
 					color = dangerColor,
 					style = MaterialTheme.typography.labelMedium
 				)
@@ -160,11 +162,11 @@ fun DatePickerDialog(
 				)
 				
 				CustomButton(
-					text = "Reserve Farm",
+					text = stringResource(R.string.reserve_farm),
 					onClick = {
 						if(datePickerState.selectedDateMillis!! < today){
 							Toast.makeText(context,
-								"Please select a valid date", Toast.LENGTH_SHORT).show()
+								context.getString(R.string.calender_warning), Toast.LENGTH_SHORT).show()
 						}else {
 							Log.d("date selected", date.toString())
 							onContinue(date)

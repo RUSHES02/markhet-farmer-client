@@ -1,6 +1,5 @@
 package com.example.markhetfarmerclient.profile.presentation.navigation
 
-import android.util.Log
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.platform.LocalContext
@@ -24,7 +23,7 @@ fun NavGraphBuilder.profileNavGraph(
 	navigation<ProfileNavGraph>(
 		startDestination = Profile
 	){
-		composable<ProfileNavGraph> { entry ->
+		composable<Profile> { entry ->
 			val profileViewModel: ProfileViewModel = entry.sharedViewModel<ProfileViewModel>(navController)
 			val context = LocalContext.current
 			val mobileState = profileViewModel.updatePhoneNumber.collectAsState()

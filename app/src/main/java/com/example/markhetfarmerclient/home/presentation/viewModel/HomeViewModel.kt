@@ -17,6 +17,7 @@ import com.example.markhetfarmerclient.crops.domain.modal.SuperCrop
 import com.example.markhetfarmerclient.home.data.repository.GetBuyersPaginator
 import com.example.markhetfarmerclient.home.domain.HomeRepository
 import com.example.markhetfarmerclient.home.domain.modal.Price
+import com.example.markhetfarmerclient.home.presentation.state.CropState
 import com.example.markhetfarmerclient.home.presentation.state.GetCropListState
 import com.example.markhetfarmerclient.home.presentation.state.GetCropState
 import com.example.markhetfarmerclient.home.presentation.state.PriceState
@@ -26,6 +27,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
@@ -50,7 +52,7 @@ class HomeViewModel (
 	val farmerDetails = _farmerDetails
 		.onStart {
 			isFirstSession()
-			getFarmerDetails()
+//			getFarmerDetails()
 		}
 		.stateIn(
 			scope = viewModelScope,
@@ -60,8 +62,9 @@ class HomeViewModel (
 	
 	fun getFarmerDetails(){
 		viewModelScope.launch(Dispatchers.IO) {
-			_farmerDetails.value = homeRepository.getFarmerDetails()
-			Log.d(TAG, "getBuyerDetails: ${_farmerDetails.value}")
+			val farmer = homeRepository.getFarmerDetails().first()
+			_farmerDetails.update { farmer }
+			Log.d(TAG, "getFarmerDetails: ${_farmerDetails.value}")
 		}
 	}
 	
@@ -204,8 +207,11 @@ class HomeViewModel (
 		}
 	}
 	
+	private val _createCropState = MutableStateFlow(CropState())
+	val createCropState = _createCropState.asStateFlow()
 	fun createCrops(cropType: CropTypes){
 		viewModelScope.launch(Dispatchers.IO) {
+			_createCropState.update { it.copy(loading = true) }
 			val farmId = _farmerDetails.value.farmId
 			Log.d(TAG, " Farm Id: $farmId")
 			cropsRepository
@@ -215,12 +221,29 @@ class HomeViewModel (
 				)
 				.onSuccess {
 					getSavedCrops()
+					_createCropState.update {
+						it.copy(
+							loading = false,
+							success = true
+						)
+					}
+				}
+				.onError {
+					_createCropState.update {
+						it.copy(
+							loading = false,
+							success = false
+						)
+					}
 				}
 		}
 	}
 	
+	private val _deleteCropState = MutableStateFlow(CropState())
+	val deleteCropState = _deleteCropState.asStateFlow()
 	fun deleteCrop(cropType: CropTypes, cropId: String){
 		viewModelScope.launch(Dispatchers.IO) {
+			_deleteCropState.update { it.copy(loading = true) }
 			cropsRepository
 				.deleteCrop(
 					cropType = cropType,
@@ -228,12 +251,29 @@ class HomeViewModel (
 				)
 				.onSuccess {
 					getSavedCrops()
+					_deleteCropState.update {
+						it.copy(
+							loading = false,
+							success = true
+						)
+					}
+				}
+				.onError {
+					_deleteCropState.update {
+						it.copy(
+							loading = false,
+							success = false
+						)
+					}
 				}
 		}
 	}
 	
+	private val _updateCropState = MutableStateFlow(CropState())
+	val updateCropState = _updateCropState.asStateFlow()
 	fun updateCrop(superCrop: SuperCrop){
 		viewModelScope.launch(Dispatchers.IO){
+			_updateCropState.update { it.copy(loading = true) }
 			cropsRepository
 				.updateCrop(superCrop)
 				.onSuccess {
@@ -255,6 +295,20 @@ class HomeViewModel (
 						}
 						currentState.copy(cropList = updatedCropList)
 					}
+					_updateCropState.update {
+						it.copy(
+							loading = false,
+							success = true
+						)
+					}
+				}
+				.onError {
+					_updateCropState.update {
+						it.copy(
+							loading = false,
+							success = false
+						)
+					}
 				}
 		}
 	}
@@ -263,7 +317,7 @@ class HomeViewModel (
 	fun createCall(
 		toId: String,
 		cropType: CropTypes,
-		cropId: String
+//		cropId: String
 	) {
 		viewModelScope.launch(Dispatchers.IO) {
 			_callState.update { it.copy(loading = true) }
@@ -272,7 +326,6 @@ class HomeViewModel (
 					fromId = _farmerDetails.value.farmerId!!,
 					toId = toId,
 					cropType = cropType,
-					cropId = cropId
 				)
 				.onSuccess {call ->
 					_callState.update {

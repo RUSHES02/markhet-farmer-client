@@ -25,10 +25,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.RectangleShape
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.example.markhetfarmerclient.R
 import com.example.markhetfarmerclient.core.presentation.components.ButtonType
 import com.example.markhetfarmerclient.core.presentation.components.CustomButton
 import com.example.markhetfarmerclient.core.presentation.components.CustomDropDown
@@ -60,7 +63,7 @@ fun TurmericQuestionContainer(
 	
 	){
 		if (slide == 1){
-			TurmericStep1Questions(
+			TenderCoconutStep1Questions(
 				onNext = { variety, polishType, turmericType ->
 					turmericObject.copy(
 						variety = variety,
@@ -91,11 +94,11 @@ fun TurmericQuestionContainer(
 }
 
 @Composable
-private fun TurmericStep1Questions(
+private fun TenderCoconutStep1Questions(
 	onNext: (String, String, String) -> Unit,
 	turmeric: Turmeric,
 ){
-	
+	val context = LocalContext.current
 	val TAG = "TCStep1Questions"
 	var turmericVariety by remember {
 		mutableStateOf(if(turmeric.variety == null) "" else turmeric.variety)
@@ -131,7 +134,7 @@ private fun TurmericStep1Questions(
 		horizontalAlignment = Alignment.Start
 	) {
 		Text(
-			text = "Basic Harvest Information",
+			text = stringResource(R.string.basic_harvest_info),
 			style = MaterialTheme.typography.headlineLarge,
 			color = greyPrimary1
 		)
@@ -141,7 +144,7 @@ private fun TurmericStep1Questions(
 			horizontalAlignment = Alignment.Start
 		) {
 			Text(
-				text = "1 of 2 steps",
+				text = stringResource(R.string.ques1_label),
 				style = MaterialTheme.typography.bodySmall,
 				color = greySecondary1
 			)
@@ -171,18 +174,18 @@ private fun TurmericStep1Questions(
 			modifier = Modifier
 				.fillMaxWidth(),
 			mandatoryField = true,
-			label = "Crop Variety",
+			label = stringResource(R.string.variety_label),
 			menuList = TurmericOptions.varietyList,
 			error = errorVariety,
 			value = turmericVariety,
-			placeholder = "eg. Naati",
+			placeholder = stringResource(R.string.eg_erode),
 			onValueChange = {
 				turmericVariety = it
 			},
 		)
 		
 		RadioSelectContainer(
-			label = "Polished Type",
+			label = stringResource(R.string.polish_label),
 			options = TurmericOptions.polishTypeList,
 			mandatoryField = true,
 			selectedIndex = if (polishType >= 0) polishType else null,
@@ -193,7 +196,7 @@ private fun TurmericStep1Questions(
 		)
 		
 		RadioSelectContainer(
-			label = "Type",
+			label = stringResource(R.string.tur_type_label),
 			options = TurmericOptions.turmericTypeList,
 			mandatoryField = true,
 			selectedIndex = if (turmericType >= 0) turmericType else null,
@@ -206,11 +209,11 @@ private fun TurmericStep1Questions(
 		CustomButton(
 			modifier = Modifier
 				.fillMaxWidth(),
-			text = "Next",
+			text = stringResource(R.string.next),
 			onClick = {
-				errorVariety = if (turmericVariety.isEmpty()) "Please select a variety" else ""
-				errorPolishType = if (polishType == -1) "Please select a polishing type" else ""
-				errorTurmericType = if (turmericType == -1) "Please select a turmeric type" else ""
+				errorVariety = if (turmericVariety.isEmpty()) context.getString(R.string.variety_error) else ""
+				errorPolishType = if (polishType == -1) context.getString(R.string.error_polish) else ""
+				errorTurmericType = if (turmericType == -1) context.getString(R.string.error_tur_type) else ""
 				if (errorVariety.isEmpty() && errorPolishType.isEmpty() && errorTurmericType.isEmpty()){
 					onNext(
 						turmericVariety,
@@ -248,7 +251,7 @@ private fun Turmeric2Questions(
 		horizontalAlignment = Alignment.Start
 	){
 		Text(
-			text = "More Information, More Buyers !",
+			text = stringResource(R.string.ques2_header),
 			style = MaterialTheme.typography.headlineLarge,
 			color = greyPrimary1
 		)
@@ -258,7 +261,7 @@ private fun Turmeric2Questions(
 			horizontalAlignment = Alignment.Start
 		) {
 			Text(
-				text = "2 of 2 steps",
+				text = stringResource(R.string.ques2_label),
 				style = MaterialTheme.typography.bodySmall,
 				color = greySecondary1
 			)
@@ -298,8 +301,8 @@ private fun Turmeric2Questions(
 			onValueChange = {
 				fingerCount = it.toIntOrNull() ?: 0
 			},
-			label = "Finger Quantity",
-			placeholder = "eg. 400",
+			label = stringResource(R.string.finger_quan_label),
+			placeholder = stringResource(R.string.quant_ph),
 			trailing = units[selectedUnit],
 			keyboardOptions = KeyboardOptions.Default.copy(
 				keyboardType = KeyboardType.Number
@@ -313,8 +316,8 @@ private fun Turmeric2Questions(
 			onValueChange = {
 				bulbCount = it.toIntOrNull() ?: 0
 			},
-			label = "bulb Quantity",
-			placeholder = "eg. 400",
+			label = stringResource(R.string.bulb_quan_label),
+			placeholder = stringResource(R.string.quant_ph),
 			trailing = units[selectedUnit],
 			keyboardOptions = KeyboardOptions.Default.copy(
 				keyboardType = KeyboardType.Number
@@ -328,8 +331,8 @@ private fun Turmeric2Questions(
 			onValueChange = {
 				totalQuantity = it.toIntOrNull() ?: 0
 			},
-			label = "Total Quantity",
-			placeholder = "eg. 400",
+			label = stringResource(R.string.total_qua_label),
+			placeholder = stringResource(R.string.quant_ph),
 			trailing = units[selectedUnit],
 			keyboardOptions = KeyboardOptions.Default.copy(
 				keyboardType = KeyboardType.Number
@@ -340,7 +343,7 @@ private fun Turmeric2Questions(
 			horizontalArrangement = Arrangement.spacedBy(16.dp)
 		) {
 			CustomButton(
-				text = "Back",
+				text = stringResource(R.string.back),
 				onClick = {
 					onBack()
 				},
@@ -350,7 +353,7 @@ private fun Turmeric2Questions(
 			)
 			
 			CustomButton(
-				text = "Submit",
+				text = stringResource(R.string.submit),
 				onClick = {
 					onSubmit(
 						fingerCount,

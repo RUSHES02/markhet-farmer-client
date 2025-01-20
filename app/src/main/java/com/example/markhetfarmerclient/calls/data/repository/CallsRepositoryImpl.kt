@@ -21,14 +21,14 @@ class CallsRepositoryImpl(
 		fromId: String,
 		toId: String,
 		cropType: CropTypes,
-		cropId: String
+//		cropId: String
 	): Result<Call, NetworkError> {
 		val response = callDataSource.createCall(
 			request = CreateCallRequest(
 				fromId = fromId,
 				toId = toId,
 				cropName = getCropName(cropType),
-				cropId = cropId
+//				cropId = cropId
 			)
 		).map { it.data.toCall() }
 		Log.d(TAG, "createCall: $response")

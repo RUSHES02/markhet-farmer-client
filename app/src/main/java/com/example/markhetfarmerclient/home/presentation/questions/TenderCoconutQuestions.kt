@@ -22,9 +22,12 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.example.markhetfarmerclient.R
 import com.example.markhetfarmerclient.core.presentation.components.ButtonType
 import com.example.markhetfarmerclient.core.presentation.components.CustomButton
 import com.example.markhetfarmerclient.core.presentation.components.CustomDropDown
@@ -57,7 +60,7 @@ fun TenderCoconutQuestionContainer(
 	
 	){
 		if (slide == 1){
-			TurmericStep1Questions(
+			TenderCoconutStep1Questions(
 				onNext = { variety, trees, ready, days, cutCycle ->
 					tenderCoconutObject = tenderCoconutObject.copy(
 						variety = variety,
@@ -90,11 +93,11 @@ fun TenderCoconutQuestionContainer(
 }
 
 @Composable
-private fun TurmericStep1Questions(
+private fun TenderCoconutStep1Questions(
 	onNext: (String, Int, Boolean, Int, Int) -> Unit,
 	tenderCoconut: TenderCoconut,
 ){
-	
+	val context = LocalContext.current
 	val TAG = "TCStep1Questions"
 	var tcVariety by remember {
 		mutableStateOf(if(tenderCoconut.variety == null) "" else tenderCoconut.variety)
@@ -109,7 +112,7 @@ private fun TurmericStep1Questions(
 		mutableStateOf("")
 	}
 	val harvestReadyOptions = listOf(
-		"Yes", "No"
+		stringResource(R.string.yes), stringResource(R.string.no)
 	)
 	var harvestReady by remember {
 		mutableIntStateOf(-1)
@@ -134,7 +137,7 @@ private fun TurmericStep1Questions(
 		horizontalAlignment = Alignment.Start
 	) {
 		Text(
-			text = "Basic Harvest Information",
+			text = stringResource(R.string.basic_harvest_info),
 			style = MaterialTheme.typography.headlineLarge,
 			color = greyPrimary1
 		)
@@ -144,7 +147,7 @@ private fun TurmericStep1Questions(
 			horizontalAlignment = Alignment.Start
 		) {
 			Text(
-				text = "1 of 2 steps",
+				text = stringResource(R.string.ques1_label),
 				style = MaterialTheme.typography.bodySmall,
 				color = greySecondary1
 			)
@@ -174,11 +177,11 @@ private fun TurmericStep1Questions(
 			modifier = Modifier
 				.fillMaxWidth(),
 			mandatoryField = true,
-			label = "Crop Variety",
+			label = stringResource(R.string.variety_label),
 			menuList = TenderCocOptions.varietyList,
 			error = errorVariety,
 			value = tcVariety,
-			placeholder = "eg. Naati",
+			placeholder = stringResource(R.string.variety_ph),
 			onValueChange = {
 				tcVariety = it
 			},
@@ -193,15 +196,15 @@ private fun TurmericStep1Questions(
 			},
 			error = errorTrees,
 			mandatoryField = true,
-			label = "Number of Trees",
-			placeholder = "eg. 400",
+			label = stringResource(R.string.n0_of_trees),
+			placeholder = stringResource(R.string.notrees_ph),
 			keyboardOptions = KeyboardOptions.Default.copy(
 				keyboardType = KeyboardType.Number
 			),
 		)
 		
 		RadioSelectContainer(
-			label = "Crop Ready?",
+			label = stringResource(R.string.crop_ready_label),
 			mandatoryField = true,
 			options = harvestReadyOptions,
 			selectedIndex = if (harvestReady >= 0) harvestReady else null,
@@ -223,7 +226,7 @@ private fun TurmericStep1Questions(
 						modifier = Modifier
 							.wrapContentHeight()
 							.padding(),
-						text = "Ready in how many Days?",
+						text = stringResource(R.string.ready_days_label),
 						style = MaterialTheme.typography.bodyMedium,
 						color = greySecondary1
 					)
@@ -267,7 +270,7 @@ private fun TurmericStep1Questions(
 					modifier = Modifier
 						.wrapContentHeight()
 						.padding(),
-					text = "Cut Cycle in days",
+					text = stringResource(R.string.cut_cycle_label),
 					style = MaterialTheme.typography.bodyMedium,
 					color = greySecondary1
 				)
@@ -301,13 +304,13 @@ private fun TurmericStep1Questions(
 		CustomButton(
 			modifier = Modifier
 				.fillMaxWidth(),
-			text = "Next",
+			text = stringResource(R.string.next),
 			onClick = {
-				errorVariety = if (tcVariety.isEmpty()) "Please select a variety" else ""
-				errorTrees = if (numberOfTrees.isEmpty()) "Please enter the number of trees" else ""
-				errorCutCycle = if (cutCycle == 0) "Please enter the cut cycle" else ""
-				errorHarvestReady = if (harvestReady == -1) "Please select if it is ready" else ""
-				errorDays = if (harvestReady == 1 && readyInDays == 0) "Please enter the number of days" else ""
+				errorVariety = if (tcVariety.isEmpty()) context.getString(R.string.variety_error) else ""
+				errorTrees = if (numberOfTrees.isEmpty()) context.getString(R.string.notress_error) else ""
+				errorHarvestReady = if (harvestReady == -1) context.getString(R.string.opt_error) else ""
+				errorDays = if (harvestReady == 1 && readyInDays == 0) context.getString(R.string.no_days_error) else ""
+				errorCutCycle = if (cutCycle == 0) context.getString(R.string.cut_cycle_error) else ""
 				if (errorVariety.isEmpty() && errorTrees.isEmpty() && errorHarvestReady.isEmpty() && errorDays.isEmpty() && errorCutCycle.isEmpty()){
 					onNext(
 						tcVariety,
@@ -325,7 +328,7 @@ private fun TurmericStep1Questions(
 @Preview(showBackground = true)
 @Composable
 private fun TenderCoconutStep1QuestionsPreview(){
-	TurmericStep1Questions(
+	TenderCoconutStep1Questions(
 		onNext = { a, b, c, d, e -> },
 		tenderCoconut = TenderCoconut(
 			cropId = "TODO()",
@@ -340,6 +343,7 @@ private fun TenderCoconutStep2Questions(
 	onBack: () -> Unit,
 	tenderCoconut: TenderCoconut
 ){
+	val context = LocalContext.current
 	var height by remember {
 		mutableStateOf(if(tenderCoconut.heightOfTree == null) "" else tenderCoconut.heightOfTree.toString() )
 	}
@@ -350,7 +354,7 @@ private fun TenderCoconutStep2Questions(
 		mutableStateOf("")
 	}
 	val hasSpotsList = listOf(
-		"Yes", "No"
+		stringResource(R.string.yes), stringResource(R.string.no)
 	)
 	var hasSpots by remember {
 		mutableIntStateOf(-1)
@@ -366,7 +370,7 @@ private fun TenderCoconutStep2Questions(
 		horizontalAlignment = Alignment.Start
 	) {
 		Text(
-			text = "More Information, More Buyers !",
+			text = stringResource(R.string.ques2_header),
 			style = MaterialTheme.typography.headlineLarge,
 			color = greyPrimary1
 		)
@@ -376,7 +380,7 @@ private fun TenderCoconutStep2Questions(
 			horizontalAlignment = Alignment.Start
 		) {
 			Text(
-				text = "2 of 2 steps",
+				text = stringResource(R.string.ques2_label),
 				style = MaterialTheme.typography.bodySmall,
 				color = greySecondary1
 			)
@@ -409,8 +413,8 @@ private fun TenderCoconutStep2Questions(
 			onValueChange = {
 				height = it
 			},
-			label = "Tree Height",
-			placeholder = "eg. 400",
+			label = stringResource(R.string.tree_height_label),
+			placeholder = stringResource(R.string.tree_height_ph),
 			keyboardOptions = KeyboardOptions.Default.copy(
 				keyboardType = KeyboardType.Number
 			),
@@ -425,15 +429,15 @@ private fun TenderCoconutStep2Questions(
 			},
 			mandatoryField = true,
 			error = errorNuts,
-			label = "Number of Nuts from Last Harvest",
-			placeholder = "eg. 1000",
+			label = stringResource(R.string.last_har_nuts_label),
+			placeholder = stringResource(R.string.nuts_ph),
 			keyboardOptions = KeyboardOptions.Default.copy(
 				keyboardType = KeyboardType.Number
 			),
 		)
 		
 		RadioSelectContainer(
-			label = "Has Spots?",
+			label = stringResource(R.string.spots_label),
 			options = hasSpotsList,
 			mandatoryField = true,
 			error = errorHasSpots,
@@ -450,8 +454,8 @@ private fun TenderCoconutStep2Questions(
 			onValueChange = {
 				price = it
 			},
-			label = "Expected Rate",
-			placeholder = "eg. 35",
+			label = stringResource(R.string.exp_price_label),
+			placeholder = stringResource(R.string.price_ph),
 			trailing = "₹",
 			keyboardOptions = KeyboardOptions.Default.copy(
 				keyboardType = KeyboardType.Number
@@ -462,7 +466,7 @@ private fun TenderCoconutStep2Questions(
 			horizontalArrangement = Arrangement.spacedBy(16.dp)
 		) {
 			CustomButton(
-				text = "Back",
+				text = stringResource(R.string.back),
 				onClick = {
 					onBack()
 				},
@@ -472,10 +476,10 @@ private fun TenderCoconutStep2Questions(
 			)
 			
 			CustomButton(
-				text = "Submit",
+				text = stringResource(R.string.submit),
 				onClick = {
-					errorNuts = if (numberOfNuts.isEmpty()) "Please enter the number of nuts" else ""
-					errorHasSpots = if (hasSpots == -1) "Please select if it has spots" else ""
+					errorNuts = if (numberOfNuts.isEmpty()) context.getString(R.string.error_nuts) else ""
+					errorHasSpots = if (hasSpots == -1) context.getString(R.string.error_spots) else ""
 					if (errorNuts.isEmpty() && errorHasSpots.isEmpty()){
 						onSubmit(
 							height.toInt(),

@@ -22,9 +22,12 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.example.markhetfarmerclient.R
 import com.example.markhetfarmerclient.core.presentation.components.ButtonType
 import com.example.markhetfarmerclient.core.presentation.components.CustomButton
 import com.example.markhetfarmerclient.core.presentation.components.CustomDropDown
@@ -93,16 +96,16 @@ private fun DryCoconutStep1Questions(
 	onNext: (String, Boolean, Int,  Int, Int, Int) -> Unit,
 	dryCoconut: DryCoconut
 ){
-	
+	val context = LocalContext.current
 	val TAG = "DCStep1Questions"
-	var tcVariety by remember {
+	var dcVariety by remember {
 		mutableStateOf(if(dryCoconut.variety == null) "" else dryCoconut.variety)
 	}
 	var errorVariety by remember {
 		mutableStateOf("")
 	}
 	val harvestReadyOptions = listOf(
-		"Yes", "No"
+		stringResource(R.string.yes), stringResource(R.string.no)
 	)
 	var harvestReady by remember {
 		mutableIntStateOf(-1)
@@ -139,7 +142,7 @@ private fun DryCoconutStep1Questions(
 		horizontalAlignment = Alignment.Start
 	) {
 		Text(
-			text = "Basic Harvest Information",
+			text = stringResource(R.string.basic_harvest_info),
 			style = MaterialTheme.typography.headlineLarge,
 			color = greyPrimary1
 		)
@@ -149,7 +152,7 @@ private fun DryCoconutStep1Questions(
 			horizontalAlignment = Alignment.Start
 		) {
 			Text(
-				text = "1 of 2 steps",
+				text = stringResource(R.string.ques1_label),
 				style = MaterialTheme.typography.bodySmall,
 				color = greySecondary1
 			)
@@ -179,17 +182,17 @@ private fun DryCoconutStep1Questions(
 			modifier = Modifier
 				.fillMaxWidth(),
 			mandatoryField = true,
-			label = "Crop Variety",
+			label = stringResource(R.string.variety_label),
 			menuList = DryCoconutOptions.varietyList,
 			error = errorVariety,
-			placeholder = "eg. Naati",
+			placeholder = stringResource(R.string.variety_ph),
 			onValueChange = {
-				tcVariety = it
+				dcVariety = it
 			},
 		)
 		
 		RadioSelectContainer(
-			label = "Crop Ready?",
+			label = stringResource(R.string.crop_ready_label),
 			mandatoryField = true,
 			options = harvestReadyOptions,
 			selectedIndex = if (harvestReady >= 0) harvestReady else null,
@@ -209,8 +212,8 @@ private fun DryCoconutStep1Questions(
 				},
 				error = errorTrees,
 				mandatoryField = true,
-				label = "Number of Trees",
-				placeholder = "Enter the total number of trees",
+				label = stringResource(R.string.n0_of_trees),
+				placeholder = stringResource(R.string.notrees_ph),
 				keyboardOptions = KeyboardOptions.Default.copy(
 					keyboardType = KeyboardType.Number
 				),
@@ -225,8 +228,8 @@ private fun DryCoconutStep1Questions(
 				},
 				error = errorNuts,
 				mandatoryField = true,
-				label = "Number of Nuts",
-				placeholder = "Enter the number of nuts",
+				label = stringResource(R.string.no_of_nuts_label),
+				placeholder = stringResource(R.string.nuts_ph),
 				keyboardOptions = KeyboardOptions.Default.copy(
 					keyboardType = KeyboardType.Number
 				),
@@ -244,7 +247,7 @@ private fun DryCoconutStep1Questions(
 						modifier = Modifier
 							.wrapContentHeight()
 							.padding(),
-						text = "In How many days wil it be ready",
+						text = stringResource(R.string.ready_days_label),
 						style = MaterialTheme.typography.bodyMedium,
 						color = greySecondary1
 					)
@@ -288,7 +291,7 @@ private fun DryCoconutStep1Questions(
 					modifier = Modifier
 						.wrapContentHeight()
 						.padding(),
-					text = "Cut Cycle in days",
+					text = stringResource(R.string.cut_cycle_label),
 					style = MaterialTheme.typography.bodyMedium,
 					color = greySecondary1
 				)
@@ -312,16 +315,17 @@ private fun DryCoconutStep1Questions(
 		CustomButton(
 			modifier = Modifier
 				.fillMaxWidth(),
-			text = "Next",
+			text = stringResource(R.string.next),
 			onClick = {
-				errorVariety = if (tcVariety.isEmpty()) "Please select a variety" else ""
-				errorTrees = if (numberOfTrees.isEmpty()) "Please enter the number of trees" else ""
-				errorHarvestReady = if (harvestReady == -1) "Please select if it is ready" else ""
-				errorDays = if (harvestReady == 1 && readyInDays == 0) "Please enter the number of days" else ""
-				errorCutCycle = if (cutCycle == 0) "Please enter the cut cycle" else ""
-				if (errorVariety.isEmpty() && errorHarvestReady.isEmpty() && errorTrees.isEmpty() && errorNuts.isEmpty() && errorDays.isEmpty() && errorCutCycle.isEmpty()){
+				errorVariety = if (dcVariety.isEmpty()) context.getString(R.string.variety_error) else ""
+				errorTrees = if (numberOfTrees.isEmpty()) context.getString(R.string.notress_error) else ""
+				errorHarvestReady = if (harvestReady == -1) context.getString(R.string.opt_error) else ""
+				errorDays = if (harvestReady == 1 && readyInDays == 0) context.getString(R.string.no_days_error) else ""
+				errorCutCycle = if (cutCycle == 0) context.getString(R.string.cut_cycle_error) else ""
+				errorNuts = if (numberOfNuts.isEmpty()) context.getString(R.string.error_nuts) else ""
+				if (errorVariety.isEmpty() && errorHarvestReady.isEmpty() && errorTrees.isEmpty() && errorNuts.isEmpty() && errorDays.isEmpty() && errorCutCycle.isEmpty() && errorNuts.isEmpty()){
 					onNext(
-						tcVariety,
+						dcVariety,
 						harvestReadyOptions[harvestReady] == "Yes",
 						numberOfTrees.toInt(),
 						numberOfNuts.toInt(),
@@ -352,6 +356,7 @@ private fun DryCoconutStep2Questions(
 	onBack: () -> Unit,
 	dryCoconut: DryCoconut
 ){
+	val context = LocalContext.current
 	var huskType by remember {
 		mutableIntStateOf(
 			if (dryCoconut.isWithHusk) 0
@@ -370,7 +375,7 @@ private fun DryCoconutStep2Questions(
 		horizontalAlignment = Alignment.Start
 	) {
 		Text(
-			text = "More Information, More Buyers !",
+			text = stringResource(R.string.ques2_header),
 			style = MaterialTheme.typography.headlineLarge,
 			color = greyPrimary1
 		)
@@ -380,7 +385,7 @@ private fun DryCoconutStep2Questions(
 			horizontalAlignment = Alignment.Start
 		) {
 			Text(
-				text = "2 of 2 steps",
+				text = stringResource(R.string.ques2_label),
 				style = MaterialTheme.typography.bodySmall,
 				color = greySecondary1
 			)
@@ -407,7 +412,7 @@ private fun DryCoconutStep2Questions(
 		}
 		
 		RadioSelectContainer(
-			label = "Husk type",
+			label = stringResource(R.string.husk_type_label),
 			options = DryCoconutOptions.huskType,
 			mandatoryField = true,
 			selectedIndex = if (huskType >= 0) huskType else null,
@@ -424,8 +429,8 @@ private fun DryCoconutStep2Questions(
 			onValueChange = {
 				price = it
 			},
-			label = "Expected Price",
-			placeholder = "eg. 35",
+			label = stringResource(R.string.exp_price_label),
+			placeholder = stringResource(R.string.price_ph),
 			trailing = "₹",
 			keyboardOptions = KeyboardOptions.Default.copy(
 				keyboardType = KeyboardType.Number
@@ -436,7 +441,7 @@ private fun DryCoconutStep2Questions(
 			horizontalArrangement = Arrangement.spacedBy(16.dp)
 		) {
 			CustomButton(
-				text = "Back",
+				text = stringResource(R.string.back),
 				onClick = {
 					onBack()
 				},
@@ -446,9 +451,9 @@ private fun DryCoconutStep2Questions(
 			)
 			
 			CustomButton(
-				text = "Submit",
+				text = stringResource(R.string.submit),
 				onClick = {
-					errorHuskType = if (huskType == -1) "Please select an option" else ""
+					errorHuskType = if (huskType == -1) context.getString(R.string.husk_error) else ""
 					if (errorHuskType.isEmpty()){
 						onSubmit(
 							huskType == 0,

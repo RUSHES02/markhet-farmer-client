@@ -42,6 +42,7 @@ import com.example.markhetfarmerclient.home.presentation.components.HomeAppbar
 import com.example.markhetfarmerclient.home.presentation.components.HomeTabLayout
 import com.example.markhetfarmerclient.home.presentation.components.PriceHolder
 import com.example.markhetfarmerclient.home.presentation.mapper.toBuyerOverUi
+import com.example.markhetfarmerclient.home.presentation.state.CropState
 import com.example.markhetfarmerclient.home.presentation.state.GetCropListState
 import com.example.markhetfarmerclient.home.presentation.state.GetCropState
 import com.example.markhetfarmerclient.home.presentation.state.PriceState
@@ -60,16 +61,20 @@ fun HomeScreen(
 	savedCropListState: GetCropListState,
 	getCropDetails: (CropTypes, String) -> Unit,
 	updateCrop: (SuperCrop) -> Unit,
+	updateCropState: CropState,
 	cropState: GetCropState,
 	getPrices: (CropTypes) -> Unit,
 	priceState: PriceState,
 	loadNextPrices: (CropTypes) -> Unit,
 	toManageCropScreen: () -> Unit,
 	serviceNumberState: ServiceNumState,
-	createCall: (String, CropTypes, String) -> Unit,
+	createCall: (String, CropTypes) -> Unit,
 	clearServiceNumState: () -> Unit
 ) {
 	val TAG = "HomeScreen"
+	LaunchedEffect(farmer) {
+		Log.d(TAG,"getFarmerDetails $farmer")
+	}
 	val context = LocalContext.current
 	var selectedTab by remember() {
 		mutableStateOf(savedCropListState.cropList.firstOrNull() ?: Crop())
@@ -126,7 +131,12 @@ fun HomeScreen(
 	LaunchedEffect(serviceNumberState.loading) {
 		loadingIndicator = serviceNumberState.loading
 	}
-	
+	LaunchedEffect(cropState.loading) {
+		loadingIndicator = cropState.loading
+	}
+	LaunchedEffect(updateCropState.loading) {
+		loadingIndicator = updateCropState.loading
+	}
 	Scaffold(
 		topBar = {
 			HomeAppbar(
@@ -138,7 +148,7 @@ fun HomeScreen(
 		Column(
 			modifier = Modifier
 				.background(secondaryColor2Trans2)
-				.padding(innerPadding)
+				.padding(top = innerPadding.calculateTopPadding())
 				.fillMaxSize(),
 			verticalArrangement = Arrangement.spacedBy(16.dp),
 		) {
@@ -178,7 +188,7 @@ fun HomeScreen(
 							}
 							
 							items(cropPricesState.priceList.size) { i ->
-								val priceUi = cropPricesState.priceList[i].toBuyerOverUi()
+								val priceUi = cropPricesState.priceList[i].toBuyerOverUi(context)
 								if (i >= cropPricesState.priceList.size - 1 && !cropPricesState.endReached && !cropPricesState.isLoading) {
 									loadNextPrices(selectedTab.cropType!!)
 								}
@@ -186,8 +196,8 @@ fun HomeScreen(
 									modifier = Modifier
 										.fillMaxWidth(),
 									buyerOverviewUI = priceUi,
-									onCall = {toId, cropType, cropId ->
-										createCall(toId, cropType, cropId)
+									onCall = {toId, cropType ->
+										createCall(toId, cropType)
 									}
 								)
 							}
@@ -230,7 +240,8 @@ private fun HomeScreenPreview() {
 		updateCrop = { },
 		farmer = Farmer(),
 		serviceNumberState = ServiceNumState(),
-		createCall = { a, b, c -> },
+		createCall = { a, b -> },
 		clearServiceNumState = { },
+		updateCropState = CropState(),
 	)
 }

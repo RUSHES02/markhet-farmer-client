@@ -30,7 +30,7 @@ import com.example.markhetfarmerclient.core.domain.CropTypes
 fun PriceHolder(
 	modifier: Modifier = Modifier,
 	buyerOverviewUI: BuyerOverviewUI,
-	onCall: (String, CropTypes, String) -> Unit
+	onCall: (String, CropTypes) -> Unit
 ) {
 	Log.d("PriceHolder", "PriceHolder: $buyerOverviewUI")
 	Row (
@@ -58,7 +58,7 @@ fun PriceHolder(
 				onCall(
 					buyerOverviewUI.buyerId,
 					buyerOverviewUI.cropTypes,
-					buyerOverviewUI.cropId!!
+//					buyerOverviewUI.cropId
 				)
 			}
 		) {
@@ -86,6 +86,6 @@ private fun PriceHolderPreview() {
 			mobileNumber = "TODO()",
 			cropTypes = CropTypes.TENDER_COCONUT
 		),
-		onCall = {a, b, c -> }
+		onCall = {a, b -> }
 	)
 }

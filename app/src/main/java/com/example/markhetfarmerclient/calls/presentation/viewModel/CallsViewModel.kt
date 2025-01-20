@@ -1,5 +1,6 @@
 package com.example.markhetfarmerclient.calls.presentation.viewModel
 
+import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.markhetfarmerclient.calls.presentation.state.CallRecordState
@@ -34,9 +35,10 @@ class CallsViewModel(
 	private val TAG = "CallsVM"
 	
 	private val _farmerFlow = MutableStateFlow(Farmer())
-	fun getBuyerDetails(){
+	fun getFarmerDetails(){
 		viewModelScope.launch(Dispatchers.IO) {
 			_farmerFlow.value = profileRepository.getFarmerDetails().first()
+			Log.d(TAG, "farmerDetails: ${_farmerFlow.value.name}")
 		}
 	}
 	
@@ -44,7 +46,7 @@ class CallsViewModel(
 	val callRecordState = _callRecordState
 		.onStart {
 			getCallRecords()
-			getBuyerDetails()
+			getFarmerDetails()
 		}
 		.stateIn(
 			scope = viewModelScope,
@@ -109,7 +111,7 @@ class CallsViewModel(
 					fromId = _farmerFlow.value.farmerId!!,
 					toId = toId,
 					cropType = cropType,
-					cropId = cropId
+//					cropId = cropId
 				)
 				.onSuccess {call ->
 					_callState.update {
