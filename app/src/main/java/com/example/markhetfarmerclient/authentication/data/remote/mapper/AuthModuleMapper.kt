@@ -14,7 +14,6 @@ import com.example.markhetfarmerclient.authentication.domain.modal.PincodeInfoLi
 import com.example.markhetfarmerclient.authentication.domain.modal.RefreshToken
 import com.example.markhetfarmerclient.authentication.domain.modal.SendOtp
 import com.example.markhetfarmerclient.core.domain.modal.Farmer
-import com.example.markhetfarmerclient.core.presentation.utils.getCropType
 import com.example.markhetfarmerclient.crops.data.remote.dto.BananaDto
 import com.example.markhetfarmerclient.crops.data.remote.dto.DryCoconutDto
 import com.example.markhetfarmerclient.crops.data.remote.dto.TenderCoconutDto
@@ -25,6 +24,7 @@ import com.example.markhetfarmerclient.crops.data.remote.mapper.toTenderCoconut
 import com.example.markhetfarmerclient.crops.data.remote.mapper.toTurmeric
 import com.example.markhetfarmerclient.home.domain.modal.Coordinates
 import com.example.markhetfarmerclient.authentication.domain.modal.Farm
+import com.example.markhetfarmerclient.core.presentation.utils.CropHelper.Companion.getCropType
 
 fun SendOtpResponse.toSendOtp(): SendOtp {
 	return SendOtp(

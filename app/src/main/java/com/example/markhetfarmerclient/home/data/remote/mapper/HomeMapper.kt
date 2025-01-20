@@ -1,6 +1,6 @@
 package com.example.markhetfarmerclient.home.data.remote.mapper
 
-import com.example.markhetfarmerclient.core.presentation.utils.getCropType
+import com.example.markhetfarmerclient.core.presentation.utils.CropHelper.Companion.getCropType
 import com.example.markhetfarmerclient.home.data.remote.dto.BuyerDto
 import com.example.markhetfarmerclient.home.data.remote.dto.PricesDto
 import com.example.markhetfarmerclient.home.domain.modal.Buyer

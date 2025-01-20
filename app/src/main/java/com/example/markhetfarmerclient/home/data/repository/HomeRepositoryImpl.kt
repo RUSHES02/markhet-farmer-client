@@ -8,7 +8,7 @@ import com.example.markhetfarmerclient.core.domain.modal.Farmer
 import com.example.markhetfarmerclient.core.domain.util.NetworkError
 import com.example.markhetfarmerclient.core.domain.util.Result
 import com.example.markhetfarmerclient.core.domain.util.map
-import com.example.markhetfarmerclient.core.presentation.utils.getCropName
+import com.example.markhetfarmerclient.core.presentation.utils.CropHelper.Companion.getCropName
 import com.example.markhetfarmerclient.crops.data.remote.dto.BananaDto
 import com.example.markhetfarmerclient.crops.data.remote.dto.DryCoconutDto
 import com.example.markhetfarmerclient.crops.data.remote.dto.TenderCoconutDto

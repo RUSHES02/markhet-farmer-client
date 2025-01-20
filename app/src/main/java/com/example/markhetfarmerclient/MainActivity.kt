@@ -7,6 +7,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.annotation.RequiresApi
+import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -30,7 +31,7 @@ import com.example.markhetfarmerclient.ui.theme.MarkhetFarmerClientTheme
 import kotlinx.coroutines.launch
 import org.koin.compose.koinInject
 
-class MainActivity : ComponentActivity() {
+class MainActivity : AppCompatActivity() {
 	@RequiresApi(Build.VERSION_CODES.TIRAMISU)
 	override fun onCreate(savedInstanceState: Bundle?) {
 		super.onCreate(savedInstanceState)
@@ -66,7 +67,6 @@ class MainActivity : ComponentActivity() {
 					RootNavigationGraph(
 						navController = rememberNavController(),
 						modifier = Modifier
-							.padding(innerPadding)
 					)
 				}
 			}

@@ -68,8 +68,10 @@ fun MobileNumScreen(
 	val context = LocalContext.current as MainActivity
 	val transitionState = remember { MutableTransitionState(false) }
 	val animationSpec = tween<Float>(durationMillis = 3000, easing = LinearOutSlowInEasing)
+	val imeInsets = WindowInsets.ime
+	val dialogPadding = imeInsets.asPaddingValues()
 	LaunchedEffect(Unit) {
-		delay(1000)
+		delay(8000)
 		transitionState.targetState = true
 	}
 	
@@ -105,6 +107,7 @@ fun MobileNumScreen(
 					modifier = Modifier
 						.fillMaxWidth()
 						.align(Alignment.BottomCenter)
+						.padding(dialogPadding)
 						.background(
 							color = surfaceColor,
 							shape = RoundedCornerShape(40f)

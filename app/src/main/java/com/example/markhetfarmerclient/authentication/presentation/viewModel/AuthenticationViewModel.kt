@@ -16,7 +16,7 @@ import com.example.markhetfarmerclient.core.domain.util.ErrorEvent
 import com.example.markhetfarmerclient.core.domain.util.onError
 import com.example.markhetfarmerclient.core.domain.util.onSuccess
 import com.example.markhetfarmerclient.core.presentation.utils.ChatHelper
-import com.example.markhetfarmerclient.core.presentation.utils.getCropType
+import com.example.markhetfarmerclient.core.presentation.utils.CropHelper.Companion.getCropType
 import com.example.markhetfarmerclient.crops.domain.CropsRepository
 import com.example.markhetfarmerclient.crops.domain.modal.SuperCrop
 import com.example.markhetfarmerclient.home.domain.modal.Coordinates

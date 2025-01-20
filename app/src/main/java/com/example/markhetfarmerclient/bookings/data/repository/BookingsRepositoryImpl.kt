@@ -11,8 +11,7 @@ import com.example.markhetfarmerclient.core.domain.CropTypes
 import com.example.markhetfarmerclient.core.domain.util.NetworkError
 import com.example.markhetfarmerclient.core.domain.util.Result
 import com.example.markhetfarmerclient.core.domain.util.map
-import com.example.markhetfarmerclient.core.presentation.utils.getCropName
-import com.example.markhetfarmerclient.crops.domain.modal.SuperCrop
+import com.example.markhetfarmerclient.core.presentation.utils.CropHelper.Companion.getCropName
 
 class BookingsRepositoryImpl(
 	private val bookingsDataSource: BookingsDataSource,

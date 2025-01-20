@@ -4,7 +4,7 @@ import android.util.Log
 import com.example.markhetfarmerclient.core.domain.CropTypes
 import com.example.markhetfarmerclient.core.domain.util.NetworkError
 import com.example.markhetfarmerclient.core.domain.util.Result
-import com.example.markhetfarmerclient.core.presentation.utils.getCropName
+import com.example.markhetfarmerclient.core.presentation.utils.CropHelper.Companion.getCropName
 import com.example.markhetfarmerclient.crops.data.local.dao.BananaDao
 import com.example.markhetfarmerclient.crops.data.local.dao.CropsDao
 import com.example.markhetfarmerclient.crops.data.local.dao.DryCoconutDao

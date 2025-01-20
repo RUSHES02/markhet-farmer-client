@@ -3,10 +3,10 @@ package com.example.markhetfarmerclient.core.data.local.mapper
 import com.example.markhetfarmerclient.core.data.local.entity.FarmEntity
 import com.example.markhetfarmerclient.core.data.local.entity.FarmerEntity
 import com.example.markhetfarmerclient.core.domain.modal.Farmer
-import com.example.markhetfarmerclient.core.presentation.utils.getCropName
-import com.example.markhetfarmerclient.core.presentation.utils.getCropType
 import com.example.markhetfarmerclient.home.domain.modal.Coordinates
 import com.example.markhetfarmerclient.authentication.domain.modal.Farm
+import com.example.markhetfarmerclient.core.presentation.utils.CropHelper.Companion.getCropName
+import com.example.markhetfarmerclient.core.presentation.utils.CropHelper.Companion.getCropType
 
 fun Farmer.toFarmerEntity(): FarmerEntity{
 	return FarmerEntity(

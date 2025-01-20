@@ -12,6 +12,9 @@ plugins {
 android {
 	namespace = "com.example.markhetfarmerclient"
 	compileSdk = 35
+	androidResources {
+		generateLocaleConfig = true
+	}
 	
 	defaultConfig {
 		applicationId = "com.example.markhetfarmerclient"
@@ -24,17 +27,28 @@ android {
 		vectorDrawables {
 			useSupportLibrary = true
 		}
+		resourceConfigurations += arrayOf("en", "hi", "kn", "ta")
 		
 		android.buildFeatures.buildConfig = true
 		val properties = Properties()
 		properties.load(project.rootProject.file("local.properties").inputStream())
-		buildConfigField("String", "BASE_URL", "\"${properties.getProperty("BASE_URL")}\"")
 		buildConfigField("String", "MAPS_API_KEY", "\"${properties.getProperty("MAPS_API_KEY")}\"")
 		buildConfigField("String", "PINCODE_URL", "\"${properties.getProperty("PINCODE_URL")}\"")
+		buildConfigField("String", "MIXPANEL", "\"${properties.getProperty("MIXPANEL")}\"")
+		buildConfigField("String", "CUS_SER", "\"${properties.getProperty("CUS_SER")}\"")
 	}
 	
 	buildTypes {
+		debug {
+			val properties = Properties()
+			properties.load(project.rootProject.file("local.properties").inputStream())
+			buildConfigField("String", "BASE_URL", "\"${properties.getProperty("DEV_URL")}\"")
+		}
 		release {
+			val properties = Properties()
+			properties.load(project.rootProject.file("local.properties").inputStream())
+			buildConfigField("String", "BASE_URL", "\"${properties.getProperty("PROD_URL")}\"")
+			
 			isMinifyEnabled = false
 			proguardFiles(
 				getDefaultProguardFile("proguard-android-optimize.txt"),

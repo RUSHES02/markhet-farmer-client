@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ಮಾರ್ಕೆಟ್</string>
+    <string name="auth_details_heading">ನಿಮ್ಮ ವೈಯಕ್ತಿಕ ವಿವರಗಳನ್ನು ನಮೂದಿಸಿ</string>
+    <string name="auth_details_subheading">ನಾವು ಈ ವಿವರಗಳನ್ನು ನಿಮ್ಮ ಖಾತೆ ರಚಿಸಲು ಬಳಸುತ್ತೇವೆ</string>
+    <string name="name_label">ಹೆಸರು</string>
+    <string name="name_ph">ಉದಾ. ರಾಮೇಶ್</string>
+    <string name="pincode_label">ಪಿನ್ ಕೋಡ್</string>
+    <string name="eg_560100">ಉದಾ. 560100</string>
+    <string name="village">ಗ್ರಾಮ</string>
+    <string name="crop_label">ನೀವು ಬೆಳೆಯುವ ಬೆಳೆಗಳನ್ನು ಆಯ್ಕೆಮಾಡಿ</string>
+    <string name="other_crops_label">ಕೆಳಗಿನ ಪಟ್ಟಿ ತಿಂದ ಇತರ ಬೆಳೆಗಳನ್ನು ಆಯ್ಕೆಮಾಡಿ</string>
+    <string name="register">ನೋಂದಣಿ</string>
+    <string name="language_heading">ನಿಮ್ಮ ಆಯ್ಕೆಯ ಭಾಷೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ</string>
+    <string name="submit">ಸಲ್ಲಿಸು</string>
+    <string name="error_name">ದಯವಿಟ್ಟು ನಿಮ್ಮ ಹೆಸರನ್ನು ನಮೂದಿಸಿ</string>
+    <string name="error_village">ದಯವಿಟ್ಟು ಕಾಡಿನ ಗ್ರಾಮವನ್ನು ನಮೂದಿಸಿ</string>
+    <string name="eroor_crop">ದಯವಿಟ್ಟು ನೀವು ಬೆಳೆಯುವ ಬೆಳೆಗಳನ್ನು ಆಯ್ಕೆಮಾಡಿ</string>
+    <string name="mobile_heading">ಮಾರ್ಕೆಟ್ ರೈತ ಆಪ್‌ಗೆ ಸುಸ್ವಾಗತ</string>
+    <string name="mobile_subheading">ಹತ್ತಿರದ ಖರೀದಿದಾರರನ್ನು ಪ್ರವೇಶಿಸಲು ಲಾಗಿನ್ ಮಾಡಿ</string>
+    <string name="mobile_label">ಮೊಬೈಲ್ ನಂಬರ್</string>
+    <string name="mobile_des">ನೀವು ಈ ಸಂಖ್ಯೆಯಲ್ಲಿ ಖರೀದಿದಾರರಿಂದ ಕರೆಗಳನ್ನು ಸ್ವೀಕರಿಸುತ್ತೀರಿ</string>
+    <string name="mobile_ph">ಉದಾ. 9185137249</string>
+    <string name="click_here">ಇಲ್ಲಿ ಕ್ಲಿಕ್ ಮಾಡಿ</string>
+    <string name="change_to_buyer">ಖರೀದಿದಾರರ ಆಪ್ ಬೇಕೆ?</string>
+    <string name="otp_heading">4 ಅಂಕೆ ಕೋಡ್ ನಮೂದಿಸಿ</string>
+    <string name="otp_subheading">ನಾವು %1$s ಸಂಖ್ಯೆಗೆ ಕೋಡ್ ಕಳುಹಿಸಿದ್ದೇವೆ</string>
+    <string name="resend_otp">ಕೋಡ್ ಪುನಃ ಕಳುಹಿಸುವುದು ಲಭ್ಯವಿರುತ್ತದೆ</string>
+    <string name="didnt_receive_code">ಕೋಡ್ ಲಭ್ಯವಾಗಿಲ್ಲವೇ?</string>
+    <string name="resend">ಮತ್ತೆ ಕಳುಹಿಸು</string>
+    <string name="verify">ಪರಿಶೀಲಿಸಿ</string>
+</resources>

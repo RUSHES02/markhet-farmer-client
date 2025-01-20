@@ -1,3 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Markhet</string>
     <string name="auth_details_heading">Enter your personal details</string>
@@ -22,4 +23,10 @@
     <string name="mobile_ph">eg. 9185137249</string>
     <string name="click_here">Click here</string>
     <string name="change_to_buyer">Want to get Buyer App?</string>
+    <string name="otp_heading">Enter 4 digit code</string>
+    <string name="otp_subheading">We sent you an code on the number %1$s</string>
+    <string name="resend_otp">Resend will be available in</string>
+    <string name="didnt_receive_code">Didn’t receive a code?</string>
+    <string name="resend">Resend</string>
+    <string name="verify">Verify</string>
 </resources>

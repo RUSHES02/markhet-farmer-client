@@ -19,6 +19,7 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
@@ -178,7 +179,7 @@ fun OtpScreen(
 					Text(
 						modifier = Modifier
 							.fillMaxWidth(),
-						text = "Enter 4 digit code",
+						text = stringResource(R.string.otp_heading),
 						style = MaterialTheme.typography.headlineMedium,
 						color = greyPrimary1,
 						textAlign = TextAlign.Center
@@ -187,7 +188,7 @@ fun OtpScreen(
 					Text(
 						modifier = Modifier
 							.fillMaxWidth(),
-						text = "We sent you an code on the number $mobileNumber",
+						text = stringResource(R.string.otp_subheading, mobileNumber),
 						color = greySecondary4,
 						style = MaterialTheme.typography.headlineSmall,
 						textAlign = TextAlign.Center
@@ -226,7 +227,7 @@ fun OtpScreen(
 					if (timer != 0){
 						Row{
 							Text(
-								text = "Resend will be available in",
+								text = stringResource(R.string.resend_otp),
 								style = MaterialTheme.typography.titleSmall,
 								color = greySecondary1,
 							)
@@ -242,7 +243,7 @@ fun OtpScreen(
 							horizontalAlignment = Alignment.CenterHorizontally,
 						) {
 							Text(
-								text = "Didn’t receive a code?",
+								text = stringResource(R.string.didnt_receive_code),
 								style = MaterialTheme.typography.titleSmall,
 								color = greySecondary1,
 							)
@@ -250,7 +251,7 @@ fun OtpScreen(
 							CustomButton(
 								modifier = Modifier
 									.fillMaxWidth(),
-								text = "Resend",
+								text = stringResource(R.string.resend),
 								onClick = {
 									onResendOtp()
 								}
@@ -261,7 +262,7 @@ fun OtpScreen(
 					CustomButton(
 						modifier = Modifier
 							.fillMaxWidth(),
-						text = "Verify",
+						text = stringResource(R.string.verify),
 						onClick = {
 							var code = ""
 							state.code.forEach {

@@ -1,5 +1,6 @@
 package com.example.markhetfarmerclient.authentication.presentation.components
 
+import androidx.appcompat.app.AppCompatDelegate
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -29,14 +30,16 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.example.markhetfarmerclient.core.presentation.utils.getCropType
-import com.example.markhetfarmerclient.core.presentation.utils.getCropsPic
 import com.example.markhetfarmerclient.ui.theme.greySecondary1
 import com.example.markhetfarmerclient.ui.theme.greyTertiary2
 import com.example.markhetfarmerclient.ui.theme.secondaryColor1
 import com.example.markhetfarmerclient.ui.theme.secondaryColor2Trans1
 import com.example.markhetfarmerclient.R
-import com.example.markhetfarmerclient.core.presentation.utils.getOtherCropPic
+import com.example.markhetfarmerclient.core.presentation.utils.CropHelper.Companion.getCropName
+import com.example.markhetfarmerclient.core.presentation.utils.CropHelper.Companion.getCropType
+import com.example.markhetfarmerclient.core.presentation.utils.CropHelper.Companion.getCropsPic
+import com.example.markhetfarmerclient.core.presentation.utils.CropHelper.Companion.getExtraCropTranslate
+import com.example.markhetfarmerclient.core.presentation.utils.CropHelper.Companion.getOtherCropPic
 import com.example.markhetfarmerclient.ui.theme.greySecondary2
 
 @Composable
@@ -49,7 +52,7 @@ fun CropTile(
 	var isSelected by remember(selected) {
 		mutableStateOf(selected)
 	}
-	
+	val lngTag = AppCompatDelegate.getApplicationLocales().toLanguageTags()
 	Column(
 		horizontalAlignment = Alignment.CenterHorizontally,
 		verticalArrangement = Arrangement.spacedBy(6.dp)
@@ -110,8 +113,10 @@ fun CropTile(
 			}
 		}
 		
+		val cropName = if (other) getExtraCropTranslate(name, lngTag)
+		else getCropName(getCropType(name), lngTag)
 		Text(
-			text = name,
+			text = cropName,
 			color = if (isSelected) {
 				secondaryColor1
 			} else {

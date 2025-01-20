@@ -28,7 +28,7 @@ import androidx.compose.ui.window.Dialog
 import com.example.markhetfarmerclient.authentication.presentation.components.CropTile
 import com.example.markhetfarmerclient.core.domain.CropTypes
 import com.example.markhetfarmerclient.core.presentation.components.CustomButton
-import com.example.markhetfarmerclient.core.presentation.utils.getCropName
+import com.example.markhetfarmerclient.core.presentation.utils.CropHelper.Companion.getCropName
 import com.example.markhetfarmerclient.ui.theme.greyPrimary1
 import com.example.markhetfarmerclient.ui.theme.surfaceColor
 

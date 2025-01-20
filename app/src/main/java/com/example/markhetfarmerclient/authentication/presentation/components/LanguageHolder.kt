@@ -29,7 +29,7 @@ fun LanguageHolder(
 	onClick: () -> Unit,
 	isSelected: Boolean = false,
 	language: Language,
-	width: Int = 150
+	width: Float = 150f
 ) {
 	Box(
 		modifier = Modifier
@@ -90,7 +90,7 @@ fun getLanguageText(language: Language): String {
 		"en" -> "En"
 		"hi" -> "हिं"
 		"ta" -> "த"
-		"ka" -> "ಕ"
+		"kn" -> "ಕ"
 		else -> "English"
 	}
 }

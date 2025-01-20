@@ -27,9 +27,6 @@ import com.example.markhetfarmerclient.core.presentation.components.CustomButton
 import com.example.markhetfarmerclient.core.presentation.components.CustomDropDown
 import com.example.markhetfarmerclient.core.presentation.components.CustomTextField
 import com.example.markhetfarmerclient.core.presentation.components.LoadingOverlay
-import com.example.markhetfarmerclient.core.presentation.utils.getCropName
-import com.example.markhetfarmerclient.core.presentation.utils.getCropType
-import com.example.markhetfarmerclient.core.presentation.utils.getOtherCropPic
 import com.example.markhetfarmerclient.ui.theme.dangerColor
 import com.example.markhetfarmerclient.ui.theme.greyPrimary1
 import com.example.markhetfarmerclient.ui.theme.greySecondary4
@@ -77,9 +74,7 @@ fun AuthDetailsScreen(
 	var errorCrops by remember {
 		mutableStateOf("")
 	}
-	val extraCrops = listOf(
-		"Paddy", "Corn", "Sweet Lime", "Acranut", "Papaya", "Chilli", "Ragi", "Tomato", "Ginger"
-	)
+	val extraCrops = listOf("Rice", "Corn", "Sweet Lemon", "Acranut", "Papaya", "Chilli", "Ragi", "Tomato", "Ginger")
 	val selectedExtraCrops = remember {
 		mutableStateListOf<String>()
 	}
@@ -99,30 +94,20 @@ fun AuthDetailsScreen(
 		}
 	}
 	
-	Box {
+	Box (
+		modifier = Modifier
+			.fillMaxSize()
+			.background(surfaceColor)
+			.padding(16.dp)
+			.windowInsetsPadding(WindowInsets.safeContent),
+	){
 		Column(
 			modifier = Modifier
 				.fillMaxSize()
-				.background(surfaceColor)
-				.padding(16.dp)
-				.verticalScroll(rememberScrollState())
-				.windowInsetsPadding(WindowInsets.safeContent),
+				.verticalScroll(rememberScrollState()),
 			horizontalAlignment = Alignment.CenterHorizontally,
 			verticalArrangement = Arrangement.spacedBy(16.dp)
 		) {
-			Row(
-				modifier = Modifier
-					.fillMaxWidth()
-			) {
-				IconButton(
-					modifier = Modifier,
-					onClick = {
-						
-					}
-				) {
-				}
-			}
-			
 			Text(
 				modifier = Modifier
 					.fillMaxWidth(),
@@ -209,7 +194,7 @@ fun AuthDetailsScreen(
 							else selectedCrops.remove(crop)
 						},
 						selected = selectedCrops.contains(crop),
-						name = getCropName(getCropType(crop), lngTag),
+						name = crop,
 					)
 				}
 				CropTile(
@@ -249,6 +234,7 @@ fun AuthDetailsScreen(
 								},
 								selected = selectedExtraCrops.contains(variety),
 								name = variety,
+								other = true
 							)
 						}
 					}
@@ -256,40 +242,40 @@ fun AuthDetailsScreen(
 			}
 			
 			Spacer(modifier = Modifier.weight(1f))
-			
-			CustomButton(
-				modifier = Modifier
-					.fillMaxWidth(),
-				text = stringResource(R.string.register),
-				onClick = {
-					errorName = if (name.isEmpty()) {
-						context.getString(R.string.error_name)
-					} else {
-						""
-					}
-					errorVillage = if (village.isEmpty()) {
-						context.getString(R.string.error_village)
-					} else {
-						""
-					}
-					errorCrops = if (selectedCrops.isEmpty()) {
-						context.getString(R.string.eroor_crop)
-					} else {
-						""
-					}
-					
-					if (errorName.isEmpty() && errorVillage.isEmpty() && errorCrops.isEmpty()) {
-						onRegisterClick(
-							name,
-							pincode,
-							village,
-							selectedCrops,
-							selectedExtraCrops
-						)
-					}
-				}
-			)
 		}
+		CustomButton(
+			modifier = Modifier
+				.fillMaxWidth()
+				.align(Alignment.BottomCenter),
+			text = stringResource(R.string.register),
+			onClick = {
+				errorName = if (name.isEmpty()) {
+					context.getString(R.string.error_name)
+				} else {
+					""
+				}
+				errorVillage = if (village.isEmpty()) {
+					context.getString(R.string.error_village)
+				} else {
+					""
+				}
+				errorCrops = if (selectedCrops.isEmpty()) {
+					context.getString(R.string.eroor_crop)
+				} else {
+					""
+				}
+				
+				if (errorName.isEmpty() && errorVillage.isEmpty() && errorCrops.isEmpty()) {
+					onRegisterClick(
+						name,
+						pincode,
+						village,
+						selectedCrops,
+						selectedExtraCrops
+					)
+				}
+			}
+		)
 		LoadingOverlay(isLoading = loadingIndicator)
 	}
 }

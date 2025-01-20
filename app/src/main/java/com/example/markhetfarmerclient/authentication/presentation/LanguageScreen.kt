@@ -12,7 +12,7 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeContent
+import androidx.compose.foundation.layout.safeGestures
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material3.MaterialTheme
@@ -25,6 +25,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
@@ -35,8 +36,8 @@ import com.example.markhetfarmerclient.authentication.presentation.components.La
 import com.example.markhetfarmerclient.authentication.presentation.modal.Language
 import com.example.markhetfarmerclient.core.presentation.components.CustomButton
 import com.example.markhetfarmerclient.core.presentation.components.LoadingOverlay
-import com.example.markhetfarmerclient.ui.theme.colorSurface
 import com.example.markhetfarmerclient.ui.theme.greyPrimary1
+import com.example.markhetfarmerclient.ui.theme.surfaceColor
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -47,7 +48,7 @@ fun LanguageScreen(
 		Language("English", "en"),
 		Language("Hindi", "hi"),
 		Language("Tamil", "ta"),
-		Language("Kanada", "ka")
+		Language("Kanada", "kn")
 	)
 	val TAG = "LanguageScreen"
 	var selected by remember {
@@ -63,14 +64,18 @@ fun LanguageScreen(
 				.takeIf { it.isNotBlank() } ?: "en"
 		)
 	}
+	val context = LocalContext.current
+	val displayMetrics = context.resources.displayMetrics.widthPixels
+	val resultingWidth = displayMetrics * 0.15f
+	
 	Box {
 		Column(
 			modifier = Modifier
 				.fillMaxSize()
-				.background(colorSurface)
-				.padding(16.dp)
+				.background(surfaceColor)
 				.statusBarsPadding()
-				.windowInsetsPadding(WindowInsets.safeContent),
+				.padding(horizontal = 16.dp)
+				.windowInsetsPadding(WindowInsets.safeGestures),
 			horizontalAlignment = Alignment.CenterHorizontally,
 			verticalArrangement = Arrangement.SpaceBetween
 		) {
@@ -91,7 +96,7 @@ fun LanguageScreen(
 				verticalArrangement = Arrangement.spacedBy(16.dp)
 			) {
 				languageList.forEachIndexed { i, language ->
-					Log.d(TAG, "Language: ${(AppCompatDelegate.getApplicationLocales())}")
+					Log.d(TAG, "Language: ${(AppCompatDelegate.getApplicationLocales().toLanguageTags())}")
 					LanguageHolder(
 						onClick = {
 							selected = i
@@ -103,7 +108,8 @@ fun LanguageScreen(
 							Log.d(TAG, "Language: ${language.code} || $selectedLanguage")
 						},
 						isSelected = selectedLanguage == language.code,
-						language = language
+						language = language,
+						width = resultingWidth
 					)
 				}
 			}
@@ -126,7 +132,8 @@ fun LanguageScreen(
 
 @Preview
 @Composable
-private fun LanguageScreenPreview(){
+private fun
+	LanguageScreenPreview(){
 	LanguageScreen(
 		onNextClick = {}
 	)

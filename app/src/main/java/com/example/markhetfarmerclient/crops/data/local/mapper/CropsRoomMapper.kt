@@ -1,6 +1,6 @@
 package com.example.markhetfarmerclient.crops.data.local.mapper
 
-import com.example.markhetfarmerclient.core.presentation.utils.getCropType
+import com.example.markhetfarmerclient.core.presentation.utils.CropHelper.Companion.getCropType
 import com.example.markhetfarmerclient.crops.data.local.entity.BananaEntity
 import com.example.markhetfarmerclient.crops.data.local.entity.CropEntity
 import com.example.markhetfarmerclient.crops.data.local.entity.DryCoconutEntity
@@ -12,7 +12,6 @@ import com.example.markhetfarmerclient.crops.data.remote.dto.TenderCoconutDto
 import com.example.markhetfarmerclient.crops.data.remote.dto.TurmericDto
 import com.example.markhetfarmerclient.crops.domain.modal.Banana
 import com.example.markhetfarmerclient.crops.domain.modal.Crop
-import com.example.markhetfarmerclient.crops.domain.modal.SuperCrop
 import com.example.markhetfarmerclient.crops.domain.modal.DryCoconut
 import com.example.markhetfarmerclient.crops.domain.modal.TenderCoconut
 import com.example.markhetfarmerclient.crops.domain.modal.Turmeric

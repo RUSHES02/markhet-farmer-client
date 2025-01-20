@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">मार्केट</string>
+    <string name="auth_details_heading">अपने व्यक्तिगत विवरण दर्ज करें</string>
+    <string name="auth_details_subheading">हम इन विवरणों का उपयोग आपका खाता बनाने के लिए करेंगे</string>
+    <string name="name_label">नाम</string>
+    <string name="name_ph">उदा. रमेश</string>
+    <string name="pincode_label">पिन कोड</string>
+    <string name="eg_560100">उदा. 560100</string>
+    <string name="village">गांव</string>
+    <string name="crop_label">जो फसल आप उगाते हैं उसे चुनें</string>
+    <string name="other_crops_label">नीचे दी गई सूची से अन्य फसलें चुनें</string>
+    <string name="register">पंजीकरण करें</string>
+    <string name="language_heading">कृपया अपनी पसंदीदा भाषा चुनें</string>
+    <string name="submit">जमा करें</string>
+    <string name="error_name">कृपया अपना नाम दर्ज करें</string>
+    <string name="error_village">कृपया खेत का गांव दर्ज करें</string>
+    <string name="eroor_crop">कृपया वह फसल चुनें जो आप उगाते हैं</string>
+    <string name="mobile_heading">मार्केट किसान ऐप में आपका स्वागत है</string>
+    <string name="mobile_subheading">पास के खरीदारों को एक्सेस करने के लिए लॉगिन करें</string>
+    <string name="mobile_label">मोबाइल नंबर</string>
+    <string name="mobile_des">आप इस नंबर पर खरीदारों से कॉल प्राप्त करेंगे</string>
+    <string name="mobile_ph">उदा. 9185137249</string>
+    <string name="click_here">यहां क्लिक करें</string>
+    <string name="change_to_buyer">खरीदार ऐप चाहते हैं?</string>
+    <string name="otp_heading">4 अंकों का कोड दर्ज करें</string>
+    <string name="otp_subheading">हमने %1$s नंबर पर कोड भेजा है</string>
+    <string name="resend_otp">पुनः भेजा जाएगा</string>
+    <string name="didnt_receive_code">कोड प्राप्त नहीं हुआ?</string>
+    <string name="resend">पुनः भेजें</string>
+    <string name="verify">सत्यापित करें</string>
+</resources>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">மார்கெட்</string>
+    <string name="auth_details_heading">உங்கள் தனிப்பட்ட விவரங்களை உள்ளிடவும்</string>
+    <string name="auth_details_subheading">இந்த விவரங்களை உங்கள் கணக்கை உருவாக்க பயன்படுத்துவோம்</string>
+    <string name="name_label">பெயர்</string>
+    <string name="name_ph">எ.கா. ரமேஷ்</string>
+    <string name="pincode_label">பின் குறியீடு</string>
+    <string name="eg_560100">எ.கா. 560100</string>
+    <string name="village">கிராமம்</string>
+    <string name="crop_label">நீங்கள் வளர்க்கும் பயிர்களைத் தேர்ந்தெடுக்கவும்</string>
+    <string name="other_crops_label">கீழே உள்ள பட்டியலில் இருந்து பிற பயிர்களைத் தேர்ந்தெடுக்கவும்</string>
+    <string name="register">பதிவு செய்</string>
+    <string name="language_heading">தயவுசெய்து உங்கள் விருப்பமான மொழியைத் தேர்ந்தெடுக்கவும்</string>
+    <string name="submit">சமர்ப்பி</string>
+    <string name="error_name">தயவுசெய்து உங்கள் பெயரை உள்ளிடவும்</string>
+    <string name="error_village">தயவுசெய்து பண்ணை கிராமத்தை உள்ளிடவும்</string>
+    <string name="eroor_crop">தயவுசெய்து நீங்கள் வளர்க்கும் பயிரைத் தேர்ந்தெடுக்கவும்</string>
+    <string name="mobile_heading">மார்கெட் விவசாயி செயலிக்கு வரவேற்கின்றோம்</string>
+    <string name="mobile_subheading">அருகிலுள்ள வாடிக்கையாளர்களை அணுக உள்நுழைக</string>
+    <string name="mobile_label">மொபைல் எண்</string>
+    <string name="mobile_des">இந்த எண்ணில் வாடிக்கையாளர்களிடமிருந்து அழைப்புகள் வரும்</string>
+    <string name="mobile_ph">எ.கா. 9185137249</string>
+    <string name="click_here">இங்கே கிளிக் செய்யவும்</string>
+    <string name="change_to_buyer">வாங்குபவர் செயலியை வேண்டுமா?</string>
+    <string name="otp_heading">4 இலக்க குறியீட்டை உள்ளிடவும்</string>
+    <string name="otp_subheading">நாங்கள் %1$s எண்ணுக்கு குறியீட்டை அனுப்பியுள்ளோம்</string>
+    <string name="resend_otp">மீண்டும் அனுப்பப்படும்</string>
+    <string name="didnt_receive_code">குறியீடு கிடைக்கவில்லையா?</string>
+    <string name="resend">மீண்டும் அனுப்பு</string>
+    <string name="verify">சரிபார்க்கவும்</string>
+</resources>

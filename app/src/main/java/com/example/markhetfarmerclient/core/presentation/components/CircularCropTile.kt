@@ -24,11 +24,10 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.markhetfarmerclient.core.domain.CropTypes
-import com.example.markhetfarmerclient.core.presentation.utils.getCropName
-import com.example.markhetfarmerclient.core.presentation.utils.getCropsPic
+import com.example.markhetfarmerclient.core.presentation.utils.CropHelper.Companion.getCropName
+import com.example.markhetfarmerclient.core.presentation.utils.CropHelper.Companion.getCropsPic
 import com.example.markhetfarmerclient.ui.theme.colorTransparent
 import com.example.markhetfarmerclient.ui.theme.greyTertiary2
-import com.example.markhetfarmerclient.ui.theme.secondaryColor2
 import com.example.markhetfarmerclient.ui.theme.secondaryColor2Trans1
 
 @Composable

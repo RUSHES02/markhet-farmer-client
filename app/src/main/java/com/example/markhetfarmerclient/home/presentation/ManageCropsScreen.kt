@@ -17,32 +17,26 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.unit.dp
+import androidx.navigation.NavController
 import com.example.markhetfarmerclient.R
 import com.example.markhetfarmerclient.core.domain.CropTypes
 import com.example.markhetfarmerclient.core.presentation.components.CircularCropTile
 import com.example.markhetfarmerclient.core.presentation.components.CustomAppBar
-import com.example.markhetfarmerclient.core.presentation.components.CustomButton
-import com.example.markhetfarmerclient.core.presentation.utils.getCropName
+import com.example.markhetfarmerclient.core.presentation.utils.CropHelper.Companion.getCropName
 import com.example.markhetfarmerclient.crops.domain.modal.Crop
 import com.example.markhetfarmerclient.ui.theme.dangerColor
+import com.example.markhetfarmerclient.ui.theme.greyPrimary1
 import com.example.markhetfarmerclient.ui.theme.greyPrimary3
 import com.example.markhetfarmerclient.ui.theme.primaryColor1
-import com.example.markhetfarmerclient.ui.theme.surfaceColor
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.setValue
-import androidx.navigation.NavController
-import com.example.markhetfarmerclient.home.presentation.components.AddCropsDialog
-import com.example.markhetfarmerclient.ui.theme.greyPrimary1
 import com.example.markhetfarmerclient.ui.theme.secondaryColor1
 import com.example.markhetfarmerclient.ui.theme.secondaryColor2Trans1
+import com.example.markhetfarmerclient.ui.theme.surfaceColor
 
 @Composable
 fun ManageCropsScreen(
