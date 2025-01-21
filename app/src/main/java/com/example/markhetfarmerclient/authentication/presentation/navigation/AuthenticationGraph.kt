@@ -17,6 +17,7 @@ import com.example.markhetfarmerclient.authentication.presentation.AuthDetailsSc
 import com.example.markhetfarmerclient.authentication.presentation.LanguageScreen
 import com.example.markhetfarmerclient.authentication.presentation.MobileNumScreen
 import com.example.markhetfarmerclient.authentication.presentation.OtpScreen
+import com.example.markhetfarmerclient.authentication.presentation.WrongUser
 import com.example.markhetfarmerclient.authentication.presentation.viewModel.AuthenticationViewModel
 import com.example.markhetfarmerclient.authentication.presentation.viewModel.OtpAction
 import com.example.markhetfarmerclient.core.presentation.navigation.AuthenticationGraph
@@ -105,6 +106,10 @@ fun NavGraphBuilder.authenticationGraph(
 					Log.d(TAG, "signup process")
 					navController.navigate(AuthDetailsScreen)
 				},
+				onWrongUser = {
+					Log.d(TAG, "signup process")
+					navController.navigate(WrongUser)
+				},
 				sendOtpState = sendOtpState,
 				authenticationState = authenticationState,
 				state = state,
@@ -150,6 +155,10 @@ fun NavGraphBuilder.authenticationGraph(
 				},
 			)
 		}
+		
+		composable<WrongUser>{
+			WrongUser()
+		}
 	}
 }
 
@@ -165,7 +174,5 @@ object OtpScreen
 @Serializable
 object LanguageScreen
 
-enum class AuthActionType{
-	LOGIN,
-	SIGN_UP
-}
+@Serializable
+object WrongUser

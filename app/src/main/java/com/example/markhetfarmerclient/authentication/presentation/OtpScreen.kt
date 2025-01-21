@@ -47,6 +47,7 @@ fun OtpScreen(
 	onResendOtp: () -> Unit,
 	mobileNumber: String,
 	onVerifyOtpSuccess: () -> Unit,
+	onWrongUser: () -> Unit,
 	sendOtpState: SendOtpState,
 	authenticationState: AuthenticationState,
 	state: OtpState,
@@ -83,7 +84,11 @@ fun OtpScreen(
 	LaunchedEffect(authenticationState) {
 		if (authenticationState.success){
 			Log.d(TAG, "login process${authenticationState.state}")
-			onLoginSuccess()
+			if (authenticationState.auth.farmer.identity != "FARMER"){
+				onWrongUser()
+			}else {
+				onLoginSuccess()
+			}
 		}else if (authenticationState.state == 404){
 			Log.d(TAG, "signup process")
 			onVerifyOtpSuccess()
@@ -285,6 +290,7 @@ private fun OtpScreenPreview() {
 		onVerifyClick = { a, b -> },
 		onLoginSuccess = {},
 		onVerifyOtpSuccess = {},
+		onWrongUser = {},
 		sendOtpState = SendOtpState(),
 		state = TODO(),
 		focusRequesters = TODO(),

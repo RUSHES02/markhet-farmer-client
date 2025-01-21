@@ -113,4 +113,6 @@
     <string name="continue_searching_farms">Continue searching farms</string>
     <string name="no_bookings">Hang tight! Buyers will be making reservations soon.</string>
     <string name="no_buyers">Don’t worry, more buyers are just around the corner!</string>
+    <string name="wrong_user_heading">Oops! You\'re on the Farmer App</string>
+    <string name="wrong_user_subhead">It looks like you\'re trying to log in as a Buyer. Switch to the Buyer App to access your account.</string>
 </resources>

@@ -7,6 +7,7 @@ data class Farmer(
 	val isVerified: Boolean = false,
 	val language: String? = "",
 	val mobileNumber: String? = "",
+	val identity: String = "FARMER",
 	val name: String? = "",
 	val pincode: String? = "",
 	val taluk: String? = "",
