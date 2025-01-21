@@ -121,4 +121,12 @@
     <string name="missed">Missed</string>
     <string name="outgoing">Outgoing</string>
     <string name="incoming">Incoming</string>
+    <string name="profile">Profile</string>
+    <string name="confirm">Confirm</string>
+    <string name="change_language">Change Language</string>
+    <string name="your_bookings">Your Bookings</string>
+    <string name="need_help">Need Help?</string>
+    <string name="log_ouut_head">Are You Sure You Want to Log Out?</string>
+    <string name="logout_subhead">You will need to log in again to access your account.</string>
+    <string name="log_out">Log Out</string>
 </resources>

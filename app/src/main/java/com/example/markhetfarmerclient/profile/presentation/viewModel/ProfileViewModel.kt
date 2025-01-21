@@ -49,36 +49,6 @@ class ProfileViewModel(
 		}
 	}
 	
-	private val _updatePhoneNumber = MutableStateFlow(UpdateDetailState())
-	val updatePhoneNumber = _updatePhoneNumber.asStateFlow()
-	fun updateMobileNumber(mobileNumber: String){
-		if (farmerFlow.value?.mobileNumber != mobileNumber) {
-			viewModelScope.launch(Dispatchers.IO)  {
-				_updatePhoneNumber.update { it.copy(loading = true) }
-				profileRepository
-					.updateMobileNumber(mobileNumber)
-					.onSuccess {
-						_updatePhoneNumber.update {
-							it.copy(
-								success = true,
-								loading = false
-							)
-						}
-					}
-					.onError {
-						_updatePhoneNumber.update {
-							it.copy(
-								loading = false,
-								success = false
-							)
-						}
-						_events.send(ErrorEvent.Error(it))
-						Log.d(TAG, "SendOtp: Error")
-					}
-			}
-		}
-	}
-	
 	private val _updateLanguage = MutableStateFlow(UpdateDetailState())
 	val updateLanguage = _updateLanguage.asStateFlow()
 	fun updateLanguage(language: String){
@@ -88,7 +58,7 @@ class ProfileViewModel(
 				profileRepository
 					.updateLanguage(language)
 					.onSuccess {
-						_updatePhoneNumber.update {
+						_updateLanguage.update {
 							it.copy(
 								success = true,
 								loading = false

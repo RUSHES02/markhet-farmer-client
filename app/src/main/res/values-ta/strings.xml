@@ -113,4 +113,20 @@
     <string name="continue_searching_farms">பயிர்ச்செய்கை நிலங்களை தொடர்ந்து தேடுங்கள்</string>
     <string name="no_bookings">தயாராக இருங்கள்! வாங்குபவர்கள் விரைவில் முன்பதிவு செய்வார்கள்.</string>
     <string name="no_buyers">கவலைப்படாதீர்கள், மேலும் வாங்குபவர்கள் உடனே வருகிறார்கள்!</string>
+    <string name="wrong_user_heading">ஓஹோ! நீங்கள் விவசாயி செயலியில் உள்ளீர்கள்</string>
+    <string name="wrong_user_subhead">நீங்கள் வாங்குபவராக உள்நுழைய முயற்சிக்கிறீர்கள் என்று தெரிகிறது. உங்கள் கணக்கைப் அணுக வாங்குபவர் செயலிக்கு மாறுங்கள்.</string>
+    <string name="calls">அழைப்புகள்</string>
+    <string name="today">இன்று</string>
+    <string name="yesterday">நேற்று</string>
+    <string name="missed">தவறவிட்டது</string>
+    <string name="outgoing">வெளியேறும்</string>
+    <string name="incoming">உள்வரும்</string>
+    <string name="profile">சுயவிவரம்</string>
+    <string name="confirm">உறுதி செய்க</string>
+    <string name="change_language">மொழியை மாற்றவும்</string>
+    <string name="your_bookings">உங்கள் முன்பதிவுகள்</string>
+    <string name="need_help">உதவி வேண்டுமா?</string>
+    <string name="log_ouut_head">நீங்கள் வெளியேற உறுதியாக இருக்கிறீர்களா?</string>
+    <string name="logout_subhead">உங்கள் கணக்கை அணுக மீண்டும் உள்நுழைய வேண்டும்.</string>
+    <string name="log_out">வெளியேறு</string>
 </resources>

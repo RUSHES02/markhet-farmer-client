@@ -28,6 +28,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -39,6 +40,7 @@ import com.example.markhetfarmerclient.core.presentation.components.CustomButton
 import com.example.markhetfarmerclient.profile.presentation.state.UpdateDetailState
 import com.example.markhetfarmerclient.ui.theme.greyPrimary1
 import com.example.markhetfarmerclient.ui.theme.surfaceColor
+import com.example.markhetfarmerclient.R
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -51,8 +53,9 @@ fun LanguageChangeDialog(
 		Language("English", "en"),
 		Language("Hindi", "hi"),
 		Language("Tamil", "ta"),
-		Language("Kanada", "ka")
+		Language("Kanada", "kn")
 	)
+	
 	val TAG = "LanguageDialog"
 	var selectedLanguage by remember { mutableStateOf(AppCompatDelegate.getApplicationLocales().toLanguageTags()) }
 	var selected by remember {
@@ -99,7 +102,7 @@ fun LanguageChangeDialog(
 			Text(
 				modifier = Modifier
 					.fillMaxWidth(),
-				text = "Please select your preferred language",
+				text = stringResource(R.string.language_heading),
 				style = MaterialTheme.typography.headlineMedium,
 				color = greyPrimary1,
 				textAlign = TextAlign.Left
@@ -117,15 +120,11 @@ fun LanguageChangeDialog(
 					LanguageHolder(
 						onClick = {
 							selected = i
-							AppCompatDelegate.setApplicationLocales(
-								LocaleListCompat.forLanguageTags(language.code)
-							)
-							selectedLanguage =
-								AppCompatDelegate.getApplicationLocales().toLanguageTags()
+							selectedLanguage = language.code
 							Log.d(TAG, "Language: ${language.code} || $selectedLanguage")
 						},
 						width = 100f,
-						isSelected = i == selected,
+						isSelected = selectedLanguage == language.code,
 						language = language
 					)
 				}
@@ -136,9 +135,12 @@ fun LanguageChangeDialog(
 			) {
 				
 				CustomButton(
-					text = "Confirm",
+					text = stringResource(R.string.confirm),
 					onClick = {
 						updateLanguage(selectedLanguage)
+						AppCompatDelegate.setApplicationLocales(
+							LocaleListCompat.forLanguageTags(selectedLanguage)
+						)
 					},
 					modifier = Modifier
 						.weight(1f)

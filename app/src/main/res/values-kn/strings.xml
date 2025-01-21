@@ -113,4 +113,20 @@
     <string name="continue_searching_farms">ಹೆಚ್ಚು ಫಾರ್ಮ್‌ಗಳನ್ನು ಹುಡುಕುವುದು ಮುಂದುವರಿಸಿ</string>
     <string name="no_bookings">ಶಾಂತವಾಗಿರಿ! ಖರೀದಿದಾರರು ಶೀಘ್ರದಲ್ಲೇ ಬುಕ್ಕಿಂಗ್ ಮಾಡುತ್ತಾರೆ.</string>
     <string name="no_buyers">ಚಿಂತೆ ಬೇಡ, ಇನ್ನೂ ಹೆಚ್ಚಿನ ಖರೀದಿದಾರರು ಶೀಘ್ರದಲ್ಲೇ ಬರುತ್ತಿದ್ದಾರೆ!</string>
+    <string name="wrong_user_heading">ಅಯ್ಯೋ! ನೀವು ರೈತ ಆಪ್‌ನಲ್ಲಿ ಇದ್ದೀರಿ</string>
+    <string name="wrong_user_subhead">ನೀವು ಖರೀದಿದಾರರಾಗಿ ಲಾಗಿನ್ ಮಾಡಲು ಪ್ರಯತ್ನಿಸುತ್ತಿರುವಂತೆ ತೋರುತ್ತದೆ. ಖರೀದಿದಾರರ ಆಪ್‌ಗೆ ಬದಲಿಸಿ ನಿಮ್ಮ ಖಾತೆ ಪ್ರವೇಶಿಸಿ.</string>
+    <string name="calls">ಕಾಲ್ಸ್</string>
+    <string name="today">ಇಂದು</string>
+    <string name="yesterday">ನಿನ್ನೆ</string>
+    <string name="missed">ಮಿಸ್‌ ಆಗಿದೆ</string>
+    <string name="outgoing">ಹೊರಹೋಗುವ</string>
+    <string name="incoming">ಪ್ರವೇಶಿಸುವ</string>
+    <string name="profile">ಪ್ರೊಫೈಲ್</string>
+    <string name="confirm">ಖಚಿತಪಡಿಸಿ</string>
+    <string name="change_language">ಭಾಷೆ ಬದಲಿಸಿ</string>
+    <string name="your_bookings">ನಿಮ್ಮ ಬುಕ್ಕಿಂಗ್‌ಗಳು</string>
+    <string name="need_help">ಸಹಾಯ ಬೇಕೇ?</string>
+    <string name="log_ouut_head">ನೀವು ಲಾಗ್ ಔಟ್ ಮಾಡಲು ಖಚಿತವಾಗಿ ಬಯಸುತ್ತೀರಾ?</string>
+    <string name="logout_subhead">ನಿಮ್ಮ ಖಾತೆಯನ್ನು ಪ್ರವೇಶಿಸಲು ನೀವು ಮತ್ತೆ ಲಾಗಿನ್ ಮಾಡಬೇಕಾಗುತ್ತದೆ.</string>
+    <string name="log_out">ಲಾಗ್ ಔಟ್</string>
 </resources>

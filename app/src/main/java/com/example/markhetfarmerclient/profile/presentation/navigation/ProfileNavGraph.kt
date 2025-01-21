@@ -26,7 +26,6 @@ fun NavGraphBuilder.profileNavGraph(
 		composable<Profile> { entry ->
 			val profileViewModel: ProfileViewModel = entry.sharedViewModel<ProfileViewModel>(navController)
 			val context = LocalContext.current
-			val mobileState = profileViewModel.updatePhoneNumber.collectAsState()
 			val languageState = profileViewModel.updateLanguage.collectAsState()
 			val buyerDetails = profileViewModel.farmerFlow.value
 			val logoutState = profileViewModel.logoutState.collectAsState().value
@@ -41,8 +40,6 @@ fun NavGraphBuilder.profileNavGraph(
 			}
 			
 			ProfileScreen(
-				updateMobileNumber = profileViewModel::updateMobileNumber,
-				mobileState = mobileState.value,
 				updateLanguage = profileViewModel::updateLanguage,
 				languageState = languageState.value,
 				farmerDetails = buyerDetails,

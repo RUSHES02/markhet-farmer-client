@@ -34,6 +34,7 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
@@ -41,7 +42,6 @@ import androidx.compose.ui.unit.dp
 import com.example.markhetfarmerclient.R
 import com.example.markhetfarmerclient.core.domain.modal.Farmer
 import com.example.markhetfarmerclient.core.presentation.components.CustomAppBar
-import com.example.markhetfarmerclient.profile.presentation.components.ChangeNumberDialog
 import com.example.markhetfarmerclient.profile.presentation.components.LanguageChangeDialog
 import com.example.markhetfarmerclient.profile.presentation.components.LogOutDialog
 import com.example.markhetfarmerclient.profile.presentation.components.ProfileOptions
@@ -56,8 +56,6 @@ import com.example.markhetfarmerclient.ui.theme.surfaceColor
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ProfileScreen(
-	updateMobileNumber: (String) -> Unit = {},
-	mobileState: UpdateDetailState,
 	updateLanguage: (String) -> Unit = {},
 	languageState: UpdateDetailState,
 	farmerDetails: Farmer?,
@@ -109,7 +107,7 @@ fun ProfileScreen(
 	Scaffold(
 		topBar = {
 			CustomAppBar(
-				title = "Profile"
+				title = stringResource(R.string.profile)
 			)
 		}
 	) { innerPadding ->
@@ -174,19 +172,13 @@ fun ProfileScreen(
 				verticalArrangement = Arrangement.spacedBy(4.dp)
 			){
 				ProfileOptions(
-					name = "Change Number",
-					onClick = {
-						mobileEditDialog = true
-					}
-				)
-				ProfileOptions(
-					name = "Change Language",
+					name = stringResource(R.string.change_language),
 					onClick = {
 						languageEditDialog = true
 					}
 				)
 				ProfileOptions(
-					name = "Your Bookings",
+					name = stringResource(R.string.your_bookings),
 					onClick = {}
 				)
 				ProfileOptions(
@@ -203,12 +195,12 @@ fun ProfileScreen(
 				horizontalArrangement = Arrangement.spacedBy(4.dp)
 			) {
 				Text(
-					text = "Need Help?",
+					text = stringResource(R.string.need_help),
 					style = MaterialTheme.typography.bodyMedium,
 					color = greySecondary1
 				)
 				Text(
-					text = "Call Us",
+					text = stringResource(R.string.call_us),
 					style = MaterialTheme.typography.bodyMedium,
 					fontWeight = FontWeight.SemiBold,
 					color = secondaryColor1
@@ -222,8 +214,6 @@ fun ProfileScreen(
 @Composable
 private fun ProfileScreenPreview() {
 	ProfileScreen(
-		updateMobileNumber = { },
-		mobileState = UpdateDetailState(),
 		updateLanguage = { },
 		languageState = UpdateDetailState(),
 		farmerDetails = Farmer(

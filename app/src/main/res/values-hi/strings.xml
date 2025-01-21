@@ -113,4 +113,20 @@
     <string name="continue_searching_farms">फार्म्स को खोजना जारी रखें</string>
     <string name="no_bookings">थोड़ा इंतजार करें! खरीदार जल्द ही आरक्षण करेंगे।</string>
     <string name="no_buyers">चिंता न करें, और अधिक खरीदार जल्द ही आएंगे!</string>
+    <string name="wrong_user_heading">ओह! आप किसान ऐप पर हैं</string>
+    <string name="wrong_user_subhead">ऐसा लगता है कि आप खरीदार के रूप में लॉग इन करने की कोशिश कर रहे हैं। अपने खाते तक पहुँचने के लिए खरीदार ऐप पर स्विच करें।</string>
+    <string name="calls">कॉल्स</string>
+    <string name="today">आज</string>
+    <string name="yesterday">कल</string>
+    <string name="missed">मिस्ड</string>
+    <string name="outgoing">आउटगोइंग</string>
+    <string name="incoming">इनकमिंग</string>
+    <string name="profile">प्रोफ़ाइल</string>
+    <string name="confirm">पुष्टि करें</string>
+    <string name="change_language">भाषा बदलें</string>
+    <string name="your_bookings">आपकी बुकिंग्स</string>
+    <string name="need_help">मदद चाहिए?</string>
+    <string name="log_ouut_head">क्या आप लॉग आउट करना सुनिश्चित हैं?</string>
+    <string name="logout_subhead">अपने खाते तक पहुँचने के लिए आपको फिर से लॉग इन करना होगा।</string>
+    <string name="log_out">लॉग आउट</string>
 </resources>
