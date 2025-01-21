@@ -49,7 +49,8 @@ android {
 			properties.load(project.rootProject.file("local.properties").inputStream())
 			buildConfigField("String", "BASE_URL", "\"${properties.getProperty("PROD_URL")}\"")
 			
-			isMinifyEnabled = false
+			isMinifyEnabled = true
+			isShrinkResources = true
 			proguardFiles(
 				getDefaultProguardFile("proguard-android-optimize.txt"),
 				"proguard-rules.pro"

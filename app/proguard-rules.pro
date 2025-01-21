@@ -19,3 +19,16 @@
 # If you keep the line number information, uncomment this to
 # hide the original source file name.
 #-renamesourcefileattribute SourceFile
+
+-keep class enp.oneroot.farmerMarketplace.authentication.data.remote.dto.* { *; }
+-keep class enp.oneroot.farmerMarketplace.authentication.data.remote.request.* { *; }
+-keep class enp.oneroot.farmerMarketplace.home.data.remote.dto.* { *; }
+-keep class enp.oneroot.farmerMarketplace.home.data.remote.request.* { *; }
+-keep class enp.oneroot.farmerMarketplace.bookings.data.remote.dto.* { *; }
+-keep class enp.oneroot.farmerMarketplace.bookings.data.remote.request.* { *; }
+-keep class enp.oneroot.farmerMarketplace.calls.data.remote.dto.* { *; }
+-keep class enp.oneroot.farmerMarketplace.calls.data.remote.request.* { *; }
+-keep class enp.oneroot.farmerMarketplace.profile.data.remote.dto.* { *; }
+-keep class enp.oneroot.farmerMarketplace.profile.data.remote.request.* { *; }
+-keep class enp.oneroot.farmerMarketplace.crops.data.remote.dto.* { *; }
+-keep class enp.oneroot.farmerMarketplace.crops.data.remote.request.* { *; }
