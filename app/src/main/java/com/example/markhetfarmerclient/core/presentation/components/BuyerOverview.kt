@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.FlowRowOverflow
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -43,6 +42,25 @@ fun BuyerOverview(
 		modifier = modifier,
 		verticalArrangement = Arrangement.spacedBy(4.dp),
 	){
+		Row(
+			modifier = Modifier
+				.height(IntrinsicSize.Min),
+			horizontalArrangement = Arrangement.spacedBy(4.dp),
+			verticalAlignment = Alignment.CenterVertically
+		) {
+			Text(
+				text = buyerOverviewUi.name,
+				style = MaterialTheme.typography.titleMedium,
+				color = greySecondary2
+			)
+			if (buyerOverviewUi.isBuyerVerified) {
+				Icon(
+					imageVector = ImageVector.vectorResource(id = R.drawable.ic_verify),
+					contentDescription = "Verified Farmer",
+					tint = greySecondary2
+				)
+			}
+		}
 		
 		FlowRow  (
 			modifier = Modifier
@@ -58,36 +76,38 @@ fun BuyerOverview(
 				verticalAlignment = Alignment.CenterVertically
 			) {
 				Text(
-					text = buyerOverviewUi.name,
-					style = MaterialTheme.typography.titleMedium,
-					color = greySecondary2
+					text = buyerOverviewUi.price,
+					style = MaterialTheme.typography.labelLarge,
+					color = greyPrimary3
 				)
-				if (buyerOverviewUi.isBuyerVerified) {
-					Icon(
-						imageVector = ImageVector.vectorResource(id = R.drawable.ic_verify),
-						contentDescription = "Verified Farmer",
-						tint = greySecondary2
-					)
-				}
-				if (buyerOverviewUi.taluk.isNotEmpty()) {
+				
+				if (buyerOverviewUi.subHeading.isNotEmpty()) {
 					VerticalDivider(
 						thickness = 2.dp,
-						color = greyPrimary3,
+						color = greySecondary2,
 					)
 				}
 			}
 			
-			Row(
-				modifier = Modifier
-					.fillMaxHeight(),
-				verticalAlignment = Alignment.CenterVertically,
-				horizontalArrangement = Arrangement.spacedBy(4.dp)
-			) {
-				Text(
-					text = buyerOverviewUi.taluk,
-					style = MaterialTheme.typography.titleMedium,
-					color = greySecondary2
-				)
+			buyerOverviewUi.subHeading.forEachIndexed { i, text ->
+				Row(
+					modifier = Modifier
+						.height(IntrinsicSize.Min),
+					verticalAlignment = Alignment.CenterVertically,
+					horizontalArrangement = Arrangement.spacedBy(4.dp)
+				) {
+					Text(
+						text = text!!,
+						style = MaterialTheme.typography.titleMedium,
+						color = greySecondary2
+					)
+					if (i != buyerOverviewUi.subHeading.lastIndex) {
+						VerticalDivider(
+							thickness = 2.dp,
+							color = greySecondary2,
+						)
+					}
+				}
 			}
 		}
 		
@@ -97,19 +117,6 @@ fun BuyerOverview(
 			horizontalArrangement = Arrangement.spacedBy(4.dp),
 			verticalAlignment = Alignment.CenterVertically
 		) {
-			Text(
-				text = buyerOverviewUi.price,
-				style = MaterialTheme.typography.labelLarge,
-				color = greyPrimary3
-			)
-			
-			Box(
-				modifier = Modifier
-					.padding(horizontal = 2.dp)
-					.size(3.dp)
-					.background(color = greyDark, shape = CircleShape)
-			)
-			
 			Text(
 				text = buyerOverviewUi.lastUpdated,
 				style = MaterialTheme.typography.labelSmall,
@@ -127,12 +134,11 @@ private fun BuyerOverviewPreview() {
 			name = "Abhijaan",
 			isBuyerVerified = true,
 			price = "Rs. 26/nuts",
+			subHeading = listOf("Taluk", "Variety"),
 			lastUpdated = "Updated 2 days ago",
-			taluk = "Allahabad",
 			buyerId = "TODO()",
 			priceId = "TODO()",
-			mobileNumber = "TODO()",
-			cropTypes = CropTypes.TENDER_COCONUT
+			cropType = CropTypes.TENDER_COCONUT
 		)
 	)
 }

@@ -2,7 +2,6 @@ package com.example.markhetfarmerclient.home.presentation.components
 
 import android.util.Log
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
@@ -57,7 +56,7 @@ fun PriceHolder(
 			onClick = {
 				onCall(
 					buyerOverviewUI.buyerId,
-					buyerOverviewUI.cropTypes,
+					buyerOverviewUI.cropType,
 //					buyerOverviewUI.cropId
 				)
 			}
@@ -76,15 +75,14 @@ fun PriceHolder(
 private fun PriceHolderPreview() {
 	PriceHolder(
 		buyerOverviewUI = BuyerOverviewUI(
-			name = "TODO()",
+			name = "Abhijaan",
 			isBuyerVerified = true,
-			price = "Rs 26.5",
+			price = "23/nut",
+			subHeading = listOf("taluk", "variety"),
 			lastUpdated = "TODO()",
-			taluk = "TODO()",
 			buyerId = "TODO()",
 			priceId = "TODO()",
-			mobileNumber = "TODO()",
-			cropTypes = CropTypes.TENDER_COCONUT
+			cropType = CropTypes.TENDER_COCONUT
 		),
 		onCall = {a, b -> }
 	)

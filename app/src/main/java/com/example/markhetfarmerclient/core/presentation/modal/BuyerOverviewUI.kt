@@ -6,11 +6,10 @@ data class BuyerOverviewUI(
 	val name: String,
 	val isBuyerVerified: Boolean = false,
 	val price: String,
+	val subHeading: List<String?>,
 	val lastUpdated: String,
-	val taluk: String = "",
 	val cropId: String? = null,
 	val buyerId: String,
 	val priceId: String? = null,
-	val mobileNumber: String? = null,
-	val cropTypes: CropTypes
+	val cropType: CropTypes
 )

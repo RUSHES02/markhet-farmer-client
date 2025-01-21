@@ -44,7 +44,7 @@
     <string name="off">बंद</string>
     <string name="slide_to_rth">कार्रवाई की पुष्टि के लिए स्लाइड करें।</string>
     <string name="confirmed">पुष्टि हो गई!</string>
-    <string name="updated_days_ago">%1$s दिन पहले अपडेट किया गया</string>
+    <string name="updated_days_ago">%1$d दिन पहले अपडेट किया गया</string>
     <string name="yes">हाँ</string>
     <string name="no">नहीं</string>
     <string name="basic_harvest_info">मूल हार्वेस्ट जानकारी</string>

@@ -44,7 +44,7 @@
     <string name="off">ಆಫ್</string>
     <string name="slide_to_rth">ಕ್ರಿಯೆಯನ್ನು ದೃಢೀಕರಿಸಲು ಸ್ಲೈಡ್ ಮಾಡಿ.</string>
     <string name="confirmed">ದೃಢೀಕೃತವಾಗಿದೆ!</string>
-    <string name="updated_days_ago">%1$s ದಿನಗಳ ಹಿಂದೆ ನವೀಕರಿಸಲಾಗಿದೆ</string>
+    <string name="updated_days_ago">%1$d ದಿನಗಳ ಹಿಂದೆ ನವೀಕರಿಸಲಾಗಿದೆ</string>
     <string name="yes">ಹೌದು</string>
     <string name="no">ಇಲ್ಲ</string>
     <string name="basic_harvest_info">ಮೂಲ ಹಾರ್ವೆಸ್ಟ್ ಮಾಹಿತಿ</string>

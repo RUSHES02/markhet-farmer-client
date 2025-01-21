@@ -30,12 +30,11 @@ fun Price.toBuyerOverUi(context: Context): BuyerOverviewUI {
 		name = extractName(),
 		isBuyerVerified = buyer.isVerified,
 		price = setPrice(),
+		subHeading = listOf(buyer.taluk, cropVariety),
 		lastUpdated = setLastUpdated(context),
-		taluk = buyer.taluk ?: "",
 		buyerId = buyer.buyerId,
 		priceId = id,
-		mobileNumber = buyer.mobileNumber,
-		cropTypes = cropType
+		cropType = cropType
 	)
 }
 

@@ -45,10 +45,9 @@ fun Booking.toBuyerOverUi(context: Context): BuyerOverviewUI {
 		name = extractName(),
 		isBuyerVerified = buyer.isVerified,
 		price = setPrice(),
+		subHeading = listOf(buyer.taluk, crop.variety),
 		lastUpdated = setLastUpdated(context),
-		taluk = buyer.taluk ?: "",
 		buyerId = buyer.buyerId,
-		mobileNumber = buyer.mobileNumber,
-		cropTypes = cropType,
+		cropType = cropType,
 	)
 }

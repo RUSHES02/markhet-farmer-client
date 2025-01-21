@@ -1,16 +1,13 @@
 package com.example.markhetfarmerclient.bookings.presentation.components
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
@@ -41,7 +38,6 @@ import com.example.markhetfarmerclient.core.domain.CropTypes
 import com.example.markhetfarmerclient.core.presentation.components.ButtonType
 import com.example.markhetfarmerclient.core.presentation.components.CustomButton
 import com.example.markhetfarmerclient.core.presentation.modal.BuyerOverviewUI
-import com.example.markhetfarmerclient.crops.domain.BananaOptions
 import com.example.markhetfarmerclient.ui.theme.dangerColor
 
 @Composable
@@ -150,7 +146,7 @@ fun BookingsHolder(
 						onClick = {
 							createCall(
 								bookingUi.buyer.buyerId,
-								bookingUi.buyer.cropTypes,
+								bookingUi.buyer.cropType,
 								bookingUi.buyer.cropId!!
 							)
 						}
@@ -228,12 +224,11 @@ private fun BookingHolderPreview() {
 				name = "Abhijaan",
 				isBuyerVerified = true,
 				price = "23/nut",
+				subHeading = listOf("taluk", "variety"),
 				lastUpdated = "TODO()",
-				taluk = "TODO()",
 				buyerId = "TODO()",
 				priceId = "TODO()",
-				mobileNumber = "TODO()",
-				cropTypes = CropTypes.TENDER_COCONUT
+				cropType = CropTypes.TENDER_COCONUT
 			)
 		),
 		updateReservation = { a, b -> },
