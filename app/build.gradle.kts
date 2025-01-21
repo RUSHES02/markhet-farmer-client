@@ -10,14 +10,14 @@ plugins {
 }
 
 android {
-	namespace = "com.example.markhetfarmerclient"
+	namespace = "enp.oneroot.farmerMarketplace"
 	compileSdk = 35
 	androidResources {
 		generateLocaleConfig = true
 	}
 	
 	defaultConfig {
-		applicationId = "com.example.markhetfarmerclient"
+		applicationId = "enp.oneroot.farmerMarketplace"
 		minSdk = 27
 		targetSdk = 35
 		versionCode = 1

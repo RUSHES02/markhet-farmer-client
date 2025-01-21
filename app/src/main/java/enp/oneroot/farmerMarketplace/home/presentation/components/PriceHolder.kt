@@ -1,0 +1,89 @@
+package enp.oneroot.farmerMarketplace.home.presentation.components
+
+import android.util.Log
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.vectorResource
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+import enp.oneroot.farmerMarketplace.core.presentation.components.BuyerOverview
+import enp.oneroot.farmerMarketplace.core.presentation.modal.BuyerOverviewUI
+import enp.oneroot.farmerMarketplace.ui.theme.primaryColor1
+import enp.oneroot.farmerMarketplace.ui.theme.secondaryColor1
+import enp.oneroot.farmerMarketplace.ui.theme.secondaryColor2Trans1
+import enp.oneroot.farmerMarketplace.R
+import enp.oneroot.farmerMarketplace.core.domain.CropTypes
+
+@Composable
+fun PriceHolder(
+	modifier: Modifier = Modifier,
+	buyerOverviewUI: BuyerOverviewUI,
+	onCall: (String, CropTypes) -> Unit
+) {
+	Log.d("PriceHolder", "PriceHolder: $buyerOverviewUI")
+	Row (
+		modifier = modifier
+			.clip(RoundedCornerShape(20f))
+			.background(primaryColor1)
+			.padding(
+				horizontal = 16.dp,
+				vertical = 8.dp
+			),
+		horizontalArrangement = Arrangement.spacedBy(8.dp),
+		verticalAlignment = Alignment.CenterVertically
+	) {
+		BuyerOverview(
+			modifier = Modifier
+				.weight(1f),
+			buyerOverviewUi = buyerOverviewUI
+		)
+		
+		IconButton(
+			modifier = Modifier
+				.clip(CircleShape)
+				.background(secondaryColor2Trans1),
+			onClick = {
+				onCall(
+					buyerOverviewUI.buyerId,
+					buyerOverviewUI.cropType,
+//					buyerOverviewUI.cropId
+				)
+			}
+		) {
+			Icon(
+				imageVector = ImageVector.vectorResource(id = R.drawable.ic_call),
+				contentDescription = "Call",
+				tint = secondaryColor1
+			)
+		}
+	}
+}
+
+@Preview
+@Composable
+private fun PriceHolderPreview() {
+	PriceHolder(
+		buyerOverviewUI = BuyerOverviewUI(
+			name = "Abhijaan",
+			isBuyerVerified = true,
+			price = "23/nut",
+			subHeading = listOf("taluk", "variety"),
+			lastUpdated = "TODO()",
+			buyerId = "TODO()",
+			priceId = "TODO()",
+			cropType = CropTypes.TENDER_COCONUT
+		),
+		onCall = {a, b -> }
+	)
+}

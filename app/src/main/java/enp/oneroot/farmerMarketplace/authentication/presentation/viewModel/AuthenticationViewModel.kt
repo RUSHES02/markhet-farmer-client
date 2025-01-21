@@ -1,0 +1,520 @@
+package enp.oneroot.farmerMarketplace.authentication.presentation.viewModel
+
+import android.content.Context
+import android.util.Log
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import enp.oneroot.farmerMarketplace.authentication.domain.AuthenticationRepository
+import enp.oneroot.farmerMarketplace.authentication.domain.modal.PincodeInfo
+import enp.oneroot.farmerMarketplace.authentication.presentation.state.AuthenticationState
+import enp.oneroot.farmerMarketplace.authentication.presentation.state.OnBoardingUserSate
+import enp.oneroot.farmerMarketplace.authentication.presentation.state.OtpState
+import enp.oneroot.farmerMarketplace.authentication.presentation.state.SendOtpState
+import enp.oneroot.farmerMarketplace.core.data.local.FarmerCoordinateManager
+import enp.oneroot.farmerMarketplace.core.data.local.TokenManager
+import enp.oneroot.farmerMarketplace.core.domain.util.ErrorEvent
+import enp.oneroot.farmerMarketplace.core.domain.util.onError
+import enp.oneroot.farmerMarketplace.core.domain.util.onSuccess
+import enp.oneroot.farmerMarketplace.core.presentation.utils.ChatHelper
+import enp.oneroot.farmerMarketplace.core.presentation.utils.CropHelper.Companion.getCropType
+import enp.oneroot.farmerMarketplace.crops.domain.CropsRepository
+import enp.oneroot.farmerMarketplace.crops.domain.modal.SuperCrop
+import enp.oneroot.farmerMarketplace.home.domain.modal.Coordinates
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.receiveAsFlow
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+
+class AuthenticationViewModel(
+	private val authenticationRepository: AuthenticationRepository,
+	private val cropsRepository: CropsRepository,
+	private val tokenManager: TokenManager,
+	private val coordinateManager: FarmerCoordinateManager
+): ViewModel() {
+	private val TAG = "AuthVM"
+//	private var client: StreamVideo? = null
+	
+	private val _events = Channel<ErrorEvent>()
+	val events = _events.receiveAsFlow()
+	
+	private val _state = MutableStateFlow(OtpState())
+	val state = _state.asStateFlow()
+	
+	fun onAction(action: OtpAction) {
+		when(action) {
+			is OtpAction.OnChangeFieldFocused -> {
+				_state.update { it.copy(
+					focusedIndex = action.index
+				) }
+			}
+			is OtpAction.OnEnterNumber -> {
+				enterNumber(action.number, action.index)
+			}
+			OtpAction.OnKeyboardBack -> {
+				val previousIndex = getPreviousFocusedIndex(state.value.focusedIndex)
+				_state.update { it.copy(
+					code = it.code.mapIndexed { index, number ->
+						if(index == previousIndex) {
+							null
+						} else {
+							number
+						}
+					},
+					focusedIndex = previousIndex
+				) }
+			}
+		}
+	}
+	
+	private fun enterNumber(number: Int?, index: Int) {
+		val newCode = state.value.code.mapIndexed { currentIndex, currentNumber ->
+			if(currentIndex == index) {
+				number
+			} else {
+				currentNumber
+			}
+		}
+		val wasNumberRemoved = number == null
+		_state.update { it.copy(
+			code = newCode,
+			focusedIndex = if(wasNumberRemoved || it.code.getOrNull(index) != null) {
+				it.focusedIndex
+			} else {
+				getNextFocusedTextFieldIndex(
+					currentCode = it.code,
+					currentFocusedIndex = it.focusedIndex
+				)
+			},
+			isValid = if(newCode.none { it == null }) {
+				_sendOtpState.value.success
+			} else null
+		) }
+	}
+	
+	private fun getPreviousFocusedIndex(currentIndex: Int?): Int? {
+		return currentIndex?.minus(1)?.coerceAtLeast(0)
+	}
+	
+	private fun getNextFocusedTextFieldIndex(
+		currentCode: List<Int?>,
+		currentFocusedIndex: Int?
+	): Int? {
+		if(currentFocusedIndex == null) {
+			return null
+		}
+		
+		if(currentFocusedIndex == 3) {
+			return currentFocusedIndex
+		}
+		
+		return getFirstEmptyFieldIndexAfterFocusedIndex(
+			code = currentCode,
+			currentFocusedIndex = currentFocusedIndex
+		)
+	}
+	
+	private fun getFirstEmptyFieldIndexAfterFocusedIndex(
+		code: List<Int?>,
+		currentFocusedIndex: Int
+	): Int {
+		code.forEachIndexed { index, number ->
+			if(index <= currentFocusedIndex) {
+				return@forEachIndexed
+			}
+			if(number == null) {
+				return index
+			}
+		}
+		return currentFocusedIndex
+	}
+	
+	private val _sendOtpState = MutableStateFlow(SendOtpState())
+	val sendOtpState = _sendOtpState.asStateFlow()
+	fun sendOtp(
+		mobileNumber: String
+	){
+		Log.d(TAG, "SendOtp: 1")
+		viewModelScope.launch(Dispatchers.IO) {
+			_sendOtpState.update {  it.copy(loading = true) }
+			Log.d(TAG, "SendOtp: 2")
+			authenticationRepository
+				.sendOtp(
+					mobileNumber = mobileNumber
+				)
+				.onSuccess { result ->
+					_sendOtpState.update {
+						it.copy(
+							loading = false,
+							data = result,
+							success = true
+						)
+					}
+					Log.d(TAG, "SendOtp: ${result}, ${_sendOtpState.value}")
+				}
+				.onError {
+					_sendOtpState.update {
+						it.copy(
+							loading = false,
+							success = false
+						)
+					}
+					_events.send(ErrorEvent.Error(it))
+					Log.d(TAG, "SendOtp: Error")
+				}
+		}
+	}
+	
+	private val _pincodeInfoList = MutableStateFlow<List<PincodeInfo>>(emptyList())
+	val pincodeInfoList: StateFlow<List<PincodeInfo>> = _pincodeInfoList
+	
+	fun getPincodeInfoList(pincode: String){
+		viewModelScope.launch(Dispatchers.IO) {
+			authenticationRepository
+				.getPincodeInfo(
+					pincode = pincode
+				)
+				.onSuccess { pincodeInfoList ->
+					_pincodeInfoList.value = pincodeInfoList.data
+					Log.d(TAG, "Pincode: ${pincodeInfoList.data}")
+				}
+				.onError {
+					_authenticationState.update {
+						it.copy(
+							loading = false,
+							success = false
+						)
+					}
+					_events.send(ErrorEvent.Error(it))
+					Log.d(TAG, "Pincode: Error")
+				}
+		}
+	}
+	
+	private val _onBoardingUserState = MutableStateFlow(OnBoardingUserSate())
+	val onBoardingUserState = _onBoardingUserState.asStateFlow()
+	fun saveLanguage(lang: String){
+		_onBoardingUserState.update {
+			it.copy(
+				user = it.user.copy(
+					language = lang,
+				)
+			)
+		}
+	}
+	
+	fun saveMobileNumber(
+		mobileNumber: String
+	){
+		_onBoardingUserState.update {
+			it.copy(
+				user = it.user.copy(
+					mobileNumber = mobileNumber
+				)
+			)
+		}
+	}
+	
+	fun saveAuthDetails(
+		name: String,
+		pincode: String,
+		village: String
+	){
+		Log.d(TAG, "saveRegister: $name,")
+		val locationDetails = _pincodeInfoList.value.find {
+			it.village == village
+		}
+		_onBoardingUserState.update {
+			it.copy(
+				user = it.user.copy(
+					name = name,
+					pincode = locationDetails!!.pincode,
+					village = locationDetails.village,
+					district = locationDetails.district,
+					taluk = locationDetails.taluk,
+				)
+			)
+		}
+		Log.d(TAG, "saveRegister: ${_onBoardingUserState.value}")
+	}
+	
+	fun saveCropSelection(
+		selectedCrops: List<String>,
+		selectedExtraCrops: List<String>,
+	){
+		_onBoardingUserState.update {
+			it.copy(
+				user = it.user.copy(
+					crops = selectedCrops,
+					extraCrops = selectedExtraCrops
+				)
+			)
+		}
+		Log.d(TAG, "saveCrops: ${_onBoardingUserState.value}")
+	}
+	
+	private val _authenticationState = MutableStateFlow(AuthenticationState())
+	val authenticationState = _authenticationState.asStateFlow()
+	fun checkUser(
+		context: Context,
+		otp: String
+	) {
+		viewModelScope.launch(Dispatchers.IO) {
+			_authenticationState.update { it.copy(loading = true) }
+			
+			val fcmToken = ChatHelper.getFcmToken()
+			val deviceId = ChatHelper.getAndroidId(context)
+			Log.d(TAG, "FcmToken: $fcmToken || DeviceId: $deviceId")
+			
+			_onBoardingUserState.value.user.let { loginUser ->
+				authenticationRepository
+					.loginUser(
+						mobileNumber = loginUser.mobileNumber,
+						otp = otp,
+						deviceId = deviceId,
+					)
+					.onSuccess { auth ->
+						Log.d(TAG, "checkUser $auth")
+						_onBoardingUserState.update {
+							it.copy(
+								user = it.user.copy(
+									deviceId = deviceId,
+								)
+							)
+						}
+						if (auth.status != 404) {
+							_authenticationState.update {
+								it.copy(
+									auth = auth,
+									state = auth.status
+								)
+							}
+							tokenManager.saveAccessTokens(
+								accessToken = auth.accessToken!!,
+								refreshToken = auth.refreshToken!!
+							)
+							tokenManager.saveFcmToken(
+								fcmToken = fcmToken
+							)
+							
+							getCoordinates(auth.farmer.village!!)
+							getFarm()
+							Log.d(TAG, "Login: Success")
+							saveUser()
+							updateFcmToken(farmerId = auth.farmer.farmerId!!, fcmToken = fcmToken)
+							_authenticationState.update {
+								it.copy(
+									loading = false,
+									success = true,
+								)
+							}
+						}else{
+							_authenticationState.update {
+								it.copy(
+									loading = false,
+									success = false,
+									auth = auth,
+									state = auth.status
+								)
+							}
+						}
+					}
+					.onError {
+						_authenticationState.update {
+							it.copy(
+								loading = false,
+								success = false
+							)
+						}
+						_events.send(ErrorEvent.Error(it))
+						Log.d(TAG, "Login: Error")
+					}
+			}
+		}
+	}
+	
+	fun signUpUser() {
+		viewModelScope.launch(Dispatchers.IO) {
+			_authenticationState.update { it.copy(loading = true) }
+			val fcmToken = ChatHelper.getFcmToken()
+			Log.d(TAG, "FcmToken: $fcmToken")
+			_onBoardingUserState.value.user.let { onBoardingUser ->
+				authenticationRepository
+					.signUpUser(
+						deviceId = onBoardingUser.deviceId,
+						fcmToken = fcmToken,
+						mobileNumber = onBoardingUser.mobileNumber,
+						name = onBoardingUser.name,
+						language = onBoardingUser.language,
+						identity = "FARMER",
+						village = onBoardingUser.village,
+						district = onBoardingUser.district,
+						taluk = onBoardingUser.taluk,
+						pincode = onBoardingUser.pincode,
+						crops = onBoardingUser.crops,
+					)
+					.onSuccess { auth ->
+						tokenManager.saveAccessTokens(
+							accessToken = auth.accessToken!!,
+							refreshToken = auth.refreshToken!!
+						)
+						tokenManager.saveFcmToken(
+							fcmToken = fcmToken
+						)
+						_authenticationState.update {
+							it.copy(
+								auth = auth,
+							)
+						}
+						getCoordinates(village = auth.farmer.village ?: "")
+						createFarm()
+						addExtraCrops()
+						saveUser()
+						Log.d(TAG, "SignUp: Success")
+						_authenticationState.update {
+							it.copy(
+								loading = false,
+								success = true,
+							)
+						}
+					}
+					.onError {
+						_authenticationState.update {
+							it.copy(
+								loading = false,
+								success = false
+							)
+						}
+						_events.send(ErrorEvent.Error(it))
+						Log.d(TAG, "SignUp: Error")
+					}
+			}
+		}
+	}
+	
+	private suspend fun getCoordinates(village: String) {
+//		viewModelScope.launch(Dispatchers.IO) {
+		authenticationRepository
+			.getCoordinates(village)
+			.onSuccess {coordinate ->
+				coordinateManager.saveCoordinates(
+					latitude = coordinate.latitude,
+					longitude = coordinate.longitude
+				)
+				Log.d(TAG, "Coordinates: Success ${coordinate}")
+				_onBoardingUserState.update { onBoardingUserState ->
+					onBoardingUserState.copy(
+						user = onBoardingUserState.user.copy(
+							coordinates = Coordinates(
+								latitude = coordinate.latitude,
+								longitude = coordinate.longitude
+							)
+						)
+					)
+				}
+			}
+			.onError {
+				_events.send(ErrorEvent.Error(it))
+				Log.d(TAG, "Coordinates: Error")
+			}
+//		}
+	}
+	
+	private suspend fun createFarm(){
+//		viewModelScope.launch(Dispatchers.IO){
+		authenticationRepository
+			.createFarm(
+				district = _onBoardingUserState.value.user.district,
+				taluk = _onBoardingUserState.value.user.taluk,
+				village = _onBoardingUserState.value.user.village,
+				pincode = _onBoardingUserState.value.user.pincode,
+				coordinates = _onBoardingUserState.value.user.coordinates,
+			)
+			.onSuccess {farm ->
+				_onBoardingUserState.update { onBoardingUser ->
+					onBoardingUser.copy(
+						user = onBoardingUser.user.copy(
+							farmId = farm.farmId
+						)
+					)
+				}
+				createCrops()
+			}
+//		}
+	}
+	
+	private suspend fun updateFcmToken(farmerId: String, fcmToken: String){
+		Log.d(TAG, "fcmToken: $farmerId || $fcmToken")
+		authenticationRepository
+			.updateFcmToken(
+				farmerId = farmerId,
+				fcmToken = fcmToken
+			)
+	}
+	
+	private suspend fun createCrops(){
+		val farmId = _onBoardingUserState.value.user.farmId
+		Log.d(TAG, " Farm Id: $farmId")
+		_onBoardingUserState.value.user.crops.forEach{ crop ->
+			Log.d(TAG, "Selected Crop: $crop")
+			cropsRepository.createCrops(
+				farmId = farmId,
+				cropTypes = getCropType(crop)
+			)
+		}
+	}
+	
+	private suspend fun getFarm(){
+		authenticationRepository
+			.getFarm()
+			.onSuccess { farm ->
+				_onBoardingUserState.update { onBoardingUser ->
+					onBoardingUser.copy(
+						user = onBoardingUser.user.copy(
+							farmId = farm.farmId
+						)
+					)
+				}
+				farm.superCrops.forEach { crop ->
+					addCrop(
+						superCrop = crop,
+						farmId = farm.farmId
+					)
+				}
+			}
+	}
+	
+	private suspend fun addCrop(superCrop: SuperCrop, farmId: String){
+		cropsRepository.addCrop(
+			superCrop = superCrop,
+			farmId = farmId
+		)
+	}
+	private suspend fun addExtraCrops(){
+//		viewModelScope.launch(Dispatchers.IO){
+		authenticationRepository
+			.addExtraCrops(
+				extraCrops = _onBoardingUserState.value.user.extraCrops,
+				id = _authenticationState.value.auth.farmer.farmerId!!
+			).onSuccess {
+				_authenticationState.update {
+					it.copy(
+						loading = false,
+						success = true,
+					)
+				}
+			}
+//		}
+	}
+	
+	private suspend fun saveUser(){
+//		viewModelScope.launch(Dispatchers.IO) {
+		authenticationRepository.saveUser(
+			farmer = _authenticationState.value.auth.farmer.copy(farmId = _onBoardingUserState.value.user.farmId)
+		)
+//		}
+	}
+}

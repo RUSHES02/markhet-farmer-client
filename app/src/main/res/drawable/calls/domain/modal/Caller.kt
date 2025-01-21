@@ -1,6 +1,6 @@
-package com.example.markhetbuyerclient.calls.domain.modal
+package com.oneroot.markhetbuyerclient.calls.domain.modal
 
-import com.example.markhetbuyerclient.priceControl.data.remote.dto.PriceDto
+import com.oneroot.markhetbuyerclient.priceControl.data.remote.dto.PriceDto
 
 data class Caller(
 	val createdAt: String = "",

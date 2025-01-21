@@ -1,7 +1,7 @@
-package com.example.markhetbuyerclient.calls.presentation.modals
+package com.oneroot.markhetbuyerclient.calls.presentation.modals
 
-import com.example.markhetbuyerclient.calls.domain.modal.CallType
-import com.example.markhetbuyerclient.core.domain.CropTypes
+import com.oneroot.markhetbuyerclient.calls.domain.modal.CallType
+import com.oneroot.markhetbuyerclient.core.domain.CropTypes
 import java.time.LocalDate
 
 data class CallHolderUi(

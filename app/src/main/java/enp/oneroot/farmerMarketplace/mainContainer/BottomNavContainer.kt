@@ -1,0 +1,143 @@
+package enp.oneroot.farmerMarketplace.mainContainer
+
+import android.os.Build
+import android.util.Log
+import androidx.annotation.RequiresApi
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.NavigationBarItemDefaults
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.vectorResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.navigation.NavDestination.Companion.hierarchy
+import androidx.navigation.NavGraph.Companion.findStartDestination
+import androidx.navigation.NavHostController
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.currentBackStackEntryAsState
+import androidx.navigation.compose.rememberNavController
+import enp.oneroot.farmerMarketplace.bookings.presentation.navigation.bookingsNavGraph
+import enp.oneroot.farmerMarketplace.calls.presentation.navigation.callNavGraph
+import enp.oneroot.farmerMarketplace.core.presentation.navigation.AuthenticationGraph
+import enp.oneroot.farmerMarketplace.core.presentation.navigation.sharedViewModel
+import enp.oneroot.farmerMarketplace.home.presentation.navigation.homeNavGraph
+import enp.oneroot.farmerMarketplace.mainContainer.presentation.navigation.BottomNavScreens
+import enp.oneroot.farmerMarketplace.mainContainer.presentation.navigation.HomeNavGraph
+import enp.oneroot.farmerMarketplace.mainContainer.presentation.navigation.MainContainer
+import enp.oneroot.farmerMarketplace.mainContainer.presentation.navigation.ProfileNavGraph
+import enp.oneroot.farmerMarketplace.profile.presentation.ProfileScreen
+import enp.oneroot.farmerMarketplace.profile.presentation.navigation.profileNavGraph
+import enp.oneroot.farmerMarketplace.profile.presentation.viewModel.ProfileViewModel
+import enp.oneroot.farmerMarketplace.ui.theme.greyPrimary1
+import enp.oneroot.farmerMarketplace.ui.theme.greySecondary2
+import enp.oneroot.farmerMarketplace.ui.theme.secondaryColor1
+import enp.oneroot.farmerMarketplace.ui.theme.surfaceColor
+
+@RequiresApi(Build.VERSION_CODES.TIRAMISU)
+@Composable
+fun BottomNavContainer(parentNavHost: NavHostController){
+	val TAG = "BottomNavContainer"
+	val bottomNavScreenList = listOf(
+		BottomNavScreens.Home,
+		BottomNavScreens.Calls,
+		BottomNavScreens.Bookings,
+		BottomNavScreens.Profile
+	)
+	val navController = rememberNavController()
+	val context = LocalContext.current
+	Scaffold(
+		bottomBar = {
+			NavigationBar(
+				modifier = Modifier
+					.fillMaxWidth()
+					.shadow(
+						elevation = 10.dp,
+						clip = true,
+						ambientColor = greyPrimary1
+					),
+				containerColor = surfaceColor,
+			) {
+				val entry by navController.currentBackStackEntryAsState()
+				val currentDestination = entry?.destination
+				bottomNavScreenList.forEachIndexed { index, screen ->
+					val isSelected = currentDestination?.hierarchy?.any { it.route == screen.route::class.qualifiedName } == true
+					NavigationBarItem(
+						selected = isSelected,
+						onClick = {
+							navController.navigate(screen.route) {
+								popUpTo(navController.graph.findStartDestination().id) {
+									saveState = true
+								}
+								launchSingleTop = true
+								restoreState = true
+							}
+						},
+						icon = {
+							Icon(
+								imageVector = ImageVector.vectorResource(if (isSelected) screen.selectedIcon else screen.unselectedIcon),
+								contentDescription = screen.name
+							)
+						},
+						label = {
+							Text(
+								text = screen.name,
+								style = MaterialTheme.typography.titleSmall,
+								fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,
+							)
+						},
+						colors = NavigationBarItemDefaults.colors(
+							selectedIconColor = secondaryColor1,
+							unselectedIconColor = greySecondary2,
+							selectedTextColor = secondaryColor1,
+							unselectedTextColor = greySecondary2,
+							indicatorColor = surfaceColor
+						)
+					)
+				}
+			}
+		}
+	){ innerPadding ->
+		Box (
+			modifier = Modifier
+				.padding(bottom = innerPadding.calculateBottomPadding())
+		){
+			NavHost(
+				modifier = Modifier,
+				navController = navController,
+				startDestination = HomeNavGraph
+			) {
+				homeNavGraph(navController)
+				callNavGraph(navController)
+				bookingsNavGraph(navController)
+				profileNavGraph(
+					navController = navController,
+					parentNavHost = parentNavHost,
+					toBookings = {
+						navController.navigate(bottomNavScreenList[2].route) {
+							popUpTo(navController.graph.findStartDestination().id) {
+								saveState = true
+							}
+							launchSingleTop = true
+							restoreState = true
+						}
+					}
+				)
+			}
+		}
+	}
+}

@@ -1,8 +1,8 @@
-package com.example.markhetbuyerclient.calls.domain.modal
+package com.oneroot.markhetbuyerclient.calls.domain.modal
 
-import com.example.markhetbuyerclient.core.domain.CropTypes
-import com.example.markhetbuyerclient.home.domain.modal.Coordinates
-import com.example.markhetbuyerclient.home.domain.modal.Crop
+import com.oneroot.markhetbuyerclient.core.domain.CropTypes
+import com.oneroot.markhetbuyerclient.home.domain.modal.Coordinates
+import com.oneroot.markhetbuyerclient.home.domain.modal.Crop
 
 data class Call<crop: Crop>(
 	val from: Caller = Caller(),

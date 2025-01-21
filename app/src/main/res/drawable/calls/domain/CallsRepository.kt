@@ -1,10 +1,9 @@
-package com.example.markhetbuyerclient.calls.domain
+package com.oneroot.markhetbuyerclient.calls.domain
 
-import com.example.markhetbuyerclient.calls.domain.modal.Call
-import com.example.markhetbuyerclient.core.domain.CropTypes
-import com.example.markhetbuyerclient.core.domain.util.NetworkError
-import com.example.markhetbuyerclient.core.domain.util.Result
-import com.example.markhetbuyerclient.home.domain.modal.Crop
+import com.oneroot.markhetbuyerclient.calls.domain.modal.Call
+import com.oneroot.markhetbuyerclient.core.domain.CropTypes
+import com.oneroot.markhetbuyerclient.core.domain.util.NetworkError
+import com.oneroot.markhetbuyerclient.home.domain.modal.Crop
 
 interface CallsRepository {
 	suspend fun createCall(
