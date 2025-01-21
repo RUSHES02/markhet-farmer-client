@@ -54,9 +54,9 @@ class CropHelper {
 		
 		fun getOtherCropPic(cropName: String): Int {
 			return when (cropName) {
-				"Rice" -> R.drawable.ic_paddy
+				"Rice" -> R.drawable.ic_rice
 				"Corn" -> R.drawable.ic_corn
-				"Sweet Lemon" -> R.drawable.ic_sweetline
+				"Sweet Lemon" -> R.drawable.ic_sweetlime
 				"Acranut" -> R.drawable.ic_acranut
 				"Papaya" -> R.drawable.ic_papaya
 				"Chilli" -> R.drawable.ic_chilli
