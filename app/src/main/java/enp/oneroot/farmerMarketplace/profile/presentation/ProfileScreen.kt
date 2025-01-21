@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -47,6 +48,7 @@ import enp.oneroot.farmerMarketplace.BuildConfig
 import enp.oneroot.farmerMarketplace.R
 import enp.oneroot.farmerMarketplace.core.domain.modal.Farmer
 import enp.oneroot.farmerMarketplace.core.presentation.components.CustomAppBar
+import enp.oneroot.farmerMarketplace.core.presentation.utils.CropHelper
 import enp.oneroot.farmerMarketplace.profile.presentation.components.LanguageChangeDialog
 import enp.oneroot.farmerMarketplace.profile.presentation.components.LogOutDialog
 import enp.oneroot.farmerMarketplace.profile.presentation.components.ProfileOptions
@@ -177,19 +179,21 @@ fun ProfileScreen(
 				}
 				
 				Log.d(TAG, "ExtraCrops: ${farmerDetails?.extraCrops}")
-				farmerDetails?.extraCrops?.forEachIndexed { i, text ->
-					Row(
-						modifier = Modifier
-							.height(IntrinsicSize.Min),
-						verticalAlignment = Alignment.CenterVertically,
-						horizontalArrangement = Arrangement.spacedBy(4.dp)
-					) {
+				Row(
+					modifier = Modifier
+						.height(IntrinsicSize.Min)
+						.fillMaxWidth(),
+					verticalAlignment = Alignment.CenterVertically,
+					horizontalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterHorizontally)
+				) {
+					farmerDetails?.crops?.forEachIndexed { i, cropType ->
+						Log.d(TAG, "CropTypes: $cropType")
 						Text(
-							text = text,
+							text = CropHelper.getCropName(cropType),
 							style = MaterialTheme.typography.bodyMedium,
 							color = greySecondary2
 						)
-						if (i != farmerDetails.extraCrops.lastIndex) {
+						if (i != farmerDetails.crops.lastIndex) {
 							VerticalDivider(
 								thickness = 2.dp,
 								color = greySecondary2,
@@ -197,7 +201,6 @@ fun ProfileScreen(
 						}
 					}
 				}
-			
 			}
 			
 			Column(

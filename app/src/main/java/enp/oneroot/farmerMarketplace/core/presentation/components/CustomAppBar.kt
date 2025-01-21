@@ -63,6 +63,8 @@ fun CustomAppBar(
 				)
 				if (icon != null) {
 					IconButton(
+						modifier = Modifier
+							.align(Alignment.CenterEnd),
 						onClick = {
 							onIconClick()
 						},
