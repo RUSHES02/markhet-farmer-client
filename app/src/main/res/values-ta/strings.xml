@@ -42,7 +42,7 @@
     <string name="calender_warning">தயவுசெய்து செல்லுபடியாகும் தேதியைத் தேர்ந்தெடுக்கவும்</string>
     <string name="on">ஆன்</string>
     <string name="off">ஆஃப்</string>
-    <string name="slide_to_rth">செயலை உறுதிப்படுத்த ஸ்லைட் செய்யவும்.</string>
+    <string name="slide_to_rth">பயிர் தயாராக இருந்தால் ஸ்லைட் செய்யவும்.</string>
     <string name="confirmed">உறுதிசெய்யப்பட்டது!</string>
     <string name="updated_days_ago">%1$d நாட்களுக்கு முன் புதுப்பிக்கப்பட்டது</string>
     <string name="yes">ஆம்</string>
@@ -129,4 +129,11 @@
     <string name="log_ouut_head">நீங்கள் வெளியேற உறுதியாக இருக்கிறீர்களா?</string>
     <string name="logout_subhead">உங்கள் கணக்கை அணுக மீண்டும் உள்நுழைய வேண்டும்.</string>
     <string name="log_out">வெளியேறு</string>
+    <string name="verified">சரிபார்க்கப்பட்டது</string>
+    <string name="logout">வெளியேறு</string>
+    <string name="coming_soon">விரைவில் வருகிறது</string>
+    <string name="currently_unavailable">தற்சமயம் கிடைக்கவில்லை</string>
+    <string name="coming_soon_msg">இந்த பயிரை விரைவில் சேர்க்க நாங்கள் பணியாற்றுகிறோம். காத்திருக்கவும்!</string>
+    <string name="add_new">புதியது சேர்க்கவும்</string>
+    <string name="other_crops">மற்ற பயிர்கள்</string>
 </resources>

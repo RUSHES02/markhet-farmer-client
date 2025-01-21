@@ -52,7 +52,9 @@ fun NavGraphBuilder.profileNavGraph(
 				toBookings = {
 					toBookings()
 				},
-				manageCrops = {}
+				manageCrops = {
+					navController.navigate(ManageCrops)
+				}
 			)
 		}
 		

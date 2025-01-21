@@ -42,7 +42,7 @@
     <string name="calender_warning">कृपया एक मान्य तिथि चुनें</string>
     <string name="on">चालू</string>
     <string name="off">बंद</string>
-    <string name="slide_to_rth">कार्रवाई की पुष्टि के लिए स्लाइड करें।</string>
+    <string name="slide_to_rth">यदि फसल तैयार है, तो स्लाइड करें।</string>
     <string name="confirmed">पुष्टि हो गई!</string>
     <string name="updated_days_ago">%1$d दिन पहले अपडेट किया गया</string>
     <string name="yes">हाँ</string>
@@ -129,4 +129,11 @@
     <string name="log_ouut_head">क्या आप लॉग आउट करना सुनिश्चित हैं?</string>
     <string name="logout_subhead">अपने खाते तक पहुँचने के लिए आपको फिर से लॉग इन करना होगा।</string>
     <string name="log_out">लॉग आउट</string>
+    <string name="verified">सत्यापित</string>
+    <string name="logout">लॉगआउट</string>
+    <string name="coming_soon">जल्द आ रहा है</string>
+    <string name="currently_unavailable">वर्तमान में अनुपलब्ध</string>
+    <string name="coming_soon_msg">हम जल्द ही इस फसल को जोड़ने पर काम कर रहे हैं। बने रहें!</string>
+    <string name="add_new">नया जोड़ें</string>
+    <string name="other_crops">अन्य फसलें</string>
 </resources>

@@ -317,7 +317,7 @@ class HomeViewModel (
 	fun createCall(
 		toId: String,
 		cropType: CropTypes,
-//		cropId: String
+		cropId: String
 	) {
 		viewModelScope.launch(Dispatchers.IO) {
 			_callState.update { it.copy(loading = true) }
@@ -326,6 +326,7 @@ class HomeViewModel (
 					fromId = _farmerDetails.value.farmerId!!,
 					toId = toId,
 					cropType = cropType,
+					cropId = cropId
 				)
 				.onSuccess {call ->
 					_callState.update {

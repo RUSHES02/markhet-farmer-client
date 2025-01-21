@@ -1,5 +1,6 @@
 package enp.oneroot.farmerMarketplace.home.presentation.components
 
+import android.util.Log
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.Image
@@ -123,20 +124,23 @@ fun HomeTabLayout(
 					icon = R.drawable.ic_add,
 					label = stringResource(R.string.add_new),
 					onClick = {
+						Log.d("HomeTabLayout", "Add New")
 						addCrop()
 					},
 				)
 				
-				HelperTabs(
-					icon = R.drawable.ic_others,
-					label = stringResource(R.string.other_crops),
-					selected = selectedIndex == cropList.size,
-					onClick = {
-						selectedTab = Crop()
-						selectedIndex = cropList.size
-						onClick(null)
-					},
-				)
+				if (extraCrops) {
+					HelperTabs(
+						icon = R.drawable.ic_others,
+						label = stringResource(R.string.other_crops),
+						selected = selectedIndex == cropList.size,
+						onClick = {
+							selectedTab = Crop()
+							selectedIndex = cropList.size
+							onClick(null)
+						},
+					)
+				}
 				Spacer(
 					modifier = Modifier
 						.weight(1f)
@@ -278,7 +282,10 @@ private fun HelperTabs(
 	onClick: () -> Unit
 ){
 	Column(
-		modifier = Modifier,
+		modifier = Modifier
+			.clickable {
+				onClick()
+			},
 		verticalArrangement = Arrangement.spacedBy(4.dp),
 		horizontalAlignment = Alignment.CenterHorizontally
 	) {
@@ -293,9 +300,6 @@ private fun HelperTabs(
 					1.dp, greyTertiary2,
 					shape = CircleShape
 				)
-				.clickable {
-					onClick
-				}
 				.padding(10.dp),
 			contentAlignment = Alignment.Companion.Center
 		) {

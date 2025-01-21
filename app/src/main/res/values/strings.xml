@@ -42,7 +42,7 @@
     <string name="calender_warning">Please select a valid date</string>
     <string name="on">ON</string>
     <string name="off">OFF</string>
-    <string name="slide_to_rth">Slide to confirm action.</string>
+    <string name="slide_to_rth">Slide if crop is ready.</string>
     <string name="confirmed">Confirmed!</string>
     <string name="updated_days_ago">Updated %1$d days ago</string>
     <string name="yes">Yes</string>

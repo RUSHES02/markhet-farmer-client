@@ -8,6 +8,7 @@ import enp.oneroot.farmerMarketplace.calls.domain.modal.CallType
 import enp.oneroot.farmerMarketplace.calls.domain.modal.Caller
 import enp.oneroot.farmerMarketplace.calls.domain.modal.DailyPrice
 import enp.oneroot.farmerMarketplace.core.domain.CropTypes
+import enp.oneroot.farmerMarketplace.core.presentation.utils.CropHelper
 import enp.oneroot.farmerMarketplace.crops.data.remote.dto.BananaDto
 import enp.oneroot.farmerMarketplace.crops.data.remote.dto.DryCoconutDto
 import enp.oneroot.farmerMarketplace.crops.data.remote.dto.TenderCoconutDto
@@ -16,6 +17,7 @@ import enp.oneroot.farmerMarketplace.crops.data.remote.mapper.toBanana
 import enp.oneroot.farmerMarketplace.crops.data.remote.mapper.toDryCoconut
 import enp.oneroot.farmerMarketplace.crops.data.remote.mapper.toTenderCoconut
 import enp.oneroot.farmerMarketplace.crops.data.remote.mapper.toTurmeric
+import enp.oneroot.farmerMarketplace.crops.domain.modal.SuperCrop
 
 fun CallDto.toCall(): Call {
 	
@@ -48,7 +50,7 @@ fun CallDto.toCall(): Call {
 	return Call(
 		buyer = getBuyer(),
 		farmer = getFarmer(),
-		cropId = crop.id!!,
+		cropId = crop?.id ?: "",
 		cropType = getCropType(),
 		answered = answered == true,
 		callId = callId,
@@ -88,7 +90,7 @@ fun CallUserDto.toCaller(): Caller {
 fun DailyPriceDto.toDailyPrice(): DailyPrice {
 	return DailyPrice(
 		updatedAt = updatedAt,
-		cropType = CropTypes.valueOf(cropName),
+		cropType = CropHelper.getCropType(cropName),
 		cropVariety = cropVariety,
 		id = id,
 		price = price

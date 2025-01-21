@@ -1,5 +1,6 @@
 package enp.oneroot.farmerMarketplace.crops.domain.modal
 
+import android.util.Log
 import enp.oneroot.farmerMarketplace.core.domain.CropTypes
 import enp.oneroot.farmerMarketplace.core.presentation.utils.DateCalculator
 import enp.oneroot.farmerMarketplace.crops.domain.CropTransformer
@@ -24,6 +25,7 @@ data class Banana(
 	val price: Int? = null,
 ): SuperCrop(), CropTransformer {
 	override fun toCropInfoUi(): CropInfoUi {
+		Log.d("banana transformer", "${nextHarvestDate}")
 		return CropInfoUi(
 			cropProfileStatus = cropProfileStatus(),
 			readyToHarvest = isReadyToHarvest,

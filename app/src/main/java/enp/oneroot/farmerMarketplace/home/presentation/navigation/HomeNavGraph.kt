@@ -62,13 +62,15 @@ fun NavGraphBuilder.homeNavGraph(
 					homeViewModel.loadNextPrices(cropType)
 				},
 				toManageCropScreen = {
+					Log.d(TAG, "manage screen")
 					navController.navigate(ManageCrops)
 				},
 				serviceNumberState = serviceNumberState,
-				createCall = { toId, cropType, ->
+				createCall = { toId, cropType, cropId ->
 					homeViewModel.createCall(
 						toId = toId,
 						cropType = cropType,
+						cropId = cropId
 					)
 				},
 				clearServiceNumState = homeViewModel::clearServiceState

@@ -1,6 +1,8 @@
 package enp.oneroot.farmerMarketplace.core.di
 
 import androidx.room.Room
+import com.mixpanel.android.mpmetrics.MixpanelAPI
+import enp.oneroot.farmerMarketplace.BuildConfig
 import enp.oneroot.farmerMarketplace.core.data.local.CropTypeManager
 import enp.oneroot.farmerMarketplace.core.data.local.FarmerCoordinateManager
 import enp.oneroot.farmerMarketplace.core.data.local.LastSessionManager
@@ -14,11 +16,15 @@ import enp.oneroot.farmerMarketplace.core.data.repository.CoreRepositoryImpl
 import enp.oneroot.farmerMarketplace.core.domain.CoreRepository
 import enp.oneroot.farmerMarketplace.core.presentation.utils.NetworkMonitor
 import io.ktor.client.engine.cio.CIO
+import org.koin.android.ext.koin.androidContext
 import org.koin.core.module.dsl.singleOf
 import org.koin.dsl.bind
 import org.koin.dsl.module
 
 val appModule = module {
+	single {
+		MixpanelAPI.getInstance(androidContext(), BuildConfig.MIXPANEL, false)
+	}
 	singleOf(::TokenManager)
 	singleOf(::CropTypeManager)
 	singleOf(::LastSessionManager)

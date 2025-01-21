@@ -81,7 +81,7 @@ fun HomeScreen(
 	loadNextPrices: (CropTypes) -> Unit,
 	toManageCropScreen: () -> Unit,
 	serviceNumberState: ServiceNumState,
-	createCall: (String, CropTypes) -> Unit,
+	createCall: (String, CropTypes, String) -> Unit,
 	clearServiceNumState: () -> Unit
 ) {
 	val TAG = "HomeScreen"
@@ -221,7 +221,7 @@ fun HomeScreen(
 										.fillMaxWidth(),
 									buyerOverviewUI = priceUi,
 									onCall = {toId, cropType ->
-										createCall(toId, cropType)
+										createCall(toId, cropType, cropDetailsState.crop!!.cropId)
 									}
 								)
 							}
@@ -272,7 +272,7 @@ private fun HomeScreenPreview() {
 		updateCrop = { },
 		farmer = Farmer(),
 		serviceNumberState = ServiceNumState(),
-		createCall = { a, b -> },
+		createCall = { a, b, c -> },
 		clearServiceNumState = { },
 		updateCropState = CropState(),
 	)

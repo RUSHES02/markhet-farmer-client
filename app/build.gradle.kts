@@ -126,4 +126,9 @@ dependencies {
 	implementation(libs.gson)
 	//material
 	implementation(libs.androidx.material)
+	//mixpanel
+	implementation(libs.mixpanel.android)
+	//in app updates
+	implementation(libs.app.update)
+	implementation(libs.app.update.ktx)
 }
