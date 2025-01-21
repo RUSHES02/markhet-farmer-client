@@ -33,7 +33,7 @@ class CropHelper {
 				"ta" to "செய்"
 			)
 		)
-		private val extraCropsMap = mapOf(
+		val extraCropsMap = mapOf(
 			"en" to listOf("Rice", "Corn", "Sweet Lemon", "Acranut", "Papaya", "Chilli", "Ragi", "Tomato", "Ginger"),
 			"kn" to listOf("ಅಕ್ಕಿ", "ಜೋಳ", "ಮೋಸಂಬಿ ", "ಅಡಿಕೆ", "ಪಪ್ಪಾಯ", "ಮೆಣಸಿನಕಾಯಿ", "ರಾಗಿ", "ಟೊಮ್ಯಾಟೋ", "ಶುಂಠಿ"),
 			"hi" to listOf("धान", "मकई", "मौसंबी", "सुपारी", "पपीता", "मिर्च", "रागी", "टमाटर", "अदरक"),

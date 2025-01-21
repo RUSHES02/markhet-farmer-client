@@ -44,6 +44,7 @@ import com.example.markhetfarmerclient.ui.theme.surfaceColor
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.res.stringResource
+import com.example.markhetfarmerclient.authentication.presentation.components.CropTile
 import com.example.markhetfarmerclient.core.presentation.components.LoadingOverlay
 import com.example.markhetfarmerclient.home.presentation.state.CropState
 
@@ -54,7 +55,8 @@ fun ManageCropsScreen(
 	addCrop: (CropTypes) -> Unit,
 	navController: NavController,
 	createCropState: CropState,
-	deleteCropState: CropState
+	deleteCropState: CropState,
+	extraCropList: List<String> = emptyList<String>()
 ) {
 	val addedCropTypes = savedCropList.map { it.cropType }
 	val cropsNotAdded = CropTypes.entries.filterNot { it in addedCropTypes }
@@ -124,6 +126,29 @@ fun ManageCropsScreen(
 								onDelete(cropType, cropId)
 							}
 						)
+					}
+				}
+				
+				if (extraCropList.isNotEmpty()) {
+					Text(
+						modifier = Modifier
+							.fillMaxWidth(),
+						text = stringResource(R.string.crops_you_growing),
+						style = MaterialTheme.typography.labelMedium,
+						color = greyPrimary1
+					)
+					
+					Row(
+						horizontalArrangement = Arrangement.spacedBy(8.dp)
+					) {
+						extraCropList.forEach { extraCrop ->
+							CropTile(
+								onClick = {},
+								selected = false,
+								name = extraCrop,
+								other = true
+							)
+						}
 					}
 				}
 			}

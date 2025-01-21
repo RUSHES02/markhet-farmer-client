@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -27,7 +28,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.markhetfarmerclient.ui.theme.greySecondary1
@@ -40,6 +43,7 @@ import com.example.markhetfarmerclient.core.presentation.utils.CropHelper.Compan
 import com.example.markhetfarmerclient.core.presentation.utils.CropHelper.Companion.getCropsPic
 import com.example.markhetfarmerclient.core.presentation.utils.CropHelper.Companion.getExtraCropTranslate
 import com.example.markhetfarmerclient.core.presentation.utils.CropHelper.Companion.getOtherCropPic
+import com.example.markhetfarmerclient.ui.theme.accentColor1
 import com.example.markhetfarmerclient.ui.theme.greySecondary2
 
 @Composable
@@ -83,6 +87,17 @@ fun CropTile(
 					onClick(isSelected)
 				},
 		) {
+			if (other) {
+				Text(
+					modifier = Modifier
+						.fillMaxWidth()
+						.background(accentColor1)
+						.padding(4.dp)
+						.align(Alignment.TopStart),
+					text = stringResource(R.string.coming_soon),
+					textAlign = TextAlign.Center
+				)
+			}
 			if (name != "Other") {
 				if (!other) {
 					Image(

@@ -43,6 +43,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.markhetfarmerclient.R
+import com.example.markhetfarmerclient.authentication.presentation.components.CropTile
 import com.example.markhetfarmerclient.calls.presentation.state.ServiceNumState
 import com.example.markhetfarmerclient.core.domain.CropTypes
 import com.example.markhetfarmerclient.core.domain.modal.Farmer
@@ -58,6 +59,7 @@ import com.example.markhetfarmerclient.home.presentation.state.CropState
 import com.example.markhetfarmerclient.home.presentation.state.GetCropListState
 import com.example.markhetfarmerclient.home.presentation.state.GetCropState
 import com.example.markhetfarmerclient.home.presentation.state.PriceState
+import com.example.markhetfarmerclient.ui.theme.greyPrimary2
 import com.example.markhetfarmerclient.ui.theme.greyPrimary3
 import com.example.markhetfarmerclient.ui.theme.secondaryColor2Trans2
 import com.example.markhetfarmerclient.ui.theme.surfaceColor
@@ -113,11 +115,11 @@ fun HomeScreen(
 	}
 
 	LaunchedEffect(selectedTab) {
-		Log.d(TAG, "Get Prices1.1: ${priceState.priceList}")
-		Log.d(TAG, "Get Prices1.2: $selectedTab")
-		if (savedCropListState.cropList.isEmpty()) return@LaunchedEffect
-		getCropDetails(selectedTab.cropType!!, selectedTab.cropId!!)
-		getPrices(selectedTab.cropType!!)
+		if (selectedTab.cropType != null) {
+			if (savedCropListState.cropList.isEmpty()) return@LaunchedEffect
+			getCropDetails(selectedTab.cropType!!, selectedTab.cropId!!)
+			getPrices(selectedTab.cropType!!)
+		}
 	}
 	
 	LaunchedEffect(cropState) {
@@ -172,13 +174,24 @@ fun HomeScreen(
 						.fillMaxWidth(),
 					cropList = savedCropListState.cropList,
 					onClick = {
-						selectedTab = it
+						selectedTab = if (it != null) {
+							it
+						}else {
+							Crop()
+						}
 					},
 					addCrop = {
 						toManageCropScreen()
-					}
+					},
+					extraCrops = farmer.extraCrops.isNotEmpty()
 				)
-				if (savedCropListState.cropList.isNotEmpty()) {
+				if (selectedTab.cropType == null){
+					ComingSoonCrops(
+						modifier = Modifier
+							.fillMaxWidth(),
+						extraCrops = farmer.extraCrops
+					)
+				}else if (savedCropListState.cropList.isNotEmpty()) {
 					Box(
 						modifier = Modifier
 							.fillMaxWidth()
@@ -291,5 +304,48 @@ private fun BuyersNotPresent(
 			textAlign = TextAlign.Center,
 			color = greyPrimary3
 		)
+	}
+}
+
+@Composable
+private fun ComingSoonCrops(
+	modifier: Modifier = Modifier,
+	extraCrops: List<String>
+){
+	Box(
+		modifier = modifier
+			.clip(RoundedCornerShape(20f))
+			.background(surfaceColor),
+		contentAlignment = Alignment.Center
+	){
+		Column(
+			modifier = modifier
+				.width(IntrinsicSize.Min)
+				.padding(horizontal = 16.dp),
+			verticalArrangement = Arrangement.spacedBy(8.dp),
+			horizontalAlignment = Alignment.CenterHorizontally
+		){
+			Text(
+				text = stringResource(R.string.currently_unavailable),
+				style = MaterialTheme.typography.headlineSmall,
+				color = greyPrimary2
+			)
+			
+			extraCrops.forEach{ extraCrop ->
+				CropTile(
+					onClick = {},
+					selected = false,
+					name = extraCrop,
+					other = true
+				)
+			}
+			
+			Text(
+				text = stringResource(R.string.coming_soon_msg),
+				style = MaterialTheme.typography.bodyMedium,
+				textAlign = TextAlign.Center,
+				color = greyPrimary3
+			)
+		}
 	}
 }

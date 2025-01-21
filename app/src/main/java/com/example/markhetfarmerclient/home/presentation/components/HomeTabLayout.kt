@@ -1,5 +1,6 @@
 package com.example.markhetfarmerclient.home.presentation.components
 
+import androidx.appcompat.app.AppCompatDelegate
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -49,25 +50,26 @@ import androidx.compose.ui.unit.dp
 import com.example.markhetfarmerclient.R
 import com.example.markhetfarmerclient.core.domain.CropTypes
 import com.example.markhetfarmerclient.core.presentation.components.CircularCropTile
+import com.example.markhetfarmerclient.core.presentation.utils.CropHelper.Companion.getCropName
 import com.example.markhetfarmerclient.crops.domain.modal.Crop
 import com.example.markhetfarmerclient.home.presentation.modals.HomeTabIUi
 import com.example.markhetfarmerclient.ui.theme.colorTransparent
 import com.example.markhetfarmerclient.ui.theme.dangerColor
-import com.example.markhetfarmerclient.ui.theme.greyDark
 import com.example.markhetfarmerclient.ui.theme.greyPrimary3
+import com.example.markhetfarmerclient.ui.theme.greySecondary1
 import com.example.markhetfarmerclient.ui.theme.greySecondary2
 import com.example.markhetfarmerclient.ui.theme.greyTertiary2
 import com.example.markhetfarmerclient.ui.theme.primaryColor3
 import com.example.markhetfarmerclient.ui.theme.secondaryColor1
-import com.example.markhetfarmerclient.ui.theme.secondaryColor2Trans1
 import com.example.markhetfarmerclient.ui.theme.surfaceColor
 
 @Composable
 fun HomeTabLayout(
 	modifier: Modifier = Modifier,
 	cropList: List<Crop>,
-	onClick: (Crop) -> Unit,
-	addCrop: () -> Unit
+	onClick: (Crop?) -> Unit,
+	addCrop: () -> Unit,
+	extraCrops: Boolean = false
 ) {
 	
 	var selectedTab by remember {
@@ -117,55 +119,24 @@ fun HomeTabLayout(
 					)
 				}
 				
-				Column(
-					modifier = Modifier,
-					verticalArrangement = Arrangement.spacedBy(4.dp),
-					horizontalAlignment = Alignment.CenterHorizontally
-				) {
-					Spacer(modifier = Modifier.size(10.dp))
-					Box(
-						modifier = modifier
-							.clip(CircleShape)
-							.width(75.dp)
-							.aspectRatio(1f)
-							.background(colorTransparent)
-							.border(
-								1.dp, greyTertiary2,
-								shape = CircleShape
-							)
-							.clickable {
-								addCrop()
-							}
-							.padding(10.dp),
-						contentAlignment = Alignment.Companion.Center
-					) {
-						Column(
-							horizontalAlignment = Alignment.CenterHorizontally
-						) {
-							Icon(
-								modifier = Modifier
-									.size(15.dp),
-								imageVector = ImageVector.vectorResource(R.drawable.ic_add),
-								contentDescription = "Add Images",
-								tint = greySecondary2,
-							)
-							
-							Text(
-								text = "Add New",
-								style = MaterialTheme.typography.labelSmall,
-								color = greyPrimary3
-							)
-						}
-					}
-					Box(
-						modifier = Modifier
-							.background(surfaceColor)
-							.width(95.dp)
-							.height(30.dp)
-							.padding(0.dp)
-					){}
-				}
+				HelperTabs(
+					icon = R.drawable.ic_add,
+					label = stringResource(R.string.add_new),
+					onClick = {
+						addCrop()
+					},
+				)
 				
+				HelperTabs(
+					icon = R.drawable.ic_others,
+					label = stringResource(R.string.other_crops),
+					selected = selectedIndex == cropList.size,
+					onClick = {
+						selectedTab = Crop()
+						selectedIndex = cropList.size
+						onClick(null)
+					},
+				)
 				Spacer(
 					modifier = Modifier
 						.weight(1f)
@@ -201,6 +172,7 @@ private fun HomeTab(
 	var isSelected by remember(tabUi.selected) {
 		mutableStateOf(tabUi.selected)
 	}
+	val lngTag = AppCompatDelegate.getApplicationLocales().toLanguageTags()
 	
 	Column(
 		modifier = modifier
@@ -236,16 +208,25 @@ private fun HomeTab(
 						onClick(isSelected)
 					}
 				)
-			}
-			if (isSelected) {
-				Icon(
-					modifier = Modifier
-						.align(Alignment.BottomEnd),
-					imageVector = ImageVector.vectorResource(R.drawable.ic_add_outline),
-					contentDescription = "Add Images",
-					tint = secondaryColor1
+				Text(
+					text = getCropName(tabUi.cropType, lngTag),
+					color = if (isSelected) {
+						secondaryColor1
+					} else {
+						greySecondary1
+					},
+					style = MaterialTheme.typography.labelSmall
 				)
 			}
+//			if (isSelected) {
+//				Icon(
+//					modifier = Modifier
+//						.align(Alignment.BottomEnd),
+//					imageVector = ImageVector.vectorResource(R.drawable.ic_add_outline),
+//					contentDescription = "Add Images",
+//					tint = secondaryColor1
+//				)
+//			}
 		}
 		Box(
 			modifier = Modifier
@@ -282,6 +263,73 @@ private fun RTHTag(
 		)
 	}
 }
+
+@Composable
+fun Int.toDp(): Dp {
+	return with(LocalDensity.current) { this@toDp.toDp() }
+}
+
+@Composable
+private fun HelperTabs(
+	modifier: Modifier = Modifier,
+	icon: Int,
+	label: String,
+	selected: Boolean = false,
+	onClick: () -> Unit
+){
+	Column(
+		modifier = Modifier,
+		verticalArrangement = Arrangement.spacedBy(4.dp),
+		horizontalAlignment = Alignment.CenterHorizontally
+	) {
+		Spacer(modifier = Modifier.size(10.dp))
+		Box(
+			modifier = modifier
+				.clip(CircleShape)
+				.width(75.dp)
+				.aspectRatio(1f)
+				.background(colorTransparent)
+				.border(
+					1.dp, greyTertiary2,
+					shape = CircleShape
+				)
+				.clickable {
+					onClick
+				}
+				.padding(10.dp),
+			contentAlignment = Alignment.Companion.Center
+		) {
+			Column(
+				horizontalAlignment = Alignment.CenterHorizontally
+			) {
+				Icon(
+					modifier = Modifier
+						.size(25.dp),
+					imageVector = ImageVector.vectorResource(icon),
+					contentDescription = "Add Images",
+					tint = greySecondary2,
+				)
+			}
+		}
+		Text(
+			text = label,
+			color = if (selected) {
+				secondaryColor1
+			} else {
+				greySecondary1
+			},
+			style = MaterialTheme.typography.labelSmall
+		)
+		Box(
+			modifier = Modifier
+				.background(surfaceColor)
+				.width(95.dp)
+				.height(30.dp)
+				.padding(0.dp)
+		){}
+	}
+}
+
 @Preview
 @Composable
 private fun HomeTabLayoutPreview() {
@@ -310,10 +358,6 @@ private fun HomeTabLayoutPreview() {
 		),
 		onClick = {},
 		addCrop = {  },
+		extraCrops = true
 	)
-}
-
-@Composable
-fun Int.toDp(): Dp {
-	return with(LocalDensity.current) { this@toDp.toDp() }
 }

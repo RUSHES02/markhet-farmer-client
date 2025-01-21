@@ -175,6 +175,7 @@ class AuthenticationRepositoryImpl(
 			)
 		)
 		val response = authDataSource.addExtraCrops(requestBody, id)
+		farmerDao.updateExtraCrops(id, extraCrops)
 		return response
 	}
 	

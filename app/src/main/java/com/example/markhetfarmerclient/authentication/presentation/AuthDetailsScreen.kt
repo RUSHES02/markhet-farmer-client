@@ -26,6 +26,7 @@ import com.example.markhetfarmerclient.core.presentation.components.CustomButton
 import com.example.markhetfarmerclient.core.presentation.components.CustomDropDown
 import com.example.markhetfarmerclient.core.presentation.components.CustomTextField
 import com.example.markhetfarmerclient.core.presentation.components.LoadingOverlay
+import com.example.markhetfarmerclient.core.presentation.utils.CropHelper
 import com.example.markhetfarmerclient.ui.theme.dangerColor
 import com.example.markhetfarmerclient.ui.theme.greyPrimary1
 import com.example.markhetfarmerclient.ui.theme.greySecondary4
@@ -73,7 +74,7 @@ fun AuthDetailsScreen(
 	var errorCrops by remember {
 		mutableStateOf("")
 	}
-	val extraCrops = listOf("Rice", "Corn", "Sweet Lemon", "Acranut", "Papaya", "Chilli", "Ragi", "Tomato", "Ginger")
+	val extraCrops = CropHelper.extraCropsMap["en"]!!
 	val selectedExtraCrops = remember {
 		mutableStateListOf<String>()
 	}

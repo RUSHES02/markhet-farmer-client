@@ -14,4 +14,7 @@ interface FarmerDao {
 	
 	@Query("SELECT * FROM farmer")
 	fun getFarmerDetails(): Flow<FarmerEntity>
+	
+	@Query("UPDATE farmer SET extraCrops = :extraCrops WHERE farmerId = :farmerId")
+	suspend fun updateExtraCrops(farmerId: String, extraCrops: List<String>)
 }
