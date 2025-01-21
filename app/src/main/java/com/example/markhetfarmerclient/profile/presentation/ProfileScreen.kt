@@ -21,6 +21,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.VerticalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -30,7 +31,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
@@ -48,6 +48,7 @@ import com.example.markhetfarmerclient.profile.presentation.components.ProfileOp
 import com.example.markhetfarmerclient.profile.presentation.state.UpdateDetailState
 import com.example.markhetfarmerclient.ui.theme.greyPrimary3
 import com.example.markhetfarmerclient.ui.theme.greySecondary1
+import com.example.markhetfarmerclient.ui.theme.greySecondary2
 import com.example.markhetfarmerclient.ui.theme.greySecondary4
 import com.example.markhetfarmerclient.ui.theme.neutral1
 import com.example.markhetfarmerclient.ui.theme.secondaryColor1
@@ -60,20 +61,17 @@ fun ProfileScreen(
 	languageState: UpdateDetailState,
 	farmerDetails: Farmer?,
 	logout: () -> Unit,
-	getBuyerDetails: () -> Unit
+	getBuyerDetails: () -> Unit,
+	toBookings: () -> Unit,
+	manageCrops: () -> Unit
 ) {
 	val TAG = "ProfileScreen"
-	val focusRequester = remember { FocusRequester() }
 	
 	LaunchedEffect(Unit) {
 		getBuyerDetails()
 	}
 	
 	Log.d(TAG, "ProfileScreen: $farmerDetails")
-	
-	var mobileEditDialog by remember {
-		mutableStateOf(false)
-	}
 	
 	var languageEditDialog by remember {
 		mutableStateOf(false)
@@ -144,6 +142,12 @@ fun ProfileScreen(
 					color = greyPrimary3
 				)
 				
+				Text(
+					text = farmerDetails?.mobileNumber ?: "",
+					style = MaterialTheme.typography.bodyMedium,
+					color = greySecondary2
+				)
+				
 				if (farmerDetails?.isVerified == true) {
 					Row(
 						modifier = Modifier
@@ -152,7 +156,7 @@ fun ProfileScreen(
 						horizontalArrangement = Arrangement.spacedBy(2.dp)
 					) {
 						Text(
-							text = "Verified",
+							text = stringResource(R.string.verified),
 							style = MaterialTheme.typography.titleSmall,
 							color = greySecondary4
 						)
@@ -166,6 +170,29 @@ fun ProfileScreen(
 						)
 					}
 				}
+				
+				Log.d(TAG, "ExtraCrops: ${farmerDetails?.extraCrops}")
+				farmerDetails?.extraCrops?.forEachIndexed { i, text ->
+					Row(
+						modifier = Modifier
+							.height(IntrinsicSize.Min),
+						verticalAlignment = Alignment.CenterVertically,
+						horizontalArrangement = Arrangement.spacedBy(4.dp)
+					) {
+						Text(
+							text = text,
+							style = MaterialTheme.typography.bodyMedium,
+							color = greySecondary2
+						)
+						if (i != farmerDetails.extraCrops.lastIndex) {
+							VerticalDivider(
+								thickness = 2.dp,
+								color = greySecondary2,
+							)
+						}
+					}
+				}
+			
 			}
 			
 			Column(
@@ -178,11 +205,19 @@ fun ProfileScreen(
 					}
 				)
 				ProfileOptions(
-					name = stringResource(R.string.your_bookings),
-					onClick = {}
+					name = stringResource(R.string.your_crops),
+					onClick = {
+						manageCrops()
+					}
 				)
 				ProfileOptions(
-					name = "Logout",
+					name = stringResource(R.string.your_bookings),
+					onClick = {
+						toBookings()
+					}
+				)
+				ProfileOptions(
+					name = stringResource(R.string.logout),
 					onClick = {
 						logOutDialog = true
 					}
@@ -221,6 +256,8 @@ private fun ProfileScreenPreview() {
 			isVerified = true
 		),
 		logout = {},
-		getBuyerDetails = {}
+		getBuyerDetails = {},
+		toBookings = {},
+		manageCrops = {}
 	)
 }

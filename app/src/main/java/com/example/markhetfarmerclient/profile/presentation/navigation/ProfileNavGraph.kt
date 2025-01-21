@@ -9,6 +9,8 @@ import androidx.navigation.compose.composable
 import androidx.navigation.navigation
 import com.example.markhetfarmerclient.core.presentation.navigation.AuthenticationGraph
 import com.example.markhetfarmerclient.core.presentation.navigation.sharedViewModel
+import com.example.markhetfarmerclient.home.presentation.ManageCropsScreen
+import com.example.markhetfarmerclient.home.presentation.navigation.ManageCrops
 import com.example.markhetfarmerclient.mainContainer.presentation.navigation.MainContainer
 import com.example.markhetfarmerclient.mainContainer.presentation.navigation.ProfileNavGraph
 import com.example.markhetfarmerclient.profile.presentation.ProfileScreen
@@ -46,7 +48,30 @@ fun NavGraphBuilder.profileNavGraph(
 				logout = {
 					profileViewModel.logout(context)
 				},
-				getBuyerDetails = profileViewModel::getBuyerDetails
+				getBuyerDetails = profileViewModel::getBuyerDetails,
+				toBookings = {
+					toBookings()
+				},
+				manageCrops = {}
+			)
+		}
+		
+		composable<ManageCrops>{ entry ->
+			val profileViewModel: ProfileViewModel = entry.sharedViewModel<ProfileViewModel>(navController)
+			val savedCropListState = profileViewModel.savedCropListState.collectAsState().value
+			val createCropState = profileViewModel.createCropState.collectAsState().value
+			val deleteCropState = profileViewModel.deleteCropState.collectAsState().value
+			ManageCropsScreen(
+				savedCropList = savedCropListState.cropList,
+				onDelete = { cropType, cropId ->
+					profileViewModel.deleteCrop(cropType, cropId)
+				},
+				addCrop = { newCrop ->
+					profileViewModel.createCrops(newCrop)
+				},
+				navController = navController,
+				createCropState = createCropState,
+				deleteCropState = deleteCropState,
 			)
 		}
 	}

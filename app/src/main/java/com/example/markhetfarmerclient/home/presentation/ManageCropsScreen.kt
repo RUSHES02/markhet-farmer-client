@@ -89,38 +89,42 @@ fun ManageCropsScreen(
 				horizontalAlignment = Alignment.CenterHorizontally,
 				verticalArrangement = Arrangement.spacedBy(16.dp)
 			) {
-				Text(
-					modifier = Modifier
-						.fillMaxWidth(),
-					text = stringResource(R.string.add_more_crops),
-					style = MaterialTheme.typography.labelMedium,
-					color = greyPrimary1
-				)
-				cropsNotAdded.forEach { crop ->
-					AddCropItem(
-						cropType = crop,
-						onAdd = { newCrop ->
-							addCrop(newCrop)
-						}
-					)
-				}
-				
-				Text(
-					modifier = Modifier
-						.fillMaxWidth(),
-					text = stringResource(R.string.crops_you_growing),
-					style = MaterialTheme.typography.labelMedium,
-					color = greyPrimary1
-				)
-				savedCropList.forEach { crop ->
-					SavedCropItem(
+				if (cropsNotAdded.isNotEmpty()) {
+					Text(
 						modifier = Modifier
 							.fillMaxWidth(),
-						crop = crop,
-						onDelete = { cropType, cropId ->
-							onDelete(cropType, cropId)
-						}
+						text = stringResource(R.string.add_more_crops),
+						style = MaterialTheme.typography.labelMedium,
+						color = greyPrimary1
 					)
+					cropsNotAdded.forEach { crop ->
+						AddCropItem(
+							cropType = crop,
+							onAdd = { newCrop ->
+								addCrop(newCrop)
+							}
+						)
+					}
+				}
+				
+				if (savedCropList.isNotEmpty()) {
+					Text(
+						modifier = Modifier
+							.fillMaxWidth(),
+						text = stringResource(R.string.crops_you_growing),
+						style = MaterialTheme.typography.labelMedium,
+						color = greyPrimary1
+					)
+					savedCropList.forEach { crop ->
+						SavedCropItem(
+							modifier = Modifier
+								.fillMaxWidth(),
+							crop = crop,
+							onDelete = { cropType, cropId ->
+								onDelete(cropType, cropId)
+							}
+						)
+					}
 				}
 			}
 			

@@ -129,4 +129,6 @@
     <string name="log_ouut_head">Are You Sure You Want to Log Out?</string>
     <string name="logout_subhead">You will need to log in again to access your account.</string>
     <string name="log_out">Log Out</string>
+    <string name="verified">Verified</string>
+    <string name="logout">Logout</string>
 </resources>
