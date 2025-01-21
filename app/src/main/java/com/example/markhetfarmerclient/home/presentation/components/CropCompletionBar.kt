@@ -19,11 +19,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.markhetfarmerclient.home.domain.modal.CropProfileStatus
-import com.example.markhetfarmerclient.home.presentation.modals.CropStatusList
 import com.example.markhetfarmerclient.home.presentation.modals.CropStatusUi
 import com.example.markhetfarmerclient.ui.theme.colorTransparent
 import com.example.markhetfarmerclient.ui.theme.greyPrimary2
@@ -40,6 +40,31 @@ fun CropCompletionBar(
 	modifier: Modifier = Modifier,
 	bookingStatus: CropProfileStatus
 ) {
+	
+	var CropStatusList = mutableListOf(
+		CropStatusUi(
+			status = CropProfileStatus.RTH,
+			heading = stringResource(R.string.step_1),
+			subheading = stringResource(R.string.switch_on),
+			barType = CropStatusBarType.COMPLETED,
+			icon = R.drawable.ic_switch,
+		),
+		CropStatusUi(
+			status = CropProfileStatus.FILL_FORM,
+			heading = stringResource(R.string.step_2),
+			subheading = stringResource(R.string.fill_form),
+			barType = CropStatusBarType.COMPLETED,
+			icon = R.drawable.ic_form,
+		),
+		CropStatusUi(
+			status = CropProfileStatus.GET_BUYERS,
+			heading = stringResource(R.string.step_3),
+			subheading = stringResource(R.string.get_buyers),
+			barType = CropStatusBarType.COMPLETED,
+			icon = R.drawable.ic_people,
+		),
+	)
+	
 	var found = false
 	Row(
 		modifier = modifier

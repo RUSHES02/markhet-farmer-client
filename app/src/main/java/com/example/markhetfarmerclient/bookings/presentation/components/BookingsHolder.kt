@@ -26,6 +26,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -55,8 +56,8 @@ fun BookingsHolder(
 	}
 	if (acceptBookingDialog){
 		ConfirmationDialogue(
-			heading = "Accept Booking",
-			message = "Are you sure you want to accept this booking?",
+			heading = stringResource(R.string.accept_booking),
+			message = stringResource(R.string.booking_cnf),
 			confirmTag = "Accept",
 			onDismiss = { acceptBookingDialog = false },
 			onConfirm = {
@@ -70,8 +71,8 @@ fun BookingsHolder(
 	}
 	if (rejectBookingDialog){
 		ConfirmationDialogue(
-			heading = "Reject Booking",
-			message = "Are you sure you want to reject this booking?",
+			heading = stringResource(R.string.reject_booking),
+			message = stringResource(R.string.booking_reject_cnf),
 			confirmTag = "Reject",
 			onDismiss = { rejectBookingDialog = false },
 			onConfirm = {
@@ -85,8 +86,8 @@ fun BookingsHolder(
 	}
 	if (cancelBookingDialog){
 		ConfirmationDialogue(
-			heading = "Cancel Booking",
-			message = "Are you sure you want to cancel this booking?",
+			heading = stringResource(R.string.cancel_booking),
+			message = stringResource(R.string.booking_cancel_cnf),
 			confirmTag = "Cancel",
 			onDismiss = { cancelBookingDialog = false },
 			onConfirm = {
@@ -171,7 +172,7 @@ fun BookingsHolder(
 					BookingStatus.INITIATED -> {}
 					BookingStatus.PENDING -> {
 						CustomButton(
-							text = "Reject",
+							text = stringResource(R.string.reject),
 							onClick = {
 								rejectBookingDialog = true
 							},
@@ -182,7 +183,7 @@ fun BookingsHolder(
 						)
 						
 						CustomButton(
-							text = "Accept",
+							text = stringResource(R.string.accept),
 							onClick = {
 								acceptBookingDialog = true
 							},
@@ -193,7 +194,7 @@ fun BookingsHolder(
 					
 					BookingStatus.BOOKED -> {
 						CustomButton(
-							text = "Cancel",
+							text = stringResource(R.string.cancel),
 							onClick = {
 								cancelBookingDialog = true
 							},

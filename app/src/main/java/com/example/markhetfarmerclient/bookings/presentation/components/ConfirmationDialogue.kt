@@ -18,6 +18,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
@@ -85,7 +86,7 @@ fun ConfirmationDialogue(
 				horizontalArrangement = Arrangement.spacedBy(16.dp)
 			) {
 				CustomButton(
-					text = "Call Us",
+					text = stringResource(R.string.call_us),
 					icon = R.drawable.ic_outline_call,
 					onClick = {
 						onDismiss()
@@ -96,7 +97,7 @@ fun ConfirmationDialogue(
 				)
 				
 				CustomButton(
-					text = "Yes, " + confirmTag,
+					text = stringResource(R.string.yes) + ", $confirmTag",
 					onClick = {
 						onDismiss()
 						onConfirm()

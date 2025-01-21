@@ -1,5 +1,7 @@
 package com.example.markhetfarmerclient.bookings.presentation.mapper
 
+import android.content.Context
+import com.example.markhetfarmerclient.R
 import com.example.markhetfarmerclient.bookings.domain.modal.Booking
 import com.example.markhetfarmerclient.bookings.presentation.modals.BookingUi
 import com.example.markhetfarmerclient.bookings.presentation.utils.getFriendlyDate
@@ -7,7 +9,7 @@ import com.example.markhetfarmerclient.core.domain.CropTypes
 import com.example.markhetfarmerclient.core.presentation.modal.BuyerOverviewUI
 import com.example.markhetfarmerclient.core.presentation.utils.DateCalculator
 
-fun Booking.toBookingUi(): BookingUi {
+fun Booking.toBookingUi(context: Context): BookingUi {
 	return BookingUi(
 		createdAt = createdAt,
 		reservationId = reservationId,
@@ -16,11 +18,11 @@ fun Booking.toBookingUi(): BookingUi {
 		),
 		status = status,
 		updatedAt = updatedAt,
-		buyer = this.toBuyerOverUi()
+		buyer = this.toBuyerOverUi(context)
 	)
 }
 
-fun Booking.toBuyerOverUi(): BuyerOverviewUI {
+fun Booking.toBuyerOverUi(context: Context): BuyerOverviewUI {
 	fun extractName(): String {
 		return buyer.name?.split(" ")[0] ?: "--"
 	}
@@ -35,15 +37,15 @@ fun Booking.toBuyerOverUi(): BuyerOverviewUI {
 		return "₹ $price/${unitMap[cropType]}"
 	}
 
-	fun setLastUpdated(): String {
+	fun setLastUpdated(context: Context): String {
 		val days = DateCalculator.daysBefore(updatedAt)
-		return "Updated $days days ago"
+		return context.getString(R.string.updated_days_ago, days)
 	}
 	return BuyerOverviewUI(
 		name = extractName(),
 		isBuyerVerified = buyer.isVerified,
 		price = setPrice(),
-		lastUpdated = setLastUpdated(),
+		lastUpdated = setLastUpdated(context),
 		taluk = buyer.taluk ?: "",
 		buyerId = buyer.buyerId,
 		mobileNumber = buyer.mobileNumber,

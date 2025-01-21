@@ -28,6 +28,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -87,7 +88,7 @@ fun BookingsScreen(
 	}
 	LaunchedEffect(bookingsListState) {
 		if (bookingsListState.success) {
-			bookingList = bookingsListState.bookingsList.map { it.toBookingUi() }
+			bookingList = bookingsListState.bookingsList.map { it.toBookingUi(context) }
 			Log.d(TAG, "BookingsScreen: $bookingList")
 		}
 	}
@@ -113,8 +114,8 @@ fun BookingsScreen(
 			tag = when(updateReservationState.status){
 				BookingStatus.INITIATED -> ""
 				BookingStatus.PENDING -> ""
-				BookingStatus.BOOKED -> "Accepted"
-				BookingStatus.REJECTED -> "Rejected"
+				BookingStatus.BOOKED -> context.getString(R.string.accepted)
+				BookingStatus.REJECTED -> context.getString(R.string.rejected)
 				BookingStatus.COMPLETED -> ""
 				BookingStatus.CANCELLED -> "Cancelled"
 			}
@@ -158,7 +159,7 @@ fun BookingsScreen(
 	Scaffold(
 		topBar = {
 			CustomAppBar(
-				title = "Bookings",
+				title = stringResource(R.string.bookings),
 			)	
 		}
 	) { innerPadding ->
@@ -236,12 +237,12 @@ private fun BookingsNotPresent(
 		Image(
 			modifier = Modifier
 				.width(220.dp),
-			painter = painterResource(R.drawable.img_no_bookings),
+			painter = painterResource(R.drawable.img_no_farms),
 			contentDescription = "No Farms",
 			contentScale = ContentScale.Crop
 		)
 		Text(
-			text = "stringResource(R.string.no_bookings)",
+			text = stringResource(R.string.no_bookings),
 			style = MaterialTheme.typography.bodyMedium,
 			textAlign = TextAlign.Center,
 			color = greyPrimary3

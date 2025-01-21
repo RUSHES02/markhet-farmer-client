@@ -20,6 +20,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -76,14 +77,14 @@ fun SuccessDialog(
 				tint = secondaryColor1
 			)
 			Text(
-				text = "Booking " + successTag,
+				text = stringResource(R.string.booking) + successTag,
 				style = MaterialTheme.typography.bodyMedium,
 				textAlign = TextAlign.Center,
 				color = greyPrimary3
 			)
 			
 			CustomButton(
-				text = "Problem? Call Us",
+				text = stringResource(R.string.problem_call_us),
 				icon = R.drawable.ic_customer_sup,
 				modifier = Modifier
 					.fillMaxWidth(),
@@ -91,7 +92,7 @@ fun SuccessDialog(
 			)
 			
 			CustomButton(
-				text = "Continue searching farms",
+				text = stringResource(R.string.continue_searching_farms),
 				modifier = Modifier
 					.fillMaxWidth(),
 				onClick = {
