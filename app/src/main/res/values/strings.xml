@@ -115,4 +115,10 @@
     <string name="no_buyers">Don’t worry, more buyers are just around the corner!</string>
     <string name="wrong_user_heading">Oops! You\'re on the Farmer App</string>
     <string name="wrong_user_subhead">It looks like you\'re trying to log in as a Buyer. Switch to the Buyer App to access your account.</string>
+    <string name="calls">Calls</string>
+    <string name="today">Today</string>
+    <string name="yesterday">Yesterday</string>
+    <string name="missed">Missed</string>
+    <string name="outgoing">Outgoing</string>
+    <string name="incoming">Incoming</string>
 </resources>

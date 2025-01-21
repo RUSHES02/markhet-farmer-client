@@ -22,6 +22,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.example.markhetfarmerclient.R
 import com.example.markhetfarmerclient.calls.presentation.components.CallHolder
@@ -85,7 +86,7 @@ fun CallLogScreen(
 	Scaffold(
 		topBar = {
 			CustomAppBar(
-				title = "Calls",
+				title = stringResource(R.string.calls),
 				onBackClick = {
 				
 				},
@@ -108,7 +109,7 @@ fun CallLogScreen(
 					CustomButton(
 						modifier = Modifier
 							.fillMaxWidth(),
-						text = "Problem Call Us",
+						text = stringResource(R.string.problem_call_us),
 						onClick = {},
 						icon = R.drawable.ic_customer_sup
 					)
@@ -121,8 +122,8 @@ fun CallLogScreen(
 					if (i == 0 || callRecordList.value[i - 1].toCallHolderUi(context).date != callDate) {
 						Text(
 							text = when (callDate) {
-								today -> "Today"
-								yesterday -> "Yesterday"
+								today -> stringResource(R.string.today)
+								yesterday -> stringResource(R.string.yesterday)
 								else -> callDate!!.format(DateTimeFormatter.ofPattern("MMMM dd, yyyy"))
 							},
 							style = MaterialTheme.typography.titleSmall,

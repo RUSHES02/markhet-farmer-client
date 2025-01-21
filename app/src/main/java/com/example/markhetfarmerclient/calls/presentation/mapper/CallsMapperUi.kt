@@ -2,20 +2,15 @@ package com.example.markhetfarmerclient.calls.presentation.mapper
 
 import android.content.Context
 import com.example.markhetfarmerclient.calls.domain.modal.Call
-import com.example.markhetfarmerclient.calls.domain.modal.CallType
 import com.example.markhetfarmerclient.calls.presentation.modals.CallHolderUi
 import com.example.markhetfarmerclient.core.domain.CropTypes
 import com.example.markhetfarmerclient.core.presentation.utils.DateCalculator
-import com.example.markhetfarmerclient.crops.domain.modal.Banana
-import com.example.markhetfarmerclient.crops.domain.modal.DryCoconut
-import com.example.markhetfarmerclient.crops.domain.modal.SuperCrop
-import com.example.markhetfarmerclient.crops.domain.modal.TenderCoconut
-import com.example.markhetfarmerclient.crops.domain.modal.Turmeric
 import java.text.SimpleDateFormat
 import java.time.LocalDate
 import java.time.ZonedDateTime
 import java.util.Locale
 import java.util.TimeZone
+import com.example.markhetfarmerclient.R
 
 fun Call.toCallHolderUi(context: Context): CallHolderUi {
 	val variety = crop?.variety
@@ -58,7 +53,7 @@ fun Call.toCallHolderUi(context: Context): CallHolderUi {
 	fun setLastUpdated(): String {
 		return if (dailyPrice != null) {
 			val days = DateCalculator.daysBefore(dailyPrice.updatedAt)
-			"Updated $days days ago"
+			context.getString(R.string.updated_days_ago, days)
 		} else ""
 	}
 	return CallHolderUi(
