@@ -36,7 +36,10 @@ import enp.oneroot.farmerMarketplace.ui.theme.surfaceColor
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.res.stringResource
+import com.mixpanel.android.mpmetrics.MixpanelAPI
 import enp.oneroot.farmerMarketplace.BuildConfig
+import org.json.JSONObject
+import org.koin.compose.koinInject
 
 @Composable
 fun HomeAppbar(
@@ -46,6 +49,7 @@ fun HomeAppbar(
 	var farmerName by remember(name) {
 		mutableStateOf(name)
 	}
+	val mixPanel: MixpanelAPI = koinInject()
 	LaunchedEffect(name) {
 		farmerName = name
 		Log.d("getFarmerDetails", name)
@@ -73,6 +77,9 @@ fun HomeAppbar(
 					data = Uri.parse("tel:${BuildConfig.CUS_SER}")
 				}
 				context.startActivity(dialIntent)
+				mixPanel.track("CustomerService", JSONObject().apply {
+					put("source", "Home")
+				})
 			},
 			colors = IconButtonDefaults.iconButtonColors(
 				containerColor = secondaryColor2Trans1

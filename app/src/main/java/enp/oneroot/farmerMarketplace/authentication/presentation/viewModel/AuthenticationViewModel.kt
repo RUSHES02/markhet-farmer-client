@@ -4,6 +4,7 @@ import android.content.Context
 import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.mixpanel.android.mpmetrics.MixpanelAPI
 import enp.oneroot.farmerMarketplace.authentication.domain.AuthenticationRepository
 import enp.oneroot.farmerMarketplace.authentication.domain.modal.PincodeInfo
 import enp.oneroot.farmerMarketplace.authentication.presentation.state.AuthenticationState
@@ -33,7 +34,8 @@ class AuthenticationViewModel(
 	private val authenticationRepository: AuthenticationRepository,
 	private val cropsRepository: CropsRepository,
 	private val tokenManager: TokenManager,
-	private val coordinateManager: FarmerCoordinateManager
+	private val coordinateManager: FarmerCoordinateManager,
+	private val mixpanel: MixpanelAPI
 ): ViewModel() {
 	private val TAG = "AuthVM"
 //	private var client: StreamVideo? = null
@@ -311,6 +313,11 @@ class AuthenticationViewModel(
 									success = true,
 								)
 							}
+							mixpanel.identify(auth.farmer.farmerId, true)
+							mixpanel.people.set("name", auth.farmer.name)
+							mixpanel.people.set("mobileNumber", auth.farmer.mobileNumber)
+							mixpanel.people.set("village", auth.farmer.village)
+							mixpanel.people.set("language", auth.farmer.language)
 						}else{
 							_authenticationState.update {
 								it.copy(
@@ -380,6 +387,11 @@ class AuthenticationViewModel(
 								success = true,
 							)
 						}
+						mixpanel.identify(auth.farmer.farmerId, true)
+						mixpanel.people.set("name", auth.farmer.name)
+						mixpanel.people.set("mobileNumber", auth.farmer.mobileNumber)
+						mixpanel.people.set("village", auth.farmer.village)
+						mixpanel.people.set("language", auth.farmer.language)
 					}
 					.onError {
 						_authenticationState.update {

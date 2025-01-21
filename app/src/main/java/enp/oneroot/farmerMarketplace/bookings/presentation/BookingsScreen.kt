@@ -33,6 +33,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
+import com.mixpanel.android.mpmetrics.MixpanelAPI
 import enp.oneroot.farmerMarketplace.BuildConfig
 import enp.oneroot.farmerMarketplace.R
 import enp.oneroot.farmerMarketplace.bookings.domain.modal.BookingStatus
@@ -53,6 +54,8 @@ import enp.oneroot.farmerMarketplace.home.presentation.state.GetCropListState
 import enp.oneroot.farmerMarketplace.mainContainer.presentation.navigation.HomeNavGraph
 import enp.oneroot.farmerMarketplace.ui.theme.greyPrimary3
 import enp.oneroot.farmerMarketplace.ui.theme.surfaceColor
+import org.json.JSONObject
+import org.koin.compose.koinInject
 
 @Composable
 fun BookingsScreen(
@@ -68,6 +71,13 @@ fun BookingsScreen(
 ) {
 	val TAG = "BookingsScreen"
 	val context = LocalContext.current
+	val mixPanel: MixpanelAPI = koinInject()
+	LaunchedEffect(Unit) {
+		mixPanel.track("Page", JSONObject().apply {
+			put("name", "Bookings")
+		})
+	}
+	
 	var selectedTab by remember {
 		mutableStateOf(savedCropListState.cropList.firstOrNull() ?: Crop())
 	}
@@ -167,6 +177,9 @@ fun BookingsScreen(
 						data = Uri.parse("tel:${BuildConfig.CUS_SER}")
 					}
 					context.startActivity(dialIntent)
+					mixPanel.track("CustomerService", JSONObject().apply {
+						put("source", "Bookings")
+					})
 				}
 			)	
 		}
@@ -220,6 +233,9 @@ fun BookingsScreen(
 								},
 								createCall = { toId, cropType, cropId ->
 									createCall(toId, cropType, cropId)
+									mixPanel.track("Call", JSONObject().apply {
+										put("source", "BookingHolder")
+									})
 								},
 							)
 						}

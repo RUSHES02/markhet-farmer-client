@@ -62,7 +62,10 @@ import enp.oneroot.farmerMarketplace.ui.theme.greyPrimary3
 import enp.oneroot.farmerMarketplace.ui.theme.secondaryColor2Trans2
 import enp.oneroot.farmerMarketplace.ui.theme.surfaceColor
 import com.google.accompanist.permissions.ExperimentalPermissionsApi
+import com.mixpanel.android.mpmetrics.MixpanelAPI
 import enp.oneroot.farmerMarketplace.core.presentation.components.LoadingOverlay
+import org.json.JSONObject
+import org.koin.compose.koinInject
 import kotlin.collections.firstOrNull
 
 @RequiresApi(Build.VERSION_CODES.TIRAMISU)
@@ -73,6 +76,7 @@ import kotlin.collections.firstOrNull
 fun HomeScreen(
 	modifier: Modifier = Modifier,
 	farmer: Farmer,
+	isFirstSession: Boolean,
 	savedCropListState: GetCropListState,
 	getCropDetails: (CropTypes, String) -> Unit,
 	updateCrop: (SuperCrop) -> Unit,
@@ -90,6 +94,20 @@ fun HomeScreen(
 	val TAG = "HomeScreen"
 	LaunchedEffect(farmer) {
 		Log.d(TAG,"getFarmerDetails $farmer")
+	}
+	val mixPanel: MixpanelAPI = koinInject()
+	LaunchedEffect(isFirstSession) {
+		if (isFirstSession){
+			mixPanel.track("Page", JSONObject().apply {
+				put("name", "Home")
+				put("firstSession", true)
+			})
+		}else {
+			mixPanel.track("Page", JSONObject().apply {
+				put("name", "Home")
+				put("firstSession", false)
+			})
+		}
 	}
 	val context = LocalContext.current
 	var selectedTab by remember() {
@@ -237,6 +255,9 @@ fun HomeScreen(
 												cropType,
 												cropDetailsState.crop!!.cropId
 											)
+											mixPanel.track("Call", JSONObject().apply {
+												put("source", "Home")
+											})
 										}
 									)
 								}
@@ -294,6 +315,7 @@ private fun HomeScreenPreview() {
 		createCall = { a, b, c -> },
 		clearServiceNumState = { },
 		updateCropState = CropState(),
+		isFirstSession = false
 	)
 }
 

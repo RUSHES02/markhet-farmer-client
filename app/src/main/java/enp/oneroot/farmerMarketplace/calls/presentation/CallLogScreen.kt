@@ -24,6 +24,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.mixpanel.android.mpmetrics.MixpanelAPI
 import enp.oneroot.farmerMarketplace.BuildConfig
 import enp.oneroot.farmerMarketplace.R
 import enp.oneroot.farmerMarketplace.calls.presentation.components.CallHolder
@@ -37,6 +38,8 @@ import enp.oneroot.farmerMarketplace.core.presentation.components.CustomButton
 import enp.oneroot.farmerMarketplace.core.presentation.components.LoadingOverlay
 import enp.oneroot.farmerMarketplace.ui.theme.greyPrimary1
 import enp.oneroot.farmerMarketplace.ui.theme.surfaceColor
+import org.json.JSONObject
+import org.koin.compose.koinInject
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 
@@ -50,9 +53,12 @@ fun CallLogScreen(
 ) {
 	val TAG = "CallLogScreen"
 	val context = LocalContext.current
+	val mixPanel: MixpanelAPI = koinInject()
 	
 	LaunchedEffect(Unit) {
-	
+		mixPanel.track("Page", JSONObject().apply {
+			put("name", "Calls")
+		})
 	}
 	var callRecordList = remember(callRecordsState.calls) {
 		mutableStateOf(
@@ -116,6 +122,9 @@ fun CallLogScreen(
 								data = Uri.parse("tel:${BuildConfig.CUS_SER}")
 							}
 							context.startActivity(dialIntent)
+							mixPanel.track("CustomerService", JSONObject().apply {
+								put("source", "CallLog")
+							})
 						},
 						icon = R.drawable.ic_customer_sup
 					)
@@ -151,6 +160,9 @@ fun CallLogScreen(
 						callHolderUi = call,
 						createCall = { toId, cropType, cropId ->
 							createCall(toId, cropType, cropId)
+							mixPanel.track("Call", JSONObject().apply {
+								put("source", "CallHolder")
+							})
 						},
 					)
 				}

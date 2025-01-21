@@ -27,6 +27,7 @@ fun NavGraphBuilder.homeNavGraph(
 		composable<HomeScreen> { entry ->
 			val homeViewModel: HomeViewModel = entry.sharedViewModel<HomeViewModel>(navController)
 			val farmerDetails = homeViewModel.farmerDetails.collectAsState().value
+			val isFirstSession = homeViewModel.isFirstSession.collectAsState().value
 			val savedCropListState = homeViewModel.savedCropListState.collectAsState().value
 			val cropState = homeViewModel.cropDetailsState.collectAsState()
 			val currentPriceList = homeViewModel.currentPriceList.collectAsState().value
@@ -45,6 +46,7 @@ fun NavGraphBuilder.homeNavGraph(
 			}
 			HomeScreen(
 				farmer = farmerDetails,
+				isFirstSession = isFirstSession,
 				savedCropListState = savedCropListState,
 				getCropDetails = { cropType, cropId ->
 					homeViewModel.getCropById(cropType, cropId)

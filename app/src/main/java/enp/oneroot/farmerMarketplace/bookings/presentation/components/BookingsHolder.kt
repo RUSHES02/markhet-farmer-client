@@ -27,6 +27,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.mixpanel.android.mpmetrics.MixpanelAPI
 import enp.oneroot.farmerMarketplace.bookings.presentation.modals.BookingUi
 import enp.oneroot.farmerMarketplace.ui.theme.greySecondary4
 import enp.oneroot.farmerMarketplace.ui.theme.primaryColor1
@@ -39,6 +40,8 @@ import enp.oneroot.farmerMarketplace.core.presentation.components.ButtonType
 import enp.oneroot.farmerMarketplace.core.presentation.components.CustomButton
 import enp.oneroot.farmerMarketplace.core.presentation.modal.BuyerOverviewUI
 import enp.oneroot.farmerMarketplace.ui.theme.dangerColor
+import org.json.JSONObject
+import org.koin.compose.koinInject
 
 @Composable
 fun BookingsHolder(
@@ -50,6 +53,8 @@ fun BookingsHolder(
 	var acceptBookingDialog by remember {
 		mutableStateOf(false)
 	}
+	val mixPanel: MixpanelAPI = koinInject()
+	
 	if (acceptBookingDialog){
 		ConfirmationDialogue(
 			heading = stringResource(R.string.accept_booking),
@@ -171,6 +176,9 @@ fun BookingsHolder(
 							text = stringResource(R.string.reject),
 							onClick = {
 								rejectBookingDialog = true
+								mixPanel.track("Reservation", JSONObject().apply {
+									put("action", "Rejected")
+								})
 							},
 							buttonType = ButtonType.SECONDARY,
 							color = dangerColor,
@@ -182,6 +190,9 @@ fun BookingsHolder(
 							text = stringResource(R.string.accept),
 							onClick = {
 								acceptBookingDialog = true
+								mixPanel.track("Reservation", JSONObject().apply {
+									put("action", "Confirmed")
+								})
 							},
 							modifier = Modifier
 								.weight(1f)
@@ -193,6 +204,9 @@ fun BookingsHolder(
 							text = stringResource(R.string.cancel),
 							onClick = {
 								cancelBookingDialog = true
+								mixPanel.track("Reservation", JSONObject().apply {
+									put("action", "Cancel")
+								})
 							},
 							buttonType = ButtonType.SECONDARY,
 							color = dangerColor,

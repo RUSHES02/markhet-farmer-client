@@ -44,6 +44,7 @@ import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.mixpanel.android.mpmetrics.MixpanelAPI
 import enp.oneroot.farmerMarketplace.BuildConfig
 import enp.oneroot.farmerMarketplace.R
 import enp.oneroot.farmerMarketplace.core.domain.modal.Farmer
@@ -60,6 +61,8 @@ import enp.oneroot.farmerMarketplace.ui.theme.greySecondary4
 import enp.oneroot.farmerMarketplace.ui.theme.neutral1
 import enp.oneroot.farmerMarketplace.ui.theme.secondaryColor1
 import enp.oneroot.farmerMarketplace.ui.theme.surfaceColor
+import org.json.JSONObject
+import org.koin.compose.koinInject
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -74,6 +77,14 @@ fun ProfileScreen(
 ) {
 	val TAG = "ProfileScreen"
 	val context = LocalContext.current
+	val mixPanel: MixpanelAPI = koinInject()
+	
+	LaunchedEffect(Unit) {
+		getBuyerDetails()
+		mixPanel.track("Page", JSONObject().apply {
+			put("name", "Profile")
+		})
+	}
 	LaunchedEffect(Unit) {
 		getBuyerDetails()
 	}
@@ -241,6 +252,9 @@ fun ProfileScreen(
 							data = Uri.parse("tel:${BuildConfig.CUS_SER}")
 						}
 						context.startActivity(dialIntent)
+						mixPanel.track("CustomerService", JSONObject().apply {
+							put("source", "Profile")
+						})
 					},
 				horizontalArrangement = Arrangement.spacedBy(4.dp)
 			) {
