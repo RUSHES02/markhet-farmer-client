@@ -1,6 +1,7 @@
 package enp.oneroot.farmerMarketplace.home.presentation.components
 
 import android.content.Intent
+import android.net.Uri
 import android.util.Log
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.IntrinsicSize
@@ -35,6 +36,7 @@ import enp.oneroot.farmerMarketplace.ui.theme.surfaceColor
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.res.stringResource
+import enp.oneroot.farmerMarketplace.BuildConfig
 
 @Composable
 fun HomeAppbar(
@@ -68,7 +70,7 @@ fun HomeAppbar(
 		IconButton(
 			onClick = {
 				val dialIntent = Intent(Intent.ACTION_DIAL).apply {
-//					data = Uri.parse("tel:${BuildConfig.CUS_SER}")
+					data = Uri.parse("tel:${BuildConfig.CUS_SER}")
 				}
 				context.startActivity(dialIntent)
 			},

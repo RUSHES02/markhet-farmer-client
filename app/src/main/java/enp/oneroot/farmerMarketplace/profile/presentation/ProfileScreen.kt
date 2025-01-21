@@ -1,8 +1,11 @@
 package enp.oneroot.farmerMarketplace.profile.presentation
 
+import android.content.Intent
+import android.net.Uri
 import android.util.Log
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
@@ -33,12 +36,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import enp.oneroot.farmerMarketplace.BuildConfig
 import enp.oneroot.farmerMarketplace.R
 import enp.oneroot.farmerMarketplace.core.domain.modal.Farmer
 import enp.oneroot.farmerMarketplace.core.presentation.components.CustomAppBar
@@ -66,7 +71,7 @@ fun ProfileScreen(
 	manageCrops: () -> Unit
 ) {
 	val TAG = "ProfileScreen"
-	
+	val context = LocalContext.current
 	LaunchedEffect(Unit) {
 		getBuyerDetails()
 	}
@@ -227,6 +232,13 @@ fun ProfileScreen(
 			Spacer(modifier = Modifier.weight(1f))
 			
 			Row(
+				modifier = Modifier
+					.clickable{
+						val dialIntent = Intent(Intent.ACTION_DIAL).apply {
+							data = Uri.parse("tel:${BuildConfig.CUS_SER}")
+						}
+						context.startActivity(dialIntent)
+					},
 				horizontalArrangement = Arrangement.spacedBy(4.dp)
 			) {
 				Text(

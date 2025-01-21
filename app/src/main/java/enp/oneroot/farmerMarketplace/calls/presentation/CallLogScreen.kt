@@ -24,6 +24,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import enp.oneroot.farmerMarketplace.BuildConfig
 import enp.oneroot.farmerMarketplace.R
 import enp.oneroot.farmerMarketplace.calls.presentation.components.CallHolder
 import enp.oneroot.farmerMarketplace.calls.presentation.components.CallHolderLoader
@@ -110,7 +111,12 @@ fun CallLogScreen(
 						modifier = Modifier
 							.fillMaxWidth(),
 						text = stringResource(R.string.problem_call_us),
-						onClick = {},
+						onClick = {
+							val dialIntent = Intent(Intent.ACTION_DIAL).apply {
+								data = Uri.parse("tel:${BuildConfig.CUS_SER}")
+							}
+							context.startActivity(dialIntent)
+						},
 						icon = R.drawable.ic_customer_sup
 					)
 				}

@@ -33,6 +33,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
+import enp.oneroot.farmerMarketplace.BuildConfig
 import enp.oneroot.farmerMarketplace.R
 import enp.oneroot.farmerMarketplace.bookings.domain.modal.BookingStatus
 import enp.oneroot.farmerMarketplace.bookings.presentation.components.BookingHolderLoader
@@ -160,6 +161,13 @@ fun BookingsScreen(
 		topBar = {
 			CustomAppBar(
 				title = stringResource(R.string.bookings),
+				icon = R.drawable.ic_customer_sup,
+				onIconClick = {
+					val dialIntent = Intent(Intent.ACTION_DIAL).apply {
+						data = Uri.parse("tel:${BuildConfig.CUS_SER}")
+					}
+					context.startActivity(dialIntent)
+				}
 			)	
 		}
 	) { innerPadding ->
