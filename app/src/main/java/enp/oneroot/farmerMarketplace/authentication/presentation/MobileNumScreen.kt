@@ -230,15 +230,7 @@ fun MobileNumScreen(
 							),
 						)
 						
-						CustomButton(
-							modifier = Modifier
-								.fillMaxWidth(),
-							text = stringResource(R.string.submit),
-							onClick = {
-								onSendOtp(mobileNumber)
-							}
-						)
-						
+						Spacer(modifier = Modifier.weight(1f))
 						Row(
 							horizontalArrangement = Arrangement.spacedBy(4.dp)
 						) {
@@ -254,6 +246,15 @@ fun MobileNumScreen(
 								color = secondaryColor1
 							)
 						}
+						
+						CustomButton(
+							modifier = Modifier
+								.fillMaxWidth(),
+							text = stringResource(R.string.submit),
+							onClick = {
+								onSendOtp(mobileNumber)
+							}
+						)
 					}
 				}
 			}
