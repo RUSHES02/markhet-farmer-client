@@ -128,7 +128,7 @@ private fun BananaStep1Questions(
 		mutableStateOf("")
 	}
 	Column(
-		verticalArrangement = Arrangement.spacedBy(8.dp),
+		verticalArrangement = Arrangement.spacedBy(12.dp),
 		horizontalAlignment = Alignment.Start
 	) {
 		Text(
@@ -305,7 +305,7 @@ private fun BananaStep2Questions(
 		mutableStateOf("")
 	}
 	Column(
-		verticalArrangement = Arrangement.spacedBy(8.dp),
+		verticalArrangement = Arrangement.spacedBy(12.dp),
 		horizontalAlignment = Alignment.Start
 	) {
 		Text(

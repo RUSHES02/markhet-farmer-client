@@ -72,7 +72,7 @@ fun CropInfoCard(
 			},
 			superCrop = superCrop,
 			updateCrop = {crop ->
-				updateCrop(superCrop)
+				updateCrop(crop)
 				Log.d(TAG, "updateCrop: $crop")
 			}
 		)

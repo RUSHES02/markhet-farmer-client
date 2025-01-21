@@ -136,4 +136,6 @@
     <string name="coming_soon_msg">We’re working to add this crop soon. Stay tuned!</string>
     <string name="add_new">Add New</string>
     <string name="other_crops">Other Crops</string>
+    <string name="region">Region</string>
+    <string name="error_qty">Please enter quantity</string>
 </resources>

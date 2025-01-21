@@ -313,6 +313,15 @@ class HomeViewModel (
 		}
 	}
 	
+	fun clearCropState(){
+		_updateCropState.update {
+			it.copy(
+				loading = false,
+				success = false
+			)
+		}
+	}
+	
 	private val _callState = MutableStateFlow(CreateCallState())
 	fun createCall(
 		toId: String,

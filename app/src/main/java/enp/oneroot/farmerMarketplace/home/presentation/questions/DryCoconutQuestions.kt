@@ -80,7 +80,7 @@ fun DryCoconutQuestionContainer(
 						isWithSemiHusk = !withHusk,
 						price = if (price == 0) null else price,
 					)
-					updateCrop(dryCoconut)
+					updateCrop(dryCoconutObject)
 				},
 				onBack = {
 					slide = 1
@@ -138,7 +138,7 @@ private fun DryCoconutStep1Questions(
 		mutableStateOf("")
 	}
 	Column(
-		verticalArrangement = Arrangement.spacedBy(8.dp),
+		verticalArrangement = Arrangement.spacedBy(12.dp),
 		horizontalAlignment = Alignment.Start
 	) {
 		Text(
@@ -371,7 +371,7 @@ private fun DryCoconutStep2Questions(
 		mutableStateOf("")
 	}
 	Column(
-		verticalArrangement = Arrangement.spacedBy(8.dp),
+		verticalArrangement = Arrangement.spacedBy(12.dp),
 		horizontalAlignment = Alignment.Start
 	) {
 		Text(
@@ -457,7 +457,7 @@ private fun DryCoconutStep2Questions(
 					if (errorHuskType.isEmpty()){
 						onSubmit(
 							huskType == 0,
-							price.toInt()
+							if (price.isEmpty()) 0 else price.toInt()
 						)
 					}
 				},

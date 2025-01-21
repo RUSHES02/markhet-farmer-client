@@ -53,6 +53,7 @@ fun NavGraphBuilder.homeNavGraph(
 					homeViewModel.updateCrop(crop)
 				},
 				updateCropState = updateCropState,
+				clearCropState = homeViewModel::clearCropState,
 				cropState = cropState.value,
 				getPrices = { cropType ->
 					homeViewModel.getPricesByCrop(cropType)

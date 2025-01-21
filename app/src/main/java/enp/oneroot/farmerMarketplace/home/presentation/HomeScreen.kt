@@ -4,6 +4,7 @@ import android.content.Intent
 import android.net.Uri
 import android.os.Build
 import android.util.Log
+import android.widget.Toast
 import androidx.annotation.RequiresApi
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -61,6 +62,7 @@ import enp.oneroot.farmerMarketplace.ui.theme.greyPrimary3
 import enp.oneroot.farmerMarketplace.ui.theme.secondaryColor2Trans2
 import enp.oneroot.farmerMarketplace.ui.theme.surfaceColor
 import com.google.accompanist.permissions.ExperimentalPermissionsApi
+import enp.oneroot.farmerMarketplace.core.presentation.components.LoadingOverlay
 import kotlin.collections.firstOrNull
 
 @RequiresApi(Build.VERSION_CODES.TIRAMISU)
@@ -75,6 +77,7 @@ fun HomeScreen(
 	getCropDetails: (CropTypes, String) -> Unit,
 	updateCrop: (SuperCrop) -> Unit,
 	updateCropState: CropState,
+	clearCropState: () -> Unit,
 	cropState: GetCropState,
 	getPrices: (CropTypes) -> Unit,
 	priceState: PriceState,
@@ -150,6 +153,12 @@ fun HomeScreen(
 	LaunchedEffect(updateCropState.loading) {
 		loadingIndicator = updateCropState.loading
 	}
+	LaunchedEffect(updateCropState.success) {
+		if (updateCropState.success){
+			Toast.makeText(context, "Crop Details updated successfully", Toast.LENGTH_SHORT).show()
+			clearCropState()
+		}
+	}
 	Scaffold(
 		topBar = {
 			HomeAppbar(
@@ -158,100 +167,109 @@ fun HomeScreen(
 			)
 		}
 	) { innerPadding ->
-		Column(
-			modifier = Modifier
-				.background(secondaryColor2Trans2)
-				.padding(top = innerPadding.calculateTopPadding())
-				.fillMaxSize(),
-			verticalArrangement = Arrangement.spacedBy(16.dp),
-		) {
-			if (!isLoading) {
-				HomeTabLayout(
-					modifier = Modifier
-						.fillMaxWidth(),
-					cropList = savedCropListState.cropList,
-					onClick = {
-						selectedTab = if (it != null) {
-							it
-						}else {
-							Crop()
-						}
-					},
-					addCrop = {
-						toManageCropScreen()
-					},
-					extraCrops = farmer.extraCrops.isNotEmpty()
-				)
-				if (selectedTab.cropType == null){
-					ComingSoonCrops(
+		Box {
+			Column(
+				modifier = Modifier
+					.background(secondaryColor2Trans2)
+					.padding(top = innerPadding.calculateTopPadding())
+					.fillMaxSize(),
+				verticalArrangement = Arrangement.spacedBy(16.dp),
+			) {
+				if (!isLoading) {
+					HomeTabLayout(
 						modifier = Modifier
 							.fillMaxWidth(),
-						extraCrops = farmer.extraCrops
+						cropList = savedCropListState.cropList,
+						onClick = {
+							selectedTab = if (it != null) {
+								it
+							} else {
+								Crop()
+							}
+						},
+						addCrop = {
+							toManageCropScreen()
+						},
+						extraCrops = farmer.extraCrops.isNotEmpty()
 					)
-				}else if (savedCropListState.cropList.isNotEmpty()) {
-					Box(
-						modifier = Modifier
-							.fillMaxWidth()
-							.padding(16.dp)
-					) {
-						LazyColumn(
-							verticalArrangement = Arrangement.spacedBy(16.dp),
+					if (selectedTab.cropType == null) {
+						ComingSoonCrops(
+							modifier = Modifier
+								.fillMaxWidth(),
+							extraCrops = farmer.extraCrops
+						)
+					} else if (savedCropListState.cropList.isNotEmpty()) {
+						Box(
+							modifier = Modifier
+								.fillMaxWidth()
+								.padding(16.dp)
 						) {
-							if (!cropDetailsState.loading) {
-								item {
-									CropInfoCard(
+							LazyColumn(
+								verticalArrangement = Arrangement.spacedBy(16.dp),
+							) {
+								if (!cropDetailsState.loading) {
+									item {
+										CropInfoCard(
+											modifier = Modifier
+												.fillMaxWidth(),
+											superCrop = cropDetailsState.crop!!,
+											updateCrop = { crop ->
+												Log.d(TAG, "updateCrop: $crop")
+												updateCrop(crop)
+											}
+										)
+									}
+								}
+								
+								items(cropPricesState.priceList.size) { i ->
+									val priceUi =
+										cropPricesState.priceList[i].toBuyerOverUi(context)
+									if (i >= cropPricesState.priceList.size - 1 && !cropPricesState.endReached && !cropPricesState.isLoading) {
+										loadNextPrices(selectedTab.cropType!!)
+									}
+									PriceHolder(
 										modifier = Modifier
 											.fillMaxWidth(),
-										superCrop = cropDetailsState.crop!!,
-										updateCrop = { crop ->
-											Log.d(TAG, "updateCrop: $crop")
-											updateCrop(crop)
+										buyerOverviewUI = priceUi,
+										onCall = { toId, cropType ->
+											createCall(
+												toId,
+												cropType,
+												cropDetailsState.crop!!.cropId
+											)
 										}
 									)
 								}
-							}
-							
-							items(cropPricesState.priceList.size) { i ->
-								val priceUi = cropPricesState.priceList[i].toBuyerOverUi(context)
-								if (i >= cropPricesState.priceList.size - 1 && !cropPricesState.endReached && !cropPricesState.isLoading) {
-									loadNextPrices(selectedTab.cropType!!)
-								}
-								PriceHolder(
-									modifier = Modifier
-										.fillMaxWidth(),
-									buyerOverviewUI = priceUi,
-									onCall = {toId, cropType ->
-										createCall(toId, cropType, cropDetailsState.crop!!.cropId)
+								
+								if (cropPricesState.isLoading) {
+									Log.d(TAG, "priceLoading: ${cropPricesState.isLoading}")
+									item {
+										Box(
+											modifier = Modifier
+												.height(50.dp)
+												.fillMaxWidth()
+												.clip(RoundedCornerShape(4.dp))
+												.then(ShimmerEffect())
+										)
 									}
-								)
-							}
-							
-							if (cropPricesState.isLoading) {
-								Log.d(TAG, "priceLoading: ${cropPricesState.isLoading}")
-								item {
-									Box(
-										modifier = Modifier
-											.height(50.dp)
-											.fillMaxWidth()
-											.clip(RoundedCornerShape(4.dp))
-											.then(ShimmerEffect())
-									)
 								}
 							}
 						}
-					}
-				}else if(!cropPricesState.isLoading) {
-					Box(
-						modifier = Modifier
-							.fillMaxWidth()
-							.clip(RoundedCornerShape(20f))
-							.background(surfaceColor),
-						contentAlignment = Alignment.Center
-					){
-						BuyersNotPresent()
+					} else if (!cropPricesState.isLoading) {
+						Box(
+							modifier = Modifier
+								.fillMaxWidth()
+								.clip(RoundedCornerShape(20f))
+								.background(surfaceColor),
+							contentAlignment = Alignment.Center
+						) {
+							BuyersNotPresent()
+						}
 					}
 				}
 			}
+			
+			LoadingOverlay(loadingIndicator)
 		}
 	}
 }
@@ -270,6 +288,7 @@ private fun HomeScreenPreview() {
 		loadNextPrices = { },
 		toManageCropScreen = { },
 		updateCrop = { },
+		clearCropState = {},
 		farmer = Farmer(),
 		serviceNumberState = ServiceNumState(),
 		createCall = { a, b, c -> },

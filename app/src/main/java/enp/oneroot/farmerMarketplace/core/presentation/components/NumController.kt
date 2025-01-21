@@ -37,9 +37,13 @@ fun NumController(
 	value: Int,
 	onValueChange: (Int) -> Unit,
 ) {
-	var numValue by remember { mutableStateOf(value.toString()) }
+	var numValue by remember { mutableStateOf(if (value == 0) "" else value.toString()) }
 	LaunchedEffect(numValue) {
-		onValueChange(numValue.toInt())
+		if (numValue.isEmpty()){
+			onValueChange(0)
+		}else {
+			onValueChange(numValue.toInt())
+		}
 	}
 	Row (
 		modifier = modifier,
@@ -61,8 +65,10 @@ fun NumController(
 		BasicTextField(
 			value = if(numValue == "0") "" else numValue,
 			onValueChange = {
-				if (it.isNotEmpty()) {
+				if (it.all { char -> char.isDigit() }) {
 					numValue = it
+				}else if (it.isEmpty()){
+					""
 				}
 			},
 			keyboardOptions = KeyboardOptions.Default.copy(

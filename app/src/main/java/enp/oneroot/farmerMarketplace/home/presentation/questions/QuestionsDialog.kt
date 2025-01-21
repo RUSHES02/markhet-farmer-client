@@ -70,6 +70,7 @@ fun QuestionsDialog(
 						updateCrop = {crop ->
 							updateCrop(crop)
 							Log.d(TAG, "updateCrop: $crop")
+							onDismiss()
 						}
 					)
 				}
@@ -78,7 +79,9 @@ fun QuestionsDialog(
 					TurmericQuestionContainer(
 						turmeric = superCrop,
 						updateCrop = {crop ->
+							Log.d(TAG, "updateCrop: ${crop}")
 							updateCrop(crop)
+							onDismiss()
 						}
 					)
 				}
@@ -88,6 +91,7 @@ fun QuestionsDialog(
 						dryCoconut = superCrop,
 						updateCrop = {crop ->
 							updateCrop(crop)
+							onDismiss()
 						}
 					)
 				}
@@ -96,7 +100,9 @@ fun QuestionsDialog(
 					TenderCoconutQuestionContainer(
 						tenderCoconut = superCrop,
 						updateCrop = {crop ->
+							Log.d(TAG, "UpdatedCrop: ${crop}")
 							updateCrop(crop)
+							onDismiss()
 						}
 					)
 				}

@@ -1,5 +1,6 @@
 package enp.oneroot.farmerMarketplace.home.presentation.questions
 
+import android.util.Log
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -16,6 +17,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -52,11 +54,15 @@ fun TurmericQuestionContainer(
 	turmeric: Turmeric,
 	updateCrop: (SuperCrop) -> Unit
 ){
+	val TAG = "TurmericQues"
 	var turmericObject by remember {
 		mutableStateOf(turmeric)
 	}
 	var slide by remember {
 		mutableIntStateOf(1)
+	}
+	LaunchedEffect(turmericObject) {
+		Log.d(TAG, "updatedCrop: ${turmericObject}")
 	}
 	
 	Box(
@@ -65,7 +71,8 @@ fun TurmericQuestionContainer(
 		if (slide == 1){
 			TenderCoconutStep1Questions(
 				onNext = { variety, polishType, turmericType ->
-					turmericObject.copy(
+					Log.d(TAG, "ques1: $variety || $polishType || $turmericType")
+					turmericObject = turmericObject.copy(
 						variety = variety,
 						polishType = polishType,
 						turmericType = turmericType
@@ -77,12 +84,13 @@ fun TurmericQuestionContainer(
 		}else if (slide == 2){
 			Turmeric2Questions(
 				onSubmit = { finger, bulb, total ->
-					turmericObject.copy(
+					Log.d(TAG, "ques2: $finger || $bulb || $total")
+					turmericObject = turmericObject.copy(
 						fingerQuantity = if (finger == 0) null else finger.toDouble(),
 						bulbQuantity = if (bulb == 0) null else bulb.toDouble(),
 						totalQuantity = if (total == 0) null else total.toDouble(),
 					)
-					updateCrop(turmeric)
+					updateCrop(turmericObject)
 				},
 				onBack = {
 					slide = 1
@@ -130,7 +138,7 @@ private fun TenderCoconutStep1Questions(
 	}
 	
 	Column(
-		verticalArrangement = Arrangement.spacedBy(8.dp),
+		verticalArrangement = Arrangement.spacedBy(12.dp),
 		horizontalAlignment = Alignment.Start
 	) {
 		Text(
@@ -174,7 +182,7 @@ private fun TenderCoconutStep1Questions(
 			modifier = Modifier
 				.fillMaxWidth(),
 			mandatoryField = true,
-			label = stringResource(R.string.variety_label),
+			label = stringResource(R.string.region),
 			menuList = TurmericOptions.varietyList,
 			error = errorVariety,
 			value = turmericVariety,
@@ -233,6 +241,7 @@ private fun Turmeric2Questions(
 	turmeric: Turmeric,
 ){
 	val TAG = "TCStep2Questions"
+	val context = LocalContext.current
 	val units = listOf("kg", "quintal", "ton")
 	var selectedUnit by remember {
 		mutableIntStateOf(0)
@@ -243,9 +252,13 @@ private fun Turmeric2Questions(
 	var bulbCount by remember {
 		mutableIntStateOf(turmeric.bulbQuantity?.toInt() ?: 0)
 	}
-	var totalQuantity by remember {
-		mutableStateOf(fingerCount + bulbCount)
+	var totalQuantity by remember(fingerCount, bulbCount) {
+		mutableIntStateOf(fingerCount + bulbCount)
 	}
+	var errorQty by remember {
+		mutableStateOf("")
+	}
+	
 	Column(
 		verticalArrangement = Arrangement.spacedBy(8.dp),
 		horizontalAlignment = Alignment.Start
@@ -257,7 +270,7 @@ private fun Turmeric2Questions(
 		)
 		
 		Column(
-			verticalArrangement = Arrangement.spacedBy(4.dp),
+			verticalArrangement = Arrangement.spacedBy(12.dp),
 			horizontalAlignment = Alignment.Start
 		) {
 			Text(
@@ -355,11 +368,14 @@ private fun Turmeric2Questions(
 			CustomButton(
 				text = stringResource(R.string.submit),
 				onClick = {
-					onSubmit(
-						fingerCount,
-						bulbCount,
-						totalQuantity
-					)
+					errorQty = if (totalQuantity == 0) context.getString(R.string.error_qty) else ""
+					if (errorQty.isEmpty()) {
+						onSubmit(
+							fingerCount,
+							bulbCount,
+							totalQuantity
+						)
+					}
 				},
 				modifier = Modifier
 					.weight(1f)

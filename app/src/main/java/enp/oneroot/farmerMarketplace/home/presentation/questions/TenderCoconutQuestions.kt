@@ -1,5 +1,6 @@
 package enp.oneroot.farmerMarketplace.home.presentation.questions
 
+import android.util.Log
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -133,7 +134,7 @@ private fun TenderCoconutStep1Questions(
 		mutableStateOf("")
 	}
 	Column(
-		verticalArrangement = Arrangement.spacedBy(8.dp),
+		verticalArrangement = Arrangement.spacedBy(12.dp),
 		horizontalAlignment = Alignment.Start
 	) {
 		Text(
@@ -243,7 +244,8 @@ private fun TenderCoconutStep1Questions(
 						.fillMaxWidth(),
 					value = readyInDays,
 					onValueChange = {
-						cutCycle = it
+//						Log.d(TAG, "NextHar: ${DateCalculator.addDaysToToday(it.toLong())}")
+						readyInDays = it
 					},
 				)
 				if (errorDays.isNotEmpty()) {
@@ -366,7 +368,7 @@ private fun TenderCoconutStep2Questions(
 		mutableStateOf("")
 	}
 	Column(
-		verticalArrangement = Arrangement.spacedBy(8.dp),
+		verticalArrangement = Arrangement.spacedBy(12.dp),
 		horizontalAlignment = Alignment.Start
 	) {
 		Text(
@@ -482,10 +484,10 @@ private fun TenderCoconutStep2Questions(
 					errorHasSpots = if (hasSpots == -1) context.getString(R.string.error_spots) else ""
 					if (errorNuts.isEmpty() && errorHasSpots.isEmpty()){
 						onSubmit(
-							height.toInt(),
-							numberOfNuts.toInt(),
+							if (height.isEmpty()) 0 else height.toInt(),
+							if (numberOfNuts.isEmpty()) 0 else numberOfNuts.toInt(),
 							hasSpotsList[hasSpots] == "Yes",
-							price.toInt()
+							if (price.isEmpty()) 0 else price.toInt()
 						)
 					}
 				},
