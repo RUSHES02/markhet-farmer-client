@@ -185,6 +185,7 @@ private fun DryCoconutStep1Questions(
 			label = stringResource(R.string.variety_label),
 			menuList = DryCoconutOptions.varietyList,
 			error = errorVariety,
+			value = dcVariety,
 			placeholder = stringResource(R.string.variety_ph),
 			onValueChange = {
 				dcVariety = it
@@ -306,9 +307,9 @@ private fun DryCoconutStep1Questions(
 			NumController(
 				modifier = Modifier
 					.fillMaxWidth(),
-				value = readyInDays,
+				value = cutCycle,
 				onValueChange = {
-					readyInDays = it
+					cutCycle = it
 				},
 			)
 		}
@@ -323,7 +324,14 @@ private fun DryCoconutStep1Questions(
 				errorDays = if (harvestReady == 1 && readyInDays == 0) context.getString(R.string.no_days_error) else ""
 				errorCutCycle = if (cutCycle == 0) context.getString(R.string.cut_cycle_error) else ""
 				errorNuts = if (numberOfNuts.isEmpty()) context.getString(R.string.error_nuts) else ""
-				if (errorVariety.isEmpty() && errorHarvestReady.isEmpty() && errorTrees.isEmpty() && errorNuts.isEmpty() && errorDays.isEmpty() && errorCutCycle.isEmpty() && errorNuts.isEmpty()){
+				if (
+					errorVariety.isEmpty() &&
+					errorTrees.isEmpty() &&
+					errorHarvestReady.isEmpty() &&
+					errorDays.isEmpty() &&
+					errorCutCycle.isEmpty() &&
+					errorNuts.isEmpty()
+				){
 					onNext(
 						dcVariety,
 						harvestReadyOptions[harvestReady] == "Yes",

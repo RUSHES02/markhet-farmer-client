@@ -100,6 +100,7 @@ private fun BananaStep1Questions(
 ){
 	val context = LocalContext.current
 	val TAG = "BananaStep1Questions"
+	Log.d(TAG, "Banana: $banana")
 	var bananaVariety by remember {
 		mutableStateOf(if(banana.variety == null) "" else banana.variety)
 	}
@@ -175,6 +176,7 @@ private fun BananaStep1Questions(
 			label = stringResource(R.string.variety_label),
 			menuList = BananaOptions.varietyList,
 			error = errorVariety,
+			value = bananaVariety,
 			placeholder = stringResource(R.string.variety_ph),
 			onValueChange = {
 				bananaVariety = it
