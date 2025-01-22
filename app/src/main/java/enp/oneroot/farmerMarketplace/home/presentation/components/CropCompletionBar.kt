@@ -43,7 +43,7 @@ fun CropCompletionBar(
 	bookingStatus: CropProfileStatus
 ) {
 	
-	var CropStatusList = mutableListOf(
+	var cropStatusList = mutableListOf(
 		CropStatusUi(
 			status = CropProfileStatus.RTH,
 			heading = stringResource(R.string.step_1),
@@ -71,7 +71,7 @@ fun CropCompletionBar(
 	Row(
 		modifier = modifier
 	) {
-		CropStatusList.forEachIndexed { index, progress ->
+		cropStatusList.forEachIndexed { index, progress ->
 			if (found){
 				StatusTab(status = progress.copy(barType = CropStatusBarType.INCOMPLETE))
 			}else {

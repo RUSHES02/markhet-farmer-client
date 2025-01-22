@@ -1,6 +1,5 @@
 package enp.oneroot.farmerMarketplace.authentication.presentation.navigation
 
-import android.util.Log
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -31,8 +30,6 @@ fun NavGraphBuilder.authenticationGraph(
 	navigation<AuthenticationGraph>(
 		startDestination = LanguageScreen,
 	){
-		val TAG = "AuthGraph"
-		
 		composable<LanguageScreen> { entry ->
 			val authenticationViewModel: AuthenticationViewModel = entry.sharedViewModel<AuthenticationViewModel>(navController)
 			LanguageScreen(
@@ -99,15 +96,12 @@ fun NavGraphBuilder.authenticationGraph(
 					authenticationViewModel.saveMobileNumber(mobileNumber)
 				},
 				onLoginSuccess = {
-					Log.d(TAG, "login process")
 					navController.navigate(AppNavGraph)
 				},
 				onVerifyOtpSuccess = {
-					Log.d(TAG, "signup process")
 					navController.navigate(AuthDetailsScreen)
 				},
 				onWrongUser = {
-					Log.d(TAG, "signup process")
 					navController.navigate(WrongUser)
 				},
 				sendOtpState = sendOtpState,

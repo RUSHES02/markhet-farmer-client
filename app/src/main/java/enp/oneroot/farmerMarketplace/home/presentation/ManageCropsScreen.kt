@@ -1,6 +1,5 @@
 package enp.oneroot.farmerMarketplace.home.presentation
 
-import android.util.Log
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -79,7 +78,6 @@ fun ManageCropsScreen(
 	LaunchedEffect(createCropState.loading) {
 		loadingIndicator = createCropState.loading
 	}
-	Log.d("ManageCrop", "Screen opened")
 	Scaffold(
 		topBar = {
 			CustomAppBar(

@@ -52,7 +52,6 @@ fun CallLogScreen(
 	createCall: (String, CropTypes, String) -> Unit,
 	clearServiceNumber: () -> Unit
 ) {
-	val TAG = "CallLogScreen"
 	val context = LocalContext.current
 	val mixPanel: MixpanelAPI = koinInject()
 	

@@ -1,6 +1,5 @@
 package enp.oneroot.farmerMarketplace.authentication.data.remote.networking
 
-import android.util.Log
 import enp.oneroot.farmerMarketplace.authentication.data.remote.dto.AuthResponse
 import enp.oneroot.farmerMarketplace.authentication.data.remote.dto.CreateFarmResponse
 import enp.oneroot.farmerMarketplace.authentication.data.remote.dto.GetCoordinatesResponse
@@ -22,6 +21,7 @@ import enp.oneroot.farmerMarketplace.authentication.data.remote.request.SendOtpR
 import enp.oneroot.farmerMarketplace.authentication.data.remote.request.SignUpRequest
 import enp.oneroot.farmerMarketplace.authentication.data.remote.request.UpdateFcmRequest
 import enp.oneroot.farmerMarketplace.authentication.domain.modal.Auth
+import enp.oneroot.farmerMarketplace.authentication.domain.modal.Farm
 import enp.oneroot.farmerMarketplace.authentication.domain.modal.PincodeInfoList
 import enp.oneroot.farmerMarketplace.authentication.domain.modal.RefreshToken
 import enp.oneroot.farmerMarketplace.authentication.domain.modal.SendOtp
@@ -31,7 +31,6 @@ import enp.oneroot.farmerMarketplace.core.domain.util.NetworkError
 import enp.oneroot.farmerMarketplace.core.domain.util.Result
 import enp.oneroot.farmerMarketplace.core.domain.util.map
 import enp.oneroot.farmerMarketplace.home.domain.modal.Coordinates
-import enp.oneroot.farmerMarketplace.authentication.domain.modal.Farm
 import io.ktor.client.HttpClient
 import io.ktor.client.request.get
 import io.ktor.client.request.parameter
@@ -40,13 +39,11 @@ import io.ktor.client.request.post
 import io.ktor.client.request.setBody
 import io.ktor.http.ContentType
 import io.ktor.http.contentType
-import kotlinx.serialization.json.Json
 import java.net.URLEncoder
 
 class AuthDataSource(
 	private val httpClient: HttpClient
 ) {
-	val TAG = "AuthDataSource"
 	suspend fun sendOtp(request: SendOtpRequest): Result<SendOtp, NetworkError> {
 		val encodedTemplate = URLEncoder.encode("MarkhetFarmer", "UTF-8")
 		return safeCall<SendOtpResponse> {

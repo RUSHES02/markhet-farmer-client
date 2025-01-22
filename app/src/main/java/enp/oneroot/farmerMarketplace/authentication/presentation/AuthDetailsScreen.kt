@@ -1,7 +1,5 @@
 package enp.oneroot.farmerMarketplace.authentication.presentation
 
-import android.util.Log
-import androidx.appcompat.app.AppCompatDelegate
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -41,8 +39,6 @@ fun AuthDetailsScreen(
 	authState: AuthenticationState,
 	onSuccess: () -> Unit,
 ) {
-	val TAG = "UserDetailsScreen"
-	val lngTag = AppCompatDelegate.getApplicationLocales().toLanguageTags()
 //	var authActionType: AuthActionType = if (authState.auth.status == 404) AuthActionType.SIGN_UP else AuthActionType.LOGIN
 	val context = LocalContext.current
 	var name by remember { mutableStateOf("") }
@@ -56,10 +52,8 @@ fun AuthDetailsScreen(
 		mutableStateOf(false)
 	}
 	LaunchedEffect(pincode) {
-		Log.d(TAG, "Pincode: $pincode")
 		if (pincode.length == 6) {
 			getPincodeInfo(pincode)
-			Log.d(TAG, "Pincode: $pincode fetched")
 		}
 	}
 	
@@ -85,7 +79,6 @@ fun AuthDetailsScreen(
 	}
 	LaunchedEffect(authState) {
 		if (authState.success) {
-			Log.d(TAG, "signUpUserState: $authState")
 			loadingIndicator = false
 			onSuccess()
 		}else{

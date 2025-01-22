@@ -12,15 +12,11 @@ import enp.oneroot.farmerMarketplace.home.data.remote.mapper.toPrice
 import enp.oneroot.farmerMarketplace.home.domain.modal.Price
 import io.ktor.client.HttpClient
 import io.ktor.client.request.get
-import io.ktor.client.request.headers
 import io.ktor.client.request.parameter
-import java.net.URLEncoder
 
 class HomeDataSource(
 	private val httpClient: HttpClient
 ) {
-	
-	private val TAG = "HomeDataSource"
 	
 	suspend fun getCropById(
 		crop: String,

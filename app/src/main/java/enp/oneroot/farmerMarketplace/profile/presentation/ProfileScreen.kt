@@ -2,7 +2,6 @@ package enp.oneroot.farmerMarketplace.profile.presentation
 
 import android.content.Intent
 import android.net.Uri
-import android.util.Log
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -16,7 +15,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -75,7 +73,6 @@ fun ProfileScreen(
 	toBookings: () -> Unit,
 	manageCrops: () -> Unit
 ) {
-	val TAG = "ProfileScreen"
 	val context = LocalContext.current
 	val mixPanel: MixpanelAPI = koinInject()
 	
@@ -88,8 +85,6 @@ fun ProfileScreen(
 	LaunchedEffect(Unit) {
 		getBuyerDetails()
 	}
-	
-	Log.d(TAG, "ProfileScreen: $farmerDetails")
 	
 	var languageEditDialog by remember {
 		mutableStateOf(false)
@@ -189,7 +184,6 @@ fun ProfileScreen(
 					}
 				}
 				
-				Log.d(TAG, "ExtraCrops: ${farmerDetails?.extraCrops}")
 				Row(
 					modifier = Modifier
 						.height(IntrinsicSize.Min)
@@ -198,7 +192,6 @@ fun ProfileScreen(
 					horizontalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterHorizontally)
 				) {
 					farmerDetails?.crops?.forEachIndexed { i, cropType ->
-						Log.d(TAG, "CropTypes: $cropType")
 						Text(
 							text = CropHelper.getCropName(cropType),
 							style = MaterialTheme.typography.bodyMedium,

@@ -2,7 +2,6 @@ package enp.oneroot.farmerMarketplace.bookings.presentation
 
 import android.content.Intent
 import android.net.Uri
-import android.util.Log
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -69,7 +68,6 @@ fun BookingsScreen(
 	createCall: (String, CropTypes, String) -> Unit,
 	clearServiceNumState: () -> Unit
 ) {
-	val TAG = "BookingsScreen"
 	val context = LocalContext.current
 	val mixPanel: MixpanelAPI = koinInject()
 	LaunchedEffect(Unit) {
@@ -90,7 +88,6 @@ fun BookingsScreen(
 		}else {
 			isLoading = false
 			selectedTab = savedCropListState.cropList.firstOrNull() ?: Crop()
-			Log.d(TAG, "SavedCrops: ${savedCropListState.cropList}")
 		}
 	}
 	
@@ -100,7 +97,6 @@ fun BookingsScreen(
 	LaunchedEffect(bookingsListState) {
 		if (bookingsListState.success) {
 			bookingList = bookingsListState.bookingsList.map { it.toBookingUi(context) }
-			Log.d(TAG, "BookingsScreen: $bookingList")
 		}
 	}
 	
@@ -224,7 +220,6 @@ fun BookingsScreen(
 						verticalArrangement = Arrangement.spacedBy(4.dp),
 					) {
 						items(bookingList.size) {
-							Log.d(TAG, "Bookings: $it")
 							BookingsHolder(
 								bookingUi = bookingList[it],
 								modifier = Modifier,

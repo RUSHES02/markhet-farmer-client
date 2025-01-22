@@ -1,14 +1,13 @@
 package enp.oneroot.farmerMarketplace.calls.presentation.viewModel
 
-import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import enp.oneroot.farmerMarketplace.calls.presentation.state.CallRecordState
-import enp.oneroot.farmerMarketplace.calls.presentation.state.CreateCallState
-import enp.oneroot.farmerMarketplace.calls.presentation.state.ServiceNumState
 import enp.oneroot.farmerMarketplace.calls.data.repository.GetCallPaginator
 import enp.oneroot.farmerMarketplace.calls.domain.CallsRepository
 import enp.oneroot.farmerMarketplace.calls.domain.modal.Call
+import enp.oneroot.farmerMarketplace.calls.presentation.state.CallRecordState
+import enp.oneroot.farmerMarketplace.calls.presentation.state.CreateCallState
+import enp.oneroot.farmerMarketplace.calls.presentation.state.ServiceNumState
 import enp.oneroot.farmerMarketplace.core.domain.CropTypes
 import enp.oneroot.farmerMarketplace.core.domain.modal.Farmer
 import enp.oneroot.farmerMarketplace.core.domain.util.NetworkError
@@ -31,14 +30,10 @@ class CallsViewModel(
 	private val callsRepository: CallsRepository,
 	private val profileRepository: ProfileRepository
 ): ViewModel() {
-	
-	private val TAG = "CallsVM"
-	
 	private val _farmerFlow = MutableStateFlow(Farmer())
 	fun getFarmerDetails(){
 		viewModelScope.launch(Dispatchers.IO) {
 			_farmerFlow.value = profileRepository.getFarmerDetails().first()
-			Log.d(TAG, "farmerDetails: ${_farmerFlow.value.name}")
 		}
 	}
 	
@@ -70,7 +65,6 @@ class CallsViewModel(
 			result
 				.onSuccess { items ->
 					_callRecordState.update {
-						Log.d(TAG, "${items}")
 						it.copy(
 							calls = (_callRecordState.value.calls + items),
 							page = _callRecordState.value.page + 1,

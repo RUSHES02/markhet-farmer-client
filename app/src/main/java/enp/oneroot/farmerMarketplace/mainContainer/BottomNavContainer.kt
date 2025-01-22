@@ -1,7 +1,6 @@
 package enp.oneroot.farmerMarketplace.mainContainer
 
 import android.os.Build
-import android.util.Log
 import androidx.annotation.RequiresApi
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -14,8 +13,6 @@ import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.shadow
@@ -28,30 +25,35 @@ import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
-import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import enp.oneroot.farmerMarketplace.bookings.presentation.navigation.bookingsNavGraph
 import enp.oneroot.farmerMarketplace.calls.presentation.navigation.callNavGraph
-import enp.oneroot.farmerMarketplace.core.presentation.navigation.AuthenticationGraph
-import enp.oneroot.farmerMarketplace.core.presentation.navigation.sharedViewModel
 import enp.oneroot.farmerMarketplace.home.presentation.navigation.homeNavGraph
 import enp.oneroot.farmerMarketplace.mainContainer.presentation.navigation.BottomNavScreens
 import enp.oneroot.farmerMarketplace.mainContainer.presentation.navigation.HomeNavGraph
-import enp.oneroot.farmerMarketplace.mainContainer.presentation.navigation.MainContainer
-import enp.oneroot.farmerMarketplace.mainContainer.presentation.navigation.ProfileNavGraph
-import enp.oneroot.farmerMarketplace.profile.presentation.ProfileScreen
 import enp.oneroot.farmerMarketplace.profile.presentation.navigation.profileNavGraph
-import enp.oneroot.farmerMarketplace.profile.presentation.viewModel.ProfileViewModel
 import enp.oneroot.farmerMarketplace.ui.theme.greyPrimary1
 import enp.oneroot.farmerMarketplace.ui.theme.greySecondary2
 import enp.oneroot.farmerMarketplace.ui.theme.secondaryColor1
 import enp.oneroot.farmerMarketplace.ui.theme.surfaceColor
+import enp.oneroot.farmerMarketplace.R
 
 @RequiresApi(Build.VERSION_CODES.TIRAMISU)
 @Composable
 fun BottomNavContainer(parentNavHost: NavHostController){
-	val TAG = "BottomNavContainer"
+	
+	val context = LocalContext.current
+	fun getTabName(name: String): String{
+		return when (name){
+			"Home" -> context.getString(R.string.home)
+			"Calls" -> context.getString(R.string.calls)
+			"Bookings" -> context.getString(R.string.bookings)
+			"Me" -> context.getString(R.string.me)
+			else -> ""
+		}
+	}
+	
 	val bottomNavScreenList = listOf(
 		BottomNavScreens.Home,
 		BottomNavScreens.Calls,
@@ -59,7 +61,6 @@ fun BottomNavContainer(parentNavHost: NavHostController){
 		BottomNavScreens.Profile
 	)
 	val navController = rememberNavController()
-	val context = LocalContext.current
 	Scaffold(
 		bottomBar = {
 			NavigationBar(
@@ -95,7 +96,7 @@ fun BottomNavContainer(parentNavHost: NavHostController){
 						},
 						label = {
 							Text(
-								text = screen.name,
+								text = getTabName(screen.name),
 								style = MaterialTheme.typography.titleSmall,
 								fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,
 							)

@@ -1,6 +1,5 @@
 package enp.oneroot.farmerMarketplace.home.presentation.components
 
-import android.util.Log
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.Image
@@ -124,7 +123,6 @@ fun HomeTabLayout(
 					icon = R.drawable.ic_add,
 					label = stringResource(R.string.add_new),
 					onClick = {
-						Log.d("HomeTabLayout", "Add New")
 						addCrop()
 					},
 				)

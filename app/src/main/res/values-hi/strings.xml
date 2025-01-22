@@ -96,7 +96,6 @@
     <string name="get_buyers">खरीदार प्राप्त करें</string>
     <string name="accepted">स्वीकार किया गया</string>
     <string name="rejected">अस्वीकृत</string>
-    <string name="bookings">बुकिंग्स</string>
     <string name="accept_booking">बुकिंग स्वीकार करें</string>
     <string name="booking_cnf">क्या आप इस बुकिंग को स्वीकार करना सुनिश्चित हैं?</string>
     <string name="reject_booking">बुकिंग अस्वीकार करें</string>
@@ -115,7 +114,6 @@
     <string name="no_buyers">चिंता न करें, और अधिक खरीदार जल्द ही आएंगे!</string>
     <string name="wrong_user_heading">ओह! आप किसान ऐप पर हैं</string>
     <string name="wrong_user_subhead">ऐसा लगता है कि आप खरीदार के रूप में लॉग इन करने की कोशिश कर रहे हैं। अपने खाते तक पहुँचने के लिए खरीदार ऐप पर स्विच करें।</string>
-    <string name="calls">कॉल्स</string>
     <string name="today">आज</string>
     <string name="yesterday">कल</string>
     <string name="missed">मिस्ड</string>
@@ -136,4 +134,11 @@
     <string name="coming_soon_msg">हम जल्द ही इस फसल को जोड़ने पर काम कर रहे हैं। बने रहें!</string>
     <string name="add_new">नया जोड़ें</string>
     <string name="other_crops">अन्य फसलें</string>
+    <string name="home">घर</string>
+    <string name="calls">कॉल्स</string>
+    <string name="bookings">बुकिंग्स</string>
+    <string name="me">मैं</string>
+    <string name="region">क्षेत्र</string>
+    <string name="error_qty">कृपया मात्रा दर्ज करें</string>
+    <string name="error_pincode">कृपया पिन कोड दर्ज करें</string>
 </resources>

@@ -1,6 +1,5 @@
 package enp.oneroot.farmerMarketplace.authentication.presentation
 
-import android.util.Log
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -50,7 +49,6 @@ fun LanguageScreen(
 		Language("Tamil", "ta"),
 		Language("Kanada", "kn")
 	)
-	val TAG = "LanguageScreen"
 	var selected by remember {
 		mutableIntStateOf(0)
 	}
@@ -96,7 +94,6 @@ fun LanguageScreen(
 				verticalArrangement = Arrangement.spacedBy(16.dp)
 			) {
 				languageList.forEachIndexed { i, language ->
-					Log.d(TAG, "Language: ${(AppCompatDelegate.getApplicationLocales().toLanguageTags())}")
 					LanguageHolder(
 						onClick = {
 							selected = i
@@ -105,7 +102,6 @@ fun LanguageScreen(
 							)
 							selectedLanguage =
 								AppCompatDelegate.getApplicationLocales().toLanguageTags()
-							Log.d(TAG, "Language: ${language.code} || $selectedLanguage")
 						},
 						isSelected = selectedLanguage == language.code,
 						language = language,

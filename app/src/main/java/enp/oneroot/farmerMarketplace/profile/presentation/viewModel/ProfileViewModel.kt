@@ -1,7 +1,6 @@
 package enp.oneroot.farmerMarketplace.profile.presentation.viewModel
 
 import android.content.Context
-import android.util.Log
 import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -32,8 +31,6 @@ class ProfileViewModel(
 	private val cropsRepository: CropsRepository,
 ): ViewModel() {
 	
-	private val TAG = "ProfileVM"
-	
 	private val _events = Channel<ErrorEvent>()
 	val events = _events.receiveAsFlow()
 	
@@ -50,7 +47,6 @@ class ProfileViewModel(
 			profileRepository.getFarmerDetails().collect { buyer ->
 				farmerFlow.value = buyer
 			}
-			Log.d(TAG, "getBuyerDetails: ${farmerFlow.value}")
 		}
 	}
 	
@@ -78,7 +74,6 @@ class ProfileViewModel(
 							)
 						}
 						_events.send(ErrorEvent.Error(it))
-						Log.d(TAG, "SendOtp: Error")
 					}
 			}
 		}
@@ -97,14 +92,12 @@ class ProfileViewModel(
 					userId = farmerFlow.value?.farmerId!!
 				)
 				.onSuccess {
-					Log.d(TAG, "logout: Success")
 					_logoutState.update { it.copy(
 						loading = false,
 						success = true
 					) }
 				}
 				.onError {
-					Log.d(TAG, "logout: $it")
 					_logoutState.update { it.copy(
 						loading = false,
 						success = false
@@ -126,7 +119,6 @@ class ProfileViewModel(
 					cropList = cropList
 				)
 			}
-			Log.d(TAG, "CropList: ${_savedCropListState.value}")
 		}
 	}
 	
@@ -136,7 +128,6 @@ class ProfileViewModel(
 		viewModelScope.launch(Dispatchers.IO) {
 			_createCropState.update { it.copy(loading = true) }
 			val farmId = farmerFlow.value!!.farmId
-			Log.d(TAG, " Farm Id: $farmId")
 			cropsRepository
 				.createCrops(
 					farmId = farmId!!,

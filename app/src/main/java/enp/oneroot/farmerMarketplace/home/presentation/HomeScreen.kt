@@ -3,7 +3,6 @@ package enp.oneroot.farmerMarketplace.home.presentation
 import android.content.Intent
 import android.net.Uri
 import android.os.Build
-import android.util.Log
 import android.widget.Toast
 import androidx.annotation.RequiresApi
 import androidx.compose.foundation.Image
@@ -40,11 +39,14 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.google.accompanist.permissions.ExperimentalPermissionsApi
+import com.mixpanel.android.mpmetrics.MixpanelAPI
 import enp.oneroot.farmerMarketplace.R
 import enp.oneroot.farmerMarketplace.authentication.presentation.components.CropTile
 import enp.oneroot.farmerMarketplace.calls.presentation.state.ServiceNumState
 import enp.oneroot.farmerMarketplace.core.domain.CropTypes
 import enp.oneroot.farmerMarketplace.core.domain.modal.Farmer
+import enp.oneroot.farmerMarketplace.core.presentation.components.LoadingOverlay
 import enp.oneroot.farmerMarketplace.core.presentation.components.ShimmerEffect
 import enp.oneroot.farmerMarketplace.crops.domain.modal.Crop
 import enp.oneroot.farmerMarketplace.crops.domain.modal.SuperCrop
@@ -61,9 +63,6 @@ import enp.oneroot.farmerMarketplace.ui.theme.greyPrimary2
 import enp.oneroot.farmerMarketplace.ui.theme.greyPrimary3
 import enp.oneroot.farmerMarketplace.ui.theme.secondaryColor2Trans2
 import enp.oneroot.farmerMarketplace.ui.theme.surfaceColor
-import com.google.accompanist.permissions.ExperimentalPermissionsApi
-import com.mixpanel.android.mpmetrics.MixpanelAPI
-import enp.oneroot.farmerMarketplace.core.presentation.components.LoadingOverlay
 import org.json.JSONObject
 import org.koin.compose.koinInject
 import kotlin.collections.firstOrNull
@@ -91,9 +90,7 @@ fun HomeScreen(
 	createCall: (String, CropTypes, String) -> Unit,
 	clearServiceNumState: () -> Unit
 ) {
-	val TAG = "HomeScreen"
 	LaunchedEffect(farmer) {
-		Log.d(TAG,"getFarmerDetails $farmer")
 	}
 	val mixPanel: MixpanelAPI = koinInject()
 	LaunchedEffect(isFirstSession) {
@@ -110,7 +107,7 @@ fun HomeScreen(
 		}
 	}
 	val context = LocalContext.current
-	var selectedTab by remember() {
+	var selectedTab by remember {
 		mutableStateOf(savedCropListState.cropList.firstOrNull() ?: Crop())
 	}
 	var isLoading by remember {
@@ -122,7 +119,6 @@ fun HomeScreen(
 		}else {
 			isLoading = false
 			selectedTab = savedCropListState.cropList.firstOrNull() ?: Crop()
-			Log.d(TAG, "SavedCrops: ${savedCropListState.cropList}")
 		}
 	}
 	var cropDetailsState by remember(cropState) {
@@ -232,7 +228,6 @@ fun HomeScreen(
 												.fillMaxWidth(),
 											superCrop = cropDetailsState.crop!!,
 											updateCrop = { crop ->
-												Log.d(TAG, "updateCrop: $crop")
 												updateCrop(crop)
 											}
 										)
@@ -263,7 +258,6 @@ fun HomeScreen(
 								}
 								
 								if (cropPricesState.isLoading) {
-									Log.d(TAG, "priceLoading: ${cropPricesState.isLoading}")
 									item {
 										Box(
 											modifier = Modifier

@@ -1,6 +1,5 @@
 package enp.oneroot.farmerMarketplace.home.presentation.components
 
-import android.util.Log
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
@@ -31,7 +30,6 @@ fun PriceHolder(
 	buyerOverviewUI: BuyerOverviewUI,
 	onCall: (String, CropTypes) -> Unit
 ) {
-	Log.d("PriceHolder", "PriceHolder: $buyerOverviewUI")
 	Row (
 		modifier = modifier
 			.clip(RoundedCornerShape(20f))

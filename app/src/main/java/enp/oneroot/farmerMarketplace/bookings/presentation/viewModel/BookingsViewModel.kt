@@ -1,6 +1,5 @@
 package enp.oneroot.farmerMarketplace.bookings.presentation.viewModel
 
-import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import enp.oneroot.farmerMarketplace.bookings.domain.BookingsRepository
@@ -20,14 +19,12 @@ import enp.oneroot.farmerMarketplace.home.presentation.state.GetCropListState
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
-import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import kotlin.onSuccess
 
 class BookingsViewModel(
 	private val bookingsRepository: BookingsRepository,
@@ -36,14 +33,12 @@ class BookingsViewModel(
 	private val callsRepository: CallsRepository
 ): ViewModel() {
 	
-	private val TAG = "BookingsVM"
 	private val _farmerDetails = MutableStateFlow(Farmer())
 	val farmerDetails = _farmerDetails.asStateFlow()
 	
 	fun getFarmerDetails(){
 		viewModelScope.launch(Dispatchers.IO) {
 			_farmerDetails.value = homeRepository.getFarmerDetails().first()
-			Log.d(TAG, "getBuyerDetails: ${_farmerDetails.value}")
 		}
 	}
 	
@@ -70,15 +65,12 @@ class BookingsViewModel(
 					cropList = cropList
 				)
 			}
-			Log.d(TAG, "CropList: ${_savedCropListState.value}")
 		}
 	}
 	
 	private val _bookingsListState = mutableMapOf<CropTypes, MutableStateFlow<BookingListState>>()
 	val currentBookingList = MutableStateFlow(BookingListState())
 	fun getBookingsByCrop(cropType: CropTypes) {
-		Log.d(TAG, "Get Bookings.1: ${_bookingsListState[cropType]?.value?.bookingsList}")
-		Log.d(TAG, "Get Bookings2.2: ${!_bookingsListState.containsKey(cropType)}")
 		if (!_bookingsListState.containsKey(cropType)) {
 			_bookingsListState[cropType] = MutableStateFlow(BookingListState())
 			fetchBookingsByCrop(cropType)
@@ -87,7 +79,6 @@ class BookingsViewModel(
 			it.copy(
 				bookingsList = _bookingsListState[cropType]?.value?.bookingsList ?: emptyList()
 			) }
-		Log.d(TAG, "Get Prices2.3: ${currentBookingList.value.bookingsList}")
 	}
 	
 	fun fetchBookingsByCrop(cropType: CropTypes){
@@ -145,7 +136,6 @@ class BookingsViewModel(
 							status = status
 						)
 					}
-					Log.d(TAG, "updateReservation: ${booking}")
 					getBookingsByCrop(booking.cropType)
 				}
 				.onError {

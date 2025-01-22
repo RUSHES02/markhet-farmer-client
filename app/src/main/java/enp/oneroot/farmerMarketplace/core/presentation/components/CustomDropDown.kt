@@ -1,6 +1,5 @@
 package enp.oneroot.farmerMarketplace.core.presentation.components
 
-import android.util.Log
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -75,7 +74,6 @@ fun CustomDropDown(
 		mutableStateOf(error)
 	}
 	
-	Log.d("CustomDropDown", "completeList: $menuList")
 	Column(
 		modifier = modifier,
 		verticalArrangement = Arrangement.spacedBy(8.dp),

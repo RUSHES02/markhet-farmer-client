@@ -1,6 +1,5 @@
 package enp.oneroot.farmerMarketplace.authentication.data.repository
 
-import android.util.Log
 import enp.oneroot.farmerMarketplace.authentication.data.remote.networking.AuthDataSource
 import enp.oneroot.farmerMarketplace.authentication.data.remote.request.CoordinatesRequest
 import enp.oneroot.farmerMarketplace.authentication.data.remote.request.CreateFarmRequest
@@ -40,7 +39,6 @@ class AuthenticationRepositoryImpl(
 				template = encodedTemplate
 			)
 		)
-		Log.d(TAG, "SendOtp: $response")
 		return response
 	}
 	
@@ -56,8 +54,6 @@ class AuthenticationRepositoryImpl(
 				deviceId = deviceId
 			)
 		)
-		Log.d(TAG, "Login: $response")
-		
 		return response
 	}
 	
@@ -89,8 +85,6 @@ class AuthenticationRepositoryImpl(
 				cropNames = crops
 			)
 		)
-		Log.d(TAG, "SignUp: $response")
-		
 		return response
 	}
 	
@@ -180,6 +174,5 @@ class AuthenticationRepositoryImpl(
 	
 	override suspend fun saveUser(farmer: Farmer) {
 		farmerDao.updateFarmer(farmer.toFarmerEntity())
-		Log.d(TAG, "saveUser: $farmer")
 	}
 }

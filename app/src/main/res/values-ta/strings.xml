@@ -96,7 +96,6 @@
     <string name="get_buyers">வாங்குபவர்களைப் பெறவும்</string>
     <string name="accepted">ஏற்றுக்கொள்ளப்பட்டது</string>
     <string name="rejected">நிராகரிக்கப்பட்டது</string>
-    <string name="bookings">முன்பதிவுகள்</string>
     <string name="accept_booking">முன்பதிவை ஏற்கவும்</string>
     <string name="booking_cnf">இந்த முன்பதிவை ஏற்க நீங்கள் உறுதியாக உள்ளீர்களா?</string>
     <string name="reject_booking">முன்பதிவை நிராகரிக்கவும்</string>
@@ -115,7 +114,6 @@
     <string name="no_buyers">கவலைப்படாதீர்கள், மேலும் வாங்குபவர்கள் உடனே வருகிறார்கள்!</string>
     <string name="wrong_user_heading">ஓஹோ! நீங்கள் விவசாயி செயலியில் உள்ளீர்கள்</string>
     <string name="wrong_user_subhead">நீங்கள் வாங்குபவராக உள்நுழைய முயற்சிக்கிறீர்கள் என்று தெரிகிறது. உங்கள் கணக்கைப் அணுக வாங்குபவர் செயலிக்கு மாறுங்கள்.</string>
-    <string name="calls">அழைப்புகள்</string>
     <string name="today">இன்று</string>
     <string name="yesterday">நேற்று</string>
     <string name="missed">தவறவிட்டது</string>
@@ -136,4 +134,11 @@
     <string name="coming_soon_msg">இந்த பயிரை விரைவில் சேர்க்க நாங்கள் பணியாற்றுகிறோம். காத்திருக்கவும்!</string>
     <string name="add_new">புதியது சேர்க்கவும்</string>
     <string name="other_crops">மற்ற பயிர்கள்</string>
+    <string name="home">முகப்பு</string>
+    <string name="calls">கால்</string>
+    <string name="bookings">புக்கிங்குகள்</string>
+    <string name="me">நான்</string>
+    <string name="region">பிராந்தியம்</string>
+    <string name="error_qty">தயவுசெய்து அளவை உள்ளிடவும்</string>
+    <string name="error_pincode">தயவுசெய்து பின்கோடினை உள்ளிடவும்</string>
 </resources>

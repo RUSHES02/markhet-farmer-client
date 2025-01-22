@@ -2,7 +2,6 @@ package enp.oneroot.farmerMarketplace.home.presentation.components
 
 import android.content.Intent
 import android.net.Uri
-import android.util.Log
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
@@ -52,7 +51,6 @@ fun HomeAppbar(
 	val mixPanel: MixpanelAPI = koinInject()
 	LaunchedEffect(name) {
 		farmerName = name
-		Log.d("getFarmerDetails", name)
 	}
 	val context = LocalContext.current
 	Row(

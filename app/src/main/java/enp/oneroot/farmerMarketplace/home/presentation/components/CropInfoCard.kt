@@ -1,6 +1,5 @@
 package enp.oneroot.farmerMarketplace.home.presentation.components
 
-import android.util.Log
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -62,9 +61,7 @@ fun CropInfoCard(
 	updateCrop: (SuperCrop) -> Unit
 ) {
 	val mixPanel: MixpanelAPI = koinInject()
-	val TAG = "CropInfoCard"
 	val cropInfoUi = superCrop.toCropInfoUi()
-	Log.d(TAG, "Crop Type: ${cropInfoUi.cropProfileStatus}")
 	
 	var questionDialog by remember {
 		mutableStateOf(false)
@@ -77,7 +74,6 @@ fun CropInfoCard(
 			superCrop = superCrop,
 			updateCrop = {crop ->
 				updateCrop(crop)
-				Log.d(TAG, "updateCrop: $crop")
 			}
 		)
 	}

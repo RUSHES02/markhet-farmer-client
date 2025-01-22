@@ -96,7 +96,6 @@
     <string name="get_buyers">Get Buyers</string>
     <string name="accepted">Accepted</string>
     <string name="rejected">Rejected</string>
-    <string name="bookings">Bookings</string>
     <string name="accept_booking">Accept Booking</string>
     <string name="booking_cnf">Are you sure you want to accept this booking?</string>
     <string name="reject_booking">Reject Booking</string>
@@ -115,7 +114,6 @@
     <string name="no_buyers">Don’t worry, more buyers are just around the corner!</string>
     <string name="wrong_user_heading">Oops! You\'re on the Farmer App</string>
     <string name="wrong_user_subhead">It looks like you\'re trying to log in as a Buyer. Switch to the Buyer App to access your account.</string>
-    <string name="calls">Calls</string>
     <string name="today">Today</string>
     <string name="yesterday">Yesterday</string>
     <string name="missed">Missed</string>
@@ -136,6 +134,10 @@
     <string name="coming_soon_msg">We’re working to add this crop soon. Stay tuned!</string>
     <string name="add_new">Add New</string>
     <string name="other_crops">Other Crops</string>
+    <string name="home">Home</string>
+    <string name="calls">Calls</string>
+    <string name="bookings">Bookings</string>
+    <string name="me">Me</string>
     <string name="region">Region</string>
     <string name="error_qty">Please enter quantity</string>
     <string name="error_pincode">Please enter pincode</string>

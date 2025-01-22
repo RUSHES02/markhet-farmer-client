@@ -3,7 +3,6 @@ package enp.oneroot.farmerMarketplace.authentication.presentation
 import android.content.Context
 import android.content.IntentFilter
 import android.os.Build
-import android.util.Log
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.layout.size
@@ -31,14 +30,14 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.google.android.gms.auth.api.phone.SmsRetriever
 import com.mixpanel.android.mpmetrics.MixpanelAPI
-import enp.oneroot.farmerMarketplace.authentication.presentation.components.OtpTextBox
-import enp.oneroot.farmerMarketplace.core.presentation.components.CustomButton
 import enp.oneroot.farmerMarketplace.R
+import enp.oneroot.farmerMarketplace.authentication.presentation.components.OtpTextBox
 import enp.oneroot.farmerMarketplace.authentication.presentation.state.AuthenticationState
 import enp.oneroot.farmerMarketplace.authentication.presentation.state.OtpState
 import enp.oneroot.farmerMarketplace.authentication.presentation.state.SendOtpState
 import enp.oneroot.farmerMarketplace.authentication.presentation.utils.SmsBroadcastReceiver
 import enp.oneroot.farmerMarketplace.authentication.presentation.viewModel.OtpAction
+import enp.oneroot.farmerMarketplace.core.presentation.components.CustomButton
 import enp.oneroot.farmerMarketplace.ui.theme.greyPrimary1
 import enp.oneroot.farmerMarketplace.ui.theme.greySecondary1
 import enp.oneroot.farmerMarketplace.ui.theme.greySecondary4
@@ -47,7 +46,6 @@ import kotlinx.coroutines.delay
 import org.json.JSONObject
 import org.koin.compose.koinInject
 import java.util.Locale
-import kotlin.code
 
 @Composable
 fun OtpScreen(
@@ -69,8 +67,6 @@ fun OtpScreen(
 	
 	var otpCode by remember { mutableStateOf("") }
 	val context = LocalContext.current
-	val TAG = "OtpScreen"
-	Log.d(TAG, "sendOtpState: $sendOtpState")
 	
 	var timer by rememberSaveable {
 		mutableIntStateOf(5)
@@ -105,14 +101,12 @@ fun OtpScreen(
 	}
 	LaunchedEffect(authenticationState) {
 		if (authenticationState.success){
-			Log.d(TAG, "login process${authenticationState.state}")
 			if (authenticationState.auth.farmer.identity != "FARMER"){
 				onWrongUser()
 			}else {
 				onLoginSuccess()
 			}
 		}else if (authenticationState.state == 404){
-			Log.d(TAG, "signup process")
 			onVerifyOtpSuccess()
 		}
 	}
