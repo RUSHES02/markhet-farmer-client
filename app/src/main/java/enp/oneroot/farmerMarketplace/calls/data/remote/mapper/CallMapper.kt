@@ -1,5 +1,6 @@
 package enp.oneroot.farmerMarketplace.calls.data.remote.mapper
 
+import android.util.Log
 import enp.oneroot.farmerMarketplace.calls.data.remote.dto.CallDto
 import enp.oneroot.farmerMarketplace.calls.data.remote.dto.CallUserDto
 import enp.oneroot.farmerMarketplace.calls.data.remote.dto.DailyPriceDto
@@ -18,14 +19,17 @@ import enp.oneroot.farmerMarketplace.crops.data.remote.mapper.toDryCoconut
 import enp.oneroot.farmerMarketplace.crops.data.remote.mapper.toTenderCoconut
 import enp.oneroot.farmerMarketplace.crops.data.remote.mapper.toTurmeric
 import enp.oneroot.farmerMarketplace.crops.domain.modal.SuperCrop
+import kotlin.to
 
 fun CallDto.toCall(): Call {
 	
 	fun getCallType(): CallType {
-		return if(answered == true){
-			if (to?.identity.equals("FARMER")) CallType.DIALED
-			else CallType.RECEIVED
-		}else CallType.MISSED
+		Log.d("callMapper", "$answered || ${to?.identity} || ${from?.identity}")
+		return if (to?.identity.equals("FARMER")) CallType.DIALED
+		else CallType.RECEIVED
+//		if(answered == true){
+
+//		}else CallType.MISSED
 	}
 	
 	fun getCropType(): CropTypes {

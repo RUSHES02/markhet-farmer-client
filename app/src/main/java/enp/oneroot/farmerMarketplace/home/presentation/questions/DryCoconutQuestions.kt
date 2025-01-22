@@ -1,5 +1,6 @@
 package enp.oneroot.farmerMarketplace.home.presentation.questions
 
+import android.util.Log
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -14,6 +15,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -27,6 +29,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.mixpanel.android.mpmetrics.MixpanelAPI
 import enp.oneroot.farmerMarketplace.R
 import enp.oneroot.farmerMarketplace.core.presentation.components.ButtonType
 import enp.oneroot.farmerMarketplace.core.presentation.components.CustomButton
@@ -43,12 +46,15 @@ import enp.oneroot.farmerMarketplace.ui.theme.greyPrimary1
 import enp.oneroot.farmerMarketplace.ui.theme.greySecondary1
 import enp.oneroot.farmerMarketplace.ui.theme.greyTertiary2
 import enp.oneroot.farmerMarketplace.ui.theme.secondaryColor1
+import org.json.JSONObject
+import org.koin.compose.koinInject
 
 @Composable
 fun DryCoconutQuestionContainer(
 	dryCoconut: DryCoconut,
 	updateCrop: (SuperCrop) -> Unit
 ){
+	val mixPanel: MixpanelAPI = koinInject()
 	var dryCoconutObject by remember {
 		mutableStateOf(dryCoconut)
 	}
@@ -56,12 +62,18 @@ fun DryCoconutQuestionContainer(
 		mutableIntStateOf(1)
 	}
 	
+	LaunchedEffect(Unit) {
+		mixPanel.track("DCQuestions", JSONObject().apply {
+			put("stage", "Step1")
+		})
+	}
 	Box(
 	
 	){
 		if (slide == 1){
 			DryCoconutStep1Questions(
 				onNext = { variety, ready, trees, nuts, days, cutCycle ->
+					Log.d("DCQues", "$variety || $ready || $trees || $nuts || $days || $cutCycle")
 					dryCoconutObject = dryCoconutObject.copy(
 						variety = variety,
 						numberOfTrees = if (trees == 0) null else trees,
@@ -69,6 +81,9 @@ fun DryCoconutQuestionContainer(
 						generalHarvestCycleInDays = if (cutCycle == 0) null else cutCycle
 					)
 					slide = 2
+					mixPanel.track("DCQuestions", JSONObject().apply {
+						put("stage", "Step2")
+					})
 				},
 				dryCoconut = dryCoconutObject
 			)
@@ -81,6 +96,9 @@ fun DryCoconutQuestionContainer(
 						price = if (price == 0) null else price,
 					)
 					updateCrop(dryCoconutObject)
+					mixPanel.track("DCQuestions", JSONObject().apply {
+						put("stage", "Submit")
+					})
 				},
 				onBack = {
 					slide = 1
@@ -319,11 +337,11 @@ private fun DryCoconutStep1Questions(
 			text = stringResource(R.string.next),
 			onClick = {
 				errorVariety = if (dcVariety.isEmpty()) context.getString(R.string.variety_error) else ""
-				errorTrees = if (numberOfTrees.isEmpty()) context.getString(R.string.notress_error) else ""
+				errorTrees = if (harvestReady == 1 && numberOfTrees.isEmpty()) context.getString(R.string.notress_error) else ""
 				errorHarvestReady = if (harvestReady == -1) context.getString(R.string.opt_error) else ""
 				errorDays = if (harvestReady == 1 && readyInDays == 0) context.getString(R.string.no_days_error) else ""
 				errorCutCycle = if (cutCycle == 0) context.getString(R.string.cut_cycle_error) else ""
-				errorNuts = if (numberOfNuts.isEmpty()) context.getString(R.string.error_nuts) else ""
+				errorNuts = if (harvestReady == 0 && numberOfNuts.isEmpty()) context.getString(R.string.error_nuts) else ""
 				if (
 					errorVariety.isEmpty() &&
 					errorTrees.isEmpty() &&
@@ -335,8 +353,8 @@ private fun DryCoconutStep1Questions(
 					onNext(
 						dcVariety,
 						harvestReadyOptions[harvestReady] == "Yes",
-						numberOfTrees.toInt(),
-						numberOfNuts.toInt(),
+						if (numberOfTrees.isEmpty()) 0 else numberOfTrees.toInt(),
+						if (numberOfNuts.isEmpty()) 0  else numberOfNuts.toInt(),
 						readyInDays,
 						cutCycle
 					)

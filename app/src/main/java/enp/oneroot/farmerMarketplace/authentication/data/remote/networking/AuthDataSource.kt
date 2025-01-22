@@ -1,5 +1,6 @@
 package enp.oneroot.farmerMarketplace.authentication.data.remote.networking
 
+import android.util.Log
 import enp.oneroot.farmerMarketplace.authentication.data.remote.dto.AuthResponse
 import enp.oneroot.farmerMarketplace.authentication.data.remote.dto.CreateFarmResponse
 import enp.oneroot.farmerMarketplace.authentication.data.remote.dto.GetCoordinatesResponse
@@ -33,24 +34,31 @@ import enp.oneroot.farmerMarketplace.home.domain.modal.Coordinates
 import enp.oneroot.farmerMarketplace.authentication.domain.modal.Farm
 import io.ktor.client.HttpClient
 import io.ktor.client.request.get
-import io.ktor.client.request.headers
 import io.ktor.client.request.parameter
 import io.ktor.client.request.patch
 import io.ktor.client.request.post
 import io.ktor.client.request.setBody
 import io.ktor.http.ContentType
 import io.ktor.http.contentType
+import kotlinx.serialization.json.Json
+import java.net.URLEncoder
 
 class AuthDataSource(
 	private val httpClient: HttpClient
 ) {
 	val TAG = "AuthDataSource"
 	suspend fun sendOtp(request: SendOtpRequest): Result<SendOtp, NetworkError> {
+		val encodedTemplate = URLEncoder.encode("MarkhetFarmer", "UTF-8")
 		return safeCall<SendOtpResponse> {
 			httpClient.post(
 				urlString = constructUrl("/otp/send")
 			) {
-				setBody(request)
+				setBody(
+					mapOf(
+						"mobileNumber" to request.mobileNumber,
+						"template" to encodedTemplate
+					)
+				)
 				contentType(ContentType.Application.Json)
 			}
 		}.map { it.toSendOtp() }

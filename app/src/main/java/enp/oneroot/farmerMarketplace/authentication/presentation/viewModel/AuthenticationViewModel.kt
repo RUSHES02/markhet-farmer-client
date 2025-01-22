@@ -29,6 +29,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import org.json.JSONObject
 
 class AuthenticationViewModel(
 	private val authenticationRepository: AuthenticationRepository,
@@ -476,6 +477,9 @@ class AuthenticationViewModel(
 				farmId = farmId,
 				cropTypes = getCropType(crop)
 			)
+			mixpanel.track("CropManagement", JSONObject().apply {
+				put("add", crop)
+			})
 		}
 	}
 	
@@ -517,6 +521,12 @@ class AuthenticationViewModel(
 						loading = false,
 						success = true,
 					)
+				}
+				
+				_onBoardingUserState.value.user.extraCrops.forEach {crop ->
+					mixpanel.track("CropManagement", JSONObject().apply {
+						put("add", crop)
+					})
 				}
 			}
 //		}

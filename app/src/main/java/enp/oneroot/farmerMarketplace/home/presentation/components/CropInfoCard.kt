@@ -34,6 +34,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.mixpanel.android.mpmetrics.MixpanelAPI
 import enp.oneroot.farmerMarketplace.R
 import enp.oneroot.farmerMarketplace.core.presentation.components.CustomButton
 import enp.oneroot.farmerMarketplace.crops.domain.modal.Banana
@@ -50,6 +51,8 @@ import enp.oneroot.farmerMarketplace.ui.theme.greySecondary2
 import enp.oneroot.farmerMarketplace.ui.theme.secondaryColor1
 import enp.oneroot.farmerMarketplace.ui.theme.secondaryColor2
 import enp.oneroot.farmerMarketplace.ui.theme.surfaceColor
+import org.json.JSONObject
+import org.koin.compose.koinInject
 
 @OptIn(ExperimentalMaterialApi::class, ExperimentalMaterial3Api::class)
 @Composable
@@ -58,6 +61,7 @@ fun CropInfoCard(
 	superCrop: SuperCrop,
 	updateCrop: (SuperCrop) -> Unit
 ) {
+	val mixPanel: MixpanelAPI = koinInject()
 	val TAG = "CropInfoCard"
 	val cropInfoUi = superCrop.toCropInfoUi()
 	Log.d(TAG, "Crop Type: ${cropInfoUi.cropProfileStatus}")
@@ -130,16 +134,27 @@ fun CropInfoCard(
 				when (superCrop){
 					is Banana -> {
 						updateCrop(superCrop.copy(isReadyToHarvest = rth))
-						Log.d(TAG, "updateCrop: $rth")
+						mixPanel.track("BananaQuestions", JSONObject().apply {
+							put("rth", rth)
+						})
 					}
 					is DryCoconut -> {
 						updateCrop(superCrop.copy(isReadyToHarvest = rth))
+						mixPanel.track("DCQuestions", JSONObject().apply {
+							put("rth", rth)
+						})
 					}
 					is TenderCoconut -> {
 						updateCrop(superCrop.copy(isReadyToHarvest = rth))
+						mixPanel.track("TCQuestions", JSONObject().apply {
+							put("rth", rth)
+						})
 					}
 					is Turmeric -> {
 						updateCrop(superCrop.copy(isReadyToHarvest = rth))
+						mixPanel.track("TurmericQuestions", JSONObject().apply {
+							put("rth", rth)
+						})
 					}
 				}
 				

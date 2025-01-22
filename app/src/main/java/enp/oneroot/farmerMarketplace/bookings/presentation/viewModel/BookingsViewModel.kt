@@ -146,6 +146,7 @@ class BookingsViewModel(
 						)
 					}
 					Log.d(TAG, "updateReservation: ${booking}")
+					getBookingsByCrop(booking.cropType)
 				}
 				.onError {
 					_updateReservationState.update {

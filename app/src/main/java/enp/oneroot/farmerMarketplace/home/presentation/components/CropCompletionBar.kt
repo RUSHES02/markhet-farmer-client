@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -21,6 +22,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import enp.oneroot.farmerMarketplace.home.domain.modal.CropProfileStatus
@@ -97,14 +99,13 @@ private fun BookingStatusBarPreview() {
 private fun StatusTab(status: CropStatusUi){
 	Row (
 		verticalAlignment = Alignment.Top,
-		horizontalArrangement = Arrangement.spacedBy(2.dp)
+		horizontalArrangement = Arrangement.SpaceEvenly
 	) {
 		if (status.status != CropProfileStatus.RTH) {
 			StatusLine(type = status.barType)
 		}
 		Column (
-			modifier = Modifier
-				.width(IntrinsicSize.Max),
+			modifier = Modifier,
 			verticalArrangement = Arrangement.spacedBy(8.dp),
 			horizontalAlignment = Alignment.CenterHorizontally
 		) {
@@ -114,17 +115,22 @@ private fun StatusTab(status: CropStatusUi){
 			)
 			
 			Column(
+				modifier = Modifier
+					.width(IntrinsicSize.Min),
 				horizontalAlignment = Alignment.CenterHorizontally,
 			) {
 				Text(
+					modifier = Modifier
+						.wrapContentWidth(),
 					text = status.heading,
 					style = MaterialTheme.typography.bodySmall,
-					color = greyPrimary2
+					color = greyPrimary2,
 				)
 				Text(
 					text = status.subheading,
 					style = MaterialTheme.typography.labelMedium,
-					color = greyPrimary3
+					color = greyPrimary3,
+					textAlign = TextAlign.Center
 				)
 			}
 		}

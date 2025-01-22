@@ -48,6 +48,7 @@ fun AuthDetailsScreen(
 	var name by remember { mutableStateOf("") }
 	var errorName by remember { mutableStateOf("") }
 	var pincode by remember { mutableStateOf("") }
+	var errorPincode by remember { mutableStateOf("") }
 	var village by remember { mutableStateOf("") }
 	var errorVillage by remember { mutableStateOf("") }
 	
@@ -149,16 +150,17 @@ fun AuthDetailsScreen(
 				),
 			)
 			
-			CustomDropDown(
-				menuList = villageList.map { it.village.toString() },
-				onValueChange = {
-					village = it
-				},
-				error = errorVillage,
-				label = stringResource(R.string.village),
-				search = true
-			)
-			
+			if (pincode.length == 6) {
+				CustomDropDown(
+					menuList = villageList.map { it.village.toString() },
+					onValueChange = {
+						village = it
+					},
+					error = errorVillage,
+					label = stringResource(R.string.village),
+					search = true
+				)
+			}
 			
 			Text(
 				modifier = Modifier
@@ -247,23 +249,11 @@ fun AuthDetailsScreen(
 				.align(Alignment.BottomCenter),
 			text = stringResource(R.string.register),
 			onClick = {
-				errorName = if (name.isEmpty()) {
-					context.getString(R.string.error_name)
-				} else {
-					""
-				}
-				errorVillage = if (village.isEmpty()) {
-					context.getString(R.string.error_village)
-				} else {
-					""
-				}
-				errorCrops = if (selectedCrops.isEmpty()) {
-					context.getString(R.string.eroor_crop)
-				} else {
-					""
-				}
-				
-				if (errorName.isEmpty() && errorVillage.isEmpty() && errorCrops.isEmpty()) {
+				errorName = if (name.isEmpty()) context.getString(R.string.error_name) else ""
+				errorVillage = if (village.isEmpty()) context.getString(R.string.error_village) else ""
+				errorCrops = if (selectedCrops.isEmpty()) context.getString(R.string.eroor_crop) else ""
+				errorPincode = if (pincode.length < 6) context.getString(R.string.error_pincode) else  ""
+				if (errorName.isEmpty() && errorPincode.isEmpty() && errorVillage.isEmpty() && errorCrops.isEmpty()) {
 					if (selectedCrops.contains("Other")) selectedCrops.remove("Other")
 					onRegisterClick(
 						name,

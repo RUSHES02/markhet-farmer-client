@@ -70,9 +70,9 @@ class CallsViewModel(
 			result
 				.onSuccess { items ->
 					_callRecordState.update {
-						
+						Log.d(TAG, "${items}")
 						it.copy(
-							calls = (_callRecordState.value.calls + it.calls),
+							calls = (_callRecordState.value.calls + items),
 							page = _callRecordState.value.page + 1,
 							endReached = items.isEmpty(),
 							isLoading = false,

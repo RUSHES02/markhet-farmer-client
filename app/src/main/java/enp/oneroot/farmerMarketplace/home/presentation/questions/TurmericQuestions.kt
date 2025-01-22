@@ -33,6 +33,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.mixpanel.android.mpmetrics.MixpanelAPI
 import enp.oneroot.farmerMarketplace.R
 import enp.oneroot.farmerMarketplace.core.presentation.components.ButtonType
 import enp.oneroot.farmerMarketplace.core.presentation.components.CustomButton
@@ -48,12 +49,15 @@ import enp.oneroot.farmerMarketplace.ui.theme.greySecondary1
 import enp.oneroot.farmerMarketplace.ui.theme.greyTertiary2
 import enp.oneroot.farmerMarketplace.ui.theme.primaryColor3
 import enp.oneroot.farmerMarketplace.ui.theme.secondaryColor1
+import org.json.JSONObject
+import org.koin.compose.koinInject
 
 @Composable
 fun TurmericQuestionContainer(
 	turmeric: Turmeric,
 	updateCrop: (SuperCrop) -> Unit
 ){
+	val mixPanel: MixpanelAPI = koinInject()
 	val TAG = "TurmericQues"
 	var turmericObject by remember {
 		mutableStateOf(turmeric)
@@ -64,7 +68,11 @@ fun TurmericQuestionContainer(
 	LaunchedEffect(turmericObject) {
 		Log.d(TAG, "updatedCrop: ${turmericObject}")
 	}
-	
+	LaunchedEffect(Unit) {
+		mixPanel.track("TurmericQuestions", JSONObject().apply {
+			put("stage", "Step1")
+		})
+	}
 	Box(
 	
 	){
@@ -78,6 +86,9 @@ fun TurmericQuestionContainer(
 						turmericType = turmericType
 					)
 					slide = 2
+					mixPanel.track("TurmericQuestions", JSONObject().apply {
+						put("stage", "Step2")
+					})
 				},
 				turmeric = turmericObject
 			)
@@ -91,6 +102,9 @@ fun TurmericQuestionContainer(
 						totalQuantity = if (total == 0) null else total.toDouble(),
 					)
 					updateCrop(turmericObject)
+					mixPanel.track("TurmericQuestions", JSONObject().apply {
+						put("stage", "Submit")
+					})
 				},
 				onBack = {
 					slide = 1

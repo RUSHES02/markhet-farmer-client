@@ -44,7 +44,7 @@
     <string name="off">ಆಫ್</string>
     <string name="slide_to_rth">ಬೆಳೆ ತಯಾರಾದರೆ ಸ್ಲೈಡ್ ಮಾಡಿ.</string>
     <string name="confirmed">ದೃಢಪಡಿಸಿದೆ!</string>
-    <string name="updated_days_ago">%1$s ದಿನಗಳ ಹಿಂದೆ ನವೀಕರಿಸಲಾಗಿದೆ</string>
+    <string name="updated_days_ago">%1$d ದಿನಗಳ ಹಿಂದೆ ನವೀಕರಿಸಲಾಗಿದೆ</string>
     <string name="yes">ಹೌದು</string>
     <string name="no">ಇಲ್ಲ</string>
     <string name="basic_harvest_info">ಮೂಲ ಕೊಯ್ಲಿನ  ಮಾಹಿತಿ</string>

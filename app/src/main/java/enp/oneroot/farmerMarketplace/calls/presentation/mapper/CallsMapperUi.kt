@@ -15,6 +15,7 @@ import enp.oneroot.farmerMarketplace.R
 fun Call.toCallHolderUi(context: Context): CallHolderUi {
 	val variety = crop?.variety
 	val dailyPrice = buyer.dailyPrices.find { it.cropVariety == variety }
+	
 	fun extractName(): String {
 		return buyer.name?.split(" ")[0] ?: "--"
 	}

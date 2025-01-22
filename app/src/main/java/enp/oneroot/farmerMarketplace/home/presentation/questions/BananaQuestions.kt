@@ -15,6 +15,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -28,6 +29,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.mixpanel.android.mpmetrics.MixpanelAPI
 import enp.oneroot.farmerMarketplace.R
 import enp.oneroot.farmerMarketplace.core.presentation.components.ButtonType
 import enp.oneroot.farmerMarketplace.core.presentation.components.CustomButton
@@ -44,12 +46,17 @@ import enp.oneroot.farmerMarketplace.ui.theme.greyPrimary1
 import enp.oneroot.farmerMarketplace.ui.theme.greySecondary1
 import enp.oneroot.farmerMarketplace.ui.theme.greyTertiary2
 import enp.oneroot.farmerMarketplace.ui.theme.secondaryColor1
+import kotlinx.serialization.json.Json
+import org.json.JSONObject
+import org.koin.compose.koinInject
 
 @Composable
 fun BananaQuestionContainer(
 	banana: Banana,
 	updateCrop: (SuperCrop) -> Unit
 ){
+	
+	val mixPanel: MixpanelAPI = koinInject()
 	val context = LocalContext.current
 	var bananaObject by remember {
 		mutableStateOf(banana)
@@ -57,7 +64,11 @@ fun BananaQuestionContainer(
 	var slide by remember {
 		mutableIntStateOf(1)
 	}
-	
+	LaunchedEffect(Unit) {
+		mixPanel.track("BananaQuestions", JSONObject().apply {
+			put("stage", "Step1")
+		})
+	}
 	Box(
 	
 	){
@@ -70,6 +81,9 @@ fun BananaQuestionContainer(
 						nextHarvestDate = DateCalculator.addDaysToToday(days.toLong())
 					)
 					slide = 2
+					mixPanel.track("BananaQuestions", JSONObject().apply {
+						put("stage", "Step2")
+					})
 				},
 				banana = bananaObject
 			)
@@ -83,6 +97,9 @@ fun BananaQuestionContainer(
 					)
 					updateCrop(bananaObject)
 					Log.d("BananaQuestionContainer", "updateCrop: $bananaObject")
+					mixPanel.track("BananaQuestions", JSONObject().apply {
+						put("stage", "Submit")
+					})
 				},
 				onBack = {
 					slide = 1
@@ -267,7 +284,7 @@ private fun BananaStep1Questions(
 					Log.d(TAG, "BananaStep1Questions: Next")
 					onNext(
 						bananaVariety,
-						numberOfTrees.toInt(),
+						if (numberOfTrees.isEmpty()) 0 else numberOfTrees.toInt(),
 						harvestReadyOptions[harvestReady] == "Yes",
 						readyInDays
 					)

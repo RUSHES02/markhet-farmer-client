@@ -18,17 +18,24 @@ class SmsBroadcastReceiver : BroadcastReceiver() {
 	}
 	
 	override fun onReceive(context: Context?, intent: Intent?) {
-		if (intent?.action == SMS_RETRIEVED_ACTION) {
+		if (intent?.action == SmsRetriever.SMS_RETRIEVED_ACTION) {
+//			setLoading(true)
 			val extras = intent.extras
-			val status = extras?.getString(SMS_RETRIEVE_STATUS) as Status
-			when (status.statusCode) {
+			val status = extras?.get(SmsRetriever.EXTRA_STATUS) as? Status
+			when (status?.statusCode) {
 				CommonStatusCodes.SUCCESS -> {
-					val message = extras.getString(SmsRetriever.EXTRA_SMS_MESSAGE) as String
-					message.let { listener?.onSmsReceived(it) }
-					Log.d(TAG, "onReceive: $message")
+					val message = extras.getString(SmsRetriever.EXTRA_SMS_MESSAGE)
+					message?.let {
+						val otpRegex = Regex("\\b\\d{4,6}\\b")
+						val otp = otpRegex.find(message)?.value
+						otp?.let { it1 -> listener?.onSmsReceived(it1) }
+					} ?: run {
+					}
 				}
+				
 				CommonStatusCodes.TIMEOUT -> {
-					listener?.onSmsTimeOut()
+				}
+				else -> {
 				}
 			}
 		}

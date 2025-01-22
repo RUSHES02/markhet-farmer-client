@@ -45,9 +45,12 @@ import enp.oneroot.farmerMarketplace.ui.theme.surfaceColor
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.res.stringResource
+import com.mixpanel.android.mpmetrics.MixpanelAPI
 import enp.oneroot.farmerMarketplace.authentication.presentation.components.CropTile
 import enp.oneroot.farmerMarketplace.core.presentation.components.LoadingOverlay
 import enp.oneroot.farmerMarketplace.home.presentation.state.CropState
+import org.json.JSONObject
+import org.koin.compose.koinInject
 
 @Composable
 fun ManageCropsScreen(
@@ -59,10 +62,16 @@ fun ManageCropsScreen(
 	deleteCropState: CropState,
 	extraCropList: List<String> = emptyList<String>()
 ) {
+	val mixpanel: MixpanelAPI = koinInject()
 	val addedCropTypes = savedCropList.map { it.cropType }
 	val cropsNotAdded = CropTypes.entries.filterNot { it in addedCropTypes }
 	var loadingIndicator by remember {
 		mutableStateOf(false)
+	}
+	LaunchedEffect(Unit) {
+		mixpanel.track("Page", JSONObject().apply {
+			put("name", "CropManage")
+		})
 	}
 	LaunchedEffect(deleteCropState.loading) {
 		loadingIndicator = deleteCropState.loading
@@ -105,6 +114,9 @@ fun ManageCropsScreen(
 							cropType = crop,
 							onAdd = { newCrop ->
 								addCrop(newCrop)
+								mixpanel.track("CropManagement", JSONObject().apply {
+									put("add", crop)
+								})
 							}
 						)
 					}
@@ -125,6 +137,9 @@ fun ManageCropsScreen(
 							crop = crop,
 							onDelete = { cropType, cropId ->
 								onDelete(cropType, cropId)
+								mixpanel.track("CropManagement", JSONObject().apply {
+									put("delete", crop)
+								})
 							}
 						)
 					}

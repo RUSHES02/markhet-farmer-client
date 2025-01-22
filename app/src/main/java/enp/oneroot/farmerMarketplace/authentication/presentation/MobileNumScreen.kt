@@ -45,7 +45,6 @@ import enp.oneroot.farmerMarketplace.R
 import enp.oneroot.farmerMarketplace.authentication.presentation.state.SendOtpState
 import enp.oneroot.farmerMarketplace.core.presentation.components.CustomButton
 import enp.oneroot.farmerMarketplace.core.presentation.components.CustomTextField
-import enp.oneroot.farmerMarketplace.MainActivity
 import enp.oneroot.farmerMarketplace.ui.theme.greyPrimary1
 import enp.oneroot.farmerMarketplace.ui.theme.greySecondary1
 import enp.oneroot.farmerMarketplace.ui.theme.greySecondary4
@@ -53,7 +52,10 @@ import enp.oneroot.farmerMarketplace.ui.theme.secondaryColor1
 import enp.oneroot.farmerMarketplace.ui.theme.surfaceColor
 import com.google.android.gms.auth.api.identity.GetPhoneNumberHintIntentRequest
 import com.google.android.gms.auth.api.identity.Identity
+import com.mixpanel.android.mpmetrics.MixpanelAPI
 import kotlinx.coroutines.delay
+import org.json.JSONObject
+import org.koin.compose.koinInject
 
 @Composable
 fun MobileNumScreen(
@@ -61,11 +63,11 @@ fun MobileNumScreen(
 	onSuccess: () -> Unit,
 	sendOtpState: SendOtpState
 ) {
-	
+	val mixPanel: MixpanelAPI = koinInject()
 	AuthBgScreen()
 	
 	var isVisible by remember { mutableStateOf(false) }
-	val context = LocalContext.current as MainActivity
+	val context = LocalContext.current
 	val transitionState = remember { MutableTransitionState(false) }
 	val animationSpec = tween<Float>(durationMillis = 3000, easing = LinearOutSlowInEasing)
 	val imeInsets = WindowInsets.ime
@@ -128,6 +130,9 @@ fun MobileNumScreen(
 									.getSignInClient(context as Activity)
 									.getPhoneNumberFromIntent(result.data)
 								mobileNumber = phoneNumberHint.substring(3)
+								mixPanel.track("MobilePopulate", JSONObject().apply {
+									put("success", false)
+								})
 							} catch (e: Exception) {
 								Log.e(TAG, "Phone Number Hint failed $e")
 							}
@@ -230,7 +235,7 @@ fun MobileNumScreen(
 							),
 						)
 						
-						Spacer(modifier = Modifier.weight(1f))
+						Spacer(modifier = Modifier.size(20.dp))
 						Row(
 							horizontalArrangement = Arrangement.spacedBy(4.dp)
 						) {

@@ -24,7 +24,6 @@ import enp.oneroot.farmerMarketplace.home.domain.modal.Coordinates
 import enp.oneroot.farmerMarketplace.authentication.domain.modal.Farm
 import java.net.URLEncoder
 
-
 class AuthenticationRepositoryImpl(
 	private val authDataSource: AuthDataSource,
 	private val farmerDao: FarmerDao,

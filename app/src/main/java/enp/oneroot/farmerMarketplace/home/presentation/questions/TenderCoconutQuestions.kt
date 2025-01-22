@@ -15,6 +15,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -28,6 +29,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.mixpanel.android.mpmetrics.MixpanelAPI
 import enp.oneroot.farmerMarketplace.R
 import enp.oneroot.farmerMarketplace.core.presentation.components.ButtonType
 import enp.oneroot.farmerMarketplace.core.presentation.components.CustomButton
@@ -44,19 +46,27 @@ import enp.oneroot.farmerMarketplace.ui.theme.greyPrimary1
 import enp.oneroot.farmerMarketplace.ui.theme.greySecondary1
 import enp.oneroot.farmerMarketplace.ui.theme.greyTertiary2
 import enp.oneroot.farmerMarketplace.ui.theme.secondaryColor1
+import org.json.JSONObject
+import org.koin.compose.koinInject
 
 @Composable
 fun TenderCoconutQuestionContainer(
 	tenderCoconut: TenderCoconut,
 	updateCrop: (SuperCrop) -> Unit
 ){
+	val mixPanel: MixpanelAPI = koinInject()
+	
 	var tenderCoconutObject by remember {
 		mutableStateOf(tenderCoconut)
 	}
 	var slide by remember {
 		mutableIntStateOf(1)
 	}
-	
+	LaunchedEffect(Unit) {
+		mixPanel.track("TCQuestions", JSONObject().apply {
+			put("stage", "Step1")
+		})
+	}
 	Box(
 	
 	){
@@ -70,6 +80,9 @@ fun TenderCoconutQuestionContainer(
 						generalHarvestCycleInDays = if (cutCycle == 0) null else cutCycle
 					)
 					slide = 2
+					mixPanel.track("TCQuestions", JSONObject().apply {
+						put("stage", "Step2")
+					})
 				},
 				tenderCoconut = tenderCoconutObject
 			)
@@ -83,6 +96,9 @@ fun TenderCoconutQuestionContainer(
 						hasSpots = spots
 					)
 					updateCrop(tenderCoconutObject)
+					mixPanel.track("TCQuestions", JSONObject().apply {
+						put("stage", "Submit")
+					})
 				},
 				onBack = {
 					slide = 1
@@ -316,7 +332,7 @@ private fun TenderCoconutStep1Questions(
 				if (errorVariety.isEmpty() && errorTrees.isEmpty() && errorHarvestReady.isEmpty() && errorDays.isEmpty() && errorCutCycle.isEmpty()){
 					onNext(
 						tcVariety,
-						numberOfTrees.toInt(),
+						if (numberOfTrees.isEmpty()) 0 else numberOfTrees.toInt(),
 						harvestReadyOptions[harvestReady] == "Yes",
 						readyInDays,
 						cutCycle
