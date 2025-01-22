@@ -71,11 +71,7 @@ class AuthDataSource(
 		return safeCall<PinCodeResponse> {
 			httpClient.get(
 				urlString = constructUrl("/locations/$pincode")
-			){
-				headers{
-					append("Accept-Language", "en")
-				}
-			}
+			)
 		}.map { it.toPinCodeResponse() }
 	}
 	
@@ -125,11 +121,7 @@ class AuthDataSource(
 		return safeCall<GetFarmsResponse> {
 			httpClient.get(
 				urlString = constructUrl("/farms")
-			){
-				headers{
-					append("Accept-Language", "en")
-				}
-			}
+			)
 		}.map { it.data[0].toFarm() }
 	}
 	

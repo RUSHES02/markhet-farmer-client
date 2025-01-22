@@ -31,9 +31,6 @@ class HomeDataSource(
 				urlString = constructUrl("/crops/$id")
 			){
 				parameter("cropName", crop)
-				headers{
-					append("Accept-Language", "en")
-				}
 			}
 		}.map {
 			cropJson.decodeFromString(GetCropDto.serializer(), it)
@@ -52,9 +49,6 @@ class HomeDataSource(
 			){
 				parameter("page", page)
 				parameter("limit", limit)
-				headers{
-					append("Accept-Language", "en")
-				}
 			}
 		}.map { it.data.map { it.toPrice() } }
 	}

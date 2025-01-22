@@ -24,9 +24,6 @@ class BookingsDataSource(
 				urlString = constructUrl("/reservations/${id}/status")
 			) {
 				setBody(request)
-				headers{
-					append("Accept-Language", "en")
-				}
 			}
 		}
 	}
@@ -35,11 +32,7 @@ class BookingsDataSource(
 		return safeCall<BookingResponse> {
 			httpClient.get(
 				urlString = constructUrl("/reservations/${id}")
-			){
-				headers{
-					append("Accept-Language", "en")
-				}
-			}
+			)
 		}
 	}
 
@@ -48,11 +41,7 @@ class BookingsDataSource(
 		return safeCall<BookingListDto> {
 			httpClient.get(
 				urlString = constructUrl("/reservations/crop/${encodedCropName}")
-			){
-				headers{
-					append("Accept-Language", "en")
-				}
-			}
+			)
 		}
 	}
 }
