@@ -96,7 +96,6 @@
     <string name="get_buyers">ಖರೀದಿದಾರರನ್ನು ಪಡೆಯಿರಿ</string>
     <string name="accepted">ಸ್ವೀಕರಿಸಲಾಗಿದೆ</string>
     <string name="rejected">ತಿರಸ್ಕರಿಸಲಾಗಿದೆ</string>
-
     <string name="accept_booking">ಬುಕಿಂಗ್ ಸ್ವೀಕರಿಸಿ</string>
     <string name="booking_cnf">ನೀವು ಈ ಬುಕಿಂಗ್ ಅನ್ನು ಸ್ವೀಕರಿಸಲು ಬಯಸುತ್ತೀರಾ?</string>
     <string name="reject_booking">ಬುಕಿಂಗ್ ತಿರಸ್ಕರಿಸಿ</string>
@@ -141,5 +140,5 @@
     <string name="me">ನಾನು</string>
     <string name="region">ಪ್ರದೇಶ</string>
     <string name="error_qty">ದಯವಿಟ್ಟು ಪ್ರಮಾಣವನ್ನು ನಮೂದಿಸಿ</string>
-    <string name="error_pincode">ದಯವಿಟ್ಟು ಪಿನ್‌ಕೋಡ್ ನಮೂದಿಸಿ</string>
+    <string name="error_pincode">ದಯವಿಟ್ಟು ಪಿನ್‌ಕೋಡ್ ಅನ್ನು ನಮೂದಿಸಿ</string>
 </resources>

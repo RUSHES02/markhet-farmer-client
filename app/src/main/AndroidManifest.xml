@@ -6,12 +6,13 @@
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+
     <application
         android:name=".MarkhetFarmerApp"
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
-        android:icon="@mipmap/ic_launcher"
+        android:icon="@drawable/icon"
         android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
@@ -29,18 +30,16 @@
 
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
-
-<!--            <receiver-->
-<!--                android:name=".authentication.presentation.utils.SmsBroadcastReceiver"-->
-<!--                android:exported="true"-->
-<!--                android:permission="com.google.android.gms.auth.api.phone.permission.SEND" >-->
-<!--                <intent-filter>-->
-<!--                    <action android:name="com.google.android.gms.auth.api.phone.SMS_RETRIEVED" />-->
-<!--                </intent-filter>-->
-<!--            </receiver>-->
-
-            <meta-data android:name="com.google.android.geo.API_KEY" android:value="AIzaSyAmZBLNB7AbEz-JAOR_Dn7xK4O1IVyaUmw"/>
         </activity>
+
+        <receiver
+            android:name=".authentication.presentation.utils.SmsBroadcastReceiver"
+            android:exported="true"
+            android:permission="com.google.android.gms.auth.api.phone.permission.SEND" >
+            <intent-filter>
+                <action android:name="com.google.android.gms.auth.api.phone.SMS_RETRIEVED" />
+            </intent-filter>
+        </receiver>
 
         <service
             android:name="androidx.appcompat.app.AppLocalesMetadataHolderService"

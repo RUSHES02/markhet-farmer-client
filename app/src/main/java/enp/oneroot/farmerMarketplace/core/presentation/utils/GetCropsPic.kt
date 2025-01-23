@@ -48,7 +48,7 @@ class CropHelper {
 				CropTypes.DRY_COCONUT -> R.drawable.ic_dry_coconut
 				CropTypes.TURMERIC -> R.drawable.ic_turmeric
 				CropTypes.BANANA -> R.drawable.ic_banana
-				else -> R.drawable.ic_add_outline
+				else -> R.drawable.ic_add
 			}
 		}
 		

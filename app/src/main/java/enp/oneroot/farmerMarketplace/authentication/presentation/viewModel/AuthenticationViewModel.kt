@@ -535,7 +535,11 @@ class AuthenticationViewModel(
 	private suspend fun saveUser(){
 //		viewModelScope.launch(Dispatchers.IO) {
 		authenticationRepository.saveUser(
-			farmer = _authenticationState.value.auth.farmer.copy(farmId = _onBoardingUserState.value.user.farmId)
+			farmer = _authenticationState.value.auth
+				.farmer.copy(
+					farmId = _onBoardingUserState.value.user.farmId,
+					extraCrops = _onBoardingUserState.value.user.extraCrops
+				)
 		)
 //		}
 	}

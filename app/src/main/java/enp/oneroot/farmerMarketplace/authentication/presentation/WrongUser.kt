@@ -1,5 +1,6 @@
 package enp.oneroot.farmerMarketplace.authentication.presentation
 
+import android.content.Intent
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -13,10 +14,12 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import coil3.Uri
 import enp.oneroot.farmerMarketplace.R
 import enp.oneroot.farmerMarketplace.core.presentation.components.CustomButton
 import enp.oneroot.farmerMarketplace.ui.theme.greyPrimary1
@@ -25,6 +28,7 @@ import enp.oneroot.farmerMarketplace.ui.theme.surfaceColor
 
 @Composable
 fun WrongUser() {
+	val context = LocalContext.current
 	Scaffold {innerPadding ->
 		Column(
 			modifier = Modifier
@@ -59,7 +63,13 @@ fun WrongUser() {
 			
 			CustomButton(
 				text = "Go to Farmer App",
-				onClick = {  }
+				onClick = {
+					val urlIntent = Intent(
+						Intent.ACTION_VIEW,
+						android.net.Uri.parse("https://play.google.com/store/apps/details?id=enp.oneroot.marketplace")
+					)
+					context.startActivity(urlIntent)
+				}
 			)
 		}
 	}

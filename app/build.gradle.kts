@@ -1,3 +1,4 @@
+import org.gradle.kotlin.dsl.android
 import java.util.Properties
 
 plugins {
@@ -7,6 +8,7 @@ plugins {
 	alias(libs.plugins.kotlin.serialization)
 	alias(libs.plugins.google.gms.google.services)
 	id("kotlin-kapt")
+	alias(libs.plugins.google.firebase.crashlytics)
 }
 
 android {
@@ -20,7 +22,7 @@ android {
 		applicationId = "enp.oneroot.farmerMarketplace"
 		minSdk = 27
 		targetSdk = 35
-		versionCode = 21
+		versionCode = 23
 		versionName = "2.1.1"
 		
 		testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
@@ -34,7 +36,6 @@ android {
 		properties.load(project.rootProject.file("local.properties").inputStream())
 		buildConfigField("String", "MAPS_API_KEY", "\"${properties.getProperty("MAPS_API_KEY")}\"")
 		buildConfigField("String", "PINCODE_URL", "\"${properties.getProperty("PINCODE_URL")}\"")
-		buildConfigField("String", "MIXPANEL", "\"${properties.getProperty("MIXPANEL")}\"")
 		buildConfigField("String", "CUS_SER", "\"${properties.getProperty("CUS_SER")}\"")
 	}
 	
@@ -43,18 +44,21 @@ android {
 			val properties = Properties()
 			properties.load(project.rootProject.file("local.properties").inputStream())
 			buildConfigField("String", "BASE_URL", "\"${properties.getProperty("DEV_URL")}\"")
+			buildConfigField("String", "MIXPANEL", "\"${properties.getProperty("MIXPANEL")}\"")
 		}
 		release {
 			val properties = Properties()
 			properties.load(project.rootProject.file("local.properties").inputStream())
 			buildConfigField("String", "BASE_URL", "\"${properties.getProperty("PROD_URL")}\"")
+			buildConfigField("String", "MIXPANEL", "\"${properties.getProperty("PROD_MIXPANEL")}\"")
 			
 			isMinifyEnabled = true
-			isShrinkResources = true
+//			isShrinkResources = true
 			proguardFiles(
 				getDefaultProguardFile("proguard-android-optimize.txt"),
 				"proguard-rules.pro"
 			)
+			signingConfig = signingConfigs.getByName("debug")
 		}
 	}
 	compileOptions {
@@ -81,6 +85,7 @@ dependencies {
 	implementation(libs.androidx.material3)
 	implementation(libs.firebase.messaging)
 	implementation(libs.androidx.runner)
+	implementation(libs.firebase.crashlytics)
 	testImplementation(libs.junit)
 	androidTestImplementation(libs.androidx.junit)
 	androidTestImplementation(libs.androidx.espresso.core)
@@ -101,17 +106,11 @@ dependencies {
 	implementation(libs.androidx.navigation.compose)
 	//kotlinx serialization
 	implementation(libs.kotlinx.serialization.json)
-	//stream video calling
-	implementation(libs.stream.video.android)
-//	implementation(libs.stream.logger)
-//	debugImplementation(libs.stream.log.debug)
 	//lifecycle viewModel
 	implementation(libs.androidx.lifecycle.viewmodel)
 	//google play
 	implementation(libs.play.services.auth)
 	implementation(libs.play.services.location)
-	//exo player
-	implementation(libs.bundles.exoplayer)
 	//maps
 	implementation(libs.play.services.maps)
 	implementation(libs.maps.compose)

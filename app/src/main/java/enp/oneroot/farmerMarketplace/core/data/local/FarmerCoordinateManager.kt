@@ -7,8 +7,6 @@ import enp.oneroot.farmerMarketplace.home.domain.modal.Coordinates
 class FarmerCoordinateManager(
 	private val context: Context
 ) {
-	
-	private val TAG = "FarmerCoordinate"
 	private val sharedPreferences = context.getSharedPreferences(
 		FARMER_COORD_MANAGER, Context.MODE_PRIVATE
 	)

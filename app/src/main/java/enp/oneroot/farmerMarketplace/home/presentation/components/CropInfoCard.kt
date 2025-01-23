@@ -157,61 +157,61 @@ fun CropInfoCard(
 			}
 		)
 		
-		if (cropInfoUi.nextHarvestDate.isNotBlank() && cropInfoUi.generalHarvestCycle != null) {
-			val harvestProgress = (cropInfoUi.generalHarvestCycle - cropInfoUi.daysLeftToHarvest) / cropInfoUi.generalHarvestCycle.toFloat()
-			var sliderPosition by remember { mutableFloatStateOf((harvestProgress)) }
-			val interactionSource: MutableInteractionSource =
-				remember { MutableInteractionSource() }
-			
-			Column {
-				Slider(
-					modifier = Modifier
-						.fillMaxWidth()
-						.height(40.dp),
-					enabled = false,
-					value = sliderPosition,
-					onValueChange = { sliderPosition = it },
-					colors = SliderDefaults.colors(
-						thumbColor = colorTransparent,
-						activeTrackColor = secondaryColor1,
-						inactiveTrackColor = secondaryColor2
-					),
-					interactionSource = interactionSource,
-					thumb = {
-						Box(
-							modifier = Modifier
-								.size(15.dp)
-								.background(
-									secondaryColor1,
-									shape = CircleShape
-								),
-							contentAlignment = Alignment.Center
-						) {}
-					},
-					track = {
-						Box(
-							modifier = Modifier
-								.fillMaxWidth()
-								.height(5.dp)
-								.background(secondaryColor2, shape = RoundedCornerShape(50f))
-						) {
-							Box(
-								modifier = Modifier
-									.fillMaxWidth(fraction = it.value)
-									.height(5.dp)
-									.background(secondaryColor1, shape = RoundedCornerShape(50f))
-							)
-						}
-					}
-				)
-				
-				Text(
-					text = stringResource(R.string.farm_ready_in, cropInfoUi.daysLeftToHarvest),
-					style = MaterialTheme.typography.bodyLarge,
-					color = greySecondary2
-				)
-			}
-		}
+//		if (cropInfoUi.nextHarvestDate.isNotBlank() && cropInfoUi.generalHarvestCycle != null ) {
+//			val harvestProgress = (cropInfoUi.generalHarvestCycle - cropInfoUi.daysLeftToHarvest) / cropInfoUi.generalHarvestCycle.toFloat()
+//			var sliderPosition by remember { mutableFloatStateOf((harvestProgress)) }
+//			val interactionSource: MutableInteractionSource =
+//				remember { MutableInteractionSource() }
+//
+//			Column {
+//				Slider(
+//					modifier = Modifier
+//						.fillMaxWidth()
+//						.height(40.dp),
+//					enabled = false,
+//					value = sliderPosition,
+//					onValueChange = { sliderPosition = it },
+//					colors = SliderDefaults.colors(
+//						thumbColor = colorTransparent,
+//						activeTrackColor = secondaryColor1,
+//						inactiveTrackColor = secondaryColor2
+//					),
+//					interactionSource = interactionSource,
+//					thumb = {
+//						Box(
+//							modifier = Modifier
+//								.size(15.dp)
+//								.background(
+//									secondaryColor1,
+//									shape = CircleShape
+//								),
+//							contentAlignment = Alignment.Center
+//						) {}
+//					},
+//					track = {
+//						Box(
+//							modifier = Modifier
+//								.fillMaxWidth()
+//								.height(5.dp)
+//								.background(secondaryColor2, shape = RoundedCornerShape(50f))
+//						) {
+//							Box(
+//								modifier = Modifier
+//									.fillMaxWidth(fraction = it.value)
+//									.height(5.dp)
+//									.background(secondaryColor1, shape = RoundedCornerShape(50f))
+//							)
+//						}
+//					}
+//				)
+//
+//				Text(
+//					text = stringResource(R.string.farm_ready_in, cropInfoUi.daysLeftToHarvest),
+//					style = MaterialTheme.typography.bodyLarge,
+//					color = greySecondary2
+//				)
+//			}
+//		}
 	}
 }
 
