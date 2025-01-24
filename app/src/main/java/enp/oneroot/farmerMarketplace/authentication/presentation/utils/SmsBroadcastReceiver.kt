@@ -29,6 +29,7 @@ class SmsBroadcastReceiver : BroadcastReceiver() {
 						val otpRegex = Regex("\\b\\d{4,6}\\b")
 						val otp = otpRegex.find(message)?.value
 						otp?.let { it1 -> listener?.onSmsReceived(it1) }
+						Log.d(TAG, "onReceive: $otp")
 					} ?: run {
 					}
 				}

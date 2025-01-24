@@ -60,7 +60,6 @@ object HttpClientFactory {
 						val accessToken: String? = tokenManager.getAccessToken()
 						val refreshToken = tokenManager.getRefreshToken()
 						Log.d(TAG, "sendWithToken: $accessToken")
-						
 						if (accessToken != null && refreshToken != null) {
 							BearerTokens(
 								accessToken = accessToken,
@@ -124,7 +123,7 @@ object HttpClientFactory {
 						Log.d(TAG, "sendWithoutToken: $accessToken")
 						accessToken != null && (
 							request.url.host == "ec2-43-204-114-19.ap-south-1.compute.amazonaws.com" &&
-								request.url.port == 8001
+								request.url.port == 8001 || request.url.port == 8000
 							)
 					}
 				}

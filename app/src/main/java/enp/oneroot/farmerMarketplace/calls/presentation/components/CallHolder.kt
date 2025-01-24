@@ -84,18 +84,18 @@ fun CallHolder(
 				horizontalArrangement = Arrangement.spacedBy(4.dp),
 				verticalAlignment = Alignment.CenterVertically
 			) {
-				Text(
-					text = callHolderUi.price,
-					style = MaterialTheme.typography.titleMedium,
-					color = greySecondary2
-				)
-				
-				Box(
-					modifier = Modifier
-						.padding(horizontal = 2.dp)
-						.size(3.dp)
-						.background(color = greySecondary2, shape = CircleShape)
-				)
+//				Text(
+//					text = callHolderUi.price,
+//					style = MaterialTheme.typography.titleMedium,
+//					color = greySecondary2
+//				)
+//
+//				Box(
+//					modifier = Modifier
+//						.padding(horizontal = 2.dp)
+//						.size(3.dp)
+//						.background(color = greySecondary2, shape = CircleShape)
+//				)
 				
 				Text(
 					text = callHolderUi.lastUpdated,

@@ -88,11 +88,11 @@
     <string name="bulb_quan_label">முளை அளவு</string>
     <string name="quant_ph">எ.கா. 400</string>
     <string name="total_qua_label">மொத்த அளவு</string>
-    <string name="step_1">படி 1</string>
+    <string name="step_1">படி1</string>
     <string name="switch_on">ஆன் செய்யவும்</string>
-    <string name="step_2">படி 2</string>
+    <string name="step_2">படி2</string>
     <string name="fill_form">படிவத்தை நிரப்பவும்</string>
-    <string name="step_3">படி 3</string>
+    <string name="step_3">படி3</string>
     <string name="get_buyers">வாங்குபவர்களைப் பெறவும்</string>
     <string name="accepted">ஏற்றுக்கொள்ளப்பட்டது</string>
     <string name="rejected">நிராகரிக்கப்பட்டது</string>

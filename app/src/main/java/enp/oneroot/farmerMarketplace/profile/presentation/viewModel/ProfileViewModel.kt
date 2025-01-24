@@ -65,6 +65,7 @@ class ProfileViewModel(
 								loading = false
 							)
 						}
+						clearLanguageState()
 					}
 					.onError {
 						_updateLanguage.update {
@@ -76,6 +77,15 @@ class ProfileViewModel(
 						_events.send(ErrorEvent.Error(it))
 					}
 			}
+		}
+	}
+	
+	private fun clearLanguageState(){
+		_updateLanguage.update {
+			it.copy(
+				loading = true,
+				success = false,
+			)
 		}
 	}
 	

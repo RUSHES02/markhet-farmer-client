@@ -88,11 +88,11 @@
     <string name="bulb_quan_label">बल्ब मात्रा</string>
     <string name="quant_ph">उदा. 400</string>
     <string name="total_qua_label">कुल मात्रा</string>
-    <string name="step_1">चरण 1</string>
+    <string name="step_1">चरण1</string>
     <string name="switch_on">चालू करें</string>
-    <string name="step_2">चरण 2</string>
+    <string name="step_2">चरण2</string>
     <string name="fill_form">फॉर्म भरें</string>
-    <string name="step_3">चरण 3</string>
+    <string name="step_3">चरण3</string>
     <string name="get_buyers">खरीदार प्राप्त करें</string>
     <string name="accepted">स्वीकार किया गया</string>
     <string name="rejected">अस्वीकृत</string>

@@ -14,22 +14,36 @@ plugins {
 android {
 	namespace = "enp.oneroot.farmerMarketplace"
 	compileSdk = 35
-	androidResources {
-		generateLocaleConfig = true
+//	androidResources {
+//		generateLocaleConfig = true
+//	}
+	signingConfigs {
+		create("release") {
+			storeFile = file("C:\\Users\\Abhijaan\\Downloads\\markhet-farmer-v95rpn-keystore\\markhet-farmer-v95rpn-keystore\\markhet-farmer-v95rpn-keystore.jks") // Path to your keystore file
+			storePassword = "6a54208dd3d21b2f5ef92d8246268a57" // Keystore password
+			keyAlias = "markhet-farmer-v95rpn" // Key alias
+			keyPassword = "6a54208dd3d21b2f5ef92d8246268a57" // Key password
+		}
+	}
+	
+	bundle{
+		language {
+			enableSplit = true
+		}
 	}
 	
 	defaultConfig {
 		applicationId = "enp.oneroot.farmerMarketplace"
 		minSdk = 27
 		targetSdk = 35
-		versionCode = 23
+		versionCode = 26
 		versionName = "2.1.1"
 		
 		testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 		vectorDrawables {
 			useSupportLibrary = true
 		}
-		resourceConfigurations += arrayOf("en", "hi", "kn", "ta")
+//		resourceConfigurations += arrayOf("en", "hi", "kn", "ta")
 		
 		android.buildFeatures.buildConfig = true
 		val properties = Properties()
@@ -58,7 +72,7 @@ android {
 				getDefaultProguardFile("proguard-android-optimize.txt"),
 				"proguard-rules.pro"
 			)
-			signingConfig = signingConfigs.getByName("debug")
+			signingConfig = signingConfigs.getByName("release")
 		}
 	}
 	compileOptions {

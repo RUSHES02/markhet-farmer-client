@@ -15,15 +15,15 @@ object DateCalculator {
 	}
 	
 	fun daysLeft(targetDate: String): Long {
-		val formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'")
+		val formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd")
 		val target = LocalDate.parse(targetDate, formatter)
 		val today = LocalDate.now()
 		return ChronoUnit.DAYS.between(today, target)
 	}
 	
 	fun addDaysToToday(daysToAdd: Long): String {
-		val formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'")
-		val today = LocalDateTime.now() // Get today's date
+		val formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd")
+		val today = LocalDate.now() // Get today's date
 		val newDate = today.plusDays(daysToAdd) // Add specified days
 		return newDate.format(formatter) // Format the result
 	}

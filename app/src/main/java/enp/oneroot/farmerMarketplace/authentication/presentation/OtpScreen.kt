@@ -3,6 +3,7 @@ package enp.oneroot.farmerMarketplace.authentication.presentation
 import android.content.Context
 import android.content.IntentFilter
 import android.os.Build
+import android.util.Log
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.layout.size
@@ -46,6 +47,7 @@ import kotlinx.coroutines.delay
 import org.json.JSONObject
 import org.koin.compose.koinInject
 import java.util.Locale
+import kotlin.code
 
 @Composable
 fun OtpScreen(
@@ -84,19 +86,23 @@ fun OtpScreen(
 	
 	LaunchedEffect(sendOtpState) {
 		if (sendOtpState.success){
-			timer = 5
+			timer = 60
 		}
 	}
 	LaunchedEffect(state.code) {
 		if (state.code.size == 4){
 			var code = ""
 			state.code.forEach {
-				code += it
+				if ( it != null) {
+					code += it
+				}
 			}
-			onVerifyClick(context, code)
-			mixPanel.track("OtpPopulate", JSONObject().apply {
-				put("success", false)
-			})
+			if (code.length == 4) {
+				onVerifyClick(context, code)
+				mixPanel.track("OtpPopulate", JSONObject().apply {
+					put("success", false)
+				})
+			}
 		}
 	}
 	LaunchedEffect(authenticationState) {
@@ -121,8 +127,8 @@ fun OtpScreen(
 						message.forEachIndexed { i, code ->
 							onAction(OtpAction.OnEnterNumber(code.digitToInt(), i))
 						}
-						otpCode = message
-						onVerifyClick(context, otpCode)
+//						otpCode = message
+						onVerifyClick(context, message)
 						mixPanel.track("OtpPopulate", JSONObject().apply {
 							put("success", true)
 						})
@@ -278,19 +284,19 @@ fun OtpScreen(
 							)
 						}
 					}
-					
-					CustomButton(
-						modifier = Modifier
-							.fillMaxWidth(),
-						text = stringResource(R.string.verify),
-						onClick = {
-							var code = ""
-							state.code.forEach {
-								code += it
-							}
-							onVerifyClick(context, code)
-						}
-					)
+//
+//					CustomButton(
+//						modifier = Modifier
+//							.fillMaxWidth(),
+//						text = stringResource(R.string.verify),
+//						onClick = {
+//							var code = ""
+//							state.code.forEach {
+//								code += it
+//							}
+//							onVerifyClick(context, code)
+//						}
+//					)
 				}
 			}
 		}

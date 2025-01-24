@@ -7,6 +7,7 @@ class TurmericOptions {
 			"Salem",
 			"Chamarajanagar",
 			"Sangli",
+			"Nizamabad"
 		)
 		val polishTypeList = listOf(
 			"Unpolished",

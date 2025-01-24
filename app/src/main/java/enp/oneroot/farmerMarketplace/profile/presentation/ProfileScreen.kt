@@ -2,6 +2,7 @@ package enp.oneroot.farmerMarketplace.profile.presentation
 
 import android.content.Intent
 import android.net.Uri
+import androidx.appcompat.app.AppCompatDelegate
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -75,7 +76,7 @@ fun ProfileScreen(
 ) {
 	val context = LocalContext.current
 	val mixPanel: MixpanelAPI = koinInject()
-	
+	val lngTag = AppCompatDelegate.getApplicationLocales().toLanguageTags()
 	LaunchedEffect(Unit) {
 		getBuyerDetails()
 		mixPanel.track("Page", JSONObject().apply {
@@ -193,7 +194,7 @@ fun ProfileScreen(
 				) {
 					farmerDetails?.crops?.forEachIndexed { i, cropType ->
 						Text(
-							text = CropHelper.getCropName(cropType),
+							text = CropHelper.getCropName(cropType, lngTag),
 							style = MaterialTheme.typography.bodyMedium,
 							color = greySecondary2
 						)

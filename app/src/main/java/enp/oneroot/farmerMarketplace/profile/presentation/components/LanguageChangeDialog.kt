@@ -1,6 +1,5 @@
 package enp.oneroot.farmerMarketplace.profile.presentation.components
 
-import android.util.Log
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -34,6 +33,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.core.os.LocaleListCompat
+import com.mixpanel.android.mpmetrics.MixpanelAPI
 import enp.oneroot.farmerMarketplace.authentication.presentation.components.LanguageHolder
 import enp.oneroot.farmerMarketplace.authentication.presentation.modal.Language
 import enp.oneroot.farmerMarketplace.core.presentation.components.CustomButton
@@ -41,6 +41,7 @@ import enp.oneroot.farmerMarketplace.profile.presentation.state.UpdateDetailStat
 import enp.oneroot.farmerMarketplace.ui.theme.greyPrimary1
 import enp.oneroot.farmerMarketplace.ui.theme.surfaceColor
 import enp.oneroot.farmerMarketplace.R
+import org.koin.compose.koinInject
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -49,14 +50,14 @@ fun LanguageChangeDialog(
 	updateLanguage: (String) -> Unit,
 	languageState: UpdateDetailState
 ) {
+	val mixPanel: MixpanelAPI = koinInject()
+	
 	val languageList = listOf(
 		Language("English", "en"),
 		Language("Hindi", "hi"),
 		Language("Tamil", "ta"),
 		Language("Kanada", "kn")
 	)
-	
-	val TAG = "LanguageDialog"
 	var selectedLanguage by remember { mutableStateOf(AppCompatDelegate.getApplicationLocales().toLanguageTags()) }
 	var selected by remember {
 		mutableIntStateOf(0)
@@ -64,7 +65,6 @@ fun LanguageChangeDialog(
 	
 	LaunchedEffect(languageState) {
 		if (languageState.success) {
-			Log.d(TAG, "dismiss on success")
 			onDismiss()
 		}
 	}
@@ -116,12 +116,10 @@ fun LanguageChangeDialog(
 				verticalArrangement = Arrangement.spacedBy(8.dp)
 			){
 				languageList.forEachIndexed { i, language ->
-					Log.d(TAG, "Language: ${(AppCompatDelegate.getApplicationLocales())}")
 					LanguageHolder(
 						onClick = {
 							selected = i
 							selectedLanguage = language.code
-							Log.d(TAG, "Language: ${language.code} || $selectedLanguage")
 						},
 						width = 100f,
 						isSelected = selectedLanguage == language.code,
@@ -138,6 +136,7 @@ fun LanguageChangeDialog(
 					text = stringResource(R.string.confirm),
 					onClick = {
 						updateLanguage(selectedLanguage)
+						mixPanel.people.set("language", selectedLanguage)
 						AppCompatDelegate.setApplicationLocales(
 							LocaleListCompat.forLanguageTags(selectedLanguage)
 						)
