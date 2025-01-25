@@ -26,6 +26,7 @@ import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -38,7 +39,6 @@ class AuthenticationViewModel(
 	private val coordinateManager: FarmerCoordinateManager,
 	private val mixpanel: MixpanelAPI
 ): ViewModel() {
-	private val TAG = "AuthVM"
 //	private var client: StreamVideo? = null
 	
 	private val _events = Channel<ErrorEvent>()
@@ -140,10 +140,8 @@ class AuthenticationViewModel(
 	fun sendOtp(
 		mobileNumber: String
 	){
-		Log.d(TAG, "SendOtp: 1")
 		viewModelScope.launch(Dispatchers.IO) {
 			_sendOtpState.update {  it.copy(loading = true) }
-			Log.d(TAG, "SendOtp: 2")
 			authenticationRepository
 				.sendOtp(
 					mobileNumber = mobileNumber
@@ -156,7 +154,6 @@ class AuthenticationViewModel(
 							success = true
 						)
 					}
-					Log.d(TAG, "SendOtp: ${result}, ${_sendOtpState.value}")
 				}
 				.onError {
 					_sendOtpState.update {
@@ -166,7 +163,6 @@ class AuthenticationViewModel(
 						)
 					}
 					_events.send(ErrorEvent.Error(it))
-					Log.d(TAG, "SendOtp: Error")
 				}
 		}
 	}
@@ -182,7 +178,6 @@ class AuthenticationViewModel(
 				)
 				.onSuccess { pincodeInfoList ->
 					_pincodeInfoList.value = pincodeInfoList.data
-					Log.d(TAG, "Pincode: ${pincodeInfoList.data}")
 				}
 				.onError {
 					_authenticationState.update {
@@ -192,7 +187,6 @@ class AuthenticationViewModel(
 						)
 					}
 					_events.send(ErrorEvent.Error(it))
-					Log.d(TAG, "Pincode: Error")
 				}
 		}
 	}
@@ -226,22 +220,21 @@ class AuthenticationViewModel(
 		pincode: String,
 		village: String
 	){
-		Log.d(TAG, "saveRegister: $name,")
-		val locationDetails = _pincodeInfoList.value.find {
+		val locationDetails: PincodeInfo = _pincodeInfoList.value.findLast {
 			it.village == village
-		}
+		} ?: _pincodeInfoList.value[1]
+		
 		_onBoardingUserState.update {
 			it.copy(
 				user = it.user.copy(
 					name = name,
-					pincode = locationDetails!!.pincode,
-					village = locationDetails.village,
+					pincode = pincode,
+					village = village,
 					district = locationDetails.district,
 					taluk = locationDetails.taluk,
 				)
 			)
 		}
-		Log.d(TAG, "saveRegister: ${_onBoardingUserState.value}")
 	}
 	
 	fun saveCropSelection(
@@ -256,7 +249,6 @@ class AuthenticationViewModel(
 				)
 			)
 		}
-		Log.d(TAG, "saveCrops: ${_onBoardingUserState.value}")
 	}
 	
 	private val _authenticationState = MutableStateFlow(AuthenticationState())
@@ -270,7 +262,6 @@ class AuthenticationViewModel(
 			
 			val fcmToken = ChatHelper.getFcmToken()
 			val deviceId = ChatHelper.getAndroidId(context)
-			Log.d(TAG, "FcmToken: $fcmToken || DeviceId: $deviceId")
 			
 			_onBoardingUserState.value.user.let { loginUser ->
 				authenticationRepository
@@ -280,7 +271,6 @@ class AuthenticationViewModel(
 						deviceId = deviceId,
 					)
 					.onSuccess { auth ->
-						Log.d(TAG, "checkUser $auth")
 						_onBoardingUserState.update {
 							it.copy(
 								user = it.user.copy(
@@ -303,9 +293,8 @@ class AuthenticationViewModel(
 								fcmToken = fcmToken
 							)
 							
-							getCoordinates(auth.farmer.village!!)
+							getCoordinates("${auth.farmer.village!!}, ${auth.farmer.pincode}")
 							getFarm()
-							Log.d(TAG, "Login: Success")
 							saveUser()
 							updateFcmToken(farmerId = auth.farmer.farmerId!!, fcmToken = fcmToken)
 							_authenticationState.update {
@@ -338,7 +327,6 @@ class AuthenticationViewModel(
 							)
 						}
 						_events.send(ErrorEvent.Error(it))
-						Log.d(TAG, "Login: Error")
 					}
 			}
 		}
@@ -348,7 +336,6 @@ class AuthenticationViewModel(
 		viewModelScope.launch(Dispatchers.IO) {
 			_authenticationState.update { it.copy(loading = true) }
 			val fcmToken = ChatHelper.getFcmToken()
-			Log.d(TAG, "FcmToken: $fcmToken")
 			_onBoardingUserState.value.user.let { onBoardingUser ->
 				authenticationRepository
 					.signUpUser(
@@ -377,11 +364,10 @@ class AuthenticationViewModel(
 								auth = auth,
 							)
 						}
-						getCoordinates(village = auth.farmer.village ?: "")
+						getCoordinates("${auth.farmer.village!!}, ${auth.farmer.pincode}")
 						createFarm()
 						addExtraCrops()
 						saveUser()
-						Log.d(TAG, "SignUp: Success")
 						_authenticationState.update {
 							it.copy(
 								loading = false,
@@ -402,7 +388,6 @@ class AuthenticationViewModel(
 							)
 						}
 						_events.send(ErrorEvent.Error(it))
-						Log.d(TAG, "SignUp: Error")
 					}
 			}
 		}
@@ -417,7 +402,6 @@ class AuthenticationViewModel(
 					latitude = coordinate.latitude,
 					longitude = coordinate.longitude
 				)
-				Log.d(TAG, "Coordinates: Success ${coordinate}")
 				_onBoardingUserState.update { onBoardingUserState ->
 					onBoardingUserState.copy(
 						user = onBoardingUserState.user.copy(
@@ -431,7 +415,6 @@ class AuthenticationViewModel(
 			}
 			.onError {
 				_events.send(ErrorEvent.Error(it))
-				Log.d(TAG, "Coordinates: Error")
 			}
 //		}
 	}
@@ -460,7 +443,6 @@ class AuthenticationViewModel(
 	}
 	
 	private suspend fun updateFcmToken(farmerId: String, fcmToken: String){
-		Log.d(TAG, "fcmToken: $farmerId || $fcmToken")
 		authenticationRepository
 			.updateFcmToken(
 				farmerId = farmerId,
@@ -470,9 +452,7 @@ class AuthenticationViewModel(
 	
 	private suspend fun createCrops(){
 		val farmId = _onBoardingUserState.value.user.farmId
-		Log.d(TAG, " Farm Id: $farmId")
 		_onBoardingUserState.value.user.crops.forEach{ crop ->
-			Log.d(TAG, "Selected Crop: $crop")
 			cropsRepository.createCrops(
 				farmId = farmId,
 				cropTypes = getCropType(crop)

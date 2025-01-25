@@ -10,6 +10,8 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -339,6 +341,7 @@ private fun BuyersNotPresent(
 	}
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun ComingSoonCrops(
 	modifier: Modifier = Modifier,
@@ -362,14 +365,20 @@ private fun ComingSoonCrops(
 				style = MaterialTheme.typography.headlineSmall,
 				color = greyPrimary2
 			)
-			
-			extraCrops.forEach{ extraCrop ->
-				CropTile(
-					onClick = {},
-					selected = false,
-					name = extraCrop,
-					other = true
-				)
+			FlowRow(
+				modifier = Modifier
+					.fillMaxWidth(),
+				horizontalArrangement = Arrangement.SpaceEvenly,
+				verticalArrangement = Arrangement.spacedBy(20.dp)
+			) {
+				extraCrops.forEach { extraCrop ->
+					CropTile(
+						onClick = {},
+						selected = false,
+						name = extraCrop,
+						other = true
+					)
+				}
 			}
 			
 			Text(

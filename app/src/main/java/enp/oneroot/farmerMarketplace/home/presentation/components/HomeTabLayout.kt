@@ -134,7 +134,7 @@ fun HomeTabLayout(
 						selected = selectedIndex == cropList.size,
 						onClick = {
 							selectedTab = Crop()
-							selectedIndex = cropList.size
+							selectedIndex = cropList.size + 1
 							onClick(null)
 						},
 					)

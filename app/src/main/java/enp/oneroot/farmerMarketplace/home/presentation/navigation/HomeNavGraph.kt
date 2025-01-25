@@ -82,6 +82,7 @@ fun NavGraphBuilder.homeNavGraph(
 		
 		composable<ManageCrops>{ entry ->
 			val homeViewModel: HomeViewModel = entry.sharedViewModel<HomeViewModel>(navController)
+			val farmerDetails = homeViewModel.farmerDetails.collectAsState().value
 			val savedCropListState = homeViewModel.savedCropListState.collectAsState().value
 			val createCropState = homeViewModel.createCropState.collectAsState().value
 			val deleteCropState = homeViewModel.deleteCropState.collectAsState().value
@@ -96,6 +97,7 @@ fun NavGraphBuilder.homeNavGraph(
 				navController = navController,
 				createCropState = createCropState,
 				deleteCropState = deleteCropState,
+				extraCropList = farmerDetails.extraCrops
 			)
 		}
 	}

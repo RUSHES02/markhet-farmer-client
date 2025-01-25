@@ -29,7 +29,7 @@ fun NavGraphBuilder.profileNavGraph(
 			val profileViewModel: ProfileViewModel = entry.sharedViewModel<ProfileViewModel>(navController)
 			val context = LocalContext.current
 			val languageState = profileViewModel.updateLanguage.collectAsState()
-			val buyerDetails = profileViewModel.farmerFlow.value
+			val farmerDetails = profileViewModel.farmerFlow.value
 			val logoutState = profileViewModel.logoutState.collectAsState().value
 			LaunchedEffect(logoutState) {
 				if (logoutState.success){
@@ -44,7 +44,7 @@ fun NavGraphBuilder.profileNavGraph(
 			ProfileScreen(
 				updateLanguage = profileViewModel::updateLanguage,
 				languageState = languageState.value,
-				farmerDetails = buyerDetails,
+				farmerDetails = farmerDetails,
 				logout = {
 					profileViewModel.logout(context)
 				},
@@ -54,12 +54,13 @@ fun NavGraphBuilder.profileNavGraph(
 				},
 				manageCrops = {
 					navController.navigate(ManageCrops)
-				}
+				},
 			)
 		}
 		
 		composable<ManageCrops>{ entry ->
 			val profileViewModel: ProfileViewModel = entry.sharedViewModel<ProfileViewModel>(navController)
+			val farmerDetails = profileViewModel.farmerFlow.value
 			val savedCropListState = profileViewModel.savedCropListState.collectAsState().value
 			val createCropState = profileViewModel.createCropState.collectAsState().value
 			val deleteCropState = profileViewModel.deleteCropState.collectAsState().value
@@ -74,6 +75,7 @@ fun NavGraphBuilder.profileNavGraph(
 				navController = navController,
 				createCropState = createCropState,
 				deleteCropState = deleteCropState,
+				extraCropList = farmerDetails?.extraCrops ?: emptyList()
 			)
 		}
 	}

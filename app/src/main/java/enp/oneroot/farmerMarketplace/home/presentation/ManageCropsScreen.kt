@@ -4,6 +4,8 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -51,6 +53,7 @@ import enp.oneroot.farmerMarketplace.home.presentation.state.CropState
 import org.json.JSONObject
 import org.koin.compose.koinInject
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun ManageCropsScreen(
 	savedCropList: List<Crop> = emptyList<Crop>(),
@@ -152,8 +155,11 @@ fun ManageCropsScreen(
 						color = greyPrimary1
 					)
 					
-					Row(
-						horizontalArrangement = Arrangement.spacedBy(8.dp)
+					FlowRow(
+						modifier = Modifier
+							.fillMaxWidth(),
+						horizontalArrangement = Arrangement.SpaceEvenly,
+						verticalArrangement = Arrangement.spacedBy(20.dp)
 					) {
 						extraCropList.forEach { extraCrop ->
 							CropTile(
