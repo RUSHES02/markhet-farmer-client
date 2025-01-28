@@ -1,4 +1,4 @@
-package com.example.markhetbuyerclient.calls.presentation.components
+package com.oneroot.markhetbuyerclient.calls.presentation.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -25,17 +25,17 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.example.markhetbuyerclient.R
-import com.example.markhetbuyerclient.calls.domain.modal.CallType
-import com.example.markhetbuyerclient.calls.presentation.modals.CallHolderUi
-import com.example.markhetbuyerclient.core.data.local.BuyerCoordinateManager
-import com.example.markhetbuyerclient.core.domain.CropTypes
-import com.example.markhetbuyerclient.ui.theme.greyPrimary3
-import com.example.markhetbuyerclient.ui.theme.greySecondary2
-import com.example.markhetbuyerclient.ui.theme.greySecondary4
-import com.example.markhetbuyerclient.ui.theme.secondaryColor1
-import com.example.markhetbuyerclient.ui.theme.secondaryColor2Trans1
-import com.example.markhetbuyerclient.ui.theme.secondaryColor2Trans2
+import com.oneroot.markhetbuyerclient.R
+import com.oneroot.markhetbuyerclient.calls.domain.modal.CallType
+import com.oneroot.markhetbuyerclient.calls.presentation.modals.CallHolderUi
+import com.oneroot.markhetbuyerclient.core.data.local.BuyerCoordinateManager
+import com.oneroot.markhetbuyerclient.core.domain.CropTypes
+import com.oneroot.markhetbuyerclient.ui.theme.greyPrimary3
+import com.oneroot.markhetbuyerclient.ui.theme.greySecondary2
+import com.oneroot.markhetbuyerclient.ui.theme.greySecondary4
+import com.oneroot.markhetbuyerclient.ui.theme.secondaryColor1
+import com.oneroot.markhetbuyerclient.ui.theme.secondaryColor2Trans1
+import com.oneroot.markhetbuyerclient.ui.theme.secondaryColor2Trans2
 
 @Composable
 fun CallHolder(

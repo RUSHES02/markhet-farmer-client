@@ -1,3 +1,4 @@
+import org.gradle.kotlin.dsl.android
 import java.util.Properties
 
 plugins {
@@ -7,34 +8,48 @@ plugins {
 	alias(libs.plugins.kotlin.serialization)
 	alias(libs.plugins.google.gms.google.services)
 	id("kotlin-kapt")
+	alias(libs.plugins.google.firebase.crashlytics)
 }
 
 android {
-	namespace = "com.example.markhetfarmerclient"
+	namespace = "enp.oneroot.farmerMarketplace"
 	compileSdk = 35
-	androidResources {
-		generateLocaleConfig = true
+//	androidResources {
+//		generateLocaleConfig = true
+//	}
+	signingConfigs {
+		create("release") {
+			storeFile = file("C:\\Users\\Abhijaan\\Downloads\\markhet-farmer-v95rpn-keystore\\markhet-farmer-v95rpn-keystore\\markhet-farmer-v95rpn-keystore.jks") // Path to your keystore file
+			storePassword = "6a54208dd3d21b2f5ef92d8246268a57" // Keystore password
+			keyAlias = "markhet-farmer-v95rpn" // Key alias
+			keyPassword = "6a54208dd3d21b2f5ef92d8246268a57" // Key password
+		}
+	}
+	
+	bundle{
+		language {
+			enableSplit = true
+		}
 	}
 	
 	defaultConfig {
-		applicationId = "com.example.markhetfarmerclient"
+		applicationId = "enp.oneroot.farmerMarketplace"
 		minSdk = 27
 		targetSdk = 35
-		versionCode = 1
-		versionName = "1.0"
+		versionCode = 28
+		versionName = "2.1.1"
 		
 		testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 		vectorDrawables {
 			useSupportLibrary = true
 		}
-		resourceConfigurations += arrayOf("en", "hi", "kn", "ta")
+//		resourceConfigurations += arrayOf("en", "hi", "kn", "ta")
 		
 		android.buildFeatures.buildConfig = true
 		val properties = Properties()
 		properties.load(project.rootProject.file("local.properties").inputStream())
 		buildConfigField("String", "MAPS_API_KEY", "\"${properties.getProperty("MAPS_API_KEY")}\"")
 		buildConfigField("String", "PINCODE_URL", "\"${properties.getProperty("PINCODE_URL")}\"")
-		buildConfigField("String", "MIXPANEL", "\"${properties.getProperty("MIXPANEL")}\"")
 		buildConfigField("String", "CUS_SER", "\"${properties.getProperty("CUS_SER")}\"")
 	}
 	
@@ -43,17 +58,21 @@ android {
 			val properties = Properties()
 			properties.load(project.rootProject.file("local.properties").inputStream())
 			buildConfigField("String", "BASE_URL", "\"${properties.getProperty("DEV_URL")}\"")
+			buildConfigField("String", "MIXPANEL", "\"${properties.getProperty("MIXPANEL")}\"")
 		}
 		release {
 			val properties = Properties()
 			properties.load(project.rootProject.file("local.properties").inputStream())
 			buildConfigField("String", "BASE_URL", "\"${properties.getProperty("PROD_URL")}\"")
+			buildConfigField("String", "MIXPANEL", "\"${properties.getProperty("PROD_MIXPANEL")}\"")
 			
-			isMinifyEnabled = false
+			isMinifyEnabled = true
+//			isShrinkResources = true
 			proguardFiles(
 				getDefaultProguardFile("proguard-android-optimize.txt"),
 				"proguard-rules.pro"
 			)
+			signingConfig = signingConfigs.getByName("release")
 		}
 	}
 	compileOptions {
@@ -80,6 +99,7 @@ dependencies {
 	implementation(libs.androidx.material3)
 	implementation(libs.firebase.messaging)
 	implementation(libs.androidx.runner)
+	implementation(libs.firebase.crashlytics)
 	testImplementation(libs.junit)
 	androidTestImplementation(libs.androidx.junit)
 	androidTestImplementation(libs.androidx.espresso.core)
@@ -100,17 +120,11 @@ dependencies {
 	implementation(libs.androidx.navigation.compose)
 	//kotlinx serialization
 	implementation(libs.kotlinx.serialization.json)
-	//stream video calling
-	implementation(libs.stream.video.android)
-//	implementation(libs.stream.logger)
-//	debugImplementation(libs.stream.log.debug)
 	//lifecycle viewModel
 	implementation(libs.androidx.lifecycle.viewmodel)
 	//google play
 	implementation(libs.play.services.auth)
 	implementation(libs.play.services.location)
-	//exo player
-	implementation(libs.bundles.exoplayer)
 	//maps
 	implementation(libs.play.services.maps)
 	implementation(libs.maps.compose)
@@ -126,4 +140,9 @@ dependencies {
 	implementation(libs.gson)
 	//material
 	implementation(libs.androidx.material)
+	//mixpanel
+	implementation(libs.mixpanel.android)
+	//in app updates
+	implementation(libs.app.update)
+	implementation(libs.app.update.ktx)
 }

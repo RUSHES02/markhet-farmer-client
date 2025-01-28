@@ -1,16 +1,15 @@
-package com.example.markhetbuyerclient.calls.data.remote.networking
+package com.oneroot.markhetbuyerclient.calls.data.remote.networking
 
 import android.util.Log
-import com.example.markhetbuyerclient.calls.data.remote.dto.CallRecordResponse
-import com.example.markhetbuyerclient.calls.data.remote.dto.CreateCallResponse
-import com.example.markhetbuyerclient.calls.data.remote.dto.GetServiceNumResponse
-import com.example.markhetbuyerclient.calls.data.remote.request.CreateCallRequest
-import com.example.markhetbuyerclient.core.data.networking.constructUrl
-import com.example.markhetbuyerclient.core.data.networking.cropJson
-import com.example.markhetbuyerclient.core.data.networking.safeCall
-import com.example.markhetbuyerclient.core.domain.util.NetworkError
-import com.example.markhetbuyerclient.core.domain.util.Result
-import com.example.markhetbuyerclient.core.domain.util.map
+import com.oneroot.markhetbuyerclient.calls.data.remote.dto.CallRecordResponse
+import com.oneroot.markhetbuyerclient.calls.data.remote.dto.CreateCallResponse
+import com.oneroot.markhetbuyerclient.calls.data.remote.dto.GetServiceNumResponse
+import com.oneroot.markhetbuyerclient.calls.data.remote.request.CreateCallRequest
+import com.oneroot.markhetbuyerclient.core.data.networking.constructUrl
+import com.oneroot.markhetbuyerclient.core.data.networking.cropJson
+import com.oneroot.markhetbuyerclient.core.data.networking.safeCall
+import com.oneroot.markhetbuyerclient.core.domain.util.NetworkError
+import com.oneroot.markhetbuyerclient.core.domain.util.map
 import io.ktor.client.HttpClient
 import io.ktor.client.request.get
 import io.ktor.client.request.headers

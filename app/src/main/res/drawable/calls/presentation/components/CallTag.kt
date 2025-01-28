@@ -1,4 +1,4 @@
-package com.example.markhetbuyerclient.calls.presentation.components
+package com.oneroot.markhetbuyerclient.calls.presentation.components
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
@@ -11,11 +11,11 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.unit.dp
-import com.example.markhetbuyerclient.R
-import com.example.markhetbuyerclient.calls.domain.modal.CallType
-import com.example.markhetbuyerclient.ui.theme.dangerColor
-import com.example.markhetbuyerclient.ui.theme.greySecondary1
-import com.example.markhetbuyerclient.ui.theme.secondaryColor1
+import com.oneroot.markhetbuyerclient.R
+import com.oneroot.markhetbuyerclient.calls.domain.modal.CallType
+import com.oneroot.markhetbuyerclient.ui.theme.dangerColor
+import com.oneroot.markhetbuyerclient.ui.theme.greySecondary1
+import com.oneroot.markhetbuyerclient.ui.theme.secondaryColor1
 
 @Composable
 fun CallTag(

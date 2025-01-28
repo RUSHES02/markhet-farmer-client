@@ -1,4 +1,4 @@
-package com.example.markhetbuyerclient.calls.presentation.components
+package com.oneroot.markhetbuyerclient.calls.presentation.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -20,8 +20,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.dp
-import com.example.markhetbuyerclient.core.presentation.components.ShimmerEffect
-import com.example.markhetbuyerclient.ui.theme.primaryColor1
+import com.oneroot.markhetbuyerclient.core.presentation.components.ShimmerEffect
+import com.oneroot.markhetbuyerclient.ui.theme.primaryColor1
 
 @Composable
 fun CallHolderLoader(
