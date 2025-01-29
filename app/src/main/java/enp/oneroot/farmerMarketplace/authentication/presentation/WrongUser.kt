@@ -12,6 +12,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -20,15 +21,24 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import coil3.Uri
+import com.mixpanel.android.mpmetrics.MixpanelAPI
 import enp.oneroot.farmerMarketplace.R
 import enp.oneroot.farmerMarketplace.core.presentation.components.CustomButton
 import enp.oneroot.farmerMarketplace.ui.theme.greyPrimary1
 import enp.oneroot.farmerMarketplace.ui.theme.greySecondary4
 import enp.oneroot.farmerMarketplace.ui.theme.surfaceColor
+import org.json.JSONObject
+import org.koin.compose.koinInject
 
 @Composable
 fun WrongUser() {
 	val context = LocalContext.current
+	val mixPanel: MixpanelAPI = koinInject()
+	LaunchedEffect(Unit) {
+		mixPanel.track("Page", JSONObject().apply {
+			put("name", "WrongUser")
+		})
+	}
 	Scaffold {innerPadding ->
 		Column(
 			modifier = Modifier

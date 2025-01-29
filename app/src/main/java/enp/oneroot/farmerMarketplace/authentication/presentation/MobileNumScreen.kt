@@ -21,6 +21,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -35,7 +36,6 @@ import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.text.LinkAnnotation
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.withLink
@@ -67,12 +67,8 @@ fun MobileNumScreen(
 	sendOtpState: SendOtpState
 ) {
 	val mixPanel: MixpanelAPI = koinInject()
-	AuthBgScreen()
-	
-//	var isVisible by remember { mutableStateOf(false) }
 	val context = LocalContext.current
 	val transitionState = remember { MutableTransitionState(false) }
-//	val animationSpec = tween<Float>(durationMillis = 3000, easing = LinearOutSlowInEasing)
 	val imeInsets = WindowInsets.ime
 	val dialogPadding = imeInsets.asPaddingValues()
 	LaunchedEffect(Unit) {
@@ -80,202 +76,213 @@ fun MobileNumScreen(
 		transitionState.targetState = true
 	}
 	
-	AnimatedVisibility(
-		visible = transitionState.targetState,
-		enter = fadeIn(animationSpec = tween(durationMillis = 3000, easing = LinearOutSlowInEasing)) +
-			slideInVertically(
-				initialOffsetY = { it },
-				animationSpec = tween(durationMillis = 3000, easing = LinearOutSlowInEasing)
-			),
-		exit = fadeOut(animationSpec = tween(1000)) +
-			slideOutVertically(
-				targetOffsetY = { it },
-				animationSpec = tween(durationMillis = 1000)
-			)
-	) {
-		Dialog(
-			onDismissRequest = {
-			},
-			properties = DialogProperties(
-				usePlatformDefaultWidth = false,
-				dismissOnBackPress = false,
-				dismissOnClickOutside = false
-			)
+	Scaffold {innerPadding ->
+		Box(
+			modifier = Modifier
+				.fillMaxSize()
+				.background(Color.Transparent)
 		) {
-			Box(
+			AuthBgScreen()
+			
+			Box (
 				modifier = Modifier
-					.fillMaxSize()
-					.background(Color.Transparent)
 					.padding(16.dp)
+					.align(Alignment.BottomCenter)
+					.padding(innerPadding)
 			) {
-				Box(
-					modifier = Modifier
-						.fillMaxWidth()
-						.align(Alignment.BottomCenter)
-						.padding(dialogPadding)
-						.background(
-							color = surfaceColor,
-							shape = RoundedCornerShape(40f)
+				AnimatedVisibility(
+					modifier = Modifier,
+					visible = transitionState.targetState,
+					enter = fadeIn(
+						animationSpec = tween(
+							durationMillis = 3000,
+							easing = LinearOutSlowInEasing
+						)
+					) +
+						slideInVertically(
+							initialOffsetY = { it },
+							animationSpec = tween(
+								durationMillis = 3000,
+								easing = LinearOutSlowInEasing
+							)
+						),
+					exit = fadeOut(animationSpec = tween(1000)) +
+						slideOutVertically(
+							targetOffsetY = { it },
+							animationSpec = tween(durationMillis = 1000)
 						)
 				) {
-					var mobileNumber by remember { mutableStateOf("") }
-					val focusRequester = remember { FocusRequester() }
-					
-					val phoneNumberHintIntentResultLauncher =
-						rememberLauncherForActivityResult(
-							contract = ActivityResultContracts.StartIntentSenderForResult()
-						) { result ->
+					Box(
+						modifier = Modifier
+							.fillMaxWidth()
+							.align(Alignment.BottomCenter)
+							.windowInsetsPadding(WindowInsets.ime)
+							.background(
+								color = surfaceColor,
+								shape = RoundedCornerShape(40f)
+							)
+					) {
+						var mobileNumber by remember { mutableStateOf("") }
+						val focusRequester = remember { FocusRequester() }
+						
+						val phoneNumberHintIntentResultLauncher =
+							rememberLauncherForActivityResult(
+								contract = ActivityResultContracts.StartIntentSenderForResult()
+							) { result ->
+								try {
+									val phoneNumberHint = Identity
+										.getSignInClient(context as Activity)
+										.getPhoneNumberFromIntent(result.data)
+									mobileNumber = phoneNumberHint.substring(3)
+									mixPanel.track("MobilePopulate", JSONObject().apply {
+										put("success", false)
+									})
+								} catch (e: Exception) {
+								}
+							}
+						
+						val getPhoneNumberHint = {
+							val request: GetPhoneNumberHintIntentRequest =
+								GetPhoneNumberHintIntentRequest.builder().build()
 							try {
-								val phoneNumberHint = Identity
-									.getSignInClient(context as Activity)
-									.getPhoneNumberFromIntent(result.data)
-								mobileNumber = phoneNumberHint.substring(3)
-								mixPanel.track("MobilePopulate", JSONObject().apply {
-									put("success", false)
-								})
+								Identity.getSignInClient(context as Activity)
+									.getPhoneNumberHintIntent(request)
+									.addOnSuccessListener { result: PendingIntent ->
+										try {
+											phoneNumberHintIntentResultLauncher.launch(
+												IntentSenderRequest.Builder(result).build()
+											)
+										} catch (e: Exception) {
+										}
+									}
+									.addOnFailureListener {
+									}
 							} catch (e: Exception) {
 							}
 						}
-					
-					val getPhoneNumberHint = {
-						val request: GetPhoneNumberHintIntentRequest =
-							GetPhoneNumberHintIntentRequest.builder().build()
-						try {
-							Identity.getSignInClient(context as Activity)
-								.getPhoneNumberHintIntent(request)
-								.addOnSuccessListener { result: PendingIntent ->
-									try {
-										phoneNumberHintIntentResultLauncher.launch(
-											IntentSenderRequest.Builder(result).build()
-										)
-									} catch (e: Exception) {
-									}
-								}
-								.addOnFailureListener {
-								}
-						} catch (e: Exception) {
+						
+						LaunchedEffect(sendOtpState) {
+							if (sendOtpState.success) {
+								onSuccess()
+							}
 						}
-					}
-					
-					LaunchedEffect(sendOtpState) {
-						if (sendOtpState.success) {
-							onSuccess()
+						
+						LaunchedEffect(Unit) {
+							focusRequester.requestFocus()
+							getPhoneNumberHint()
 						}
-					}
-					
-					LaunchedEffect(Unit) {
-						focusRequester.requestFocus()
-						getPhoneNumberHint()
-					}
-					
-					Column(
-						modifier = Modifier
-							.fillMaxWidth()
-							.padding(16.dp),
-						verticalArrangement = Arrangement.spacedBy(16.dp),
-						horizontalAlignment = Alignment.CenterHorizontally
-					) {
-						Row(
+						
+						Column(
 							modifier = Modifier
 								.fillMaxWidth()
+								.padding(16.dp),
+							verticalArrangement = Arrangement.spacedBy(16.dp),
+							horizontalAlignment = Alignment.CenterHorizontally
 						) {
-							IconButton(
-								modifier = Modifier,
-								
-								onClick = {
-								
-								}
+							Row(
+								modifier = Modifier
+									.fillMaxWidth()
 							) {
-								Icon(
-									imageVector = ImageVector.vectorResource(R.drawable.ic_back),
-									contentDescription = "Back",
-									tint = greyPrimary1
+								IconButton(
+									modifier = Modifier,
+									
+									onClick = {
+									
+									}
+								) {
+									Icon(
+										imageVector = ImageVector.vectorResource(R.drawable.ic_back),
+										contentDescription = "Back",
+										tint = greyPrimary1
+									)
+								}
+							}
+							
+							Column(
+								verticalArrangement = Arrangement.spacedBy(
+									8.dp,
+									Alignment.CenterVertically
+								),
+							) {
+								Text(
+									modifier = Modifier
+										.fillMaxWidth(),
+									text = stringResource(R.string.mobile_heading),
+									style = MaterialTheme.typography.headlineMedium,
+									color = greyPrimary1,
+									textAlign = TextAlign.Center
+								)
+								
+								Text(
+									modifier = Modifier
+										.fillMaxWidth(),
+									text = stringResource(R.string.mobile_subheading),
+									color = greySecondary4,
+									style = MaterialTheme.typography.headlineSmall,
+									textAlign = TextAlign.Center
 								)
 							}
-						}
-						
-						Text(
-							modifier = Modifier
-								.fillMaxWidth(),
-							text = stringResource(R.string.mobile_heading),
-							style = MaterialTheme.typography.headlineMedium,
-							color = greyPrimary1,
-							textAlign = TextAlign.Center
-						)
-						
-						Text(
-							modifier = Modifier
-								.fillMaxWidth(),
-							text = stringResource(R.string.mobile_subheading),
-							color = greySecondary4,
-							style = MaterialTheme.typography.headlineSmall,
-							textAlign = TextAlign.Center
-						)
-						
-						Spacer(modifier = Modifier.size(24.dp))
-						CustomTextField(
-							modifier = Modifier
-								.fillMaxWidth()
-								.focusRequester(focusRequester),
-							label = stringResource(R.string.mobile_label),
-							placeholder = stringResource(R.string.mobile_ph),
-							description = stringResource(R.string.mobile_des),
-							value = mobileNumber,
-							onValueChange = {
-								if (it.length <= 10)
-									mobileNumber = it
-							},
-							keyboardOptions = KeyboardOptions.Default.copy(
-								keyboardType = KeyboardType.Number
-							),
-						)
-						
-						Spacer(modifier = Modifier.size(20.dp))
-						
-						val annotatedString = buildAnnotatedString {
-							withLink(
-								LinkAnnotation.Url(url = "https://play.google.com/store/apps/details?id=enp.oneroot.marketplace")
-							){
-								withStyle(
-									style = SpanStyle(
-										color = greySecondary1,
-									)
+							
+							CustomTextField(
+								modifier = Modifier
+									.fillMaxWidth()
+									.focusRequester(focusRequester),
+								label = stringResource(R.string.mobile_label),
+								placeholder = stringResource(R.string.mobile_ph),
+								description = stringResource(R.string.mobile_des),
+								value = mobileNumber,
+								onValueChange = {
+									if (it.length <= 10)
+										mobileNumber = it
+								},
+								keyboardOptions = KeyboardOptions.Default.copy(
+									keyboardType = KeyboardType.Number
+								),
+							)
+							
+							val annotatedString = buildAnnotatedString {
+								withLink(
+									LinkAnnotation.Url(url = "https://play.google.com/store/apps/details?id=enp.oneroot.marketplace")
 								) {
-									append(context.getString(R.string.change_to_buyer))
-								}
-								withStyle(
-									style = SpanStyle(
-										color = secondaryColor1,
-									)
-								) {
-									append(context.getString(R.string.click_here))
+									withStyle(
+										style = SpanStyle(
+											color = greySecondary1,
+										)
+									) {
+										append(context.getString(R.string.change_to_buyer))
+									}
+									withStyle(
+										style = SpanStyle(
+											color = secondaryColor1,
+										)
+									) {
+										append(context.getString(R.string.click_here))
+									}
 								}
 							}
-						}
-						Row(
-							horizontalArrangement = Arrangement.spacedBy(4.dp)
-						) {
-							Text(
-								text = annotatedString,
-								style = MaterialTheme.typography.bodyMedium,
+							Row(
+								horizontalArrangement = Arrangement.spacedBy(4.dp)
+							) {
+								Text(
+									text = annotatedString,
+									style = MaterialTheme.typography.bodyMedium,
+								)
+							}
+							
+							CustomButton(
+								modifier = Modifier
+									.fillMaxWidth(),
+								text = stringResource(R.string.submit),
+								onClick = {
+									onSendOtp(mobileNumber)
+								}
 							)
 						}
-						
-						CustomButton(
-							modifier = Modifier
-								.fillMaxWidth(),
-							text = stringResource(R.string.submit),
-							onClick = {
-								onSendOtp(mobileNumber)
-							}
-						)
 					}
 				}
 			}
 		}
 	}
-	
-	
 }
 
 @Preview

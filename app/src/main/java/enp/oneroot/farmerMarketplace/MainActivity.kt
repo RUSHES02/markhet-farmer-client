@@ -1,6 +1,7 @@
 package enp.oneroot.farmerMarketplace
 
 import android.content.BroadcastReceiver
+import android.content.Context
 import android.content.Intent
 import android.os.Build
 import android.os.Bundle
@@ -62,18 +63,26 @@ class MainActivity : AppCompatActivity() {
 			Log.d(TAG, "onCreate: $list")
 			
 			LaunchedEffect(fetchedFcmToken) {
-				if (tokenManager.getFcmToken() != fetchedFcmToken){
-					lifecycleScope.launch{
-						coreRepository.updateFcmToken(
-							fcmToken = fetchedFcmToken.toString(),
-							userId = ""
-						)
-						
-						tokenManager.saveFcmToken(fetchedFcmToken.toString())
+				if (fetchedFcmToken.isNotEmpty()) {
+					if (tokenManager.getFcmToken() != fetchedFcmToken) {
+						lifecycleScope.launch {
+							coreRepository.updateFcmToken(
+								fcmToken = fetchedFcmToken.toString(),
+								userId = ""
+							)
+							tokenManager.saveFcmToken(fetchedFcmToken.toString())
+						}
 					}
 				}
 			}
-			
+			tokenReceiver = object : BroadcastReceiver() {
+				override fun onReceive(context: Context, intent: Intent) {
+					if (intent.action == "NEW_TOKEN_ACTION") {
+						val token = intent.getStringExtra("token")
+						fetchedFcmToken = token.toString()
+					}
+				}
+			}
 			MarkhetFarmerClientTheme {
 				Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
 					RootNavigationGraph(
