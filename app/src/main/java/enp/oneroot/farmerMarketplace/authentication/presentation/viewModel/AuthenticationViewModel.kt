@@ -222,7 +222,7 @@ class AuthenticationViewModel(
 	){
 		val locationDetails: PincodeInfo = _pincodeInfoList.value.findLast {
 			it.village == village
-		} ?: _pincodeInfoList.value[1]
+		} ?: _pincodeInfoList.value[0]
 		
 		_onBoardingUserState.update {
 			it.copy(
@@ -297,17 +297,17 @@ class AuthenticationViewModel(
 							getFarm()
 							saveUser()
 							updateFcmToken(farmerId = auth.farmer.farmerId!!, fcmToken = fcmToken)
+							mixpanel.identify(auth.farmer.farmerId, true)
+							mixpanel.people.set("name", auth.farmer.name)
+							mixpanel.people.set("mobileNumber", auth.farmer.mobileNumber)
+							mixpanel.people.set("village", auth.farmer.village)
+							mixpanel.people.set("language", auth.farmer.language)
 							_authenticationState.update {
 								it.copy(
 									loading = false,
 									success = true,
 								)
 							}
-							mixpanel.identify(auth.farmer.farmerId, true)
-							mixpanel.people.set("name", auth.farmer.name)
-							mixpanel.people.set("mobileNumber", auth.farmer.mobileNumber)
-							mixpanel.people.set("village", auth.farmer.village)
-							mixpanel.people.set("language", auth.farmer.language)
 						}else{
 							_authenticationState.update {
 								it.copy(
@@ -368,7 +368,6 @@ class AuthenticationViewModel(
 						createFarm()
 						addExtraCrops()
 						saveUser()
-						
 						mixpanel.identify(auth.farmer.farmerId, true)
 						mixpanel.people.set("name", auth.farmer.name)
 						mixpanel.people.set("mobileNumber", auth.farmer.mobileNumber)
