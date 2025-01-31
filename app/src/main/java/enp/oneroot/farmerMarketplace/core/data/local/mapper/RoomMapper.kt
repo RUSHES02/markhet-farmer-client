@@ -11,16 +11,16 @@ import enp.oneroot.farmerMarketplace.core.presentation.utils.CropHelper.Companio
 fun Farmer.toFarmerEntity(): FarmerEntity{
 	return FarmerEntity(
 		farmerId = farmerId!!,
-		district = district!!,
-		isVerified = isVerified,
-		language = language!!,
-		mobileNumber = mobileNumber!!,
+		district = district ?: "",
+		isVerified = isVerified == true,
+		language = language ?: "en",
+		mobileNumber = mobileNumber ?: "",
 		name = name!!,
-		pincode = pincode!!,
-		taluk = taluk!!,
-		village = village!!,
+		pincode = pincode ?: "",
+		taluk = taluk ?: "",
+		village = village ?: "",
 		selectedCrops = crops.map { getCropName(it) },
-		extraCrops = extraCrops,
+		extraCrops = extraCrops ?: emptyList(),
 		farmId = farmId!!
 	)
 }

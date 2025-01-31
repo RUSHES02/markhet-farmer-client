@@ -11,16 +11,25 @@ import androidx.activity.enableEdgeToEdge
 import androidx.annotation.RequiresApi
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.app.AppCompatDelegate
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
 import androidx.core.view.WindowCompat
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.compose.rememberNavController
@@ -34,7 +43,10 @@ import enp.oneroot.farmerMarketplace.authentication.presentation.utils.AppSignat
 import enp.oneroot.farmerMarketplace.core.data.local.TokenManager
 import enp.oneroot.farmerMarketplace.core.domain.CoreRepository
 import enp.oneroot.farmerMarketplace.core.presentation.navigation.RootNavigationGraph
+import enp.oneroot.farmerMarketplace.core.presentation.utils.ChatHelper
 import enp.oneroot.farmerMarketplace.ui.theme.MarkhetFarmerClientTheme
+import enp.oneroot.farmerMarketplace.ui.theme.dangerColor
+import enp.oneroot.farmerMarketplace.ui.theme.surfaceColor
 import kotlinx.coroutines.launch
 import org.koin.compose.koinInject
 
@@ -61,6 +73,8 @@ class MainActivity : AppCompatActivity() {
 			
 			val list = AppSignatureHashHelper(this).appSignatures
 			Log.d(TAG, "onCreate: $list")
+			Log.d("MainActivity", "DeviceId: ${ChatHelper.getAndroidId(this)}")
+			Log.d("MainActivity", "FCM Token: ${tokenManager.getFcmToken()}")
 			
 			LaunchedEffect(fetchedFcmToken) {
 				if (fetchedFcmToken.isNotEmpty()) {
@@ -85,10 +99,31 @@ class MainActivity : AppCompatActivity() {
 			}
 			MarkhetFarmerClientTheme {
 				Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-					RootNavigationGraph(
-						navController = rememberNavController(),
-						modifier = Modifier
-					)
+					Box {
+						RootNavigationGraph(
+							navController = rememberNavController(),
+							modifier = Modifier
+						)
+						
+						if (BuildConfig.IS_DEBUG_BUILD) {
+							Box(
+								modifier = Modifier
+									.size(40.dp)
+									.clip(CircleShape)
+									.background(dangerColor)
+									.align(Alignment.Center),
+							) {
+								Text(
+									modifier = Modifier
+										.align(Alignment.Center),
+									text = "TEST",
+									style = MaterialTheme.typography.labelMedium,
+									color = surfaceColor
+								)
+							}
+							Log.d("Debug", "onCreate: true")
+						}
+					}
 				}
 			}
 		}
