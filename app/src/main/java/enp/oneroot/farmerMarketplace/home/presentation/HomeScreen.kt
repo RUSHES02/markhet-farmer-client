@@ -1,6 +1,8 @@
 package enp.oneroot.farmerMarketplace.home.presentation
 
+import android.Manifest
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
 import android.widget.Toast
@@ -41,7 +43,9 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.core.content.ContextCompat
 import com.google.accompanist.permissions.ExperimentalPermissionsApi
+import com.google.accompanist.permissions.rememberMultiplePermissionsState
 import com.mixpanel.android.mpmetrics.MixpanelAPI
 import enp.oneroot.farmerMarketplace.R
 import enp.oneroot.farmerMarketplace.authentication.presentation.components.CropTile
@@ -61,6 +65,7 @@ import enp.oneroot.farmerMarketplace.home.presentation.state.CropState
 import enp.oneroot.farmerMarketplace.home.presentation.state.GetCropListState
 import enp.oneroot.farmerMarketplace.home.presentation.state.GetCropState
 import enp.oneroot.farmerMarketplace.home.presentation.state.PriceState
+import enp.oneroot.farmerMarketplace.home.presentation.state.UpdateFarmsState
 import enp.oneroot.farmerMarketplace.ui.theme.greyPrimary2
 import enp.oneroot.farmerMarketplace.ui.theme.greyPrimary3
 import enp.oneroot.farmerMarketplace.ui.theme.secondaryColor2Trans2
@@ -79,6 +84,7 @@ fun HomeScreen(
 	farmer: Farmer,
 	isFirstSession: Boolean,
 	savedCropListState: GetCropListState,
+	updateFarmsState: UpdateFarmsState,
 	getCropDetails: (CropTypes, String) -> Unit,
 	updateCrop: (SuperCrop) -> Unit,
 	updateCropState: CropState,
@@ -109,6 +115,24 @@ fun HomeScreen(
 		}
 	}
 	val context = LocalContext.current
+	
+	val permissionNotification = Manifest.permission.POST_NOTIFICATIONS
+	val allPermissions = rememberMultiplePermissionsState(
+		listOf(
+			Manifest.permission.POST_NOTIFICATIONS
+		)
+	)
+	var isPostNotificationGranted by remember {
+		mutableStateOf(
+			ContextCompat.checkSelfPermission(context, permissionNotification) == PackageManager.PERMISSION_GRANTED
+		)
+	}
+	LaunchedEffect(Unit) {
+		if (!allPermissions.allPermissionsGranted){
+			allPermissions.launchMultiplePermissionRequest()
+		}
+	}
+	
 	var selectedTab by remember {
 		mutableStateOf(savedCropListState.cropList.firstOrNull() ?: Crop())
 	}
@@ -160,6 +184,16 @@ fun HomeScreen(
 			clearServiceNumState()
 		}
 	}
+	LaunchedEffect(updateCropState.loading) {
+		loadingIndicator = updateFarmsState.loading
+	}
+	LaunchedEffect(updateFarmsState.success) {
+		if (updateFarmsState.success){
+			if (savedCropListState.cropList.isNotEmpty()) {
+				getCropDetails(selectedTab.cropType!!, selectedTab.cropId!!)
+			}
+		}
+	}
 	LaunchedEffect(serviceNumberState.loading) {
 		loadingIndicator = serviceNumberState.loading
 	}
@@ -195,7 +229,7 @@ fun HomeScreen(
 					HomeTabLayout(
 						modifier = Modifier
 							.fillMaxWidth(),
-						cropList = savedCropListState.cropList,
+						crops = savedCropListState.cropList,
 						onClick = {
 							selectedTab = if (it != null) {
 								it
@@ -311,7 +345,8 @@ private fun HomeScreenPreview() {
 		createCall = { a, b, c -> },
 		clearServiceNumState = { },
 		updateCropState = CropState(),
-		isFirstSession = false
+		isFirstSession = false,
+		updateFarmsState = UpdateFarmsState(),
 	)
 }
 

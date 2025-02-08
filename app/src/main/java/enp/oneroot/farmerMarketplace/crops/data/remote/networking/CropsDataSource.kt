@@ -1,5 +1,11 @@
 package enp.oneroot.farmerMarketplace.crops.data.remote.networking
 
+import enp.oneroot.farmerMarketplace.authentication.data.remote.dto.CreateFarmResponse
+import enp.oneroot.farmerMarketplace.authentication.data.remote.dto.GetFarmsResponse
+import enp.oneroot.farmerMarketplace.authentication.data.remote.mapper.toFarm
+import enp.oneroot.farmerMarketplace.authentication.data.remote.request.CreateFarmRequest
+import enp.oneroot.farmerMarketplace.authentication.data.remote.request.ExtraCropsRequest
+import enp.oneroot.farmerMarketplace.authentication.domain.modal.Farm
 import enp.oneroot.farmerMarketplace.core.data.networking.constructUrl
 import enp.oneroot.farmerMarketplace.core.data.networking.cropJson
 import enp.oneroot.farmerMarketplace.core.data.networking.safeCall
@@ -12,8 +18,12 @@ import enp.oneroot.farmerMarketplace.crops.data.remote.request.DryCoconutRequest
 import enp.oneroot.farmerMarketplace.crops.data.remote.request.TenderCoconutRequest
 import enp.oneroot.farmerMarketplace.crops.data.remote.request.TurmericRequest
 import enp.oneroot.farmerMarketplace.crops.data.remote.request.toJsonObject
+import enp.oneroot.farmerMarketplace.profile.data.remote.dto.UpdateUserDto
+import enp.oneroot.farmerMarketplace.profile.data.remote.mapper.toUpdateUser
+import enp.oneroot.farmerMarketplace.profile.domain.modal.UpdateUser
 import io.ktor.client.HttpClient
 import io.ktor.client.request.delete
+import io.ktor.client.request.get
 import io.ktor.client.request.parameter
 import io.ktor.client.request.patch
 import io.ktor.client.request.post
@@ -22,6 +32,34 @@ import io.ktor.client.request.setBody
 class CropsDataSource(
 	private val httpClient: HttpClient
 ){
+	
+	suspend fun createFarms(request: CreateFarmRequest): Result<Farm, NetworkError> {
+		return safeCall<CreateFarmResponse> {
+			httpClient.post(
+				urlString = constructUrl("/farms")
+			){
+				setBody(request)
+			}
+		}.map { it.data.toFarm() }
+	}
+	
+	suspend fun getFarms(): Result<Farm, NetworkError> {
+		return safeCall<GetFarmsResponse> {
+			httpClient.get(
+				urlString = constructUrl("/farms")
+			)
+		}.map { it.data[0].toFarm() }
+	}
+	
+	suspend fun addExtraCrops(request: Map<String, List<ExtraCropsRequest>>, id: String): Result<Unit, NetworkError>{
+		return safeCall {
+			httpClient.post(
+				urlString = constructUrl("/users/${id}")
+			){
+				setBody(request)
+			}
+		}
+	}
 	
 	suspend fun createTenderCoconut(request: TenderCoconutRequest, farmId: String): Result<GetCropDto, NetworkError> {
 		return safeCall<String> {
@@ -143,5 +181,17 @@ class CropsDataSource(
 				parameter("cropName", cropName)
 			}
 		}
+	}
+	
+	suspend fun updateCropsInUser(crops: List<String>, id: String): Result<UpdateUser, NetworkError> {
+		return safeCall<UpdateUserDto> {
+			httpClient.patch(
+				urlString = constructUrl("/users/${id}")
+			){
+				setBody(
+					mapOf("cropNames" to crops)
+				)
+			}
+		}.map { it.toUpdateUser() }
 	}
 }

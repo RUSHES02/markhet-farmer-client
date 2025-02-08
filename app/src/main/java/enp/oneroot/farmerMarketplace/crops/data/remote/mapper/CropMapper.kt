@@ -86,7 +86,7 @@ fun TurmericDto.toTurmeric(): Turmeric {
 	return Turmeric(
 		cropId = id!!,
 		variety = turmericVariety,
-		isReadyToHarvest = isHarvested == true,
+		isReadyToHarvest = isReadyToHarvest == true,
 		bulbQuantity = bulbQuantity,
 		fingerQuantity = fingerQuantity,
 		totalQuantity = totalQuantity,

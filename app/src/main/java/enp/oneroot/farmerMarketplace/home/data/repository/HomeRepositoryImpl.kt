@@ -9,6 +9,7 @@ import enp.oneroot.farmerMarketplace.core.domain.util.NetworkError
 import enp.oneroot.farmerMarketplace.core.domain.util.Result
 import enp.oneroot.farmerMarketplace.core.domain.util.map
 import enp.oneroot.farmerMarketplace.core.presentation.utils.CropHelper.Companion.getCropName
+import enp.oneroot.farmerMarketplace.core.presentation.utils.NetworkMonitor
 import enp.oneroot.farmerMarketplace.crops.data.remote.dto.BananaDto
 import enp.oneroot.farmerMarketplace.crops.data.remote.dto.DryCoconutDto
 import enp.oneroot.farmerMarketplace.crops.data.remote.dto.TenderCoconutDto
@@ -27,6 +28,7 @@ import kotlinx.coroutines.flow.map
 class HomeRepositoryImpl(
 	private val homeDataSource: HomeDataSource,
 	private val buyerDao: FarmerDao,
+	private val networkMonitor: NetworkMonitor
 //	private val pager: Pager<Int, CropEntity>
 ): HomeRepository {
 	
@@ -68,30 +70,3 @@ class HomeRepositoryImpl(
 		return  response
 	}
 }
-
-//	override suspend fun getTenderCoconuts(
-//		page: Int,
-//		limit: Int
-//	): Result<List<Crop>, NetworkError> {
-//		val cropType = cropTypeManager.getCropType()
-//		val response = homeDataSource
-//			.getCropsList(
-//				crop = getCropName(cropType),
-//				page = page,
-//				limit = limit
-//			)
-//			.map{ response ->
-//				response.data.mapNotNull { cropDto ->
-//					when (cropDto) {
-//						is TenderCoconutDto -> cropDto.toTenderCoconut()
-//						is DryCoconutDto -> cropDto.toDryCoconut()
-//						is TurmericDto -> cropDto.toTurmeric()
-//						is BananaDto -> cropDto.toBanana()
-//						else -> null
-//					}
-//				}
-//			}
-//
-//		Log.d(TAG, "getTenderCoconuts: $response")
-//		return response
-//	}
