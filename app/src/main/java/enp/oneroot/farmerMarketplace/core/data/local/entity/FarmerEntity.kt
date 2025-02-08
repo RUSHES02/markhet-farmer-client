@@ -17,5 +17,5 @@ data class FarmerEntity (
 	val farmId: String,
 	val village: String,
 	val selectedCrops: List<String>,
-	val extraCrops: List<String>,
+	val extraCrops: List<String> = emptyList(),
 )

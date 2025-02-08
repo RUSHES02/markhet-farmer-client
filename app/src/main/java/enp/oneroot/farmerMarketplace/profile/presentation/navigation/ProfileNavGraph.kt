@@ -9,7 +9,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.navigation
 import enp.oneroot.farmerMarketplace.core.presentation.navigation.AuthenticationGraph
 import enp.oneroot.farmerMarketplace.core.presentation.navigation.sharedViewModel
-import enp.oneroot.farmerMarketplace.home.presentation.ManageCropsScreen
+import enp.oneroot.farmerMarketplace.crops.presentation.ManageCropsScreen
 import enp.oneroot.farmerMarketplace.home.presentation.navigation.ManageCrops
 import enp.oneroot.farmerMarketplace.mainContainer.presentation.navigation.MainContainer
 import enp.oneroot.farmerMarketplace.mainContainer.presentation.navigation.ProfileNavGraph
@@ -64,6 +64,9 @@ fun NavGraphBuilder.profileNavGraph(
 			val savedCropListState = profileViewModel.savedCropListState.collectAsState().value
 			val createCropState = profileViewModel.createCropState.collectAsState().value
 			val deleteCropState = profileViewModel.deleteCropState.collectAsState().value
+			LaunchedEffect(Unit) {
+				profileViewModel.getSavedCrops()
+			}
 			ManageCropsScreen(
 				savedCropList = savedCropListState.cropList,
 				onDelete = { cropType, cropId ->

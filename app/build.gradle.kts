@@ -36,8 +36,8 @@ android {
 		applicationId = "enp.oneroot.farmerMarketplace"
 		minSdk = 27
 		targetSdk = 35
-		versionCode = 28
-		versionName = "2.1.1"
+		versionCode = 31
+		versionName = "2.1.2"
 		
 		testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 		vectorDrawables {
@@ -59,12 +59,14 @@ android {
 			properties.load(project.rootProject.file("local.properties").inputStream())
 			buildConfigField("String", "BASE_URL", "\"${properties.getProperty("DEV_URL")}\"")
 			buildConfigField("String", "MIXPANEL", "\"${properties.getProperty("MIXPANEL")}\"")
+			buildConfigField("Boolean", "IS_DEBUG_BUILD", "true")
 		}
 		release {
 			val properties = Properties()
 			properties.load(project.rootProject.file("local.properties").inputStream())
 			buildConfigField("String", "BASE_URL", "\"${properties.getProperty("PROD_URL")}\"")
 			buildConfigField("String", "MIXPANEL", "\"${properties.getProperty("PROD_MIXPANEL")}\"")
+			buildConfigField("Boolean", "IS_DEBUG_BUILD", "false")
 			
 			isMinifyEnabled = true
 //			isShrinkResources = true

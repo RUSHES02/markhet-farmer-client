@@ -12,6 +12,8 @@ import enp.oneroot.farmerMarketplace.core.domain.modal.Farmer
 import enp.oneroot.farmerMarketplace.core.domain.util.ErrorEvent
 import enp.oneroot.farmerMarketplace.core.domain.util.onError
 import enp.oneroot.farmerMarketplace.core.domain.util.onSuccess
+import enp.oneroot.farmerMarketplace.core.presentation.utils.CropHelper
+import enp.oneroot.farmerMarketplace.core.presentation.utils.NetworkMonitor
 import enp.oneroot.farmerMarketplace.crops.domain.CropsRepository
 import enp.oneroot.farmerMarketplace.crops.domain.modal.SuperCrop
 import enp.oneroot.farmerMarketplace.home.data.repository.GetBuyersPaginator
@@ -21,6 +23,7 @@ import enp.oneroot.farmerMarketplace.home.presentation.state.CropState
 import enp.oneroot.farmerMarketplace.home.presentation.state.GetCropListState
 import enp.oneroot.farmerMarketplace.home.presentation.state.GetCropState
 import enp.oneroot.farmerMarketplace.home.presentation.state.PriceState
+import enp.oneroot.farmerMarketplace.home.presentation.state.UpdateFarmsState
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -41,7 +44,8 @@ class HomeViewModel (
 	private val homeRepository: HomeRepository,
 	private val cropsRepository: CropsRepository,
 	private val lastSessionManager: LastSessionManager,
-	private val callsRepository: CallsRepository
+	private val callsRepository: CallsRepository,
+	private val networkMonitor: NetworkMonitor
 ): ViewModel() {
 	
 	private val TAG = "HOME VIEW MODEL"
@@ -52,7 +56,7 @@ class HomeViewModel (
 	val farmerDetails = _farmerDetails
 		.onStart {
 			isFirstSession()
-//			getFarmerDetails()
+			getFarm()
 		}
 		.stateIn(
 			scope = viewModelScope,
@@ -103,26 +107,82 @@ class HomeViewModel (
 		}
 	}
 	
+	private val _updateFarmsState = MutableStateFlow(UpdateFarmsState())
+	val updateFarmsState = _updateFarmsState.asStateFlow()
+	
+	private suspend fun getFarm(){
+		if (networkMonitor.isConnected.value) {
+			_updateFarmsState.update { it.copy(loading = true) }
+			cropsRepository
+				.getFarm()
+				.onSuccess { farm ->
+					farm.superCrops.forEach { crop ->
+						if (savedCropListState.value.cropList.any { it.cropId == crop.cropId }) {
+							cropsRepository.updateCropLocal(superCrop = crop)
+						}else {
+							addCrop(
+								superCrop = crop,
+								farmId = farm.farmId
+							)
+						}
+					}
+					_updateFarmsState.update {
+						it.copy(
+							loading = false,
+							success = true
+						)
+					}
+					val deletedCrops = savedCropListState.value.cropList.filter { crop ->
+						farm.superCrops.none { it.cropId == crop.cropId }
+					}
+					deletedCrops.forEach { crop ->
+						deleteCrop(
+							cropType = crop.cropType!!,
+							cropId = crop.cropId!!
+						)
+					}
+					getSavedCrops()
+				}
+				.onError {
+					_updateFarmsState.update {
+						it.copy(
+							loading = false,
+							success = false
+						)
+					}
+				}
+		}
+	}
+	
+	private suspend fun addCrop(superCrop: SuperCrop, farmId: String){
+		cropsRepository.addCropLocal(
+			superCrop = superCrop,
+			farmId = farmId,
+		)
+	}
+	
 	private val _cropDetail = MutableStateFlow(GetCropState())
 	val cropDetailsState = _cropDetail.asStateFlow()
 
 	fun getCropById(cropType: CropTypes, id: String){
-		viewModelScope.launch(Dispatchers.IO){
-			_cropDetail.value = GetCropState(loading = true)
-			val cropDetail = cropsRepository.getCropDetails(cropType, id)
-			_cropDetail.update {
-				it.copy(
-					loading = false,
-					success = true,
-					crop = cropDetail
-				)
-			}
-			_cropDetail.update {
-				it.copy(
-					loading = false,
-					success = true,
-					crop = cropDetail
-				)
+		if (!_updateFarmsState.value.loading) {
+			viewModelScope.launch(Dispatchers.IO) {
+				_cropDetail.value = GetCropState(loading = true)
+				val cropDetail = cropsRepository.getCropDetails(cropType, id)
+				_cropDetail.update {
+					it.copy(
+						loading = false,
+						success = true,
+						crop = cropDetail
+					)
+				}
+				_cropDetail.update {
+					it.copy(
+						loading = false,
+						success = true,
+						crop = cropDetail
+					)
+				}
 			}
 		}
 	}
@@ -220,6 +280,14 @@ class HomeViewModel (
 					cropTypes = cropType
 				)
 				.onSuccess {
+					var cropList = _savedCropListState.value.cropList
+						.map { CropHelper.getCropName(it.cropType!!) }
+						.toMutableList()
+					cropList.add(CropHelper.getCropName(cropType))
+					cropsRepository.updateCropsInUser(
+						crops = cropList,
+						id = farmerDetails.value.farmerId!!
+					)
 					getSavedCrops()
 					_createCropState.update {
 						it.copy(
@@ -247,9 +315,17 @@ class HomeViewModel (
 			cropsRepository
 				.deleteCrop(
 					cropType = cropType,
-					cropId = cropId
+					cropId = cropId,
 				)
 				.onSuccess {
+					var cropList = _savedCropListState.value.cropList
+						.map { CropHelper.getCropName(it.cropType!!) }
+						.toMutableList()
+					cropList.add(CropHelper.getCropName(cropType))
+					cropsRepository.updateCropsInUser(
+						crops = cropList,
+						id = farmerDetails.value.farmerId!!
+					)
 					getSavedCrops()
 					_deleteCropState.update {
 						it.copy(
@@ -259,6 +335,7 @@ class HomeViewModel (
 					}
 				}
 				.onError {
+					getSavedCrops()
 					_deleteCropState.update {
 						it.copy(
 							loading = false,

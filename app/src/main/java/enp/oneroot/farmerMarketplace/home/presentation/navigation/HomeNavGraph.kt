@@ -11,7 +11,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.navigation
 import enp.oneroot.farmerMarketplace.core.presentation.navigation.sharedViewModel
 import enp.oneroot.farmerMarketplace.home.presentation.HomeScreen
-import enp.oneroot.farmerMarketplace.home.presentation.ManageCropsScreen
+import enp.oneroot.farmerMarketplace.crops.presentation.ManageCropsScreen
 import enp.oneroot.farmerMarketplace.home.presentation.viewModel.HomeViewModel
 import enp.oneroot.farmerMarketplace.mainContainer.presentation.navigation.HomeNavGraph
 import kotlinx.serialization.Serializable
@@ -29,6 +29,7 @@ fun NavGraphBuilder.homeNavGraph(
 			val farmerDetails = homeViewModel.farmerDetails.collectAsState().value
 			val isFirstSession = homeViewModel.isFirstSession.collectAsState().value
 			val savedCropListState = homeViewModel.savedCropListState.collectAsState().value
+			val updateFarmsState = homeViewModel.updateFarmsState.collectAsState().value
 			val cropState = homeViewModel.cropDetailsState.collectAsState()
 			val currentPriceList = homeViewModel.currentPriceList.collectAsState().value
 			val serviceNumberState = homeViewModel.serviceCallState.collectAsState().value
@@ -48,6 +49,7 @@ fun NavGraphBuilder.homeNavGraph(
 				farmer = farmerDetails,
 				isFirstSession = isFirstSession,
 				savedCropListState = savedCropListState,
+				updateFarmsState = updateFarmsState,
 				getCropDetails = { cropType, cropId ->
 					homeViewModel.getCropById(cropType, cropId)
 				},

@@ -1,27 +1,23 @@
 package enp.oneroot.farmerMarketplace.authentication.data.remote.networking
 
 import enp.oneroot.farmerMarketplace.authentication.data.remote.dto.AuthResponse
-import enp.oneroot.farmerMarketplace.authentication.data.remote.dto.CreateFarmResponse
 import enp.oneroot.farmerMarketplace.authentication.data.remote.dto.GetCoordinatesResponse
-import enp.oneroot.farmerMarketplace.authentication.data.remote.dto.GetFarmsResponse
 import enp.oneroot.farmerMarketplace.authentication.data.remote.dto.PinCodeResponse
 import enp.oneroot.farmerMarketplace.authentication.data.remote.dto.RefreshTokenDto
 import enp.oneroot.farmerMarketplace.authentication.data.remote.dto.SendOtpResponse
 import enp.oneroot.farmerMarketplace.authentication.data.remote.mapper.toAuth
 import enp.oneroot.farmerMarketplace.authentication.data.remote.mapper.toCoordinates
-import enp.oneroot.farmerMarketplace.authentication.data.remote.mapper.toFarm
 import enp.oneroot.farmerMarketplace.authentication.data.remote.mapper.toPinCodeResponse
 import enp.oneroot.farmerMarketplace.authentication.data.remote.mapper.toRefreshToken
 import enp.oneroot.farmerMarketplace.authentication.data.remote.mapper.toSendOtp
-import enp.oneroot.farmerMarketplace.authentication.data.remote.request.CreateFarmRequest
 import enp.oneroot.farmerMarketplace.authentication.data.remote.request.ExtraCropsRequest
 import enp.oneroot.farmerMarketplace.authentication.data.remote.request.LoginRequest
 import enp.oneroot.farmerMarketplace.authentication.data.remote.request.RefreshTokenRequest
 import enp.oneroot.farmerMarketplace.authentication.data.remote.request.SendOtpRequest
 import enp.oneroot.farmerMarketplace.authentication.data.remote.request.SignUpRequest
+import enp.oneroot.farmerMarketplace.authentication.data.remote.request.UpdateDeviceIdRequest
 import enp.oneroot.farmerMarketplace.authentication.data.remote.request.UpdateFcmRequest
 import enp.oneroot.farmerMarketplace.authentication.domain.modal.Auth
-import enp.oneroot.farmerMarketplace.authentication.domain.modal.Farm
 import enp.oneroot.farmerMarketplace.authentication.domain.modal.PincodeInfoList
 import enp.oneroot.farmerMarketplace.authentication.domain.modal.RefreshToken
 import enp.oneroot.farmerMarketplace.authentication.domain.modal.SendOtp
@@ -111,26 +107,8 @@ class AuthDataSource(
 			}
 		}.map { it.toCoordinates() }
 	}
-
-	suspend fun createFarms(request: CreateFarmRequest): Result<Farm, NetworkError> {
-		return safeCall<CreateFarmResponse> {
-			httpClient.post(
-				urlString = constructUrl("/farms")
-			){
-				setBody(request)
-			}
-		}.map { it.data.toFarm() }
-	}
 	
-	suspend fun getFarms(): Result<Farm, NetworkError> {
-		return safeCall<GetFarmsResponse> {
-			httpClient.get(
-				urlString = constructUrl("/farms")
-			)
-		}.map { it.data[0].toFarm() }
-	}
-	
-	suspend fun addExtraCrops(request: Map<String, List<ExtraCropsRequest>>, id: String): Result<Unit, NetworkError>{
+	suspend fun updateDeviceId(request: UpdateDeviceIdRequest, id: String): Result<Unit, NetworkError>{
 		return safeCall {
 			httpClient.post(
 				urlString = constructUrl("/users/${id}")

@@ -1,7 +1,6 @@
 package enp.oneroot.farmerMarketplace.authentication.presentation.viewModel
 
 import android.content.Context
-import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.mixpanel.android.mpmetrics.MixpanelAPI
@@ -26,7 +25,6 @@ import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -222,7 +220,7 @@ class AuthenticationViewModel(
 	){
 		val locationDetails: PincodeInfo = _pincodeInfoList.value.findLast {
 			it.village == village
-		} ?: _pincodeInfoList.value[1]
+		} ?: _pincodeInfoList.value[0]
 		
 		_onBoardingUserState.update {
 			it.copy(
@@ -296,18 +294,22 @@ class AuthenticationViewModel(
 							getCoordinates("${auth.farmer.village!!}, ${auth.farmer.pincode}")
 							getFarm()
 							saveUser()
-							updateFcmToken(farmerId = auth.farmer.farmerId!!, fcmToken = fcmToken)
+							updateFcmToken(
+								farmerId = auth.farmer.farmerId!!,
+								fcmToken = fcmToken,
+								deviceId = deviceId
+							)
+							mixpanel.identify(auth.farmer.farmerId, true)
+							mixpanel.people.set("name", auth.farmer.name)
+							mixpanel.people.set("mobileNumber", auth.farmer.mobileNumber)
+							mixpanel.people.set("village", auth.farmer.village)
+							mixpanel.people.set("language", auth.farmer.language)
 							_authenticationState.update {
 								it.copy(
 									loading = false,
 									success = true,
 								)
 							}
-							mixpanel.identify(auth.farmer.farmerId, true)
-							mixpanel.people.set("name", auth.farmer.name)
-							mixpanel.people.set("mobileNumber", auth.farmer.mobileNumber)
-							mixpanel.people.set("village", auth.farmer.village)
-							mixpanel.people.set("language", auth.farmer.language)
 						}else{
 							_authenticationState.update {
 								it.copy(
@@ -368,17 +370,21 @@ class AuthenticationViewModel(
 						createFarm()
 						addExtraCrops()
 						saveUser()
+						mixpanel.identify(auth.farmer.farmerId, true)
+						mixpanel.people.set("name", auth.farmer.name)
+						mixpanel.people.set("mobileNumber", auth.farmer.mobileNumber)
+						mixpanel.people.set("village", auth.farmer.village)
+						mixpanel.people.set("language", auth.farmer.language)
+						mixpanel.track("Page", JSONObject().apply {
+							put("name", "Registration")
+							put("success", true)
+						})
 						_authenticationState.update {
 							it.copy(
 								loading = false,
 								success = true,
 							)
 						}
-						mixpanel.identify(auth.farmer.farmerId, true)
-						mixpanel.people.set("name", auth.farmer.name)
-						mixpanel.people.set("mobileNumber", auth.farmer.mobileNumber)
-						mixpanel.people.set("village", auth.farmer.village)
-						mixpanel.people.set("language", auth.farmer.language)
 					}
 					.onError {
 						_authenticationState.update {
@@ -388,13 +394,17 @@ class AuthenticationViewModel(
 							)
 						}
 						_events.send(ErrorEvent.Error(it))
+						mixpanel.track("Page", JSONObject().apply {
+							put("name", "Registration")
+							put("success", false)
+							put("message", it.message)
+						})
 					}
 			}
 		}
 	}
 	
 	private suspend fun getCoordinates(village: String) {
-//		viewModelScope.launch(Dispatchers.IO) {
 		authenticationRepository
 			.getCoordinates(village)
 			.onSuccess {coordinate ->
@@ -415,13 +425,16 @@ class AuthenticationViewModel(
 			}
 			.onError {
 				_events.send(ErrorEvent.Error(it))
+				mixpanel.track("Page", JSONObject().apply {
+					put("name", "Registration")
+					put("success", false)
+					put("message", it.message)
+				})
 			}
-//		}
 	}
 	
 	private suspend fun createFarm(){
-//		viewModelScope.launch(Dispatchers.IO){
-		authenticationRepository
+		cropsRepository
 			.createFarm(
 				district = _onBoardingUserState.value.user.district,
 				taluk = _onBoardingUserState.value.user.taluk,
@@ -439,32 +452,53 @@ class AuthenticationViewModel(
 				}
 				createCrops()
 			}
-//		}
+			.onError {
+				mixpanel.track("Page", JSONObject().apply {
+					put("name", "Registration")
+					put("success", false)
+					put("message", it.message)
+				})
+			}
 	}
 	
-	private suspend fun updateFcmToken(farmerId: String, fcmToken: String){
+	private suspend fun updateFcmToken(
+		farmerId: String,
+		fcmToken: String,
+		deviceId: String
+	){
 		authenticationRepository
-			.updateFcmToken(
+			.updateTokens(
 				farmerId = farmerId,
-				fcmToken = fcmToken
+				fcmToken = fcmToken,
+				deviceId = deviceId
 			)
 	}
 	
 	private suspend fun createCrops(){
 		val farmId = _onBoardingUserState.value.user.farmId
 		_onBoardingUserState.value.user.crops.forEach{ crop ->
-			cropsRepository.createCrops(
-				farmId = farmId,
-				cropTypes = getCropType(crop)
-			)
-			mixpanel.track("CropManagement", JSONObject().apply {
-				put("add", crop)
-			})
+			cropsRepository
+				.createCrops(
+					farmId = farmId,
+					cropTypes = getCropType(crop)
+				)
+				.onSuccess {
+					mixpanel.track("CropManagement", JSONObject().apply {
+						put("add", crop)
+					})
+				}
+				.onError {
+					mixpanel.track("Page", JSONObject().apply {
+						put("name", "Registration")
+						put("success", false)
+						put("message", it.message)
+					})
+				}
 		}
 	}
 	
 	private suspend fun getFarm(){
-		authenticationRepository
+		cropsRepository
 			.getFarm()
 			.onSuccess { farm ->
 				_onBoardingUserState.update { onBoardingUser ->
@@ -484,13 +518,12 @@ class AuthenticationViewModel(
 	}
 	
 	private suspend fun addCrop(superCrop: SuperCrop, farmId: String){
-		cropsRepository.addCrop(
+		cropsRepository.addCropLocal(
 			superCrop = superCrop,
 			farmId = farmId
 		)
 	}
 	private suspend fun addExtraCrops(){
-//		viewModelScope.launch(Dispatchers.IO){
 		authenticationRepository
 			.addExtraCrops(
 				extraCrops = _onBoardingUserState.value.user.extraCrops,
@@ -509,11 +542,9 @@ class AuthenticationViewModel(
 					})
 				}
 			}
-//		}
 	}
 	
 	private suspend fun saveUser(){
-//		viewModelScope.launch(Dispatchers.IO) {
 		authenticationRepository.saveUser(
 			farmer = _authenticationState.value.auth
 				.farmer.copy(
@@ -521,6 +552,5 @@ class AuthenticationViewModel(
 					extraCrops = _onBoardingUserState.value.user.extraCrops
 				)
 		)
-//		}
 	}
 }

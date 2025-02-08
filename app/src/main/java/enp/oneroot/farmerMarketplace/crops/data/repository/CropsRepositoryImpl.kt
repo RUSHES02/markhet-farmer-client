@@ -1,6 +1,11 @@
 package enp.oneroot.farmerMarketplace.crops.data.repository
 
 import android.util.Log
+import enp.oneroot.farmerMarketplace.authentication.data.remote.request.CoordinatesRequest
+import enp.oneroot.farmerMarketplace.authentication.data.remote.request.CreateFarmRequest
+import enp.oneroot.farmerMarketplace.authentication.domain.modal.Farm
+import enp.oneroot.farmerMarketplace.core.data.local.dao.FarmDao
+import enp.oneroot.farmerMarketplace.core.data.local.mapper.toFarmEntity
 import enp.oneroot.farmerMarketplace.core.domain.CropTypes
 import enp.oneroot.farmerMarketplace.core.domain.util.NetworkError
 import enp.oneroot.farmerMarketplace.core.domain.util.Result
@@ -31,7 +36,6 @@ import enp.oneroot.farmerMarketplace.crops.data.remote.request.TenderCoconutRequ
 import enp.oneroot.farmerMarketplace.crops.data.remote.request.TurmericRequest
 import enp.oneroot.farmerMarketplace.crops.data.remote.request.toBananaRequest
 import enp.oneroot.farmerMarketplace.crops.data.remote.request.toDryCoconutRequest
-import enp.oneroot.farmerMarketplace.crops.data.remote.request.toJsonObject
 import enp.oneroot.farmerMarketplace.crops.data.remote.request.toTenderCoconutRequest
 import enp.oneroot.farmerMarketplace.crops.data.remote.request.toTurmericRequest
 import enp.oneroot.farmerMarketplace.crops.domain.CropsRepository
@@ -41,9 +45,11 @@ import enp.oneroot.farmerMarketplace.crops.domain.modal.DryCoconut
 import enp.oneroot.farmerMarketplace.crops.domain.modal.SuperCrop
 import enp.oneroot.farmerMarketplace.crops.domain.modal.TenderCoconut
 import enp.oneroot.farmerMarketplace.crops.domain.modal.Turmeric
+import enp.oneroot.farmerMarketplace.home.domain.modal.Coordinates
 import kotlinx.coroutines.flow.first
 
 class CropsRepositoryImpl(
+	private val farmDao: FarmDao,
 	private val cropsDataSource: CropsDataSource,
 	private val cropsDao: CropsDao,
 	private val tenderCoconutDao: TenderCoconutDao,
@@ -53,9 +59,57 @@ class CropsRepositoryImpl(
 ): CropsRepository{
 	private val TAG = "CropRepo"
 	
+	override suspend fun createFarm(
+		district: String,
+		taluk: String,
+		village: String,
+		pincode: String,
+		coordinates: Coordinates,
+	): Result<Farm, NetworkError> {
+		val response = cropsDataSource
+			.createFarms(
+				CreateFarmRequest(
+					coordinates = CoordinatesRequest(
+						coordinates = listOf(
+							coordinates.longitude,
+							coordinates.latitude
+						),
+						type = "Point"
+					),
+					district = district,
+					pincode = pincode,
+					taluk = taluk,
+					village = village,
+				)
+			)
+		when (response) {
+			is Result.Error -> {
+			}
+			is Result.Success -> {
+				farmDao.upsertFarm(response.data.toFarmEntity())
+			}
+		}
+		
+		return response
+	}
+	
+	override suspend fun getFarm(): Result<Farm, NetworkError> {
+//		cropsDao.clearAllCrops()
+		val response = cropsDataSource
+			.getFarms()
+		when (response) {
+			is Result.Error -> {
+			}
+			is Result.Success -> {
+				farmDao.upsertFarm(response.data.toFarmEntity())
+			}
+		}
+		return response
+	}
+	
 	override suspend fun createCrops(
 		farmId: String,
-		cropTypes: CropTypes
+		cropTypes: CropTypes,
 	): Result<Unit, NetworkError> {
 		
 		val response = when (cropTypes){
@@ -151,21 +205,96 @@ class CropsRepositoryImpl(
 							turmeric = response.data.data.toTurmericEntity().copy(farmId = farmId)
 						)
 					}
-					
-					null -> {
-					}
 				}
 				Result.Success(Unit)
 			}
 		}
 	}
 	
-	override suspend fun updateCrop(
+	override suspend fun deleteCrop(
+		cropType: CropTypes,
+		cropId: String,
+	): Result<Unit, NetworkError> {
+		val response = cropsDataSource.deleteCrop(cropName = getCropName(cropType), cropId = cropId)
+		
+		when (response){
+			is Result.Error -> {
+				cropsDao.deleteCropById(cropId)
+				when (cropType){
+					CropTypes.TENDER_COCONUT -> {
+						tenderCoconutDao.deleteTenderCoconutById(cropId)
+					}
+					CropTypes.DRY_COCONUT -> {
+						dryCoconutDao.deleteDryCoconutById(cropId)
+					}
+					CropTypes.TURMERIC -> {
+						turmericDao.deleteTurmericById(cropId)
+					}
+					CropTypes.BANANA -> {
+						bananaDao.deleteBananaById(cropId)
+					}
+				}
+			}
+			is Result.Success -> {
+				cropsDao.deleteCropById(cropId)
+				when (cropType){
+					CropTypes.TENDER_COCONUT -> {
+						tenderCoconutDao.deleteTenderCoconutById(cropId)
+					}
+					CropTypes.DRY_COCONUT -> {
+						dryCoconutDao.deleteDryCoconutById(cropId)
+					}
+					CropTypes.TURMERIC -> {
+						turmericDao.deleteTurmericById(cropId)
+					}
+					CropTypes.BANANA -> {
+						bananaDao.deleteBananaById(cropId)
+					}
+				}
+			}
+		}
+		
+		return response
+	}
+	
+	override suspend fun updateCropLocal(
 		superCrop: SuperCrop,
+	){
+		when (superCrop){
+			is Banana -> {
+				
+				bananaDao.upsertBanana(
+					banana = superCrop.toBananaEntity()
+				)
+			}
+			is DryCoconut -> {
+				dryCoconutDao.upsertDryCoconut(
+					dryCoconut = superCrop.toDryCoconutEntity()
+				)
+			}
+			is TenderCoconut -> {
+				tenderCoconutDao.upsertTenderCoconut(
+					tenderCoconut = superCrop.toTenderCoconutEntity()
+				)
+			}
+			is Turmeric -> {
+				turmericDao.upsertTurmeric(
+					turmeric = superCrop.toTurmericEntity()
+				)
+			}
+		}
+		cropsDao.updateIsReadyToHarvest(
+			cropId = superCrop.cropId,
+			isReadyToHarvest = superCrop.isReadyToHarvest == true
+		)
+		Log.d(TAG, "updateCropLocal: ${superCrop} || ${superCrop.isReadyToHarvest == true}")
+	}
+	
+	override suspend fun updateCrop(
+		superCrop: SuperCrop
 	): Result<Unit, NetworkError> {
 		val response = when (superCrop){
 			is Banana -> {
-				Log.d("CropRepo", "UpdateRequest: ${superCrop.toBananaRequest().toJsonObject()}")
 				cropsDataSource.updateBanana(
 					request = superCrop.toBananaRequest(),
 					cropId = superCrop.cropId
@@ -173,8 +302,6 @@ class CropsRepositoryImpl(
 			}
 			
 			is DryCoconut -> {
-				Log.d("CropRepo", "UpdateRequest: ${superCrop.toDryCoconutRequest().toJsonObject()}")
-				
 				cropsDataSource.updateDryCoconut(
 					request = superCrop.toDryCoconutRequest(),
 					cropId = superCrop.cropId
@@ -182,8 +309,6 @@ class CropsRepositoryImpl(
 			}
 			
 			is TenderCoconut -> {
-				Log.d("CropRepo", "UpdateRequest: ${superCrop.toTenderCoconutRequest().toJsonObject()}")
-				
 				cropsDataSource.updateTenderCoconut(
 					request = superCrop.toTenderCoconutRequest(),
 					cropId = superCrop.cropId
@@ -191,8 +316,6 @@ class CropsRepositoryImpl(
 			}
 			
 			is Turmeric -> {
-				Log.d("CropRepo", "UpdateRequest: ${superCrop.toTurmericRequest().toJsonObject()}")
-				
 				cropsDataSource.updateTurmeric(
 					request = superCrop.toTurmericRequest(),
 					cropId = superCrop.cropId
@@ -216,7 +339,6 @@ class CropsRepositoryImpl(
 			is Result.Success -> {
 				when (response.data.data){
 					is BananaDto -> {
-						Log.d(TAG, "updated Crop: ${response.data.data.toBananaEntity()}")
 						bananaDao.upsertBanana(
 							banana = response.data.data.toBananaEntity()
 						)
@@ -236,10 +358,6 @@ class CropsRepositoryImpl(
 							turmeric = response.data.data.toTurmericEntity()
 						)
 					}
-					
-					null -> {
-					
-					}
 				}
 				cropsDao.updateIsReadyToHarvest(
 					cropId = superCrop.cropId,
@@ -250,7 +368,10 @@ class CropsRepositoryImpl(
 		}
 	}
 	
-	override suspend fun addCrop(superCrop: SuperCrop, farmId: String) {
+	override suspend fun addCropLocal(
+		superCrop: SuperCrop,
+		farmId: String,
+	) {
 		when (superCrop){
 			is Banana -> {
 				cropsDao.upsertCrop(
@@ -300,6 +421,7 @@ class CropsRepositoryImpl(
 						isReadyToHarvest = superCrop.isReadyToHarvest == true
 					)
 				)
+				Log.d(TAG, "addCrop: ${superCrop} || ${superCrop.isReadyToHarvest == true}")
 				turmericDao.upsertTurmeric(
 					turmeric = superCrop.toTurmericEntity()
 				)
@@ -326,7 +448,6 @@ class CropsRepositoryImpl(
 				turmericDao.getTurmericById(cropId = id).toTurmeric()
 			}
 			CropTypes.BANANA -> {
-				Log.d(TAG, "getCropDetails: ${bananaDao.getBananaById(cropId = id).toBanana()}")
 				bananaDao.getBananaById(cropId = id).toBanana()
 			}
 		}
@@ -334,33 +455,7 @@ class CropsRepositoryImpl(
 		return crop
 	}
 	
-	override suspend fun deleteCrop(
-		cropType: CropTypes,
-		cropId: String
-	): Result<Unit, NetworkError> {
-		val response = cropsDataSource.deleteCrop(cropName = getCropName(cropType), cropId = cropId)
-		
-		when (response){
-			is Result.Error -> {}
-			is Result.Success -> {
-				cropsDao.deleteCropById(cropId)
-				when (cropType){
-					CropTypes.TENDER_COCONUT -> {
-						tenderCoconutDao.deleteTenderCoconutById(cropId)
-					}
-					CropTypes.DRY_COCONUT -> {
-						dryCoconutDao.deleteDryCoconutById(cropId)
-					}
-					CropTypes.TURMERIC -> {
-						turmericDao.deleteTurmericById(cropId)
-					}
-					CropTypes.BANANA -> {
-						bananaDao.deleteBananaById(cropId)
-					}
-				}
-			}
-		}
-		
-		return response
+	override suspend fun updateCropsInUser(crops: List<String>, id: String) {
+	
 	}
 }
