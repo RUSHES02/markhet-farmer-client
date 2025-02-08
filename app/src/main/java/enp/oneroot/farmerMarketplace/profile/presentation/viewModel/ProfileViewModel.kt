@@ -11,6 +11,7 @@ import enp.oneroot.farmerMarketplace.core.domain.util.ErrorEvent
 import enp.oneroot.farmerMarketplace.core.domain.util.onError
 import enp.oneroot.farmerMarketplace.core.domain.util.onSuccess
 import enp.oneroot.farmerMarketplace.core.presentation.utils.ChatHelper
+import enp.oneroot.farmerMarketplace.core.presentation.utils.CropHelper
 import enp.oneroot.farmerMarketplace.crops.domain.CropsRepository
 import enp.oneroot.farmerMarketplace.home.presentation.state.CropState
 import enp.oneroot.farmerMarketplace.home.presentation.state.GetCropListState
@@ -44,8 +45,8 @@ class ProfileViewModel(
 	
 	fun getBuyerDetails(){
 		viewModelScope.launch(Dispatchers.IO) {
-			profileRepository.getFarmerDetails().collect { buyer ->
-				farmerFlow.value = buyer
+			profileRepository.getFarmerDetails().collect { farmer ->
+				farmerFlow.value = farmer
 			}
 		}
 	}
@@ -144,6 +145,14 @@ class ProfileViewModel(
 					cropTypes = cropType
 				)
 				.onSuccess {
+					var cropList = _savedCropListState.value.cropList
+						.map { CropHelper.getCropName(it.cropType!!) }
+						.toMutableList()
+					cropList.add(CropHelper.getCropName(cropType))
+					cropsRepository.updateCropsInUser(
+						crops = cropList,
+						id = farmerFlow.let { it.value?.farmerId!! }
+					)
 					getSavedCrops()
 					_createCropState.update {
 						it.copy(
@@ -171,9 +180,17 @@ class ProfileViewModel(
 			cropsRepository
 				.deleteCrop(
 					cropType = cropType,
-					cropId = cropId
+					cropId = cropId,
 				)
 				.onSuccess {
+					var cropList = _savedCropListState.value.cropList
+						.map { CropHelper.getCropName(it.cropType!!) }
+						.toMutableList()
+					cropList.remove(CropHelper.getCropName(cropType))
+					cropsRepository.updateCropsInUser(
+						crops = cropList,
+						id = farmerFlow.let { it.value?.farmerId!! }
+					)
 					getSavedCrops()
 					_deleteCropState.update {
 						it.copy(

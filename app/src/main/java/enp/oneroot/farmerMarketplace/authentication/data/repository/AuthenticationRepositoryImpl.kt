@@ -1,32 +1,29 @@
 package enp.oneroot.farmerMarketplace.authentication.data.repository
 
 import enp.oneroot.farmerMarketplace.authentication.data.remote.networking.AuthDataSource
-import enp.oneroot.farmerMarketplace.authentication.data.remote.request.CoordinatesRequest
-import enp.oneroot.farmerMarketplace.authentication.data.remote.request.CreateFarmRequest
 import enp.oneroot.farmerMarketplace.authentication.data.remote.request.ExtraCropsRequest
 import enp.oneroot.farmerMarketplace.authentication.data.remote.request.LoginRequest
 import enp.oneroot.farmerMarketplace.authentication.data.remote.request.SendOtpRequest
 import enp.oneroot.farmerMarketplace.authentication.data.remote.request.SignUpRequest
+import enp.oneroot.farmerMarketplace.authentication.data.remote.request.UpdateDeviceIdRequest
 import enp.oneroot.farmerMarketplace.authentication.data.remote.request.UpdateFcmRequest
 import enp.oneroot.farmerMarketplace.authentication.domain.AuthenticationRepository
 import enp.oneroot.farmerMarketplace.authentication.domain.modal.Auth
 import enp.oneroot.farmerMarketplace.authentication.domain.modal.PincodeInfoList
 import enp.oneroot.farmerMarketplace.authentication.domain.modal.SendOtp
-import enp.oneroot.farmerMarketplace.core.data.local.dao.FarmDao
 import enp.oneroot.farmerMarketplace.core.data.local.dao.FarmerDao
-import enp.oneroot.farmerMarketplace.core.data.local.mapper.toFarmEntity
 import enp.oneroot.farmerMarketplace.core.data.local.mapper.toFarmerEntity
 import enp.oneroot.farmerMarketplace.core.domain.modal.Farmer
 import enp.oneroot.farmerMarketplace.core.domain.util.NetworkError
 import enp.oneroot.farmerMarketplace.core.domain.util.Result
 import enp.oneroot.farmerMarketplace.home.domain.modal.Coordinates
-import enp.oneroot.farmerMarketplace.authentication.domain.modal.Farm
+import enp.oneroot.farmerMarketplace.crops.data.remote.networking.CropsDataSource
 import java.net.URLEncoder
 
 class AuthenticationRepositoryImpl(
 	private val authDataSource: AuthDataSource,
+	private val cropsDataSource: CropsDataSource,
 	private val farmerDao: FarmerDao,
-	private val farmDao: FarmDao
 ) : AuthenticationRepository {
 	
 	private val TAG = "AuthenticationRepository"
@@ -98,9 +95,10 @@ class AuthenticationRepositoryImpl(
 		return  response
 	}
 	
-	override suspend fun updateFcmToken(
+	override suspend fun updateTokens(
 		farmerId: String,
-		fcmToken: String
+		fcmToken: String,
+		deviceId: String
 	): Result<Unit, NetworkError> {
 		val response = authDataSource
 			.updateFcmToken(
@@ -109,53 +107,13 @@ class AuthenticationRepositoryImpl(
 					fcmToken = fcmToken
 				)
 			)
-		return response
-	}
-	
-	override suspend fun createFarm(
-		district: String,
-		taluk: String,
-		village: String,
-		pincode: String,
-		coordinates: Coordinates,
-	): Result<Farm, NetworkError> {
-		val response = authDataSource
-			.createFarms(
-				CreateFarmRequest(
-					coordinates = CoordinatesRequest(
-						coordinates = listOf(
-							coordinates.longitude,
-							coordinates.latitude
-						),
-						type = "Point"
-					),
-					district = district,
-					pincode = pincode,
-					taluk = taluk,
-					village = village,
+		authDataSource
+			.updateDeviceId(
+				id = farmerId,
+				request = UpdateDeviceIdRequest(
+					deviceId = deviceId
 				)
 			)
-		when (response) {
-			is Result.Error -> {
-			}
-			is Result.Success -> {
-				farmDao.upsertFarm(response.data.toFarmEntity())
-			}
-		}
-		
-		return response
-	}
-	
-	override suspend fun getFarm(): Result<Farm, NetworkError> {
-		val response = authDataSource
-			.getFarms()
-		when (response) {
-			is Result.Error -> {
-			}
-			is Result.Success -> {
-				farmDao.upsertFarm(response.data.toFarmEntity())
-			}
-		}
 		return response
 	}
 	
@@ -167,7 +125,7 @@ class AuthenticationRepositoryImpl(
 				)
 			)
 		)
-		val response = authDataSource.addExtraCrops(requestBody, id)
+		val response = cropsDataSource.addExtraCrops(requestBody, id)
 		farmerDao.updateExtraCrops(id, extraCrops)
 		return response
 	}

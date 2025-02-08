@@ -1,7 +1,6 @@
 package enp.oneroot.farmerMarketplace.authentication.presentation.viewModel
 
 import android.content.Context
-import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.mixpanel.android.mpmetrics.MixpanelAPI
@@ -26,7 +25,6 @@ import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -296,7 +294,11 @@ class AuthenticationViewModel(
 							getCoordinates("${auth.farmer.village!!}, ${auth.farmer.pincode}")
 							getFarm()
 							saveUser()
-							updateFcmToken(farmerId = auth.farmer.farmerId!!, fcmToken = fcmToken)
+							updateFcmToken(
+								farmerId = auth.farmer.farmerId!!,
+								fcmToken = fcmToken,
+								deviceId = deviceId
+							)
 							mixpanel.identify(auth.farmer.farmerId, true)
 							mixpanel.people.set("name", auth.farmer.name)
 							mixpanel.people.set("mobileNumber", auth.farmer.mobileNumber)
@@ -432,7 +434,7 @@ class AuthenticationViewModel(
 	}
 	
 	private suspend fun createFarm(){
-		authenticationRepository
+		cropsRepository
 			.createFarm(
 				district = _onBoardingUserState.value.user.district,
 				taluk = _onBoardingUserState.value.user.taluk,
@@ -459,11 +461,16 @@ class AuthenticationViewModel(
 			}
 	}
 	
-	private suspend fun updateFcmToken(farmerId: String, fcmToken: String){
+	private suspend fun updateFcmToken(
+		farmerId: String,
+		fcmToken: String,
+		deviceId: String
+	){
 		authenticationRepository
-			.updateFcmToken(
+			.updateTokens(
 				farmerId = farmerId,
-				fcmToken = fcmToken
+				fcmToken = fcmToken,
+				deviceId = deviceId
 			)
 	}
 	
@@ -491,7 +498,7 @@ class AuthenticationViewModel(
 	}
 	
 	private suspend fun getFarm(){
-		authenticationRepository
+		cropsRepository
 			.getFarm()
 			.onSuccess { farm ->
 				_onBoardingUserState.update { onBoardingUser ->
@@ -511,7 +518,7 @@ class AuthenticationViewModel(
 	}
 	
 	private suspend fun addCrop(superCrop: SuperCrop, farmId: String){
-		cropsRepository.addCrop(
+		cropsRepository.addCropLocal(
 			superCrop = superCrop,
 			farmId = farmId
 		)

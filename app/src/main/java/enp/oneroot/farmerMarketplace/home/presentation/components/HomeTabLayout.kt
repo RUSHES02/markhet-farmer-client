@@ -1,5 +1,6 @@
 package enp.oneroot.farmerMarketplace.home.presentation.components
 
+import android.util.Log
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.Image
@@ -29,6 +30,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -66,12 +68,14 @@ import enp.oneroot.farmerMarketplace.ui.theme.surfaceColor
 @Composable
 fun HomeTabLayout(
 	modifier: Modifier = Modifier,
-	cropList: List<Crop>,
+	crops: List<Crop>,
 	onClick: (Crop?) -> Unit,
 	addCrop: () -> Unit,
 	extraCrops: Boolean = false
 ) {
-	
+	var cropList by remember(crops) {
+		mutableStateOf(crops)
+	}
 	var selectedTab by remember {
 		mutableStateOf(cropList.firstOrNull() ?: Crop())
 	}
@@ -84,6 +88,9 @@ fun HomeTabLayout(
 	val scrollOffset = scrollState.value.toDp()
 	val indicatorOffset = selectedTabOffset - scrollOffset
 	
+	LaunchedEffect(crops) {
+		cropList = crops
+	}
 	Box(
 		modifier = Modifier
 		
@@ -102,6 +109,7 @@ fun HomeTabLayout(
 					.padding(horizontal = 8.dp),
 				verticalAlignment = Alignment.CenterVertically,
 			) {
+				Log.d("HomeTabLayout", "CropList: $cropList")
 				cropList.forEachIndexed { i, crop ->
 					HomeTab(
 						modifier = Modifier
@@ -336,7 +344,7 @@ private fun HelperTabs(
 @Composable
 private fun HomeTabLayoutPreview() {
 	HomeTabLayout(
-		cropList = listOf(
+		crops = listOf(
 			Crop(
 				cropId = "44444",
 				cropType = CropTypes.TENDER_COCONUT,
