@@ -24,6 +24,8 @@ import enp.oneroot.farmerMarketplace.home.presentation.state.GetCropListState
 import enp.oneroot.farmerMarketplace.home.presentation.state.GetCropState
 import enp.oneroot.farmerMarketplace.home.presentation.state.PriceState
 import enp.oneroot.farmerMarketplace.home.presentation.state.UpdateFarmsState
+import enp.oneroot.farmerMarketplace.notification.domain.NotificationRepository
+import enp.oneroot.farmerMarketplace.notification.presentation.state.BuyerNotiState
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -43,6 +45,7 @@ import java.util.Locale
 class HomeViewModel (
 	private val homeRepository: HomeRepository,
 	private val cropsRepository: CropsRepository,
+	private val notificationRepository: NotificationRepository,
 	private val lastSessionManager: LastSessionManager,
 	private val callsRepository: CallsRepository,
 	private val networkMonitor: NetworkMonitor
@@ -469,6 +472,35 @@ class HomeViewModel (
 				success = false,
 				data = ""
 			)
+		}
+	}
+	
+	
+	private val _buyerRecommendationState = MutableStateFlow(BuyerNotiState())
+	val buyerRecommendationState = _buyerRecommendationState.asStateFlow()
+	fun getBuyerRecommendation(buyerId: String) {
+		viewModelScope.launch(Dispatchers.IO) {
+			_buyerRecommendationState.update { it.copy(loading = true) }
+			notificationRepository
+				.getBuyer(buyerId = buyerId)
+				.onSuccess {buyer ->
+					_buyerRecommendationState.update {
+						it.copy(
+							loading = false,
+							success = true,
+							data = buyer
+						)
+					}
+					Log.d("HomeVM", "DeepLink(Buyer): ${buyerRecommendationState.value}")
+				}
+				.onError {
+					_buyerRecommendationState.update {
+						it.copy(
+							loading = false,
+							success = false
+						)
+					}
+				}
 		}
 	}
 }

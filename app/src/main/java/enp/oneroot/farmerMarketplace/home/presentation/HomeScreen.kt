@@ -5,6 +5,7 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
+import android.util.Log
 import android.widget.Toast
 import androidx.annotation.RequiresApi
 import androidx.compose.foundation.Image
@@ -54,6 +55,7 @@ import enp.oneroot.farmerMarketplace.core.domain.CropTypes
 import enp.oneroot.farmerMarketplace.core.domain.modal.Farmer
 import enp.oneroot.farmerMarketplace.core.presentation.components.LoadingOverlay
 import enp.oneroot.farmerMarketplace.core.presentation.components.ShimmerEffect
+import enp.oneroot.farmerMarketplace.core.presentation.modal.BuyerOverviewUI
 import enp.oneroot.farmerMarketplace.crops.domain.modal.Crop
 import enp.oneroot.farmerMarketplace.crops.domain.modal.SuperCrop
 import enp.oneroot.farmerMarketplace.home.presentation.components.CropInfoCard
@@ -70,6 +72,9 @@ import enp.oneroot.farmerMarketplace.ui.theme.greyPrimary2
 import enp.oneroot.farmerMarketplace.ui.theme.greyPrimary3
 import enp.oneroot.farmerMarketplace.ui.theme.secondaryColor2Trans2
 import enp.oneroot.farmerMarketplace.ui.theme.surfaceColor
+import enp.oneroot.farmerMarketplace.notification.presentation.components.BuyerNotification
+import enp.oneroot.farmerMarketplace.notification.presentation.mapper.toBuyerOverUi
+import enp.oneroot.farmerMarketplace.notification.presentation.state.BuyerNotiState
 import org.json.JSONObject
 import org.koin.compose.koinInject
 import kotlin.collections.firstOrNull
@@ -96,10 +101,12 @@ fun HomeScreen(
 	toManageCropScreen: () -> Unit,
 	serviceNumberState: ServiceNumState,
 	createCall: (String, CropTypes, String) -> Unit,
-	clearServiceNumState: () -> Unit
+	clearServiceNumState: () -> Unit,
+	deepLinkPriceId: String? = null,
+	deepLinkBuyerId: String? = null,
+	getBuyerRecom: (String) -> Unit,
+	buyerRecomState: BuyerNotiState
 ) {
-	LaunchedEffect(farmer) {
-	}
 	val mixPanel: MixpanelAPI = koinInject()
 	LaunchedEffect(isFirstSession) {
 		if (isFirstSession){
@@ -209,6 +216,72 @@ fun HomeScreen(
 			clearCropState()
 		}
 	}
+	
+	var priceRecommendationId by remember(deepLinkPriceId) {
+		mutableStateOf(deepLinkPriceId)
+	}
+	var buyerRecommendationId by remember(deepLinkBuyerId) {
+		mutableStateOf(deepLinkBuyerId)
+	}
+	var buyerNotificationDialog by remember {
+		mutableStateOf(false)
+	}
+	var buyerRecommendationState by remember(buyerRecomState) {
+		mutableStateOf(buyerRecomState)
+	}
+	LaunchedEffect(buyerRecomState) {
+		buyerRecommendationState = buyerRecomState
+		Log.d("HomeScreen", "DeepLink(Buyer)5: ${buyerRecomState}")
+	}
+	LaunchedEffect(buyerRecommendationState) {
+		Log.d("HomeScreen", "DeepLink(Buyer)3: ${buyerRecommendationState.success}")
+		if (buyerRecommendationState.success) {
+			buyerNotificationDialog = true
+			selectedTab = savedCropListState.cropList
+				.find {
+					it.cropType == buyerRecommendationState.data?.cropType
+				} ?: Crop()
+			Log.d("HomeScreen", "DeepLink(Buyer)4: $buyerRecommendationId")
+		}
+	}
+	LaunchedEffect(buyerRecommendationState.loading) {
+		loadingIndicator = buyerRecommendationState.loading
+	}
+	LaunchedEffect(priceRecommendationId) {
+		if (!priceRecommendationId.isNullOrBlank()){
+		}
+		Log.d("HomeScreen", "DeepLink(price): $deepLinkPriceId")
+	}
+	LaunchedEffect(deepLinkBuyerId) {
+		if (!deepLinkBuyerId.isNullOrBlank()){
+			buyerRecommendationId = deepLinkBuyerId
+			getBuyerRecom(buyerRecommendationId!!)
+			Log.d("HomeScreen", "DeepLink(Buyer)1: $buyerRecommendationId")
+		}
+		Log.d("HomeScreen", "DeepLink(Buyer)2: $deepLinkBuyerId")
+	}
+	if (buyerNotificationDialog) {
+		BuyerNotification(
+			onDismiss = {
+				buyerNotificationDialog = false
+				priceRecommendationId = null
+				buyerRecommendationId = null
+			},
+			onCall = { toId, cropType ->
+				createCall(
+					toId,
+					cropType,
+					cropDetailsState.crop!!.cropId
+				)
+				Log.d("HomeScreen", "DeepLink(Buyer)6: $toId")
+				mixPanel.track("Call", JSONObject().apply {
+					put("source", "Recommendation")
+				})
+			},
+			buyerOverviewUI = buyerRecomState.data!!.toBuyerOverUi()
+		)
+	}
+	
 	Scaffold(
 		topBar = {
 			HomeAppbar(
@@ -240,7 +313,8 @@ fun HomeScreen(
 						addCrop = {
 							toManageCropScreen()
 						},
-						extraCrops = farmer.extraCrops.isNotEmpty()
+						extraCrops = farmer.extraCrops.isNotEmpty(),
+						selectedCrop = selectedTab
 					)
 					if (selectedTab.cropType == null) {
 						ComingSoonCrops(
@@ -347,6 +421,10 @@ private fun HomeScreenPreview() {
 		updateCropState = CropState(),
 		isFirstSession = false,
 		updateFarmsState = UpdateFarmsState(),
+		deepLinkPriceId = "TODO()",
+		deepLinkBuyerId = "TODO()",
+		getBuyerRecom = {  },
+		buyerRecomState = BuyerNotiState(),
 	)
 }
 

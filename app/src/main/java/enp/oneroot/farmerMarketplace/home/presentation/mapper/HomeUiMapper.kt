@@ -37,4 +37,3 @@ fun Price.toBuyerOverUi(context: Context): BuyerOverviewUI {
 		cropType = cropType
 	)
 }
-

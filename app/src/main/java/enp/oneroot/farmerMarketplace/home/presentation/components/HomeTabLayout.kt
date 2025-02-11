@@ -71,13 +71,17 @@ fun HomeTabLayout(
 	crops: List<Crop>,
 	onClick: (Crop?) -> Unit,
 	addCrop: () -> Unit,
-	extraCrops: Boolean = false
+	extraCrops: Boolean = false,
+	selectedCrop: Crop
 ) {
 	var cropList by remember(crops) {
 		mutableStateOf(crops)
 	}
-	var selectedTab by remember {
-		mutableStateOf(cropList.firstOrNull() ?: Crop())
+	var selectedTab by remember(selectedCrop) {
+		mutableStateOf(selectedCrop)
+	}
+	LaunchedEffect(selectedCrop) {
+		selectedTab = selectedCrop
 	}
 	var selectedIndex by remember {
 		mutableIntStateOf(0)
@@ -368,6 +372,9 @@ private fun HomeTabLayoutPreview() {
 		),
 		onClick = {},
 		addCrop = {  },
-		extraCrops = true
+		extraCrops = true,
+		selectedCrop = Crop(
+			cropType = CropTypes.TENDER_COCONUT
+		)
 	)
 }
