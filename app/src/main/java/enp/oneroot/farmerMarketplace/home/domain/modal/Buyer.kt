@@ -1,5 +1,7 @@
 package enp.oneroot.farmerMarketplace.home.domain.modal
 
+import enp.oneroot.farmerMarketplace.core.domain.CropTypes
+
 data class Buyer(
 	val district: String? = null,
 	val buyerId: String,
@@ -9,5 +11,6 @@ data class Buyer(
 	val name: String? = null,
 	val pincode: String? = null,
 	val taluk: String? = null,
-	val village: String? = null
+	val village: String? = null,
+	val cropType: CropTypes? = null
 )
