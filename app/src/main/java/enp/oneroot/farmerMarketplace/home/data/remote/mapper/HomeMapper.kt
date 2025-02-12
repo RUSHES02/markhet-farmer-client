@@ -28,6 +28,7 @@ fun BuyerDto.toBuyer(): Buyer {
 		name = name,
 		pincode = pincode,
 		taluk = taluk,
-		village = village
+		village = village,
+		cropType = getCropType(cropNames[0])
 	)
 }

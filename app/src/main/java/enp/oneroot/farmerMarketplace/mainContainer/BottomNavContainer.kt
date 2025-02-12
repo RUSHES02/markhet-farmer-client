@@ -41,7 +41,11 @@ import enp.oneroot.farmerMarketplace.R
 
 @RequiresApi(Build.VERSION_CODES.TIRAMISU)
 @Composable
-fun BottomNavContainer(parentNavHost: NavHostController){
+fun BottomNavContainer(
+	parentNavHost: NavHostController,
+	priceId: String? = null,
+	buyerId: String? = null
+){
 	
 	val context = LocalContext.current
 	fun getTabName(name: String): String{
@@ -122,7 +126,11 @@ fun BottomNavContainer(parentNavHost: NavHostController){
 				navController = navController,
 				startDestination = HomeNavGraph
 			) {
-				homeNavGraph(navController)
+				homeNavGraph(
+					navController = navController,
+					priceId = priceId,
+					buyerId = buyerId
+				)
 				callNavGraph(navController)
 				bookingsNavGraph(navController)
 				profileNavGraph(
