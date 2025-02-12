@@ -87,6 +87,9 @@ fun NavGraphBuilder.homeNavGraph(
 				getBuyerRecom = { buyerId ->
 					homeViewModel.getBuyerRecommendation(buyerId)
 				},
+				getPriceRecom = { priceId ->
+					homeViewModel.getPriceRecommendation(priceId)
+				},
 				buyerRecomState = buyerRecommendationState,
 			)
 		}

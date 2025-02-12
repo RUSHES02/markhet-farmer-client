@@ -488,10 +488,40 @@ class HomeViewModel (
 						it.copy(
 							loading = false,
 							success = true,
-							data = buyer
+							data = Price(
+								buyer = buyer,
+								cropType = buyer.cropType ?: CropTypes.TENDER_COCONUT,
+								cropVariety = "",
+							)
 						)
 					}
 					Log.d("HomeVM", "DeepLink(Buyer): ${buyerRecommendationState.value}")
+				}
+				.onError {
+					_buyerRecommendationState.update {
+						it.copy(
+							loading = false,
+							success = false
+						)
+					}
+				}
+		}
+	}
+	
+	fun getPriceRecommendation(priceId: String){
+		viewModelScope.launch(Dispatchers.IO) {
+			_buyerRecommendationState.update { it.copy(loading = true) }
+			notificationRepository
+				.getPriceById(priceId = priceId)
+				.onSuccess {price ->
+					_buyerRecommendationState.update {
+						it.copy(
+							loading = false,
+							success = true,
+							data = price
+						)
+					}
+					Log.d("HomeVM", "DeepLink(Price): ${buyerRecommendationState.value}")
 				}
 				.onError {
 					_buyerRecommendationState.update {

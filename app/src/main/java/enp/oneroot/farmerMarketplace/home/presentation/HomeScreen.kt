@@ -55,7 +55,6 @@ import enp.oneroot.farmerMarketplace.core.domain.CropTypes
 import enp.oneroot.farmerMarketplace.core.domain.modal.Farmer
 import enp.oneroot.farmerMarketplace.core.presentation.components.LoadingOverlay
 import enp.oneroot.farmerMarketplace.core.presentation.components.ShimmerEffect
-import enp.oneroot.farmerMarketplace.core.presentation.modal.BuyerOverviewUI
 import enp.oneroot.farmerMarketplace.crops.domain.modal.Crop
 import enp.oneroot.farmerMarketplace.crops.domain.modal.SuperCrop
 import enp.oneroot.farmerMarketplace.home.presentation.components.CropInfoCard
@@ -68,13 +67,12 @@ import enp.oneroot.farmerMarketplace.home.presentation.state.GetCropListState
 import enp.oneroot.farmerMarketplace.home.presentation.state.GetCropState
 import enp.oneroot.farmerMarketplace.home.presentation.state.PriceState
 import enp.oneroot.farmerMarketplace.home.presentation.state.UpdateFarmsState
+import enp.oneroot.farmerMarketplace.notification.presentation.components.BuyerNotification
+import enp.oneroot.farmerMarketplace.notification.presentation.state.BuyerNotiState
 import enp.oneroot.farmerMarketplace.ui.theme.greyPrimary2
 import enp.oneroot.farmerMarketplace.ui.theme.greyPrimary3
 import enp.oneroot.farmerMarketplace.ui.theme.secondaryColor2Trans2
 import enp.oneroot.farmerMarketplace.ui.theme.surfaceColor
-import enp.oneroot.farmerMarketplace.notification.presentation.components.BuyerNotification
-import enp.oneroot.farmerMarketplace.notification.presentation.mapper.toBuyerOverUi
-import enp.oneroot.farmerMarketplace.notification.presentation.state.BuyerNotiState
 import org.json.JSONObject
 import org.koin.compose.koinInject
 import kotlin.collections.firstOrNull
@@ -105,7 +103,8 @@ fun HomeScreen(
 	deepLinkPriceId: String? = null,
 	deepLinkBuyerId: String? = null,
 	getBuyerRecom: (String) -> Unit,
-	buyerRecomState: BuyerNotiState
+	buyerRecomState: BuyerNotiState,
+	getPriceRecom: (String) -> Unit,
 ) {
 	val mixPanel: MixpanelAPI = koinInject()
 	LaunchedEffect(isFirstSession) {
@@ -229,9 +228,23 @@ fun HomeScreen(
 	var buyerRecommendationState by remember(buyerRecomState) {
 		mutableStateOf(buyerRecomState)
 	}
+	LaunchedEffect(buyerRecommendationState.loading) {
+		loadingIndicator = buyerRecommendationState.loading
+	}
+	LaunchedEffect(deepLinkPriceId) {
+		if (!deepLinkPriceId.isNullOrBlank()){
+			priceRecommendationId = deepLinkPriceId
+			getPriceRecom(priceRecommendationId!!)
+		}
+	}
+	LaunchedEffect(deepLinkBuyerId) {
+		if (!deepLinkBuyerId.isNullOrBlank()){
+			buyerRecommendationId = deepLinkBuyerId
+			getBuyerRecom(buyerRecommendationId!!)
+		}
+	}
 	LaunchedEffect(buyerRecomState) {
 		buyerRecommendationState = buyerRecomState
-		Log.d("HomeScreen", "DeepLink(Buyer)5: ${buyerRecomState}")
 	}
 	LaunchedEffect(buyerRecommendationState) {
 		Log.d("HomeScreen", "DeepLink(Buyer)3: ${buyerRecommendationState.success}")
@@ -243,22 +256,6 @@ fun HomeScreen(
 				} ?: Crop()
 			Log.d("HomeScreen", "DeepLink(Buyer)4: $buyerRecommendationId")
 		}
-	}
-	LaunchedEffect(buyerRecommendationState.loading) {
-		loadingIndicator = buyerRecommendationState.loading
-	}
-	LaunchedEffect(priceRecommendationId) {
-		if (!priceRecommendationId.isNullOrBlank()){
-		}
-		Log.d("HomeScreen", "DeepLink(price): $deepLinkPriceId")
-	}
-	LaunchedEffect(deepLinkBuyerId) {
-		if (!deepLinkBuyerId.isNullOrBlank()){
-			buyerRecommendationId = deepLinkBuyerId
-			getBuyerRecom(buyerRecommendationId!!)
-			Log.d("HomeScreen", "DeepLink(Buyer)1: $buyerRecommendationId")
-		}
-		Log.d("HomeScreen", "DeepLink(Buyer)2: $deepLinkBuyerId")
 	}
 	if (buyerNotificationDialog) {
 		BuyerNotification(
@@ -278,7 +275,7 @@ fun HomeScreen(
 					put("source", "Recommendation")
 				})
 			},
-			buyerOverviewUI = buyerRecomState.data!!.toBuyerOverUi()
+			buyerOverviewUI = buyerRecomState.data!!.toBuyerOverUi(context)
 		)
 	}
 	
@@ -425,6 +422,7 @@ private fun HomeScreenPreview() {
 		deepLinkBuyerId = "TODO()",
 		getBuyerRecom = {  },
 		buyerRecomState = BuyerNotiState(),
+		getPriceRecom = {}
 	)
 }
 

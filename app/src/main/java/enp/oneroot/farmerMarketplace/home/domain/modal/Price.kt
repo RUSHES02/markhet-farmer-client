@@ -4,9 +4,9 @@ import enp.oneroot.farmerMarketplace.core.domain.CropTypes
 
 data class Price(
 	val cropType: CropTypes,
-	val cropVariety: String,
+	val cropVariety: String? = null,
 	val id: String = "",
-	val price: Double,
+	val price: Double? = null,
 	val updatedAt: String = "",
 	val buyer: Buyer
 )
