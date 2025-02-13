@@ -23,8 +23,12 @@ fun Price.toBuyerOverUi(context: Context): BuyerOverviewUI {
 	}
 	
 	fun setLastUpdated(context: Context): String {
-		val days = DateCalculator.daysBefore(updatedAt)
-		return context.getString(R.string.updated_days_ago, days)
+		return if(updatedAt.isBlank()) {
+			""
+		}else {
+			val days = DateCalculator.daysBefore(updatedAt)
+			context.getString(R.string.updated_days_ago, days)
+		}
 	}
 	return BuyerOverviewUI(
 		name = extractName(),

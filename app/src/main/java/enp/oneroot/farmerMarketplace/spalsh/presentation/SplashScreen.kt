@@ -11,19 +11,21 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.navigation.NavController
+import enp.oneroot.farmerMarketplace.R
 import enp.oneroot.farmerMarketplace.core.presentation.navigation.AppNavGraph
 import enp.oneroot.farmerMarketplace.core.presentation.navigation.AuthenticationGraph
 import enp.oneroot.farmerMarketplace.core.presentation.navigation.SplashScreen
 import enp.oneroot.farmerMarketplace.spalsh.presentation.state.VerifyTokenState
-import enp.oneroot.farmerMarketplace.R
 
 @Composable
 fun SplashScreen(
 	verifyTokenState: VerifyTokenState,
 	navController: NavController
 ) {
+	val context = LocalContext.current
 	LaunchedEffect(verifyTokenState) {
 		if (!verifyTokenState.loading) {
 			if (verifyTokenState.success) {
@@ -32,10 +34,10 @@ fun SplashScreen(
 					popUpTo(SplashScreen) { inclusive = true }
 				}
 			} else {
-				Log.d("SplashScreen", "Navigating to AuthenticationGraph")
 				navController.navigate(AuthenticationGraph) {
 					popUpTo(SplashScreen) { inclusive = true }
 				}
+				Log.d("SplashScreen", "Navigating to AuthenticationGraph")
 			}
 		}
 	}
