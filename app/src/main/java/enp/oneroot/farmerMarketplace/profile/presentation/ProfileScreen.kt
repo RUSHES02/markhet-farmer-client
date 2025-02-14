@@ -49,6 +49,7 @@ import enp.oneroot.farmerMarketplace.R
 import enp.oneroot.farmerMarketplace.core.domain.modal.Farmer
 import enp.oneroot.farmerMarketplace.core.presentation.components.CustomAppBar
 import enp.oneroot.farmerMarketplace.core.presentation.utils.CropHelper
+import enp.oneroot.farmerMarketplace.core.presentation.utils.clearAppData
 import enp.oneroot.farmerMarketplace.profile.presentation.components.LanguageChangeDialog
 import enp.oneroot.farmerMarketplace.profile.presentation.components.LogOutDialog
 import enp.oneroot.farmerMarketplace.profile.presentation.components.ProfileOptions
@@ -112,6 +113,7 @@ fun ProfileScreen(
 			},
 			logout = {
 				logout()
+				clearAppData(context)
 			}
 		)
 	}
