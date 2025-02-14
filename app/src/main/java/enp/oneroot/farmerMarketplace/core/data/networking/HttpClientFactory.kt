@@ -1,9 +1,10 @@
 package enp.oneroot.farmerMarketplace.core.data.networking
 
 import android.util.Log
-import enp.oneroot.farmerMarketplace.authentication.data.remote.dto.RefreshTokenDto
+import enp.oneroot.farmerMarketplace.authentication.data.remote.dto.RefreshTokenResponse
 import enp.oneroot.farmerMarketplace.authentication.data.remote.request.RefreshTokenRequest
 import enp.oneroot.farmerMarketplace.core.data.local.TokenManager
+import enp.oneroot.farmerMarketplace.core.domain.util.NetworkError
 import enp.oneroot.farmerMarketplace.core.domain.util.onError
 import enp.oneroot.farmerMarketplace.core.domain.util.onSuccess
 import io.ktor.client.HttpClient
@@ -17,7 +18,6 @@ import io.ktor.client.plugins.logging.ANDROID
 import io.ktor.client.plugins.logging.LogLevel
 import io.ktor.client.plugins.logging.Logger
 import io.ktor.client.plugins.logging.Logging
-import io.ktor.client.request.headers
 import io.ktor.client.request.post
 import io.ktor.client.request.setBody
 import io.ktor.http.ContentType
@@ -59,7 +59,7 @@ object HttpClientFactory {
 					loadTokens {
 						val accessToken: String? = tokenManager.getAccessToken()
 						val refreshToken = tokenManager.getRefreshToken()
-						Log.d(TAG, "sendWithToken: $accessToken")
+						
 						if (accessToken != null && refreshToken != null) {
 							BearerTokens(
 								accessToken = accessToken,
@@ -67,13 +67,18 @@ object HttpClientFactory {
 							)
 						} else {
 							// Handle case when tokens are not available
-							throw IllegalStateException("Tokens are null, cannot load BearerTokens")
+							Log.d("HttpClient", "ApiCall Error: Tokens are null, cannot load BearerTokens")
+							throw Throwable("Tokens are null, cannot load BearerTokens")
 						}
 					}
 					refreshTokens {
-						val accessToken = tokenManager.getAccessToken()
 						val refreshToken = tokenManager.getRefreshToken()
-						
+						Log.d("HttpClient", "refreshTokens1: $refreshToken")
+						if (refreshToken == null) {
+							tokenManager.clearToken()
+							Log.d("HttpClient", "refreshTokens2: $refreshToken")
+							throw NetworkError.Unauthorized("Refresh token is null") as Throwable
+						}
 						val refreshClient = HttpClient {
 							install(ContentNegotiation) {
 								json(
@@ -86,38 +91,40 @@ object HttpClientFactory {
 								)
 							}
 						}
-						
-						safeCall<RefreshTokenDto> {
-							refreshClient.post(
-								urlString = constructUrl("/auth/refresh")
-							) {
-								setBody(RefreshTokenRequest(refreshToken = refreshToken!!))
-								contentType(ContentType.Application.Json)
+						try {
+							val response = safeCall<RefreshTokenResponse> {
+								refreshClient.post(
+									urlString = constructUrl("/auth/refresh")
+								) {
+									setBody(RefreshTokenRequest(refreshToken = refreshToken))
+									contentType(ContentType.Application.Json)
+								}
 							}
-						}.onSuccess {
-							tokenManager.saveAccessTokens(
-								accessToken = it.accessToken,
-								refreshToken = it.refreshToken
-							)
-							BearerTokens(
-								accessToken = it.accessToken,
-								refreshToken = it.refreshToken
-							)
-							refreshClient.close()
-						}.onError {
-							tokenManager.clearToken()
+							response.onSuccess {
+								Log.d("HttpClient", "Refresh Success: ${it.data.refreshToken}")
+								tokenManager.saveAccessTokens(
+									accessToken = it.data.accessToken,
+									refreshToken = it.data.refreshToken
+								)
+								return@refreshTokens BearerTokens(
+									accessToken = it.data.accessToken,
+									refreshToken = it.data.refreshToken
+								)
+							}.onError {
+								Log.d("HttpClient", "Refresh Error: ${it}")
+								tokenManager.clearToken()
+								throw Throwable("Failed to refresh tokens")
+							}
+							Log.d("HttpClient", "Refresh Error: Failed to refresh tokens")
+							throw Throwable("Failed to refresh tokens")
+						} finally {
+							Log.d("HttpClient", "Refresh Finally")
 							refreshClient.close()
 						}
-						
-						BearerTokens(
-							accessToken = "",
-							refreshToken = ""
-						)
 					}
 					
 					sendWithoutRequest { request ->
 						val accessToken = tokenManager.getAccessToken()
-						Log.d(TAG, "sendWithoutToken: $accessToken")
 						accessToken != null && (
 							request.url.host == "ec2-43-204-114-19.ap-south-1.compute.amazonaws.com" &&
 								request.url.port == 8001 || request.url.port == 8000
