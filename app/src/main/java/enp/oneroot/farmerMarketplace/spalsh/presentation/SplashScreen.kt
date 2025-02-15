@@ -23,6 +23,7 @@ import enp.oneroot.farmerMarketplace.spalsh.presentation.state.VerifyTokenState
 @Composable
 fun SplashScreen(
 	verifyTokenState: VerifyTokenState,
+	clearStorage: () -> Unit,
 	navController: NavController
 ) {
 	val context = LocalContext.current
@@ -34,6 +35,7 @@ fun SplashScreen(
 					popUpTo(SplashScreen) { inclusive = true }
 				}
 			} else {
+				clearStorage()
 				navController.navigate(AuthenticationGraph) {
 					popUpTo(SplashScreen) { inclusive = true }
 				}

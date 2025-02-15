@@ -13,4 +13,7 @@ interface FarmDao {
 	
 	@Query("SELECT * FROM farmentity")
 	suspend fun getFarms(): List<FarmEntity>
+	
+	@Query("DELETE FROM farmentity")
+	suspend fun deleteFarms()
 }

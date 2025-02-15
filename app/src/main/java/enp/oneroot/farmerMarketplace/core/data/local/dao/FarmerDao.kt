@@ -17,4 +17,7 @@ interface FarmerDao {
 	
 	@Query("UPDATE farmer SET extraCrops = :extraCrops WHERE farmerId = :farmerId")
 	suspend fun updateExtraCrops(farmerId: String, extraCrops: List<String>)
+	
+	@Query("DELETE FROM farmer")
+	suspend fun deleteFarmer()
 }

@@ -1,5 +1,7 @@
 package enp.oneroot.farmerMarketplace.profile.presentation
 
+import android.app.Activity
+import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import androidx.appcompat.app.AppCompatDelegate
@@ -49,7 +51,6 @@ import enp.oneroot.farmerMarketplace.R
 import enp.oneroot.farmerMarketplace.core.domain.modal.Farmer
 import enp.oneroot.farmerMarketplace.core.presentation.components.CustomAppBar
 import enp.oneroot.farmerMarketplace.core.presentation.utils.CropHelper
-import enp.oneroot.farmerMarketplace.core.presentation.utils.clearAppData
 import enp.oneroot.farmerMarketplace.profile.presentation.components.LanguageChangeDialog
 import enp.oneroot.farmerMarketplace.profile.presentation.components.LogOutDialog
 import enp.oneroot.farmerMarketplace.profile.presentation.components.ProfileOptions
@@ -113,7 +114,7 @@ fun ProfileScreen(
 			},
 			logout = {
 				logout()
-				clearAppData(context)
+				restartActivity(context)
 			}
 		)
 	}
@@ -268,6 +269,13 @@ fun ProfileScreen(
 			}
 		}
 	}
+}
+
+fun restartActivity(context: Context) {
+	val activity = context as? Activity
+	val intent = activity?.intent
+	activity?.finish()
+	activity?.startActivity(intent)
 }
 
 @Preview

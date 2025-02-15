@@ -44,4 +44,10 @@ class SplashViewModel(
 				}
 		}
 	}
+	
+	fun clearStorage() {
+		viewModelScope.launch(Dispatchers.IO) {
+			splashRepository.clearStorage()
+		}
+	}
 }
