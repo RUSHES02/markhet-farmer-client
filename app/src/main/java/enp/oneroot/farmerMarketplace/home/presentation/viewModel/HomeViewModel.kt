@@ -51,7 +51,7 @@ class HomeViewModel (
 	private val networkMonitor: NetworkMonitor
 ): ViewModel() {
 	
-	private val TAG = "HOME VIEW MODEL"
+	private val TAG = "HomeViewModel"
 	private val _events = Channel<ErrorEvent>()
 	val events = _events.receiveAsFlow()
 	
@@ -212,16 +212,16 @@ class HomeViewModel (
 	}
 	
 	private fun initializePricePaginator(cropName: CropTypes) {
-		Log.d(TAG, "Get Prices3.1: $cropName")
+		Log.d(TAG, "Initialize: $cropName")
 		pricePaginators[cropName] = GetBuyersPaginator(
 			initialKey = _priceState[cropName]?.value?.page ?: 1,
 			onLoadUpdated = { loading ->
-				Log.d(TAG, "Loading updated: $loading for $cropName")
+				Log.d(TAG, "onLoadUpdated: $loading for $cropName")
 				val priceState = _priceState[cropName] ?: return@GetBuyersPaginator
 				priceState.update { it.copy(isLoading = loading) }
 			},
 			onRequest = { nextPage ->
-				Log.d(TAG, "Get Prices3.2: $cropName")
+				Log.d(TAG, "onRequest: $cropName")
 				_currentPriceList.update { it.copy(isLoading = true) }
 				homeRepository.getPrices(
 					cropType = cropName,
@@ -233,6 +233,7 @@ class HomeViewModel (
 				(_priceState[cropName]?.value?.page ?: 0) + 1
 			},
 			onResult = { result ->
+				Log.d(TAG, "onResult: $result")
 				val priceState = _priceState[cropName] ?: return@GetBuyersPaginator
 				result
 					.onSuccess { items ->

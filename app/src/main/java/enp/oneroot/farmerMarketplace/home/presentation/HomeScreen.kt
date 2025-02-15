@@ -146,10 +146,13 @@ fun HomeScreen(
 		mutableStateOf(true)
 	}
 	LaunchedEffect(savedCropListState.cropList.size) {
+		Log.d("HomeScreen", "SavedCropList: ${savedCropListState.cropList}")
 		if (savedCropListState.loading){
 			isLoading = true
+			Log.d("HomeScreen", "SavedCropList true: ${savedCropListState.cropList}")
 		}else {
 			isLoading = false
+			Log.d("HomeScreen", "SavedCropList false: ${savedCropListState.cropList}")
 			selectedTab = savedCropListState.cropList.firstOrNull() ?: Crop()
 		}
 	}
@@ -160,6 +163,12 @@ fun HomeScreen(
 		mutableStateOf(priceState)
 	}
 
+	LaunchedEffect(cropPricesState) {
+		Log.d("HomeScreen", "PriceState: ${cropPricesState.priceList}")
+	}
+	LaunchedEffect(priceState) {
+		Log.d("HomeScreen", "PriceState2: ${priceState.priceList}")
+	}
 	LaunchedEffect(selectedTab) {
 		if (selectedTab.cropType != null) {
 			if (savedCropListState.cropList.isEmpty()) return@LaunchedEffect
@@ -347,6 +356,7 @@ fun HomeScreen(
 									if (i >= cropPricesState.priceList.size - 1 && !cropPricesState.endReached && !cropPricesState.isLoading) {
 										loadNextPrices(selectedTab.cropType!!)
 									}
+									Log.d("HomeScreen", "PriceUi: $priceUi")
 									PriceHolder(
 										modifier = Modifier
 											.fillMaxWidth(),
@@ -365,6 +375,7 @@ fun HomeScreen(
 								}
 								
 								if (cropPricesState.isLoading) {
+									Log.d("HomeScreen", "Loading")
 									item {
 										Box(
 											modifier = Modifier

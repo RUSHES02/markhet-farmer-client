@@ -97,9 +97,9 @@ fun TurmericQuestionContainer(
 				onSubmit = { finger, bulb, total ->
 					Log.d(TAG, "ques2: $finger || $bulb || $total")
 					turmericObject = turmericObject.copy(
-						fingerQuantity = if (finger == 0) null else finger.toDouble(),
-						bulbQuantity = if (bulb == 0) null else bulb.toDouble(),
-						totalQuantity = if (total == 0) null else total.toDouble(),
+						fingerQuantity = if (finger == 0.0) null else finger,
+						bulbQuantity = if (bulb == 0.0) null else bulb,
+						totalQuantity = if (total == 0.0) null else total,
 					)
 					updateCrop(turmericObject)
 					mixPanel.track("TurmericQuestions", JSONObject().apply {
@@ -121,7 +121,6 @@ private fun TenderCoconutStep1Questions(
 	turmeric: Turmeric,
 ){
 	val context = LocalContext.current
-	val TAG = "TCStep1Questions"
 	var turmericVariety by remember {
 		mutableStateOf(if(turmeric.variety == null) "" else turmeric.variety)
 	}
@@ -250,24 +249,48 @@ private fun TenderCoconutStep1Questions(
 
 @Composable
 private fun Turmeric2Questions(
-	onSubmit: (Int, Int, Int) -> Unit,
+	onSubmit: (Double, Double, Double) -> Unit,
 	onBack: () -> Unit,
 	turmeric: Turmeric,
 ){
-	val TAG = "TCStep2Questions"
+	
 	val context = LocalContext.current
 	val units = listOf("kg", "quintal", "ton")
 	var selectedUnit by remember {
-		mutableIntStateOf(0)
+		mutableIntStateOf(selectUnit(turmeric.totalQuantity))
 	}
+	
+	fun qtyEncoder(quantity: Int): Double {
+		return when(selectedUnit) {
+			0 -> quantity / 100.0
+			1 -> quantity.toDouble()
+			else -> quantity * 10.0
+		}
+	}
+	
+	fun qtyDecoder(quantity: Double?): Int {
+		return if (quantity == null){
+			0
+		}else {
+			when (selectedUnit) {
+				0 -> (quantity * 100).toInt()
+				1 -> quantity.toInt()
+				else -> (quantity / 10).toInt()
+			}
+		}
+	}
+	
 	var fingerCount by remember {
-		mutableIntStateOf(turmeric.fingerQuantity?.toInt() ?: 0)
+		mutableIntStateOf(qtyDecoder(turmeric.fingerQuantity))
 	}
 	var bulbCount by remember {
-		mutableIntStateOf(turmeric.bulbQuantity?.toInt() ?: 0)
+		mutableIntStateOf(qtyDecoder(turmeric.bulbQuantity))
 	}
-	var totalQuantity by remember(fingerCount, bulbCount) {
-		mutableIntStateOf(fingerCount + bulbCount)
+	var totalQuantity by remember {
+		mutableIntStateOf(qtyDecoder(turmeric.totalQuantity))
+	}
+	LaunchedEffect(fingerCount, bulbCount) {
+		totalQuantity = fingerCount + bulbCount
 	}
 	var errorQty by remember {
 		mutableStateOf("")
@@ -385,9 +408,9 @@ private fun Turmeric2Questions(
 					errorQty = if (totalQuantity == 0) context.getString(R.string.error_qty) else ""
 					if (errorQty.isEmpty()) {
 						onSubmit(
-							fingerCount,
-							bulbCount,
-							totalQuantity
+							qtyEncoder(fingerCount),
+							qtyEncoder(bulbCount),
+							qtyEncoder(totalQuantity)
 						)
 					}
 				},
@@ -395,6 +418,16 @@ private fun Turmeric2Questions(
 					.weight(1f)
 			)
 		}
+	}
+}
+
+
+private fun selectUnit(quantity: Double?): Int {
+	return when {
+		quantity == null -> 1
+		quantity < 0.0 -> 0
+		quantity in 0.0..10.0 -> 1
+		else -> 2
 	}
 }
 
