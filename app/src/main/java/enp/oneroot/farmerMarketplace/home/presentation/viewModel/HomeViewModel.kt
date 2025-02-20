@@ -359,6 +359,14 @@ class HomeViewModel (
 				.updateCrop(superCrop)
 				.onSuccess {
 //					getSavedCrops()
+					if (_cropDetail.value.crop?.isReadyToHarvest != superCrop.isReadyToHarvest){
+						cropsRepository
+							.createHarvestHistory(
+								crop = superCrop.cropType,
+								cropId = superCrop.cropId,
+								rth = superCrop.isReadyToHarvest
+							)
+					}
 					getCropById(
 						cropType = superCrop.cropType,
 						id = superCrop.cropId

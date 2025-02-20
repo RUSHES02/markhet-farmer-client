@@ -36,7 +36,8 @@ android {
 		applicationId = "enp.oneroot.farmerMarketplace"
 		minSdk = 27
 		targetSdk = 35
-		versionCode = 33
+		versionCode = 34
+		
 		versionName = "2.1.3"
 		
 		testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"

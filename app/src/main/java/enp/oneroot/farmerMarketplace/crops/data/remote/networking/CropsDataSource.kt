@@ -15,6 +15,7 @@ import enp.oneroot.farmerMarketplace.core.domain.util.map
 import enp.oneroot.farmerMarketplace.crops.data.remote.dto.GetCropDto
 import enp.oneroot.farmerMarketplace.crops.data.remote.request.BananaRequest
 import enp.oneroot.farmerMarketplace.crops.data.remote.request.DryCoconutRequest
+import enp.oneroot.farmerMarketplace.crops.data.remote.request.HarvestHistoryRequest
 import enp.oneroot.farmerMarketplace.crops.data.remote.request.TenderCoconutRequest
 import enp.oneroot.farmerMarketplace.crops.data.remote.request.TurmericRequest
 import enp.oneroot.farmerMarketplace.crops.data.remote.request.toJsonObject
@@ -179,6 +180,16 @@ class CropsDataSource(
 				urlString = constructUrl("/crops/${cropId}")
 			) {
 				parameter("cropName", cropName)
+			}
+		}
+	}
+	
+	suspend fun createHarvestHistory(request: HarvestHistoryRequest) : Result<Unit, NetworkError> {
+		return safeCall {
+			httpClient.post(
+				urlString = constructUrl("/harvest-history")
+			) {
+				setBody(request)
 			}
 		}
 	}

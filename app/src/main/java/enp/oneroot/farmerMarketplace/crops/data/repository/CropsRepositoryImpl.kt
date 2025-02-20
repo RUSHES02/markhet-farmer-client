@@ -32,8 +32,10 @@ import enp.oneroot.farmerMarketplace.crops.data.remote.dto.TurmericDto
 import enp.oneroot.farmerMarketplace.crops.data.remote.networking.CropsDataSource
 import enp.oneroot.farmerMarketplace.crops.data.remote.request.BananaRequest
 import enp.oneroot.farmerMarketplace.crops.data.remote.request.DryCoconutRequest
+import enp.oneroot.farmerMarketplace.crops.data.remote.request.HarvestHistoryRequest
 import enp.oneroot.farmerMarketplace.crops.data.remote.request.TenderCoconutRequest
 import enp.oneroot.farmerMarketplace.crops.data.remote.request.TurmericRequest
+import enp.oneroot.farmerMarketplace.crops.data.remote.request.copyOnlyChanged
 import enp.oneroot.farmerMarketplace.crops.data.remote.request.toBananaRequest
 import enp.oneroot.farmerMarketplace.crops.data.remote.request.toDryCoconutRequest
 import enp.oneroot.farmerMarketplace.crops.data.remote.request.toTenderCoconutRequest
@@ -262,7 +264,6 @@ class CropsRepositoryImpl(
 	){
 		when (superCrop){
 			is Banana -> {
-				
 				bananaDao.upsertBanana(
 					banana = superCrop.toBananaEntity()
 				)
@@ -366,6 +367,23 @@ class CropsRepositoryImpl(
 				Result.Success(Unit)
 			}
 		}
+	}
+	
+	override suspend fun createHarvestHistory(
+		crop: CropTypes,
+		cropId: String,
+		rth: Boolean
+	): Result<Unit, NetworkError> {
+		val response = cropsDataSource
+			.createHarvestHistory(
+				HarvestHistoryRequest(
+					cropName = getCropName(crop),
+					cropId = cropId,
+					status = if (rth) "ON" else "OFF"
+				)
+			)
+		
+		return response
 	}
 	
 	override suspend fun addCropLocal(
