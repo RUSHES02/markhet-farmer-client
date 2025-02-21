@@ -141,4 +141,5 @@
     <string name="region">பிராந்தியம்</string>
     <string name="error_qty">தயவுசெய்து அளவை உள்ளிடவும்</string>
     <string name="error_pincode">தயவுசெய்து பின்கோடினை உள்ளிடவும்</string>
+    <string name="error_num">தயவுசெய்து சரியான தொலைபேசி எண்ணை உள்ளிடவும்</string>
 </resources>

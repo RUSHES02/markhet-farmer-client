@@ -133,7 +133,7 @@ fun MobileNumScreen(
 									val phoneNumberHint = Identity
 										.getSignInClient(context as Activity)
 										.getPhoneNumberFromIntent(result.data)
-									mobileNumber = phoneNumberHint.substring(3)
+									mobileNumber = phoneNumberHint.substring(3).takeLast(10)
 									mixPanel.track("MobilePopulate", JSONObject().apply {
 										put("success", false)
 									})
@@ -171,7 +171,9 @@ fun MobileNumScreen(
 							focusRequester.requestFocus()
 							getPhoneNumberHint()
 						}
-						
+						var errorNum by remember {
+							mutableStateOf("")
+						}
 						Column(
 							modifier = Modifier
 								.fillMaxWidth()
@@ -231,6 +233,7 @@ fun MobileNumScreen(
 								placeholder = stringResource(R.string.mobile_ph),
 								description = stringResource(R.string.mobile_des),
 								value = mobileNumber,
+								error = errorNum,
 								onValueChange = {
 									if (it.length <= 10)
 										mobileNumber = it
@@ -274,7 +277,12 @@ fun MobileNumScreen(
 									.fillMaxWidth(),
 								text = stringResource(R.string.submit),
 								onClick = {
-									onSendOtp(mobileNumber)
+									if (mobileNumber.length < 10) errorNum =
+										context.getString(R.string.error_num)
+									else {
+										onSendOtp(mobileNumber)
+										mobileNumber = ""
+									}
 								}
 							)
 						}

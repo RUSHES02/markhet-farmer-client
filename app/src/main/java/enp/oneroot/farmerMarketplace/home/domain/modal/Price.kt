@@ -8,5 +8,4 @@ data class Price(
 	val id: String = "",
 	val price: Double? = null,
 	val updatedAt: String = "",
-	val buyer: Buyer
 )

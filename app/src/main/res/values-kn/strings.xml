@@ -141,4 +141,5 @@
     <string name="region">ಪ್ರದೇಶ</string>
     <string name="error_qty">ದಯವಿಟ್ಟು ಪ್ರಮಾಣವನ್ನು ನಮೂದಿಸಿ</string>
     <string name="error_pincode">ದಯವಿಟ್ಟು ಪಿನ್‌ಕೋಡ್ ಅನ್ನು ನಮೂದಿಸಿ</string>
+    <string name="error_num">ದಯವಿಟ್ಟು ಸರಿಯಾದ ಫೋನ್ ಸಂಖ್ಯೆಯನ್ನು ನಮೂದಿಸಿ</string>
 </resources>

@@ -10,5 +10,4 @@ data class PricesDto(
     val id: String,
     val price: Double,
     val updatedAt: String,
-    val user: BuyerDto
 )

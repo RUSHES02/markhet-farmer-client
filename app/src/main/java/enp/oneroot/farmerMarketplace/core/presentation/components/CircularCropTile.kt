@@ -30,11 +30,12 @@ import enp.oneroot.farmerMarketplace.core.presentation.utils.CropHelper.Companio
 import enp.oneroot.farmerMarketplace.ui.theme.colorTransparent
 import enp.oneroot.farmerMarketplace.ui.theme.greyTertiary2
 import enp.oneroot.farmerMarketplace.ui.theme.secondaryColor2Trans1
+import enp.oneroot.farmerMarketplace.R
 
 @Composable
 fun CircularCropTile(
 	modifier: Modifier = Modifier,
-	cropType: CropTypes,
+	cropType: CropTypes?,
 	color: Color = colorTransparent,
 	selected: Boolean = false,
 	onClick: (Boolean) -> Unit = { }
@@ -76,15 +77,12 @@ fun CircularCropTile(
 		Image(
 			modifier = Modifier
 				.fillMaxSize(),
-			painter = painterResource(
-				id = getCropsPic(
-					cropType
-				)
-			),
+			painter =  if (cropType != null) painterResource(id = getCropsPic(cropType))
+				else painterResource(R.drawable.crop_null)
+			,
 			contentScale = ContentScale.Companion.Crop,
-			contentDescription = getCropName(
-				cropType
-			)
+			contentDescription = if (cropType != null) getCropName(cropType)
+				else "Crop Null"
 		)
 	}
 }

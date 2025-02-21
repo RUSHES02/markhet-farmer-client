@@ -36,7 +36,6 @@ fun NavGraphBuilder.appNavGraph(
 			val args = it.toRoute<MainContainer>()
 			BottomNavContainer(
 				parentNavHost = navHostController,
-				priceId = args.priceId,
 				buyerId = args.buyerId
 			)
 		}
@@ -49,8 +48,6 @@ object BottomNavGraph
 
 @Serializable
 data class MainContainer(
-	@SerialName("price_id")
-	val priceId: String? = null,
 	@SerialName("buyer_id")
 	val buyerId: String? = null
 )

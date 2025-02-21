@@ -275,7 +275,7 @@ fun restartActivity(context: Context) {
 	val activity = context as? Activity
 	val intent = activity?.intent
 	activity?.finish()
-	activity?.startActivity(intent)
+//	activity?.startActivity(intent)
 }
 
 @Preview

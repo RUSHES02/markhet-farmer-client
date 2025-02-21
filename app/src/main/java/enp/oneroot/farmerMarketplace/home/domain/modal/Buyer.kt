@@ -12,5 +12,6 @@ data class Buyer(
 	val pincode: String? = null,
 	val taluk: String? = null,
 	val village: String? = null,
-	val cropType: CropTypes? = null
+	val cropType: CropTypes,
+	val dailyPrices: List<Price> = emptyList<Price>()
 )

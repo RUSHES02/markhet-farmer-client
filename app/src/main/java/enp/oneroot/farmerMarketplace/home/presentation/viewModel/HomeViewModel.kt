@@ -18,11 +18,12 @@ import enp.oneroot.farmerMarketplace.crops.domain.CropsRepository
 import enp.oneroot.farmerMarketplace.crops.domain.modal.SuperCrop
 import enp.oneroot.farmerMarketplace.home.data.repository.GetBuyersPaginator
 import enp.oneroot.farmerMarketplace.home.domain.HomeRepository
+import enp.oneroot.farmerMarketplace.home.domain.modal.Buyer
 import enp.oneroot.farmerMarketplace.home.domain.modal.Price
 import enp.oneroot.farmerMarketplace.home.presentation.state.CropState
 import enp.oneroot.farmerMarketplace.home.presentation.state.GetCropListState
 import enp.oneroot.farmerMarketplace.home.presentation.state.GetCropState
-import enp.oneroot.farmerMarketplace.home.presentation.state.PriceState
+import enp.oneroot.farmerMarketplace.home.presentation.state.BuyerListState
 import enp.oneroot.farmerMarketplace.home.presentation.state.UpdateFarmsState
 import enp.oneroot.farmerMarketplace.notification.domain.NotificationRepository
 import enp.oneroot.farmerMarketplace.notification.presentation.state.BuyerNotiState
@@ -190,16 +191,16 @@ class HomeViewModel (
 		}
 	}
 
-	private val _priceState = mutableMapOf<CropTypes, MutableStateFlow<PriceState>>()
-	private val pricePaginators = mutableMapOf<CropTypes, GetBuyersPaginator<Int, Price>>()
+	private val _priceState = mutableMapOf<CropTypes, MutableStateFlow<BuyerListState>>()
+	private val pricePaginators = mutableMapOf<CropTypes, GetBuyersPaginator<Int, Buyer>>()
 	
-	private val _currentPriceList = MutableStateFlow(PriceState())
+	private val _currentPriceList = MutableStateFlow(BuyerListState())
 	val currentPriceList = _currentPriceList.asStateFlow()
-	fun getPricesByCrop(cropName: CropTypes): StateFlow<PriceState> {
+	fun getPricesByCrop(cropName: CropTypes): StateFlow<BuyerListState> {
 		Log.d(TAG, "Get Prices2.1: ${_priceState[cropName]?.value?.priceList}")
 		Log.d(TAG, "Get Prices2.2: ${!_priceState.containsKey(cropName)}")
 		if (!_priceState.containsKey(cropName)) {
-			_priceState[cropName] = MutableStateFlow(PriceState())
+			_priceState[cropName] = MutableStateFlow(BuyerListState())
 			initializePricePaginator(cropName)
 			loadNextPrices(cropName)
 		}
@@ -223,7 +224,7 @@ class HomeViewModel (
 			onRequest = { nextPage ->
 				Log.d(TAG, "onRequest: $cropName")
 				_currentPriceList.update { it.copy(isLoading = true) }
-				homeRepository.getPrices(
+				homeRepository.getBuyers(
 					cropType = cropName,
 					page = nextPage,
 					limit = 10
@@ -240,7 +241,7 @@ class HomeViewModel (
 						Log.d(TAG,"loaded data: ${ items}")
 						priceState.update { priceState ->
 							priceState.copy(
-								priceList = ( priceState.priceList + items).distinctBy { it.id },
+								priceList = ( priceState.priceList + items).distinctBy { it.buyerId },
 								page = priceState.page + 1,
 								endReached = items.isEmpty(),
 								isLoading = false,
@@ -497,40 +498,10 @@ class HomeViewModel (
 						it.copy(
 							loading = false,
 							success = true,
-							data = Price(
-								buyer = buyer,
-								cropType = buyer.cropType ?: CropTypes.TENDER_COCONUT,
-								cropVariety = "",
-							)
+							data = buyer,
 						)
 					}
 					Log.d("HomeVM", "DeepLink(Buyer): ${buyerRecommendationState.value}")
-				}
-				.onError {
-					_buyerRecommendationState.update {
-						it.copy(
-							loading = false,
-							success = false
-						)
-					}
-				}
-		}
-	}
-	
-	fun getPriceRecommendation(priceId: String){
-		viewModelScope.launch(Dispatchers.IO) {
-			_buyerRecommendationState.update { it.copy(loading = true) }
-			notificationRepository
-				.getPriceById(priceId = priceId)
-				.onSuccess {price ->
-					_buyerRecommendationState.update {
-						it.copy(
-							loading = false,
-							success = true,
-							data = price
-						)
-					}
-					Log.d("HomeVM", "DeepLink(Price): ${buyerRecommendationState.value}")
 				}
 				.onError {
 					_buyerRecommendationState.update {

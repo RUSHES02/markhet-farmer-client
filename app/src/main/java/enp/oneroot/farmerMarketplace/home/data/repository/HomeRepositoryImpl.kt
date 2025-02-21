@@ -21,6 +21,7 @@ import enp.oneroot.farmerMarketplace.crops.data.remote.mapper.toTurmeric
 import enp.oneroot.farmerMarketplace.crops.domain.modal.SuperCrop
 import enp.oneroot.farmerMarketplace.home.data.remote.networking.HomeDataSource
 import enp.oneroot.farmerMarketplace.home.domain.HomeRepository
+import enp.oneroot.farmerMarketplace.home.domain.modal.Buyer
 import enp.oneroot.farmerMarketplace.home.domain.modal.Price
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
@@ -57,11 +58,11 @@ class HomeRepositoryImpl(
 		return response
 	}
 	
-	override suspend fun getPrices(
+	override suspend fun getBuyers(
 		cropType: CropTypes,
 		page: Int,
 		limit: Int
-	): Result<List<Price>, NetworkError> {
+	): Result<List<Buyer>, NetworkError> {
 		val response = homeDataSource.getBuyers(
 			crop = getCropName(cropType),
 			page = page,

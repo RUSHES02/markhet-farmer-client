@@ -1,10 +1,10 @@
 package enp.oneroot.farmerMarketplace.home.presentation.state
 
-import enp.oneroot.farmerMarketplace.home.domain.modal.Price
+import enp.oneroot.farmerMarketplace.home.domain.modal.Buyer
 
-data class PriceState(
+data class BuyerListState(
 	val success: Boolean = false,
-	val priceList: List<Price> = emptyList(),
+	val priceList: List<Buyer> = emptyList(),
 	val isLoading: Boolean = false,
 	val error: String? = null,
 	val endReached: Boolean = false,
