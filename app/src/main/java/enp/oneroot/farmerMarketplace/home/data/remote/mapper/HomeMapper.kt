@@ -14,7 +14,6 @@ fun PricesDto.toPrice(): Price {
 		id = id,
 		price = price,
 		updatedAt = updatedAt,
-		buyer = user.toBuyer(),
 	)
 }
 
@@ -29,6 +28,7 @@ fun BuyerDto.toBuyer(): Buyer {
 		pincode = pincode,
 		taluk = taluk,
 		village = village,
-		cropType = getCropType(cropNames[0])
+		cropType = getCropType(cropNames[0]),
+		dailyPrices = dailyPrices?.map { it.toPrice() } ?: emptyList()
 	)
 }

@@ -144,4 +144,6 @@
     <string name="recom_buyer_label">Recommended buyer for you</string>
     <string name="ignore">Ignore</string>
     <string name="call">Call</string>
+    <string name="view_more">View More</string>
+    <string name="close">Close</string>
 </resources>

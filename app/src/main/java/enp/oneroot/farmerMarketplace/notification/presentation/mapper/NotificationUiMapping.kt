@@ -22,10 +22,8 @@ fun Buyer.toBuyerOverUi(): BuyerOverviewUI {
 	return BuyerOverviewUI(
 		name = extractName(),
 		isBuyerVerified = isVerified,
-		price = setPrice(),
 		subHeading = listOf(taluk),
 		buyerId = buyerId,
-		priceId = "",
 		cropType = cropType ?: CropTypes.TENDER_COCONUT,
 		lastUpdated = "",
 	)

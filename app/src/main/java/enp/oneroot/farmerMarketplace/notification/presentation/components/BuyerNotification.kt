@@ -33,6 +33,7 @@ import enp.oneroot.farmerMarketplace.ui.theme.secondaryColor2Trans2
 import enp.oneroot.farmerMarketplace.R
 import enp.oneroot.farmerMarketplace.core.presentation.components.ButtonType
 import enp.oneroot.farmerMarketplace.home.presentation.components.PriceHolder
+import enp.oneroot.farmerMarketplace.home.presentation.modals.PriceUi
 import enp.oneroot.farmerMarketplace.ui.theme.dangerColor
 import enp.oneroot.farmerMarketplace.ui.theme.greyPrimary3
 import enp.oneroot.farmerMarketplace.ui.theme.primaryColor3
@@ -88,10 +89,8 @@ fun BuyerNotification(
 				PriceHolder(
 					modifier = Modifier
 						.fillMaxWidth(),
-					buyerOverviewUI = buyerOverviewUI,
-					onCall = { farmerId, cropType ->
-					
-					},
+					buyerOverviewUi = buyerOverviewUI,
+					expandable = false
 				)
 				
 				Spacer(modifier = Modifier.size(10.dp))
@@ -149,16 +148,25 @@ private fun BuyerNotificationPreview(){
 	BuyerNotification(
 		onDismiss = {  },
 		onCall = { a, b -> },
-		buyerOverviewUI =  BuyerOverviewUI(
-			name = "TODO()",
+		buyerOverviewUI = BuyerOverviewUI(
+			name = "Abhijaan",
 			isBuyerVerified = true,
-			price = "TODO()",
-			subHeading = listOf(),
-			lastUpdated = "updated 2days ago",
-			cropId = "TODO()",
+			subHeading = listOf("taluk"),
+			lastUpdated = "Updated 2 days ago",
 			buyerId = "TODO()",
-			priceId = "TODO()",
-			cropType = CropTypes.TENDER_COCONUT
-		)
+			cropType = CropTypes.TENDER_COCONUT,
+			dailyPrices = listOf(
+				PriceUi(
+					price = "₹ 100/kg",
+					priceId = "TODO()",
+					variety = "Nendra"
+				),
+				PriceUi(
+					price = "₹ 100/kg",
+					priceId = "TODO()",
+					variety = "G9"
+				),
+			)
+		),
 	)
 }

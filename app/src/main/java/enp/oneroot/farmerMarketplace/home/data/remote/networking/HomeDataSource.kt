@@ -7,8 +7,10 @@ import enp.oneroot.farmerMarketplace.core.domain.util.NetworkError
 import enp.oneroot.farmerMarketplace.core.domain.util.Result
 import enp.oneroot.farmerMarketplace.core.domain.util.map
 import enp.oneroot.farmerMarketplace.crops.data.remote.dto.GetCropDto
-import enp.oneroot.farmerMarketplace.home.data.remote.dto.GetPricesDto
+import enp.oneroot.farmerMarketplace.home.data.remote.dto.GetBuyerResponse
+import enp.oneroot.farmerMarketplace.home.data.remote.mapper.toBuyer
 import enp.oneroot.farmerMarketplace.home.data.remote.mapper.toPrice
+import enp.oneroot.farmerMarketplace.home.domain.modal.Buyer
 import enp.oneroot.farmerMarketplace.home.domain.modal.Price
 import io.ktor.client.HttpClient
 import io.ktor.client.request.get
@@ -37,15 +39,17 @@ class HomeDataSource(
 		crop: String,
 		page: Int,
 		limit: Int
-	): Result<List<Price>, NetworkError> {
+	): Result<List<Buyer>, NetworkError> {
 		val encodedCropName = crop.replace(" ", "%20")
-		return safeCall<GetPricesDto> {
+		return safeCall<GetBuyerResponse> {
 			httpClient.get(
-				urlString = constructUrl("/daily-prices/crop/${encodedCropName}")
+				urlString = constructUrl("/users")
 			){
+				parameter("identity", "BUYER")
 				parameter("page", page)
 				parameter("limit", limit)
+				parameter("cropNames__contains[]", crop)
 			}
-		}.map { it.data.map { it.toPrice() } }
+		}.map { it.data.map { it.toBuyer() } }
 	}
 }

@@ -43,7 +43,6 @@ import enp.oneroot.farmerMarketplace.R
 @Composable
 fun BottomNavContainer(
 	parentNavHost: NavHostController,
-	priceId: String? = null,
 	buyerId: String? = null
 ){
 	
@@ -128,7 +127,6 @@ fun BottomNavContainer(
 			) {
 				homeNavGraph(
 					navController = navController,
-					priceId = priceId,
 					buyerId = buyerId
 				)
 				callNavGraph(navController)

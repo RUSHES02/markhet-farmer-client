@@ -237,11 +237,9 @@ private fun BookingHolderPreview() {
 			buyer = BuyerOverviewUI(
 				name = "Abhijaan",
 				isBuyerVerified = true,
-				price = "23/nut",
 				subHeading = listOf("taluk", "variety"),
 				lastUpdated = "TODO()",
 				buyerId = "TODO()",
-				priceId = "TODO()",
 				cropType = CropTypes.TENDER_COCONUT
 			)
 		),

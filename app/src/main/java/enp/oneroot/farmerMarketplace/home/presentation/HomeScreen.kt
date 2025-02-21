@@ -31,6 +31,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -62,10 +63,11 @@ import enp.oneroot.farmerMarketplace.home.presentation.components.HomeAppbar
 import enp.oneroot.farmerMarketplace.home.presentation.components.HomeTabLayout
 import enp.oneroot.farmerMarketplace.home.presentation.components.PriceHolder
 import enp.oneroot.farmerMarketplace.home.presentation.mapper.toBuyerOverUi
+import enp.oneroot.farmerMarketplace.home.presentation.mapper.toPriceUi
 import enp.oneroot.farmerMarketplace.home.presentation.state.CropState
 import enp.oneroot.farmerMarketplace.home.presentation.state.GetCropListState
 import enp.oneroot.farmerMarketplace.home.presentation.state.GetCropState
-import enp.oneroot.farmerMarketplace.home.presentation.state.PriceState
+import enp.oneroot.farmerMarketplace.home.presentation.state.BuyerListState
 import enp.oneroot.farmerMarketplace.home.presentation.state.UpdateFarmsState
 import enp.oneroot.farmerMarketplace.notification.presentation.components.BuyerNotification
 import enp.oneroot.farmerMarketplace.notification.presentation.state.BuyerNotiState
@@ -94,17 +96,15 @@ fun HomeScreen(
 	clearCropState: () -> Unit,
 	cropState: GetCropState,
 	getPrices: (CropTypes) -> Unit,
-	priceState: PriceState,
+	priceState: BuyerListState,
 	loadNextPrices: (CropTypes) -> Unit,
 	toManageCropScreen: () -> Unit,
 	serviceNumberState: ServiceNumState,
 	createCall: (String, CropTypes, String) -> Unit,
 	clearServiceNumState: () -> Unit,
-	deepLinkPriceId: String? = null,
 	deepLinkBuyerId: String? = null,
 	getBuyerRecom: (String) -> Unit,
 	buyerRecomState: BuyerNotiState,
-	getPriceRecom: (String) -> Unit,
 ) {
 	val mixPanel: MixpanelAPI = koinInject()
 	LaunchedEffect(isFirstSession) {
@@ -166,6 +166,10 @@ fun HomeScreen(
 	LaunchedEffect(cropPricesState) {
 		Log.d("HomeScreen", "PriceState: ${cropPricesState.priceList}")
 	}
+	var expandedCard by remember {
+		mutableIntStateOf(-1)
+	}
+	
 	LaunchedEffect(priceState) {
 		Log.d("HomeScreen", "PriceState2: ${priceState.priceList}")
 	}
@@ -225,9 +229,6 @@ fun HomeScreen(
 		}
 	}
 	
-	var priceRecommendationId by remember(deepLinkPriceId) {
-		mutableStateOf(deepLinkPriceId)
-	}
 	var buyerRecommendationId by remember(deepLinkBuyerId) {
 		mutableStateOf(deepLinkBuyerId)
 	}
@@ -239,12 +240,6 @@ fun HomeScreen(
 	}
 	LaunchedEffect(buyerRecommendationState.loading) {
 		loadingIndicator = buyerRecommendationState.loading
-	}
-	LaunchedEffect(deepLinkPriceId) {
-		if (!deepLinkPriceId.isNullOrBlank()){
-			priceRecommendationId = deepLinkPriceId
-			getPriceRecom(priceRecommendationId!!)
-		}
 	}
 	LaunchedEffect(deepLinkBuyerId) {
 		if (!deepLinkBuyerId.isNullOrBlank()){
@@ -270,7 +265,6 @@ fun HomeScreen(
 		BuyerNotification(
 			onDismiss = {
 				buyerNotificationDialog = false
-				priceRecommendationId = null
 				buyerRecommendationId = null
 			},
 			onCall = { toId, cropType ->
@@ -284,7 +278,7 @@ fun HomeScreen(
 					put("source", "Recommendation")
 				})
 			},
-			buyerOverviewUI = buyerRecomState.data!!.toBuyerOverUi(context)
+			buyerOverviewUI =   buyerRecommendationState.data!!.toBuyerOverUi(context)
 		)
 	}
 	
@@ -351,8 +345,7 @@ fun HomeScreen(
 								}
 								
 								items(cropPricesState.priceList.size) { i ->
-									val priceUi =
-										cropPricesState.priceList[i].toBuyerOverUi(context)
+									val priceUi = cropPricesState.priceList[i].toBuyerOverUi(context)
 									if (i >= cropPricesState.priceList.size - 1 && !cropPricesState.endReached && !cropPricesState.isLoading) {
 										loadNextPrices(selectedTab.cropType!!)
 									}
@@ -360,7 +353,7 @@ fun HomeScreen(
 									PriceHolder(
 										modifier = Modifier
 											.fillMaxWidth(),
-										buyerOverviewUI = priceUi,
+										buyerOverviewUi = priceUi,
 										onCall = { toId, cropType ->
 											createCall(
 												toId,
@@ -370,7 +363,18 @@ fun HomeScreen(
 											mixPanel.track("Call", JSONObject().apply {
 												put("source", "Home")
 											})
-										}
+										},
+										onClick = {
+											buyerNotificationDialog = true
+											buyerRecommendationState = BuyerNotiState(
+												data =  cropPricesState.priceList[i]
+											)
+										},
+										expandable = true,
+										onExpand = { expanded ->
+											expandedCard = if (!expanded) i else -1
+										},
+										expanded = expandedCard == i
 									)
 								}
 								
@@ -417,7 +421,7 @@ private fun HomeScreenPreview() {
 		getPrices = { },
 		modifier = Modifier,
 		cropState = GetCropState(),
-		priceState = PriceState(),
+		priceState = BuyerListState(),
 		loadNextPrices = { },
 		toManageCropScreen = { },
 		updateCrop = { },
@@ -429,11 +433,9 @@ private fun HomeScreenPreview() {
 		updateCropState = CropState(),
 		isFirstSession = false,
 		updateFarmsState = UpdateFarmsState(),
-		deepLinkPriceId = "TODO()",
 		deepLinkBuyerId = "TODO()",
 		getBuyerRecom = {  },
 		buyerRecomState = BuyerNotiState(),
-		getPriceRecom = {}
 	)
 }
 

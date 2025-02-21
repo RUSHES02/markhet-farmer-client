@@ -1,123 +1,20 @@
 package enp.oneroot.farmerMarketplace.core.presentation.components
 
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.foundation.layout.FlowRowOverflow
-import androidx.compose.foundation.layout.IntrinsicSize
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.height
-import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
-import androidx.compose.material3.VerticalDivider
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.dp
-import enp.oneroot.farmerMarketplace.R
 import enp.oneroot.farmerMarketplace.core.domain.CropTypes
 import enp.oneroot.farmerMarketplace.core.presentation.modal.BuyerOverviewUI
-import enp.oneroot.farmerMarketplace.ui.theme.greyPrimary3
-import enp.oneroot.farmerMarketplace.ui.theme.greySecondary2
-import enp.oneroot.farmerMarketplace.ui.theme.greySecondary3
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun BuyerOverview(
 	modifier: Modifier = Modifier,
 	buyerOverviewUi: BuyerOverviewUI,
+	callButton: Boolean = true
 ) {
-	Column (
-		modifier = modifier,
-		verticalArrangement = Arrangement.spacedBy(4.dp),
-	){
-		Row(
-			modifier = Modifier
-				.height(IntrinsicSize.Min),
-			horizontalArrangement = Arrangement.spacedBy(4.dp),
-			verticalAlignment = Alignment.CenterVertically
-		) {
-			Text(
-				text = buyerOverviewUi.name,
-				style = MaterialTheme.typography.titleMedium,
-				color = greySecondary2
-			)
-			if (buyerOverviewUi.isBuyerVerified) {
-				Icon(
-					imageVector = ImageVector.vectorResource(id = R.drawable.ic_verify),
-					contentDescription = "Verified Farmer",
-					tint = greySecondary2
-				)
-			}
-		}
-		
-		FlowRow  (
-			modifier = Modifier
-				.height(IntrinsicSize.Min),
-			horizontalArrangement = Arrangement.spacedBy(4.dp),
-			verticalArrangement = Arrangement.spacedBy(8.dp),
-			overflow = FlowRowOverflow.Clip
-		) {
-			Row(
-				modifier = Modifier
-					.height(IntrinsicSize.Min),
-				horizontalArrangement = Arrangement.spacedBy(4.dp),
-				verticalAlignment = Alignment.CenterVertically
-			) {
-				Text(
-					text = buyerOverviewUi.price,
-					style = MaterialTheme.typography.labelLarge,
-					color = greyPrimary3
-				)
-				
-				if (buyerOverviewUi.subHeading.isNotEmpty()) {
-					VerticalDivider(
-						thickness = 2.dp,
-						color = greySecondary2,
-					)
-				}
-			}
-			
-			buyerOverviewUi.subHeading.forEachIndexed { i, text ->
-				Row(
-					modifier = Modifier
-						.height(IntrinsicSize.Min),
-					verticalAlignment = Alignment.CenterVertically,
-					horizontalArrangement = Arrangement.spacedBy(4.dp)
-				) {
-					Text(
-						text = text!!,
-						style = MaterialTheme.typography.titleMedium,
-						color = greySecondary2
-					)
-					if (i != buyerOverviewUi.subHeading.lastIndex) {
-						VerticalDivider(
-							thickness = 2.dp,
-							color = greySecondary2,
-						)
-					}
-				}
-			}
-		}
-		
-		Row(
-			modifier = Modifier
-				.height(IntrinsicSize.Min),
-			horizontalArrangement = Arrangement.spacedBy(4.dp),
-			verticalAlignment = Alignment.CenterVertically
-		) {
-			Text(
-				text = buyerOverviewUi.lastUpdated,
-				style = MaterialTheme.typography.labelSmall,
-				color = greySecondary3
-			)
-		}
-	}
+
 }
 
 @Preview
@@ -127,13 +24,60 @@ private fun BuyerOverviewPreview() {
 		buyerOverviewUi = BuyerOverviewUI(
 			name = "Abhijaan",
 			isBuyerVerified = true,
-			price = "Rs. 26/nuts",
 			subHeading = listOf("Taluk", "Variety"),
 			lastUpdated = "Updated 2 days ago",
 			buyerId = "TODO()",
-			priceId = "TODO()",
 			cropType = CropTypes.TENDER_COCONUT
 		)
 	)
 }
 
+
+//		FlowRow  (
+//			modifier = Modifier
+//				.height(IntrinsicSize.Min),
+//			horizontalArrangement = Arrangement.spacedBy(4.dp),
+//			verticalArrangement = Arrangement.spacedBy(8.dp),
+//			overflow = FlowRowOverflow.Clip
+//		) {
+//			Row(
+//				modifier = Modifier
+//					.height(IntrinsicSize.Min),
+//				horizontalArrangement = Arrangement.spacedBy(4.dp),
+//				verticalAlignment = Alignment.CenterVertically
+//			) {
+//				Text(
+//					text = buyerOverviewUi.price,
+//					style = MaterialTheme.typography.labelLarge,
+//					color = greyPrimary3
+//				)
+//
+//				if (buyerOverviewUi.subHeading.isNotEmpty()) {
+//					VerticalDivider(
+//						thickness = 2.dp,
+//						color = greySecondary2,
+//					)
+//				}
+//			}
+//
+//			buyerOverviewUi.subHeading.forEachIndexed { i, text ->
+//				Row(
+//					modifier = Modifier
+//						.height(IntrinsicSize.Min),
+//					verticalAlignment = Alignment.CenterVertically,
+//					horizontalArrangement = Arrangement.spacedBy(4.dp)
+//				) {
+//					Text(
+//						text = text!!,
+//						style = MaterialTheme.typography.titleMedium,
+//						color = greySecondary2
+//					)
+//					if (i != buyerOverviewUi.subHeading.lastIndex) {
+//						VerticalDivider(
+//							thickness = 2.dp,
+//							color = greySecondary2,
+//						)
+//					}
+//				}
+//			}
+//		}
