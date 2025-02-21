@@ -4,15 +4,16 @@ import android.util.Log
 import enp.oneroot.farmerMarketplace.core.domain.util.NetworkError
 import enp.oneroot.farmerMarketplace.core.domain.util.Result
 import enp.oneroot.farmerMarketplace.home.domain.Paginator
+import enp.oneroot.farmerMarketplace.home.domain.modal.Buyer
 import enp.oneroot.farmerMarketplace.home.domain.modal.Price
 
 
 class GetBuyersPaginator<Key, Item>(
 	private val initialKey: Key,
 	private val onLoadUpdated: (Boolean) -> Unit,
-	private val onRequest: suspend (nextKey: Key) -> Result<List<Price>, NetworkError>,
-	private val getNextKey: suspend (List<Price>) -> Key,
-	private val onResult: suspend (Result<List<Price>, NetworkError>) -> Unit
+	private val onRequest: suspend (nextKey: Key) -> Result<List<Buyer>, NetworkError>,
+	private val getNextKey: suspend (List<Buyer>) -> Key,
+	private val onResult: suspend (Result<List<Buyer>, NetworkError>) -> Unit
 ): Paginator<Key, Item> {
 	
 	private var currentKey = initialKey

@@ -9,6 +9,7 @@ import enp.oneroot.farmerMarketplace.core.domain.util.onError
 import enp.oneroot.farmerMarketplace.core.domain.util.onSuccess
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.HttpClientEngine
+import io.ktor.client.plugins.HttpTimeout
 import io.ktor.client.plugins.auth.Auth
 import io.ktor.client.plugins.auth.providers.BearerTokens
 import io.ktor.client.plugins.auth.providers.bearer
@@ -24,6 +25,7 @@ import io.ktor.http.ContentType
 import io.ktor.http.contentType
 import io.ktor.serialization.kotlinx.json.json
 import kotlinx.serialization.json.Json
+import kotlin.time.Duration.Companion.seconds
 
 object HttpClientFactory {
 	
@@ -48,6 +50,12 @@ object HttpClientFactory {
 						encodeDefaults = true
 					}
 				)
+			}
+			
+			install(HttpTimeout) {
+				connectTimeoutMillis = 60.seconds.inWholeMilliseconds
+				requestTimeoutMillis = 60.seconds.inWholeMilliseconds
+				socketTimeoutMillis = 60.seconds.inWholeMilliseconds
 			}
 			
 			defaultRequest {

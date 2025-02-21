@@ -20,5 +20,6 @@ data class BuyerDto(
     val preferredPaymentModes: List<String> = emptyList<String>(),
     val taluk: String? = null,
     val updatedAt: String? = null,
-    val village: String? = null
+    val village: String? = null,
+    val dailyPrices: List<PricesDto>? = emptyList<PricesDto>()
 )

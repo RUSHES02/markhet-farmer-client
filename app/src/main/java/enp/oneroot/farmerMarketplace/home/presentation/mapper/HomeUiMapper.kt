@@ -6,11 +6,38 @@ import enp.oneroot.farmerMarketplace.core.domain.CropTypes
 import enp.oneroot.farmerMarketplace.core.presentation.utils.DateCalculator
 import enp.oneroot.farmerMarketplace.home.domain.modal.Price
 import enp.oneroot.farmerMarketplace.core.presentation.modal.BuyerOverviewUI
+import enp.oneroot.farmerMarketplace.home.domain.modal.Buyer
+import enp.oneroot.farmerMarketplace.home.presentation.modals.PriceUi
+import kotlin.collections.get
 
-fun Price.toBuyerOverUi(context: Context): BuyerOverviewUI {
+fun Buyer.toBuyerOverUi(context: Context): BuyerOverviewUI {
 	fun extractName(): String {
-		return buyer.name?.split(" ")[0] ?: "--"
+		return name?.split(" ")[0] ?: "--"
 	}
+	
+	fun setLastUpdated(context: Context): String {
+		return if(dailyPrices.isEmpty()) {
+			""
+		}else {
+			val days = DateCalculator.daysBefore(dailyPrices.sortedByDescending { it.updatedAt }[0].updatedAt)
+			context.getString(R.string.updated_days_ago, days)
+		}
+	}
+	
+	return BuyerOverviewUI(
+		name = extractName(),
+		isBuyerVerified = isVerified,
+		subHeading = listOf(taluk),
+		buyerId = buyerId,
+		cropType = cropType,
+		lastUpdated = setLastUpdated(context),
+		dailyPrices = dailyPrices
+			.sortedByDescending { it.price }
+			.map { it.toPriceUi() }
+	)
+}
+
+fun Price.toPriceUi(): PriceUi {
 	
 	fun setPrice(): String {
 		val unitMap = mapOf(
@@ -22,22 +49,9 @@ fun Price.toBuyerOverUi(context: Context): BuyerOverviewUI {
 		return "₹ $price/${unitMap[cropType]}"
 	}
 	
-	fun setLastUpdated(context: Context): String {
-		return if(updatedAt.isBlank()) {
-			""
-		}else {
-			val days = DateCalculator.daysBefore(updatedAt)
-			context.getString(R.string.updated_days_ago, days)
-		}
-	}
-	return BuyerOverviewUI(
-		name = extractName(),
-		isBuyerVerified = buyer.isVerified,
+	return PriceUi(
 		price = setPrice(),
-		subHeading = listOf(buyer.taluk, cropVariety),
-		lastUpdated = setLastUpdated(context),
-		buyerId = buyer.buyerId,
 		priceId = id,
-		cropType = cropType
+		variety = cropVariety!!,
 	)
 }

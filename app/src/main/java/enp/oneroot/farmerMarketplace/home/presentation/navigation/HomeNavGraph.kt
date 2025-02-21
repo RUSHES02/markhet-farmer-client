@@ -19,7 +19,6 @@ import kotlinx.serialization.Serializable
 @RequiresApi(Build.VERSION_CODES.TIRAMISU)
 fun NavGraphBuilder.homeNavGraph(
 	navController: NavHostController,
-	priceId: String? = null,
 	buyerId: String? = null
 )  {
 	val TAG = "HomeNavGraph"
@@ -82,13 +81,9 @@ fun NavGraphBuilder.homeNavGraph(
 					)
 				},
 				clearServiceNumState = homeViewModel::clearServiceState,
-				deepLinkPriceId = priceId,
 				deepLinkBuyerId = buyerId,
 				getBuyerRecom = { buyerId ->
 					homeViewModel.getBuyerRecommendation(buyerId)
-				},
-				getPriceRecom = { priceId ->
-					homeViewModel.getPriceRecommendation(priceId)
 				},
 				buyerRecomState = buyerRecommendationState,
 			)
