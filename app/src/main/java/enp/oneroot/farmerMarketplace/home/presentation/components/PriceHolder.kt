@@ -72,7 +72,7 @@ fun PriceHolder(
 		modifier = modifier
 			.clip(RoundedCornerShape(20f))
 			.background(primaryColor1)
-			.clickable {
+			.clickable{
 				onClick()
 			}
 			.padding(
@@ -175,12 +175,10 @@ fun PriceHolder(
 							.clip(CircleShape)
 							.background(secondaryColor2Trans1),
 						onClick = {
-							if (buyerOverviewUi.cropType != null && buyerOverviewUi.cropId != null) {
-								onCall(
-									buyerOverviewUi.buyerId,
-									buyerOverviewUi.cropType,
-								)
-							}
+							onCall(
+								buyerOverviewUi.buyerId,
+								buyerOverviewUi.cropType,
+							)
 						}
 					) {
 						Icon(
