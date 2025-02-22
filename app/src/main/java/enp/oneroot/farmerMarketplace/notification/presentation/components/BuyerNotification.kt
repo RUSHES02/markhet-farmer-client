@@ -131,10 +131,12 @@ fun BuyerNotification(
 					icon = R.drawable.ic_outline_call,
 					label = stringResource(R.string.call),
 					onClick = {
-						onCall(
-							buyerOverviewUI.buyerId,
-							buyerOverviewUI.cropType
-						)
+						if (buyerOverviewUI.cropType != null) {
+							onCall(
+								buyerOverviewUI.buyerId,
+								buyerOverviewUI.cropType
+							)
+						}
 					}
 				)
 			}

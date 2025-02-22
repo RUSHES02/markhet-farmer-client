@@ -28,13 +28,17 @@ fun Booking.toBuyerOverUi(context: Context): BuyerOverviewUI {
 	}
 
 	fun setPrice(): String {
-		val unitMap = mapOf(
-			CropTypes.TENDER_COCONUT to "nut",
-			CropTypes.DRY_COCONUT to "kg",
-			CropTypes.TURMERIC to "kg",
-			CropTypes.BANANA to "kg"
-		)
-		return "₹ $price/${unitMap[cropType]}"
+		return if (cropType != null) {
+			val unitMap = mapOf(
+				CropTypes.TENDER_COCONUT to "nut",
+				CropTypes.DRY_COCONUT to "kg",
+				CropTypes.TURMERIC to "kg",
+				CropTypes.BANANA to "kg"
+			)
+			 "₹ $price/${unitMap[cropType]}"
+		}else {
+			"₹ --"
+		}
 	}
 
 	fun setLastUpdated(context: Context): String {
@@ -44,7 +48,7 @@ fun Booking.toBuyerOverUi(context: Context): BuyerOverviewUI {
 	return BuyerOverviewUI(
 		name = extractName(),
 		isBuyerVerified = buyer.isVerified,
-		subHeading = listOf(buyer.taluk, crop.variety),
+		subHeading = listOf(buyer.taluk, crop?.variety),
 		lastUpdated = setLastUpdated(context),
 		buyerId = buyer.buyerId,
 		cropType = cropType,

@@ -149,11 +149,13 @@ fun BookingsHolder(
 							.clip(CircleShape)
 							.background(secondaryColor2Trans1),
 						onClick = {
-							createCall(
-								bookingUi.buyer.buyerId,
-								bookingUi.buyer.cropType,
-								bookingUi.buyer.cropId!!
-							)
+							if (bookingUi.buyer.cropType != null && bookingUi.buyer.cropId != null){
+								createCall(
+									bookingUi.buyer.buyerId,
+									bookingUi.buyer.cropType,
+									bookingUi.buyer.cropId
+								)
+							}
 						}
 					) {
 						Icon(

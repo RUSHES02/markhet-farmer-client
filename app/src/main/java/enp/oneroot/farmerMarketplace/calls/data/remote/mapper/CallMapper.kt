@@ -73,6 +73,7 @@ fun CallDto.toCall(): Call {
 			is BananaDto -> {
 				crop.toBanana()
 			}
+			else -> null
 		}
 	)
 }

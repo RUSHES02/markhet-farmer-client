@@ -10,6 +10,6 @@ data class BuyerOverviewUI(
 	val lastUpdated: String,
 	val cropId: String? = null,
 	val buyerId: String,
-	val cropType: CropTypes,
+	val cropType: CropTypes?,
 	val dailyPrices: List<PriceUi> = emptyList<PriceUi>(),
 )

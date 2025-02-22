@@ -12,6 +12,6 @@ data class Booking(
 	val status: BookingStatus,
 	val updatedAt: String,
 	val buyer: Buyer,
-	val crop: SuperCrop,
-	val cropType: CropTypes
+	val crop: SuperCrop? = null,
+	val cropType: CropTypes? = null
 )

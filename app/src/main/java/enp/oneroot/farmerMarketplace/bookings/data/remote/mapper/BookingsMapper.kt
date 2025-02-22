@@ -23,17 +23,19 @@ fun BookingDto.toReservation(): Booking{
 		status = getBookingStatus(status ?: ""),
 		updatedAt = updatedAt,
 		buyer = user.toBuyer(),
-		crop = when(crop!!){
+		crop = when(crop){
 			is BananaDto -> crop.toBanana()
 			is DryCoconutDto -> crop.toDryCoconut()
 			is TenderCoconutDto -> crop.toTenderCoconut()
 			is TurmericDto -> crop.toTurmeric()
+			else -> null
 		},
 		cropType = when(crop){
 			is BananaDto -> CropTypes.BANANA
 			is DryCoconutDto -> CropTypes.DRY_COCONUT
 			is TenderCoconutDto -> CropTypes.TENDER_COCONUT
 			is TurmericDto -> CropTypes.TURMERIC
+			else -> null
 		}
 	)
 }

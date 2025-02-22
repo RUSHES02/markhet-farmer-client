@@ -141,6 +141,7 @@
     <string name="region">Region</string>
     <string name="error_qty">Please enter quantity</string>
     <string name="error_pincode">Please enter pincode</string>
+    <string name="error_num">Enter Phone number correctly</string>
     <string name="recom_buyer_label">Recommended buyer for you</string>
     <string name="ignore">Ignore</string>
     <string name="call">Call</string>

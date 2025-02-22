@@ -136,7 +136,7 @@ class BookingsViewModel(
 							status = status
 						)
 					}
-					fetchBookingsByCrop(booking.cropType)
+					fetchBookingsByCrop(booking.cropType!!)
 				}
 				.onError {
 					_updateReservationState.update {
