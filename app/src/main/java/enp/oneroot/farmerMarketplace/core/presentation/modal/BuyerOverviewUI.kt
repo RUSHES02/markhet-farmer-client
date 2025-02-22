@@ -6,7 +6,6 @@ import enp.oneroot.farmerMarketplace.home.presentation.modals.PriceUi
 data class BuyerOverviewUI(
 	val name: String,
 	val isBuyerVerified: Boolean = false,
-	val price: String,
 	val subHeading: List<String?>,
 	val lastUpdated: String,
 	val cropId: String? = null,
