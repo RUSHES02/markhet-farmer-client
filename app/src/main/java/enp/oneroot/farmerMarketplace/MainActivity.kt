@@ -3,6 +3,7 @@ package enp.oneroot.farmerMarketplace
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import android.content.IntentSender
 import android.os.Build
 import android.os.Bundle
 import android.util.Log
@@ -33,8 +34,10 @@ import androidx.compose.ui.unit.dp
 import androidx.core.view.WindowCompat
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.compose.rememberNavController
+import com.google.android.play.core.appupdate.AppUpdateInfo
 import com.google.android.play.core.appupdate.AppUpdateManager
 import com.google.android.play.core.appupdate.AppUpdateManagerFactory
+import com.google.android.play.core.appupdate.AppUpdateOptions
 import com.google.android.play.core.install.model.AppUpdateType
 import com.google.android.play.core.install.model.UpdateAvailability
 import com.google.android.play.core.ktx.isFlexibleUpdateAllowed
@@ -133,12 +136,7 @@ class MainActivity : AppCompatActivity() {
 		// Check if there's an update in progress and resume it
 		appUpdateManager.appUpdateInfo.addOnSuccessListener { info ->
 			if (info.updateAvailability() == UpdateAvailability.DEVELOPER_TRIGGERED_UPDATE_IN_PROGRESS) {
-				appUpdateManager.startUpdateFlowForResult(
-					info,
-					AppUpdateType.IMMEDIATE,
-					this,
-					123
-				)
+				startUpdateFlow(info)
 			}
 		}
 	}
@@ -152,12 +150,7 @@ class MainActivity : AppCompatActivity() {
 				else -> false
 			}
 			if (isUpdateAllowed && isUpdateAvailable) {
-				appUpdateManager.startUpdateFlowForResult(
-					info,
-					updateType,
-					this,
-					123
-				)
+				startUpdateFlow(info)
 			}
 		}
 	}
@@ -171,6 +164,24 @@ class MainActivity : AppCompatActivity() {
 		}
 	}
 	
+	private fun startUpdateFlow(info: AppUpdateInfo) {
+		val appUpdateOptions = when (updateType) {
+			AppUpdateType.IMMEDIATE -> AppUpdateOptions.newBuilder(AppUpdateType.IMMEDIATE).build()
+			AppUpdateType.FLEXIBLE -> AppUpdateOptions.newBuilder(AppUpdateType.FLEXIBLE).build()
+			else -> throw IllegalArgumentException("Invalid update type")
+		}
+		
+		try {
+			appUpdateManager.startUpdateFlowForResult(
+				info,
+				this,
+				appUpdateOptions,
+				123
+			)
+		} catch (e: IntentSender.SendIntentException) {
+			Log.e("MainActivity", "Failed to start update flow", e)
+		}
+	}
 }
 
 @RequiresApi(Build.VERSION_CODES.TIRAMISU)
