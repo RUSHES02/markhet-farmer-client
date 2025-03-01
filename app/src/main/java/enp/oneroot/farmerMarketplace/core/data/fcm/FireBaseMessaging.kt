@@ -1,11 +1,15 @@
 package enp.oneroot.farmerMarketplace.core.data.fcm
 
+import android.Manifest
 import android.app.ActivityManager
 import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.util.Log
+import androidx.core.app.ActivityCompat
 import androidx.core.app.NotificationCompat
+import androidx.core.app.NotificationManagerCompat
 import androidx.core.app.TaskStackBuilder
 import androidx.core.net.toUri
 import enp.oneroot.farmerMarketplace.MainActivity
@@ -14,64 +18,64 @@ import enp.oneroot.farmerMarketplace.R
 import com.google.firebase.messaging.FirebaseMessagingService
 
 class MyFirebaseMessagingService : FirebaseMessagingService() {
-
+    
     override fun onMessageReceived(remoteMessage: RemoteMessage) {
         super.onMessageReceived(remoteMessage)
-        Log.d("FCM", "From: ${remoteMessage.from}")
-
-        // Check if the app is in the foreground
-        if (isAppInForeground()) {
-            Log.d("FCM", "Foreground Notification: title => ${remoteMessage.notification?.title}")
-            Log.d("FCM", "Foreground Notification: body => ${remoteMessage.notification?.body}")
-        } else {
-            // If the app is in the background, show a system notification
-            remoteMessage.notification?.let {
-                Log.d("FCM", "Message Notification Body: ${it.body}")
-                showNotification(it.title ?: "Notification", it.body ?: "")
-            }
-        }
+        val deepLink: String? = remoteMessage.data["link"]
+        Log.d("FCM", "Received DeepLink: $deepLink")
+        
+        showNotification(
+//            title = remoteMessage.data["title"]?: "Notification",
+//            message = remoteMessage.data["body"] ?: "Abhijaan",
+            title = remoteMessage.data["title"] ?: "Markhet Buyer",
+            message = remoteMessage.data["body"] ?: "Missed to check the app",
+            deepLink = deepLink
+        )
     }
-
+    
     override fun onNewToken(token: String) {
         super.onNewToken(token)
-        Log.d("FCM", "Refreshed token: $token")
-        // Send token to your server
         val intent = Intent("NEW_TOKEN_ACTION")
         intent.putExtra("token", token)
-        sendBroadcast(intent) // Broadcast the token
+        sendBroadcast(intent)
     }
-
-    fun showNotification(title: String, message: String) {
-        val intent = Intent(this, MainActivity::class.java).apply {
-            data = "https://oneroot.farm/".toUri()
+    
+    fun showNotification(
+        title: String,
+        message: String,
+        deepLink: String? = null
+    ) {
+        Log.d("FCM", "Received DeepLink: $deepLink")
+        val channelId = "default_channel_id"
+        val intent = Intent(Intent.ACTION_VIEW).apply {
+            data = deepLink?.toUri()
+            setPackage(packageName)
+            flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP
         }
-        val pendingIntent = TaskStackBuilder.create(this).run {
-            addNextIntentWithParentStack(intent)
-            getPendingIntent(0, PendingIntent.FLAG_IMMUTABLE)
-        }
-
-        val notificationBuilder = NotificationCompat.Builder(this, "default_channel_id")
+        
+        val pendingIntent = PendingIntent.getActivity(
+            this,
+            0,
+            intent,
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+        )
+        
+        val notificationBuilder = NotificationCompat.Builder(this, channelId)
+            .setSmallIcon(R.drawable.img_markhet_farmer)
             .setContentTitle(title)
             .setContentText(message)
-            .setAutoCancel(true)
-            .setSmallIcon(R.drawable.ic_ten_coconut)
-            .setPriority(NotificationCompat.PRIORITY_MAX)
             .setContentIntent(pendingIntent)
-
-        val notificationManager = getSystemService(NOTIFICATION_SERVICE) as NotificationManager
-        notificationManager.notify(0, notificationBuilder.build())
-    }
-
-    // Utility function to check if the app is in the foreground
-    private fun isAppInForeground(): Boolean {
-        val activityManager = getSystemService(ACTIVITY_SERVICE) as ActivityManager
-        val appProcesses = activityManager.runningAppProcesses ?: return false
-        for (appProcess in appProcesses) {
-            if (appProcess.processName == packageName &&
-                appProcess.importance == ActivityManager.RunningAppProcessInfo.IMPORTANCE_FOREGROUND) {
-                return true
-            }
+            .setAutoCancel(true)
+            .setPriority(NotificationCompat.PRIORITY_MAX)
+        
+        val notificationManager = NotificationManagerCompat.from(this)
+        if (ActivityCompat.checkSelfPermission(
+                this,
+                Manifest.permission.POST_NOTIFICATIONS
+            ) != PackageManager.PERMISSION_GRANTED
+        ) {
+            return
         }
-        return false
+        notificationManager.notify(0, notificationBuilder.build())
     }
 }

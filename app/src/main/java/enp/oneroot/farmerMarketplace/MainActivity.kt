@@ -33,6 +33,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.core.view.WindowCompat
 import androidx.lifecycle.lifecycleScope
+import androidx.navigation.NavHostController
 import androidx.navigation.compose.rememberNavController
 import com.google.android.play.core.appupdate.AppUpdateInfo
 import com.google.android.play.core.appupdate.AppUpdateManager
@@ -57,6 +58,7 @@ class MainActivity : AppCompatActivity() {
 	private lateinit var tokenReceiver: BroadcastReceiver
 	private lateinit var appUpdateManager: AppUpdateManager
 	private val updateType = AppUpdateType.IMMEDIATE
+	private lateinit var navController: NavHostController
 	
 	@RequiresApi(Build.VERSION_CODES.TIRAMISU)
 	override fun onCreate(savedInstanceState: Bundle?) {
@@ -101,10 +103,27 @@ class MainActivity : AppCompatActivity() {
 				}
 			}
 			MarkhetFarmerClientTheme {
-				Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
+				Scaffold(
+					modifier = Modifier.fillMaxSize()
+				) { innerPadding ->
+					navController = rememberNavController()
+					
+					LaunchedEffect(Unit) {
+						val intentData = intent?.data?.toString()
+						Log.d("DeepLink", "Intent Data: $intentData")
+						
+						intentData?.let { deepLink ->
+							val extractedId = deepLink.substringAfterLast("/")  // Extracts crop_id
+							Log.d("DeepLink", "Extracted ID: $extractedId")
+							
+							if (extractedId.isNotEmpty()) {
+								Log.d("DeepLink", "DeepLinking: $extractedId")
+							}
+						}
+					}
 					Box {
 						RootNavigationGraph(
-							navController = rememberNavController(),
+							navController = navController,
 							modifier = Modifier
 						)
 						
@@ -161,6 +180,19 @@ class MainActivity : AppCompatActivity() {
 			if (resultCode != RESULT_OK){
 				println("Something went wrong updating...")
 			}
+		}
+	}
+	
+	override fun onNewIntent(intent: Intent) {
+		super.onNewIntent(intent)
+		setIntent(intent)
+		handleIntent(intent)
+	}
+	
+	private fun handleIntent(intent: Intent?) {
+		val intentData = intent?.data?.toString()
+		intentData?.let { deepLink ->
+			navController.handleDeepLink(intent)
 		}
 	}
 	
