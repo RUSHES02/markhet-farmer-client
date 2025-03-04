@@ -1,4 +1,4 @@
-package enp.oneroot.farmerMarketplace.bookings.presentation.components
+package enp.oneroot.farmerMarketplace.core.presentation.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectTapGestures
@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -29,13 +30,17 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import enp.oneroot.farmerMarketplace.core.domain.CropTypes
-import enp.oneroot.farmerMarketplace.core.presentation.components.CircularCropTile
+import enp.oneroot.farmerMarketplace.core.presentation.utils.ChatHelper
+import enp.oneroot.farmerMarketplace.core.presentation.utils.CropHelper
 import enp.oneroot.farmerMarketplace.crops.domain.modal.Crop
 import enp.oneroot.farmerMarketplace.home.presentation.modals.HomeTabIUi
+import enp.oneroot.farmerMarketplace.ui.theme.colorText
+import enp.oneroot.farmerMarketplace.ui.theme.greySecondary1
+import enp.oneroot.farmerMarketplace.ui.theme.secondaryColor2Trans1
 import enp.oneroot.farmerMarketplace.ui.theme.surfaceColor
 
 @Composable
-fun BookingsTabLayout(
+fun CropsTabLayout(
 	modifier: Modifier = Modifier,
 	cropList: List<Crop>,
 	onClick: (Crop) -> Unit,
@@ -115,7 +120,8 @@ private fun BookingsTab(
 					isSelected = true
 					onClick(isSelected)
 				})
-			}
+			},
+		verticalArrangement = Arrangement.spacedBy(4.dp)
 	) {
 		CircularCropTile(
 			modifier = Modifier,
@@ -126,13 +132,18 @@ private fun BookingsTab(
 				onClick(isSelected)
 			}
 		)
+		Text(
+			text = CropHelper.getCropName(tabUi.cropType).toString(),
+			color = if (isSelected) secondaryColor2Trans1
+					else greySecondary1,
+		)
 	}
 }
 
 @Preview
 @Composable
 private fun BookingsTabLayoutPreview() {
-	BookingsTabLayout(
+	CropsTabLayout(
 		cropList = listOf(
 			Crop(
 				cropId = "44444",

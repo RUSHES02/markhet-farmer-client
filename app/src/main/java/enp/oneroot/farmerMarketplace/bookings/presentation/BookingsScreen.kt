@@ -38,7 +38,7 @@ import enp.oneroot.farmerMarketplace.R
 import enp.oneroot.farmerMarketplace.bookings.domain.modal.BookingStatus
 import enp.oneroot.farmerMarketplace.bookings.presentation.components.BookingHolderLoader
 import enp.oneroot.farmerMarketplace.bookings.presentation.components.BookingsHolder
-import enp.oneroot.farmerMarketplace.bookings.presentation.components.BookingsTabLayout
+import enp.oneroot.farmerMarketplace.core.presentation.components.CropsTabLayout
 import enp.oneroot.farmerMarketplace.bookings.presentation.components.SuccessDialog
 import enp.oneroot.farmerMarketplace.bookings.presentation.mapper.toBookingUi
 import enp.oneroot.farmerMarketplace.bookings.presentation.modals.BookingUi
@@ -190,7 +190,7 @@ fun BookingsScreen(
 				horizontalAlignment = Alignment.CenterHorizontally
 			) {
 				if (!savedCropListState.loading) {
-					BookingsTabLayout(
+					CropsTabLayout(
 						modifier = Modifier
 							.fillMaxWidth(),
 						cropList = savedCropListState.cropList,
