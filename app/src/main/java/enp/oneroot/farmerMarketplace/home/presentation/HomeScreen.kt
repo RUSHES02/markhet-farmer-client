@@ -2,7 +2,6 @@ package enp.oneroot.farmerMarketplace.home.presentation
 
 import android.Manifest
 import android.content.Intent
-import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
 import android.util.Log
@@ -45,7 +44,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.core.content.ContextCompat
 import com.google.accompanist.permissions.ExperimentalPermissionsApi
 import com.google.accompanist.permissions.rememberMultiplePermissionsState
 import com.mixpanel.android.mpmetrics.MixpanelAPI
@@ -63,11 +61,10 @@ import enp.oneroot.farmerMarketplace.home.presentation.components.HomeAppbar
 import enp.oneroot.farmerMarketplace.home.presentation.components.HomeTabLayout
 import enp.oneroot.farmerMarketplace.home.presentation.components.PriceHolder
 import enp.oneroot.farmerMarketplace.home.presentation.mapper.toBuyerOverUi
-import enp.oneroot.farmerMarketplace.home.presentation.mapper.toPriceUi
+import enp.oneroot.farmerMarketplace.home.presentation.state.BuyerListState
 import enp.oneroot.farmerMarketplace.home.presentation.state.CropState
 import enp.oneroot.farmerMarketplace.home.presentation.state.GetCropListState
 import enp.oneroot.farmerMarketplace.home.presentation.state.GetCropState
-import enp.oneroot.farmerMarketplace.home.presentation.state.BuyerListState
 import enp.oneroot.farmerMarketplace.home.presentation.state.UpdateFarmsState
 import enp.oneroot.farmerMarketplace.notification.presentation.components.BuyerNotification
 import enp.oneroot.farmerMarketplace.notification.presentation.state.BuyerNotiState
@@ -122,18 +119,19 @@ fun HomeScreen(
 	}
 	val context = LocalContext.current
 	
-	val permissionNotification = Manifest.permission.POST_NOTIFICATIONS
+//	val permissionNotification = Manifest.permission.POST_NOTIFICATIONS
 	val allPermissions = rememberMultiplePermissionsState(
 		listOf(
 			Manifest.permission.POST_NOTIFICATIONS
 		)
 	)
-	var isPostNotificationGranted by remember {
-		mutableStateOf(
-			ContextCompat.checkSelfPermission(context, permissionNotification) == PackageManager.PERMISSION_GRANTED
-		)
-	}
+//	var isPostNotificationGranted by remember {
+//		mutableStateOf(
+//			ContextCompat.checkSelfPermission(context, permissionNotification) == PackageManager.PERMISSION_GRANTED
+//		)
+//	}
 	LaunchedEffect(Unit) {
+		Log.d("HomeScreen", "FCM permission: ${allPermissions.allPermissionsGranted}")
 		if (!allPermissions.allPermissionsGranted){
 			allPermissions.launchMultiplePermissionRequest()
 		}

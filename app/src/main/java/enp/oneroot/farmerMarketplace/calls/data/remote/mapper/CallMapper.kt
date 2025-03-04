@@ -23,10 +23,10 @@ import kotlin.to
 fun CallDto.toCall(): Call {
 	
 	fun getCallType(): CallType {
-		return if (answered == true){
-			if (to?.identity.equals("BUYER")) CallType.DIALED
-			else CallType.RECEIVED
-		}else CallType.MISSED
+		return if (to?.identity.equals("FARMER")){
+			if (answered == true) CallType.RECEIVED
+			else CallType.MISSED
+		} else CallType.DIALED
 	}
 	
 	fun getCropType(): CropTypes {
@@ -57,6 +57,7 @@ fun CallDto.toCall(): Call {
 		callId = callId,
 		createdAt = createdAt,
 		endStamp = endStamp,
+		duration = duration,
 		id = id,
 		callType = getCallType(),
 		crop = when(crop){

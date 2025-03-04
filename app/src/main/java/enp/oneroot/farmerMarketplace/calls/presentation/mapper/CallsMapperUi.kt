@@ -57,6 +57,11 @@ fun Call.toCallHolderUi(context: Context): CallHolderUi {
 			context.getString(R.string.updated_days_ago, days)
 		} else ""
 	}
+	fun duration(): String? {
+		return duration?.let {
+			"${it / 60}:${it % 60}"
+		}
+	}
 	return CallHolderUi(
 		name = extractName(),
 		taluk = buyer.taluk,
@@ -68,6 +73,7 @@ fun Call.toCallHolderUi(context: Context): CallHolderUi {
 		cropType = cropType,
 		buyerId = buyer.id,
 		price = getPrice(),
+		duration = duration(),
 		lastUpdated = setLastUpdated()
 	)
 }

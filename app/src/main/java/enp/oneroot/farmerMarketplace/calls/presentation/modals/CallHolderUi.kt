@@ -15,5 +15,6 @@ data class CallHolderUi(
 	val cropType: CropTypes,
 	val buyerId: String,
 	val price: String,
+	val duration: String? = null,
 	val lastUpdated: String,
 )

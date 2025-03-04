@@ -17,5 +17,6 @@ data class Call (
 	val endStamp: String? = null,
 	val id: String? = null,
 	val callType: CallType = CallType.MISSED,
-	val crop: SuperCrop? = null
+	val crop: SuperCrop? = null,
+	val duration: Int? = null
 )
