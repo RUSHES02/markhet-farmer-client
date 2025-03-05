@@ -23,7 +23,7 @@ fun MarketDto.toMarket(): Market {
 fun MarketPriceDto.toMarketPrice(): MarketPrice {
 	return MarketPrice(
 		createdAt = createdAt,
-		cropName = CropHelper.getCropType(cropName?: ""),
+		cropType = CropHelper.getCropType(cropName?: ""),
 		cropVariety = cropVariety ?: "",
 		id = id ?: "",
 		price = price ?: 0.0f,

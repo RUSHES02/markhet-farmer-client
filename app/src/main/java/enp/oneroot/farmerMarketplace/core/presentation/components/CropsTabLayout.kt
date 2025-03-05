@@ -36,6 +36,7 @@ import enp.oneroot.farmerMarketplace.crops.domain.modal.Crop
 import enp.oneroot.farmerMarketplace.home.presentation.modals.HomeTabIUi
 import enp.oneroot.farmerMarketplace.ui.theme.colorText
 import enp.oneroot.farmerMarketplace.ui.theme.greySecondary1
+import enp.oneroot.farmerMarketplace.ui.theme.secondaryColor1
 import enp.oneroot.farmerMarketplace.ui.theme.secondaryColor2Trans1
 import enp.oneroot.farmerMarketplace.ui.theme.surfaceColor
 
@@ -121,7 +122,8 @@ private fun BookingsTab(
 					onClick(isSelected)
 				})
 			},
-		verticalArrangement = Arrangement.spacedBy(4.dp)
+		verticalArrangement = Arrangement.spacedBy(4.dp),
+		horizontalAlignment = Alignment.CenterHorizontally
 	) {
 		CircularCropTile(
 			modifier = Modifier,
@@ -134,7 +136,7 @@ private fun BookingsTab(
 		)
 		Text(
 			text = CropHelper.getCropName(tabUi.cropType).toString(),
-			color = if (isSelected) secondaryColor2Trans1
+			color = if (isSelected) secondaryColor1
 					else greySecondary1,
 		)
 	}

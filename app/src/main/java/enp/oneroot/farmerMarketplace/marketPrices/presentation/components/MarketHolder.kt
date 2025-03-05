@@ -5,17 +5,20 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Text
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import enp.oneroot.farmerMarketplace.core.domain.CropTypes
+import enp.oneroot.farmerMarketplace.marketPrices.presentation.modals.MarketPriceUi
+import enp.oneroot.farmerMarketplace.marketPrices.presentation.modals.MarketUi
 import enp.oneroot.farmerMarketplace.ui.theme.greyPrimary1
-import enp.oneroot.farmerMarketplace.ui.theme.greyPrimary2
 import enp.oneroot.farmerMarketplace.ui.theme.greyPrimary3
 import enp.oneroot.farmerMarketplace.ui.theme.greySecondary2
 import enp.oneroot.farmerMarketplace.ui.theme.infoColor
@@ -24,6 +27,8 @@ import enp.oneroot.farmerMarketplace.ui.theme.primaryColor1
 @Composable
 fun MarketHolder(
 	modifier: Modifier = Modifier,
+	marketUi: MarketUi,
+	cropType: CropTypes
 ) {
 	Column (
 		modifier = modifier
@@ -43,7 +48,7 @@ fun MarketHolder(
 					.background(infoColor)
 					.clip(RoundedCornerShape(50f))
 					.padding(4.dp),
-				text = "Updated 2 days ago",
+				text = marketUi.lastUpdated,
 				color = greyPrimary3,
 				style = MaterialTheme.typography.bodyLarge
 			)
@@ -51,10 +56,20 @@ fun MarketHolder(
 		
 		Row {
 			Text(
-				text = "Market Price",
+				text = marketUi.name,
 				color = greyPrimary3,
 				style = MaterialTheme.typography.labelMedium
 			)
+		}
+		
+		marketUi.marketPrices.forEach {
+			if (it.cropType == cropType) {
+				MarketPriceHolder(
+					modifier = Modifier
+						.fillMaxWidth(),
+					marketPriceUi = it
+				)
+			}
 		}
 	}
 }
@@ -62,19 +77,20 @@ fun MarketHolder(
 @Composable
 private fun MarketPriceHolder(
 	modifier: Modifier = Modifier,
+	marketPriceUi: MarketPriceUi
 ){
 	Row(
 		modifier = modifier,
 		horizontalArrangement = Arrangement.SpaceBetween
 	) {
 		Text(
-			text = "Variety Name",
+			text = marketPriceUi.cropVariety,
 			color = greySecondary2,
 			style = MaterialTheme.typography.labelMedium
 		)
 		
 		Text(
-			text = "Market Price",
+			text = marketPriceUi.price,
 			color = greyPrimary1,
 			style = MaterialTheme.typography.labelMedium
 		)
@@ -84,5 +100,32 @@ private fun MarketPriceHolder(
 @Preview
 @Composable
 private fun MarketHolderPreview(){
-	MarketHolder()
+	MarketHolder(
+		marketUi = MarketUi(
+			marketId = "TODO()",
+			name = "Markhet",
+			lastUpdated = "Updated 2 days ago",
+			marketPrices = listOf(
+				MarketPriceUi(
+					cropVariety = "Var1",
+					price = "26 / nut",
+					marketPriceId = "TODO()",
+					cropType = CropTypes.TENDER_COCONUT
+				),
+				MarketPriceUi(
+					cropVariety = "Var1",
+					price = "26 / nut",
+					marketPriceId = "TODO()",
+					cropType = CropTypes.TENDER_COCONUT
+				),
+				MarketPriceUi(
+					cropVariety = "Var1",
+					price = "26 / nut",
+					marketPriceId = "TODO()",
+					cropType = CropTypes.TENDER_COCONUT
+				)
+			)
+		),
+		cropType = CropTypes.TENDER_COCONUT,
+	)
 }

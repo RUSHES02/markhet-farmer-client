@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -16,18 +17,28 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import enp.oneroot.farmerMarketplace.core.domain.CropTypes
 import enp.oneroot.farmerMarketplace.core.presentation.components.CropsTabLayout
 import enp.oneroot.farmerMarketplace.core.presentation.components.CustomAppBar
+import enp.oneroot.farmerMarketplace.core.presentation.components.LoadingOverlay
 import enp.oneroot.farmerMarketplace.crops.domain.modal.Crop
 import enp.oneroot.farmerMarketplace.home.presentation.state.GetCropListState
+import enp.oneroot.farmerMarketplace.marketPrices.presentation.components.MarketHolder
+import enp.oneroot.farmerMarketplace.marketPrices.presentation.mapper.toMarketUi
+import enp.oneroot.farmerMarketplace.marketPrices.presentation.state.MarketPriceState
 import enp.oneroot.farmerMarketplace.ui.theme.surfaceColor
 
 @Composable
 fun MarketPriceScreen(
 	savedCropListState: GetCropListState,
+	getMarketPrice: (CropTypes) -> Unit,
+	marketPriceState: MarketPriceState,
+	onBackClick: () -> Unit,
 ) {
+	val context = LocalContext.current
 	var selectedTab by remember {
 		mutableStateOf(savedCropListState.cropList.firstOrNull() ?: Crop())
 	}
@@ -42,13 +53,26 @@ fun MarketPriceScreen(
 			selectedTab = savedCropListState.cropList.firstOrNull() ?: Crop()
 		}
 	}
+	LaunchedEffect(selectedTab) {
+		if (selectedTab.cropType != null) {
+			if (savedCropListState.cropList.isEmpty()) return@LaunchedEffect
+			getMarketPrice(selectedTab.cropType!!)
+		}
+	}
 	
+	val marketList by remember(marketPriceState) {
+		mutableStateOf(marketPriceState.marketList)
+	}
+	
+	LaunchedEffect(marketPriceState) {
+		isLoading = marketPriceState.loading
+	}
 	Scaffold(
 		topBar = {
 			CustomAppBar(
 				title = "Market Price",
 				onBackClick = {
-				
+					onBackClick()
 				}
 			)
 		}
@@ -72,9 +96,25 @@ fun MarketPriceScreen(
 						},
 					)
 				}
-				
-				
+				if (!marketList.isEmpty() && !marketPriceState.loading) {
+					LazyColumn(
+						modifier = Modifier
+							.fillMaxWidth()
+							.padding(16.dp),
+						verticalArrangement = Arrangement.spacedBy(16.dp),
+						horizontalAlignment = Alignment.CenterHorizontally
+					) {
+						items(marketList.size) {
+							MarketHolder(
+								cropType = selectedTab.cropType!!,
+								marketUi = marketList[it].toMarketUi(context),
+							)
+						}
+					}
+				}
 			}
+			
+			LoadingOverlay(isLoading)
 		}
 	}
 }
@@ -83,6 +123,9 @@ fun MarketPriceScreen(
 @Composable
 private fun MarketPriceScreenPreview(){
 	MarketPriceScreen(
-		savedCropListState = GetCropListState()
+		savedCropListState = GetCropListState(),
+		getMarketPrice = TODO(),
+		marketPriceState = TODO(),
+		onBackClick = TODO(),
 	)
 }

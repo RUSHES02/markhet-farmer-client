@@ -102,6 +102,7 @@ fun HomeScreen(
 	deepLinkBuyerId: String? = null,
 	getBuyerRecom: (String) -> Unit,
 	buyerRecomState: BuyerNotiState,
+	toMarketPrices: () -> Unit
 ) {
 	val mixPanel: MixpanelAPI = koinInject()
 	LaunchedEffect(isFirstSession) {
@@ -284,7 +285,9 @@ fun HomeScreen(
 		topBar = {
 			HomeAppbar(
 				name = farmer.name ?: "",
-				toNotifications = {},
+				toMarketPrices = {
+					toMarketPrices()
+				},
 			)
 		}
 	) { innerPadding ->
@@ -432,8 +435,9 @@ private fun HomeScreenPreview() {
 		isFirstSession = false,
 		updateFarmsState = UpdateFarmsState(),
 		deepLinkBuyerId = "TODO()",
-		getBuyerRecom = {  },
+		getBuyerRecom = { },
 		buyerRecomState = BuyerNotiState(),
+		toMarketPrices = {},
 	)
 }
 

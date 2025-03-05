@@ -19,12 +19,13 @@ import enp.oneroot.farmerMarketplace.crops.domain.modal.SuperCrop
 import enp.oneroot.farmerMarketplace.home.data.repository.GetBuyersPaginator
 import enp.oneroot.farmerMarketplace.home.domain.HomeRepository
 import enp.oneroot.farmerMarketplace.home.domain.modal.Buyer
-import enp.oneroot.farmerMarketplace.home.domain.modal.Price
+import enp.oneroot.farmerMarketplace.home.presentation.state.BuyerListState
 import enp.oneroot.farmerMarketplace.home.presentation.state.CropState
 import enp.oneroot.farmerMarketplace.home.presentation.state.GetCropListState
 import enp.oneroot.farmerMarketplace.home.presentation.state.GetCropState
-import enp.oneroot.farmerMarketplace.home.presentation.state.BuyerListState
 import enp.oneroot.farmerMarketplace.home.presentation.state.UpdateFarmsState
+import enp.oneroot.farmerMarketplace.marketPrices.domain.MarketPriceRepository
+import enp.oneroot.farmerMarketplace.marketPrices.presentation.state.MarketPriceState
 import enp.oneroot.farmerMarketplace.notification.domain.NotificationRepository
 import enp.oneroot.farmerMarketplace.notification.presentation.state.BuyerNotiState
 import kotlinx.coroutines.Dispatchers
@@ -49,6 +50,7 @@ class HomeViewModel (
 	private val notificationRepository: NotificationRepository,
 	private val lastSessionManager: LastSessionManager,
 	private val callsRepository: CallsRepository,
+	private val marketPriceRepository: MarketPriceRepository,
 	private val networkMonitor: NetworkMonitor
 ): ViewModel() {
 	
@@ -238,7 +240,7 @@ class HomeViewModel (
 				val priceState = _priceState[cropName] ?: return@GetBuyersPaginator
 				result
 					.onSuccess { items ->
-						Log.d(TAG,"loaded data: ${ items}")
+						Log.d(TAG,"loaded data: $items")
 						priceState.update { priceState ->
 							priceState.copy(
 								priceList = ( priceState.priceList + items).distinctBy { it.buyerId },
@@ -269,6 +271,59 @@ class HomeViewModel (
 	fun loadNextPrices(cropName: CropTypes) {
 		viewModelScope.launch(Dispatchers.IO) {
 			pricePaginators[cropName]?.loadNextItems()
+		}
+	}
+	
+	private val _marketPriceState = mutableMapOf<CropTypes, MutableStateFlow<MarketPriceState>>()
+	
+	private val _currentMarketPriceList = MutableStateFlow(MarketPriceState())
+	val currentMarketPriceList = _currentMarketPriceList.asStateFlow()
+	fun getMarketPricesByCrop(cropName: CropTypes): StateFlow<MarketPriceState> {
+		if (!_marketPriceState.containsKey(cropName)) {
+			_marketPriceState[cropName] = MutableStateFlow(MarketPriceState())
+			loadMarketPrice(cropName)
+		}else {
+			_currentMarketPriceList.update {
+				it.copy(
+					marketList = _marketPriceState[cropName]?.value?.marketList ?: emptyList()
+				)
+			}
+		}
+		return _marketPriceState[cropName]!!
+	}
+	
+	fun loadMarketPrice(cropName: CropTypes) {
+		viewModelScope.launch(Dispatchers.IO) {
+			val stateFlow = _marketPriceState[cropName] ?: return@launch // Ensure non-null
+			stateFlow.update { it.copy(loading = true) }
+			
+			marketPriceRepository
+				.fetchMarkets(cropName)
+				.onSuccess { marketList ->
+					stateFlow.update { state ->
+						state.copy(
+							loading = false,
+							success = true,
+							marketList = marketList
+						)
+					}
+					_currentMarketPriceList.update {
+						it.copy(
+							loading = false,
+							success = true,
+							marketList = marketList
+						)
+					} // Update UI state
+					Log.d(TAG, "Market Price: ${_currentMarketPriceList.value}")
+				}
+				.onError {
+					stateFlow.update { state ->
+						state.copy(
+							loading = false,
+							success = false
+						)
+					}
+				}
 		}
 	}
 	
