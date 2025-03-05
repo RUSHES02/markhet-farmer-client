@@ -296,7 +296,7 @@ class HomeViewModel (
 		viewModelScope.launch(Dispatchers.IO) {
 			val stateFlow = _marketPriceState[cropName] ?: return@launch // Ensure non-null
 			stateFlow.update { it.copy(loading = true) }
-			
+			_currentMarketPriceList.update { it.copy(loading = true) }
 			marketPriceRepository
 				.fetchMarkets(cropName)
 				.onSuccess { marketList ->

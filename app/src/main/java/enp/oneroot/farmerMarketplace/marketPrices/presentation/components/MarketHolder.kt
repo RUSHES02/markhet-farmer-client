@@ -45,9 +45,9 @@ fun MarketHolder(
 			
 			Text(
 				modifier = Modifier
-					.background(infoColor)
 					.clip(RoundedCornerShape(50f))
-					.padding(4.dp),
+					.background(infoColor)
+					.padding(8.dp),
 				text = marketUi.lastUpdated,
 				color = greyPrimary3,
 				style = MaterialTheme.typography.bodyLarge
