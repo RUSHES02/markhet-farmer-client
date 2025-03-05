@@ -14,6 +14,7 @@ import enp.oneroot.farmerMarketplace.home.presentation.HomeScreen
 import enp.oneroot.farmerMarketplace.crops.presentation.ManageCropsScreen
 import enp.oneroot.farmerMarketplace.home.presentation.viewModel.HomeViewModel
 import enp.oneroot.farmerMarketplace.mainContainer.presentation.navigation.HomeNavGraph
+import enp.oneroot.farmerMarketplace.marketPrices.presentation.MarketPriceScreen
 import kotlinx.serialization.Serializable
 
 @RequiresApi(Build.VERSION_CODES.TIRAMISU)
@@ -64,6 +65,9 @@ fun NavGraphBuilder.homeNavGraph(
 				getPrices = { cropType ->
 					homeViewModel.getPricesByCrop(cropType)
 				},
+				toMarketPrices = {
+					navController.navigate(MarketPrices)
+				},
 				priceState = currentPriceList,
 				loadNextPrices = { cropType ->
 					homeViewModel.loadNextPrices(cropType)
@@ -109,6 +113,22 @@ fun NavGraphBuilder.homeNavGraph(
 				extraCropList = farmerDetails.extraCrops
 			)
 		}
+		
+		composable<MarketPrices> {entry ->
+			val homeViewModel: HomeViewModel = entry.sharedViewModel<HomeViewModel>(navController)
+			val savedCropListState = homeViewModel.savedCropListState.collectAsState().value
+			val currentMarketPriceList = homeViewModel.currentMarketPriceList.collectAsState().value
+			MarketPriceScreen(
+				savedCropListState = savedCropListState,
+				getMarketPrice = {cropType ->
+					homeViewModel.getMarketPricesByCrop(cropType)
+				},
+				marketPriceState = currentMarketPriceList,
+				onBackClick = {
+					navController.popBackStack()
+			    },
+			)
+		}
 	}
 }
 
@@ -117,3 +137,6 @@ object HomeScreen
 
 @Serializable
 object ManageCrops
+
+@Serializable
+object MarketPrices

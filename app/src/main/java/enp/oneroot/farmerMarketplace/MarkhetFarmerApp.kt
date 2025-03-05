@@ -7,6 +7,7 @@ import enp.oneroot.farmerMarketplace.calls.di.callsModule
 import enp.oneroot.farmerMarketplace.core.di.appModule
 import enp.oneroot.farmerMarketplace.crops.di.cropModule
 import enp.oneroot.farmerMarketplace.home.di.homeModule
+import enp.oneroot.farmerMarketplace.marketPrices.di.marketPriceModule
 import enp.oneroot.farmerMarketplace.notification.di.notificationModule
 import enp.oneroot.farmerMarketplace.profile.di.profileModule
 import enp.oneroot.farmerMarketplace.spalsh.di.splashModule
@@ -31,7 +32,8 @@ class MarkhetFarmerApp: Application() {
 				cropModule,
 				bookingsModule,
 				callsModule,
-				notificationModule
+				notificationModule,
+				marketPriceModule
 			)
 		}
 	}
