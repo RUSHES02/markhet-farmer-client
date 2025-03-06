@@ -109,7 +109,7 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
         deepLink: String? = null
     ) {
         Log.d("FCM", "Received DeepLink: $deepLink")
-        val channelId = "farmer_channel_id"
+        val channelId = "default_channel_id"
         val intent = Intent(Intent.ACTION_VIEW).apply {
             data = deepLink?.toUri()
             setPackage(packageName)

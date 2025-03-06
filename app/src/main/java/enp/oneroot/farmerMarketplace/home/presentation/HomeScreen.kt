@@ -350,7 +350,7 @@ fun HomeScreen(
 									if (i >= cropPricesState.priceList.size - 1 && !cropPricesState.endReached && !cropPricesState.isLoading) {
 										loadNextPrices(selectedTab.cropType!!)
 									}
-									Log.d("HomeScreen", "PriceUi: $priceUi")
+									Log.d("HomeScreen", "BuyerScore: ${cropPricesState.priceList[i].score}")
 									PriceHolder(
 										modifier = Modifier
 											.fillMaxWidth(),

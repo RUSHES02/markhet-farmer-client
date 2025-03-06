@@ -1,9 +1,11 @@
 package enp.oneroot.farmerMarketplace.home.data.remote.mapper
 
 import enp.oneroot.farmerMarketplace.core.presentation.utils.CropHelper.Companion.getCropType
+import enp.oneroot.farmerMarketplace.core.presentation.utils.DistanceCalculator
 import enp.oneroot.farmerMarketplace.home.data.remote.dto.BuyerDto
 import enp.oneroot.farmerMarketplace.home.data.remote.dto.PricesDto
 import enp.oneroot.farmerMarketplace.home.domain.modal.Buyer
+import enp.oneroot.farmerMarketplace.home.domain.modal.Coordinates
 import enp.oneroot.farmerMarketplace.home.domain.modal.Price
 
 
@@ -16,8 +18,25 @@ fun PricesDto.toPrice(): Price {
 		updatedAt = updatedAt,
 	)
 }
-
 fun BuyerDto.toBuyer(): Buyer {
+	
+	fun setScore(farmerCoordinates: Coordinates, buyerCoordinates: Coordinates): Int{
+		val distance = DistanceCalculator.haversine(
+			farmerCoordinates = farmerCoordinates,
+			buyerCoordinates = buyerCoordinates
+		)
+		val distanceScore = 100 - (distance / 100 * 100).toInt()
+		val priceScore = (dailyPrices?.size ?: 0) * 5
+		return (if (distanceScore > 0) distanceScore else 0 ) + priceScore
+	}
+	
+	fun setCoordinates(): Coordinates {
+		return Coordinates(
+			latitude = meta.find { it.key == "latitude" }?.value?.toDouble() ?: 0.0,
+			longitude = meta.find { it.key == "longitude" }?.value?.toDouble() ?: 0.0,
+		)
+	}
+	
 	return Buyer(
 		district = district,
 		buyerId = id,
@@ -29,6 +48,10 @@ fun BuyerDto.toBuyer(): Buyer {
 		taluk = taluk,
 		village = village,
 		cropType = getCropType(cropNames[0]),
-		dailyPrices = dailyPrices?.map { it.toPrice() } ?: emptyList()
+		dailyPrices = dailyPrices?.map { it.toPrice() } ?: emptyList(),
+		coordinates = setCoordinates(),
+		setScore = { farmerCoordinates, buyerCoordinates ->
+			setScore(farmerCoordinates, buyerCoordinates)
+		},
 	)
 }

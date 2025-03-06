@@ -13,5 +13,8 @@ data class Buyer(
 	val taluk: String? = null,
 	val village: String? = null,
 	val cropType: CropTypes,
-	val dailyPrices: List<Price> = emptyList<Price>()
+	val dailyPrices: List<Price> = emptyList<Price>(),
+	val coordinates: Coordinates,
+	val setScore: (Coordinates, Coordinates) -> Int,
+	val score: Int = 0
 )

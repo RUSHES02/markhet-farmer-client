@@ -6,6 +6,7 @@ import androidx.lifecycle.viewModelScope
 import enp.oneroot.farmerMarketplace.calls.domain.CallsRepository
 import enp.oneroot.farmerMarketplace.calls.presentation.state.CreateCallState
 import enp.oneroot.farmerMarketplace.calls.presentation.state.ServiceNumState
+import enp.oneroot.farmerMarketplace.core.data.local.FarmerCoordinateManager
 import enp.oneroot.farmerMarketplace.core.data.local.LastSessionManager
 import enp.oneroot.farmerMarketplace.core.domain.CropTypes
 import enp.oneroot.farmerMarketplace.core.domain.modal.Farmer
@@ -49,6 +50,7 @@ class HomeViewModel (
 	private val cropsRepository: CropsRepository,
 	private val notificationRepository: NotificationRepository,
 	private val lastSessionManager: LastSessionManager,
+	private val farmerCoordinateManager: FarmerCoordinateManager,
 	private val callsRepository: CallsRepository,
 	private val marketPriceRepository: MarketPriceRepository,
 	private val networkMonitor: NetworkMonitor
@@ -241,9 +243,20 @@ class HomeViewModel (
 				result
 					.onSuccess { items ->
 						Log.d(TAG,"loaded data: $items")
+						val farmerCoordinates =farmerCoordinateManager.getCoordinates()
 						priceState.update { priceState ->
 							priceState.copy(
-								priceList = ( priceState.priceList + items).distinctBy { it.buyerId },
+								priceList = ( priceState.priceList + items)
+									.distinctBy { it.buyerId }
+									.map {
+										it.copy(
+											score = it.setScore(
+												farmerCoordinates,
+												it.coordinates
+											)
+										)
+									}
+									.sortedByDescending { it.score },
 								page = priceState.page + 1,
 								endReached = items.isEmpty(),
 								isLoading = false,

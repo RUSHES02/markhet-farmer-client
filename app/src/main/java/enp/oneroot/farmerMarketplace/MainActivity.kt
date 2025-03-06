@@ -44,6 +44,7 @@ import com.google.android.play.core.install.model.UpdateAvailability
 import com.google.android.play.core.ktx.isFlexibleUpdateAllowed
 import com.google.android.play.core.ktx.isImmediateUpdateAllowed
 import enp.oneroot.farmerMarketplace.authentication.presentation.utils.AppSignatureHashHelper
+import enp.oneroot.farmerMarketplace.core.data.fcm.createNotificationChannel
 import enp.oneroot.farmerMarketplace.core.data.local.TokenManager
 import enp.oneroot.farmerMarketplace.core.domain.CoreRepository
 import enp.oneroot.farmerMarketplace.core.presentation.navigation.RootNavigationGraph
@@ -65,6 +66,7 @@ class MainActivity : AppCompatActivity() {
 		super.onCreate(savedInstanceState)
 		val TAG = "MainActivity"
 		enableEdgeToEdge()
+		createNotificationChannel()
 		appUpdateManager = AppUpdateManagerFactory.create(applicationContext)
 		checkForUpdates()
 		WindowCompat.setDecorFitsSystemWindows(window, false)
