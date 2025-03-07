@@ -41,6 +41,7 @@ import enp.oneroot.farmerMarketplace.profile.presentation.state.UpdateDetailStat
 import enp.oneroot.farmerMarketplace.ui.theme.greyPrimary1
 import enp.oneroot.farmerMarketplace.ui.theme.surfaceColor
 import enp.oneroot.farmerMarketplace.R
+import org.json.JSONObject
 import org.koin.compose.koinInject
 
 @OptIn(ExperimentalLayoutApi::class)
@@ -137,6 +138,9 @@ fun LanguageChangeDialog(
 					onClick = {
 						updateLanguage(selectedLanguage)
 						mixPanel.people.set("language", selectedLanguage)
+						mixPanel.track("LanguageChange", JSONObject().apply {
+							put("language", selectedLanguage)
+						})
 						AppCompatDelegate.setApplicationLocales(
 							LocaleListCompat.forLanguageTags(selectedLanguage)
 						)

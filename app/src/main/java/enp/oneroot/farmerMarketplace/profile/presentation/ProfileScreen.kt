@@ -81,9 +81,7 @@ fun ProfileScreen(
 	val lngTag = AppCompatDelegate.getApplicationLocales().toLanguageTags()
 	LaunchedEffect(Unit) {
 		getBuyerDetails()
-		mixPanel.track("Page", JSONObject().apply {
-			put("name", "Profile")
-		})
+		mixPanel.track("ProfilePage")
 	}
 	LaunchedEffect(Unit) {
 		getBuyerDetails()

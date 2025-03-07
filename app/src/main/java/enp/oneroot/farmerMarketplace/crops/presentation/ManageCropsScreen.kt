@@ -71,9 +71,7 @@ fun ManageCropsScreen(
 		mutableStateOf(false)
 	}
 	LaunchedEffect(Unit) {
-		mixpanel.track("Page", JSONObject().apply {
-			put("name", "CropManage")
-		})
+		mixpanel.track("CropManagementPage")
 	}
 	LaunchedEffect(deleteCropState.loading) {
 		loadingIndicator = deleteCropState.loading
@@ -115,8 +113,9 @@ fun ManageCropsScreen(
 							cropType = crop,
 							onAdd = { newCrop ->
 								addCrop(newCrop)
-								mixpanel.track("CropManagement", JSONObject().apply {
-									put("add", crop)
+								mixpanel.track("CropAdded", JSONObject().apply {
+									put("source", "CropManagement")
+									put("crop", crop)
 								})
 							}
 						)
@@ -138,8 +137,8 @@ fun ManageCropsScreen(
 							crop = crop,
 							onDelete = { cropType, cropId ->
 								onDelete(cropType, cropId)
-								mixpanel.track("CropManagement", JSONObject().apply {
-									put("delete", crop)
+								mixpanel.track("CropDeleted", JSONObject().apply {
+									put("crop", crop)
 								})
 							}
 						)

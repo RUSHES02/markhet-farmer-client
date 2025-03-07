@@ -20,6 +20,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.mixpanel.android.mpmetrics.MixpanelAPI
 import enp.oneroot.farmerMarketplace.core.domain.CropTypes
 import enp.oneroot.farmerMarketplace.core.presentation.components.CropsTabLayout
 import enp.oneroot.farmerMarketplace.core.presentation.components.CustomAppBar
@@ -30,6 +31,8 @@ import enp.oneroot.farmerMarketplace.marketPrices.presentation.components.Market
 import enp.oneroot.farmerMarketplace.marketPrices.presentation.mapper.toMarketUi
 import enp.oneroot.farmerMarketplace.marketPrices.presentation.state.MarketPriceState
 import enp.oneroot.farmerMarketplace.ui.theme.surfaceColor
+import org.json.JSONObject
+import org.koin.compose.koinInject
 
 @Composable
 fun MarketPriceScreen(
@@ -38,6 +41,7 @@ fun MarketPriceScreen(
 	marketPriceState: MarketPriceState,
 	onBackClick: () -> Unit,
 ) {
+	val mixPanel: MixpanelAPI = koinInject()
 	val context = LocalContext.current
 	var selectedTab by remember {
 		mutableStateOf(savedCropListState.cropList.firstOrNull() ?: Crop())
@@ -56,6 +60,9 @@ fun MarketPriceScreen(
 	LaunchedEffect(selectedTab) {
 		if (selectedTab.cropType != null) {
 			if (savedCropListState.cropList.isEmpty()) return@LaunchedEffect
+			mixPanel.track("MarketPricePage", JSONObject().apply {
+				put("crop", selectedTab.cropType)
+			})
 			getMarketPrice(selectedTab.cropType!!)
 		}
 	}

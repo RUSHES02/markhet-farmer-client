@@ -375,8 +375,7 @@ class AuthenticationViewModel(
 						mixpanel.people.set("mobileNumber", auth.farmer.mobileNumber)
 						mixpanel.people.set("village", auth.farmer.village)
 						mixpanel.people.set("language", auth.farmer.language)
-						mixpanel.track("Page", JSONObject().apply {
-							put("name", "Registration")
+						mixpanel.track("RegistrationPage", JSONObject().apply {
 							put("success", true)
 						})
 						_authenticationState.update {
@@ -394,8 +393,7 @@ class AuthenticationViewModel(
 							)
 						}
 						_events.send(ErrorEvent.Error(it))
-						mixpanel.track("Page", JSONObject().apply {
-							put("name", "Registration")
+						mixpanel.track("RegistrationPage", JSONObject().apply {
 							put("success", false)
 							put("message", it.message)
 						})
@@ -425,8 +423,7 @@ class AuthenticationViewModel(
 			}
 			.onError {
 				_events.send(ErrorEvent.Error(it))
-				mixpanel.track("Page", JSONObject().apply {
-					put("name", "Registration")
+				mixpanel.track("RegistrationPage", JSONObject().apply {
 					put("success", false)
 					put("message", it.message)
 				})
@@ -483,8 +480,9 @@ class AuthenticationViewModel(
 					cropTypes = getCropType(crop)
 				)
 				.onSuccess {
-					mixpanel.track("CropManagement", JSONObject().apply {
-						put("add", crop)
+					mixpanel.track("CropAdded", JSONObject().apply {
+						put("crop", crop)
+						put("source", "Registration")
 					})
 				}
 				.onError {
@@ -537,8 +535,9 @@ class AuthenticationViewModel(
 				}
 				
 				_onBoardingUserState.value.user.extraCrops.forEach {crop ->
-					mixpanel.track("CropManagement", JSONObject().apply {
-						put("add", crop)
+					mixpanel.track("ExtraCropAdded", JSONObject().apply {
+						put("crop", crop)
+						put("source", "Registration")
 					})
 				}
 			}

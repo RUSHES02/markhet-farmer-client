@@ -107,13 +107,11 @@ fun HomeScreen(
 	val mixPanel: MixpanelAPI = koinInject()
 	LaunchedEffect(isFirstSession) {
 		if (isFirstSession){
-			mixPanel.track("Page", JSONObject().apply {
-				put("name", "Home")
+			mixPanel.track("HomePage", JSONObject().apply {
 				put("firstSession", true)
 			})
 		}else {
-			mixPanel.track("Page", JSONObject().apply {
-				put("name", "Home")
+			mixPanel.track("HomePage", JSONObject().apply {
 				put("firstSession", false)
 			})
 		}

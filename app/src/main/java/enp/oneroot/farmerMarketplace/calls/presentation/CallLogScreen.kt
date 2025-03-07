@@ -64,9 +64,7 @@ fun CallLogScreen(
 	val mixPanel: MixpanelAPI = koinInject()
 	
 	LaunchedEffect(Unit) {
-		mixPanel.track("Page", JSONObject().apply {
-			put("name", "Calls")
-		})
+		mixPanel.track("CallLogPage")
 	}
 	var callRecordList = remember(callRecordsState.calls) {
 		mutableStateOf(
@@ -92,6 +90,9 @@ fun CallLogScreen(
 	}
 	LaunchedEffect(serviceNumberState) {
 		if (serviceNumberState.success) {
+			mixPanel.track("CustomerService", JSONObject().apply {
+				put("source", "CallLog")
+			})
 			serviceNumber = serviceNumberState.data
 			val dialIntent = Intent(Intent.ACTION_DIAL).apply {
 				data = Uri.parse("tel:$serviceNumber")
@@ -124,6 +125,7 @@ fun CallLogScreen(
 			PullToRefreshBox(
 				isRefreshing = isRefreshing,
 				onRefresh = {
+					mixPanel.track("PullToRefresh")
 					refreshCallRecord()
 				},
 				state = pullToRefreshState,

@@ -49,6 +49,7 @@ import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.mixpanel.android.mpmetrics.MixpanelAPI
 import enp.oneroot.farmerMarketplace.R
 import enp.oneroot.farmerMarketplace.core.domain.CropTypes
 import enp.oneroot.farmerMarketplace.core.presentation.components.CircularCropTile
@@ -57,13 +58,13 @@ import enp.oneroot.farmerMarketplace.crops.domain.modal.Crop
 import enp.oneroot.farmerMarketplace.home.presentation.modals.HomeTabIUi
 import enp.oneroot.farmerMarketplace.ui.theme.colorTransparent
 import enp.oneroot.farmerMarketplace.ui.theme.dangerColor
-import enp.oneroot.farmerMarketplace.ui.theme.greyPrimary3
 import enp.oneroot.farmerMarketplace.ui.theme.greySecondary1
 import enp.oneroot.farmerMarketplace.ui.theme.greySecondary2
 import enp.oneroot.farmerMarketplace.ui.theme.greyTertiary2
 import enp.oneroot.farmerMarketplace.ui.theme.primaryColor3
 import enp.oneroot.farmerMarketplace.ui.theme.secondaryColor1
 import enp.oneroot.farmerMarketplace.ui.theme.surfaceColor
+import org.koin.compose.koinInject
 
 @Composable
 fun HomeTabLayout(
@@ -74,6 +75,7 @@ fun HomeTabLayout(
 	extraCrops: Boolean = false,
 	selectedCrop: Crop
 ) {
+	val mixPanel: MixpanelAPI = koinInject()
 	var cropList by remember(crops) {
 		mutableStateOf(crops)
 	}
@@ -145,6 +147,7 @@ fun HomeTabLayout(
 						label = stringResource(R.string.other_crops),
 						selected = selectedIndex == cropList.size,
 						onClick = {
+							mixPanel.track("ComingSoonCropClicked")
 							selectedTab = Crop()
 							selectedIndex = cropList.size + 1
 							onClick(null)

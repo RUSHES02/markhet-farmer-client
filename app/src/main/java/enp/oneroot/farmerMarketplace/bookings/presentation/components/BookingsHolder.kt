@@ -180,6 +180,7 @@ fun BookingsHolder(
 								rejectBookingDialog = true
 								mixPanel.track("Reservation", JSONObject().apply {
 									put("action", "Rejected")
+									put("crop", bookingUi.buyer.cropType)
 								})
 							},
 							buttonType = ButtonType.SECONDARY,
@@ -194,6 +195,7 @@ fun BookingsHolder(
 								acceptBookingDialog = true
 								mixPanel.track("Reservation", JSONObject().apply {
 									put("action", "Confirmed")
+									put("crop", bookingUi.buyer.cropType)
 								})
 							},
 							modifier = Modifier
@@ -208,6 +210,7 @@ fun BookingsHolder(
 								cancelBookingDialog = true
 								mixPanel.track("Reservation", JSONObject().apply {
 									put("action", "Cancel")
+									put("crop", bookingUi.buyer.cropType)
 								})
 							},
 							buttonType = ButtonType.SECONDARY,
