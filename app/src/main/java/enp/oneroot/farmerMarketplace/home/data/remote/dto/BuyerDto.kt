@@ -22,5 +22,5 @@ data class BuyerDto(
     val updatedAt: String? = null,
     val village: String? = null,
     val dailyPrices: List<PricesDto>? = emptyList<PricesDto>(),
-    val meta: List<MetaTagsDto> = emptyList()
+    val meta: List<MetaTagsDto>? = emptyList<MetaTagsDto>(),
 )

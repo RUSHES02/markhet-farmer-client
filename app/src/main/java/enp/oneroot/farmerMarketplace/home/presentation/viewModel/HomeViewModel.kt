@@ -14,6 +14,7 @@ import enp.oneroot.farmerMarketplace.core.domain.util.ErrorEvent
 import enp.oneroot.farmerMarketplace.core.domain.util.onError
 import enp.oneroot.farmerMarketplace.core.domain.util.onSuccess
 import enp.oneroot.farmerMarketplace.core.presentation.utils.CropHelper
+import enp.oneroot.farmerMarketplace.core.presentation.utils.DistanceCalculator
 import enp.oneroot.farmerMarketplace.core.presentation.utils.NetworkMonitor
 import enp.oneroot.farmerMarketplace.crops.domain.CropsRepository
 import enp.oneroot.farmerMarketplace.crops.domain.modal.SuperCrop
@@ -249,6 +250,10 @@ class HomeViewModel (
 								priceList = ( priceState.priceList + items)
 									.distinctBy { it.buyerId }
 									.map {
+										val distance = DistanceCalculator.haversine(
+											farmerCoordinates = farmerCoordinates,
+											buyerCoordinates = it.coordinates
+										)
 										it.copy(
 											score = it.setScore(
 												farmerCoordinates,

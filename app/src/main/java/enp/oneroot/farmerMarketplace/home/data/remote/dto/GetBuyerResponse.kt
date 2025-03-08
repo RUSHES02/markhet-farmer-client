@@ -4,7 +4,7 @@ import kotlinx.serialization.Serializable
 
 @Serializable
 data class GetBuyerResponse(
-	val message: String,
-	val status: Int,
+	val message: String? = null,
+	val status: Int? = 0,
 	val data: List<BuyerDto>
 )

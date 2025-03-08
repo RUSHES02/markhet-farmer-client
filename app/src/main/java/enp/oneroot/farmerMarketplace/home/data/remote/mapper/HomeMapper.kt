@@ -1,5 +1,6 @@
 package enp.oneroot.farmerMarketplace.home.data.remote.mapper
 
+import android.util.Log
 import enp.oneroot.farmerMarketplace.core.presentation.utils.CropHelper.Companion.getCropType
 import enp.oneroot.farmerMarketplace.core.presentation.utils.DistanceCalculator
 import enp.oneroot.farmerMarketplace.home.data.remote.dto.BuyerDto
@@ -11,14 +12,14 @@ import enp.oneroot.farmerMarketplace.home.domain.modal.Price
 
 fun PricesDto.toPrice(): Price {
 	return Price(
-		cropType = getCropType(cropName),
+		cropType = getCropType(cropName!!),
 		cropVariety = cropVariety,
-		id = id,
+		id = id ?: "",
 		price = price,
-		updatedAt = updatedAt,
+		updatedAt = updatedAt ?: "",
 	)
 }
-fun BuyerDto.toBuyer(): Buyer {
+fun BuyerDto.toBuyer(parsedMeta: Map<String, Any?> = emptyMap()): Buyer {
 	
 	fun setScore(farmerCoordinates: Coordinates, buyerCoordinates: Coordinates): Int{
 		val distance = DistanceCalculator.haversine(
@@ -26,14 +27,15 @@ fun BuyerDto.toBuyer(): Buyer {
 			buyerCoordinates = buyerCoordinates
 		)
 		val distanceScore = 100 - (distance / 100 * 100).toInt()
+		Log.d("BuyerScore", "DistanceScore: $distanceScore || $distance")
 		val priceScore = (dailyPrices?.size ?: 0) * 5
 		return (if (distanceScore > 0) distanceScore else 0 ) + priceScore
 	}
 	
 	fun setCoordinates(): Coordinates {
 		return Coordinates(
-			latitude = meta.find { it.key == "latitude" }?.value?.toDouble() ?: 0.0,
-			longitude = meta.find { it.key == "longitude" }?.value?.toDouble() ?: 0.0,
+			latitude = parsedMeta["latitude"]?.toString()?.toDoubleOrNull() ?: 0.0,
+			longitude = parsedMeta["longitude"]?.toString()?.toDoubleOrNull() ?: 0.0
 		)
 	}
 	

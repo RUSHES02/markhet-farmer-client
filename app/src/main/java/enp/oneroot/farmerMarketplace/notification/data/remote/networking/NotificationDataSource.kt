@@ -23,7 +23,7 @@ class NotificationDataSource(
 			httpClient.get(
 				urlString = constructUrl("/users/${buyerId}")
 			)
-		}.map { it.data.toBuyer()}
+		}.map { it.data.toBuyer() }
 	}
 	
 	suspend fun getPriceById(priceId: String): Result<Price, NetworkError> {
