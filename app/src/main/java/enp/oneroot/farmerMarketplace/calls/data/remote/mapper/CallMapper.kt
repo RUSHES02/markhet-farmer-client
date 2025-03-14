@@ -24,7 +24,7 @@ fun CallDto.toCall(): Call {
 	
 	fun getCallType(): CallType {
 		return if (to?.identity.equals("FARMER")){
-			if (answered == true) CallType.RECEIVED
+			if (duration != null) CallType.RECEIVED
 			else CallType.MISSED
 		} else CallType.DIALED
 	}
@@ -54,7 +54,7 @@ fun CallDto.toCall(): Call {
 		cropId = crop?.id ?: "",
 		cropType = getCropType(),
 		answered = answered == true,
-		callId = callId,
+		callId = uuid,
 		createdAt = createdAt,
 		endStamp = endStamp,
 		duration = duration,

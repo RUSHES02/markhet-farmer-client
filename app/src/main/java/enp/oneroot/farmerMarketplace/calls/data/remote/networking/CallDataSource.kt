@@ -25,7 +25,7 @@ class CallDataSource(
 	suspend fun createCall(request: CreateCallRequest): Result<CreateCallResponse, NetworkError> {
 		return safeCall<String> {
 			httpClient.post(
-				urlString = constructUrl("/calls")
+				urlString = constructUrl("/calls/initiate")
 			){
 				setBody(request)
 			}

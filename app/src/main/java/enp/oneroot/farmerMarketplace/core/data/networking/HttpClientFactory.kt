@@ -87,15 +87,11 @@ object HttpClientFactory {
 						val accessToken: String? = tokenManager.getAccessToken()
 						val refreshToken = tokenManager.getRefreshToken()
 						
-						if (accessToken != null && refreshToken != null) {
+						accessToken?.let {
 							BearerTokens(
 								accessToken = accessToken,
-								refreshToken = refreshToken
+								refreshToken = refreshToken!!
 							)
-						} else {
-							// Handle case when tokens are not available
-							Log.d("HttpClient", "ApiCall Error: Tokens are null, cannot load BearerTokens")
-							throw Throwable("Tokens are null, cannot load BearerTokens")
 						}
 					}
 					refreshTokens {
