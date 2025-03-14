@@ -44,7 +44,7 @@
     <string name="off">ಆಫ್</string>
     <string name="slide_to_rth">ಬೆಳೆ ತಯಾರಾದರೆ ಸ್ಲೈಡ್ ಮಾಡಿ.</string>
     <string name="confirmed">ದೃಢಪಡಿಸಿದೆ!</string>
-    <string name="updated_days_ago">%1$d ದಿನಗಳ ಹಿಂದೆ ನವೀಕರಿಸಲಾಗಿದೆ</string>
+    <string name="updated_days_ago">%1$d ದಿನಗಳ ಹಿಂದೆ</string>
     <string name="yes">ಹೌದು</string>
     <string name="no">ಇಲ್ಲ</string>
     <string name="basic_harvest_info">ಮೂಲ ಕೊಯ್ಲಿನ  ಮಾಹಿತಿ</string>
@@ -142,4 +142,10 @@
     <string name="error_qty">ದಯವಿಟ್ಟು ಪ್ರಮಾಣವನ್ನು ನಮೂದಿಸಿ</string>
     <string name="error_pincode">ದಯವಿಟ್ಟು ಪಿನ್‌ಕೋಡ್ ಅನ್ನು ನಮೂದಿಸಿ</string>
     <string name="error_num">ದಯವಿಟ್ಟು ಸರಿಯಾದ ಫೋನ್ ಸಂಖ್ಯೆಯನ್ನು ನಮೂದಿಸಿ</string>
+    <string name="recom_buyer_label">ನಿಮಗಾಗಿ ಶಿಫಾರಸು ಮಾಡಲಾದ ಖರೀದಿದಾರ</string>
+    <string name="ignore">ನಿರ್ಲಕ್ಷಿಸಿ</string>
+    <string name="call">ಕರೆ ಮಾಡಿ</string>
+    <string name="view_more">ಇನ್ನಷ್ಟು ವೀಕ್ಷಿಸಿ</string>
+    <string name="close">ಮುಚ್ಚಿ</string>
+    <string name="market_prices">ಮಾರುಕಟ್ಟೆ ಬೆಲೆಗಳು</string>
 </resources>

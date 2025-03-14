@@ -133,7 +133,7 @@ fun CropTile(
 		val cropName = if (other) getExtraCropTranslate(name, lngTag)
 		else getCropName(getCropType(name), lngTag)
 		Text(
-			text = cropName,
+			text = if (name.equals("Other")) stringResource(R.string.other_crops) else cropName,
 			color = if (isSelected) {
 				secondaryColor1
 			} else {

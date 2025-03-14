@@ -42,7 +42,7 @@ class CoreRepositoryImpl(
 			request = UpdateFcmTokenRequest(
 				fcmToken = fcmToken
 			),
-			userId = farmer.farmerId ?: ""
+			userId = farmer?.farmerId ?: ""
 		)
 		return response
 	}

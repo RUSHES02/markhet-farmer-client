@@ -193,19 +193,29 @@ fun ProfileScreen(
 					verticalAlignment = Alignment.CenterVertically,
 					horizontalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterHorizontally)
 				) {
-					farmerDetails?.crops?.forEachIndexed { i, cropType ->
-						Text(
-							text = CropHelper.getCropName(cropType, lngTag),
-							style = MaterialTheme.typography.bodyMedium,
-							color = greySecondary2
-						)
-						if (i != farmerDetails.crops.lastIndex) {
-							VerticalDivider(
-								thickness = 2.dp,
-								color = greySecondary2,
-							)
-						}
-					}
+					Text(
+						text = farmerDetails?.village ?: "",
+						style = MaterialTheme.typography.bodyMedium,
+						color = greySecondary2
+					)
+					VerticalDivider(
+						thickness = 2.dp,
+						color = greySecondary2,
+					)
+					Text(
+						text = farmerDetails?.taluk ?: "",
+						style = MaterialTheme.typography.bodyMedium,
+						color = greySecondary2
+					)
+					VerticalDivider(
+						thickness = 2.dp,
+						color = greySecondary2,
+					)
+					Text(
+						text = farmerDetails?.district ?: "",
+						style = MaterialTheme.typography.bodyMedium,
+						color = greySecondary2
+					)
 				}
 			}
 			
@@ -292,3 +302,26 @@ private fun ProfileScreenPreview() {
 		manageCrops = {}
 	)
 }
+
+
+//				Row(
+//					modifier = Modifier
+//						.height(IntrinsicSize.Min)
+//						.fillMaxWidth(),
+//					verticalAlignment = Alignment.CenterVertically,
+//					horizontalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterHorizontally)
+//				) {
+//					farmerDetails?.crops?.forEachIndexed { i, cropType ->
+//						Text(
+//							text = CropHelper.getCropName(cropType, lngTag),
+//							style = MaterialTheme.typography.bodyMedium,
+//							color = greySecondary2
+//						)
+//						if (i != farmerDetails.crops.lastIndex) {
+//							VerticalDivider(
+//								thickness = 2.dp,
+//								color = greySecondary2,
+//							)
+//						}
+//					}
+//				}

@@ -44,7 +44,7 @@
     <string name="off">ஆஃப்</string>
     <string name="slide_to_rth">பயிர் தயாராக இருந்தால் ஸ்லைட் செய்யவும்.</string>
     <string name="confirmed">உறுதிசெய்யப்பட்டது!</string>
-    <string name="updated_days_ago">%1$d நாட்களுக்கு முன் புதுப்பிக்கப்பட்டது</string>
+    <string name="updated_days_ago">%1$d நாட்களுக்கு முன்பு </string>
     <string name="yes">ஆம்</string>
     <string name="no">இல்லை</string>
     <string name="basic_harvest_info">அடிப்படை அறுவடை தகவல்</string>
@@ -142,4 +142,10 @@
     <string name="error_qty">தயவுசெய்து அளவை உள்ளிடவும்</string>
     <string name="error_pincode">தயவுசெய்து பின்கோடினை உள்ளிடவும்</string>
     <string name="error_num">தயவுசெய்து சரியான தொலைபேசி எண்ணை உள்ளிடவும்</string>
+    <string name="recom_buyer_label">உங்களுக்காக பரிந்துரைக்கப்பட்ட வாங்குபவர்</string>
+    <string name="ignore">புறக்கணிக்க</string>
+    <string name="call">அழைக்க</string>
+    <string name="view_more">மேலும் பார்க்க</string>
+    <string name="close">மூடுக</string>
+    <string name="market_prices">சந்தை விலைகள்</string>
 </resources>

@@ -143,7 +143,7 @@ fun AuthDetailsScreen(
 				),
 			)
 			
-			if (pincode.length == 6) {
+			if (villageList.isNotEmpty()) {
 				CustomDropDown(
 					menuList = villageList.map { it.village.toString() },
 					onValueChange = {

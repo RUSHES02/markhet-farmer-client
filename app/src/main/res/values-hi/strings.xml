@@ -44,7 +44,7 @@
     <string name="off">बंद</string>
     <string name="slide_to_rth">यदि फसल तैयार है, तो स्लाइड करें।</string>
     <string name="confirmed">पुष्टि हो गई!</string>
-    <string name="updated_days_ago">%1$d दिन पहले अपडेट किया गया</string>
+    <string name="updated_days_ago">%1$d दिन पहले</string>
     <string name="yes">हाँ</string>
     <string name="no">नहीं</string>
     <string name="basic_harvest_info">मूल हार्वेस्ट जानकारी</string>
@@ -142,4 +142,10 @@
     <string name="error_qty">कृपया मात्रा दर्ज करें</string>
     <string name="error_pincode">कृपया पिन कोड दर्ज करें</string>
     <string name="error_num">कृपया सही फोन नंबर दर्ज करें</string>
+    <string name="recom_buyer_label">आपके लिए अनुशंसित खरीदार</string>
+    <string name="ignore">नज़रअंदाज़ करें</string>
+    <string name="call">कॉल करें</string>
+    <string name="view_more">और देखें</string>
+    <string name="close">बंद करें</string>
+    <string name="market_prices">बाजार मूल्य</string>
 </resources>
