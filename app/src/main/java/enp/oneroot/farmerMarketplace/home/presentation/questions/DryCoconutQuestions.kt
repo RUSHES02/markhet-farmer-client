@@ -29,6 +29,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.clevertap.android.sdk.CleverTapAPI
 import com.mixpanel.android.mpmetrics.MixpanelAPI
 import enp.oneroot.farmerMarketplace.R
 import enp.oneroot.farmerMarketplace.core.presentation.components.ButtonType
@@ -55,6 +56,7 @@ fun DryCoconutQuestionContainer(
 	updateCrop: (SuperCrop) -> Unit
 ){
 	val mixPanel: MixpanelAPI = koinInject()
+	val cleverTap: CleverTapAPI = koinInject()
 	var dryCoconutObject by remember {
 		mutableStateOf(dryCoconut)
 	}
@@ -66,6 +68,9 @@ fun DryCoconutQuestionContainer(
 		mixPanel.track("DCQuestions", JSONObject().apply {
 			put("stage", "Step1")
 		})
+		cleverTap.pushEvent("DCQuestions", mapOf(
+			"stage" to "Step1"
+		))
 	}
 	Box(
 	
@@ -84,6 +89,9 @@ fun DryCoconutQuestionContainer(
 					mixPanel.track("DCQuestions", JSONObject().apply {
 						put("stage", "Step2")
 					})
+					cleverTap.pushEvent("DCQuestions", mapOf(
+						"stage" to "Step2"
+					))
 				},
 				dryCoconut = dryCoconutObject
 			)
@@ -99,6 +107,9 @@ fun DryCoconutQuestionContainer(
 					mixPanel.track("DCQuestions", JSONObject().apply {
 						put("stage", "Submit")
 					})
+					cleverTap.pushEvent("DCQuestions", mapOf(
+						"stage" to "Submit"
+					))
 				},
 				onBack = {
 					slide = 1

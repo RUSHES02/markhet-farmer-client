@@ -32,6 +32,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
+import com.clevertap.android.sdk.CleverTapAPI
 import com.mixpanel.android.mpmetrics.MixpanelAPI
 import enp.oneroot.farmerMarketplace.BuildConfig
 import enp.oneroot.farmerMarketplace.R
@@ -70,8 +71,10 @@ fun BookingsScreen(
 ) {
 	val context = LocalContext.current
 	val mixPanel: MixpanelAPI = koinInject()
+	val cleverTap: CleverTapAPI = koinInject()
 	LaunchedEffect(Unit) {
 		mixPanel.track("BookingsPage")
+		cleverTap.pushEvent("BookingsPage")
 	}
 	
 	var selectedTab by remember {
@@ -174,6 +177,9 @@ fun BookingsScreen(
 					mixPanel.track("CustomerService", JSONObject().apply {
 						put("source", "Bookings")
 					})
+					cleverTap.pushEvent("CustomerService", mapOf(
+						"source" to "Bookings"
+					))
 				}
 			)	
 		}
@@ -229,6 +235,9 @@ fun BookingsScreen(
 									mixPanel.track("Call", JSONObject().apply {
 										put("source", "BookingHolder")
 									})
+									cleverTap.pushEvent("Call", mapOf(
+										"source" to "BookingHolder"
+									))
 								},
 							)
 						}

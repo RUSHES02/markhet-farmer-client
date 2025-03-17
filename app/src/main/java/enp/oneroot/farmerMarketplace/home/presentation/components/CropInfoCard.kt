@@ -25,6 +25,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.clevertap.android.sdk.CleverTapAPI
 import com.mixpanel.android.mpmetrics.MixpanelAPI
 import enp.oneroot.farmerMarketplace.R
 import enp.oneroot.farmerMarketplace.core.presentation.components.CustomButton
@@ -49,6 +50,7 @@ fun CropInfoCard(
 	updateCrop: (SuperCrop) -> Unit
 ) {
 	val mixPanel: MixpanelAPI = koinInject()
+	val cleverTap: CleverTapAPI = koinInject()
 	val cropInfoUi = superCrop.toCropInfoUi()
 	
 	var questionDialog by remember {
@@ -121,24 +123,36 @@ fun CropInfoCard(
 						mixPanel.track("BananaQuestions", JSONObject().apply {
 							put("rth", rth)
 						})
+						cleverTap.pushEvent("BananaQuestions", mapOf(
+							"rth" to rth
+						))
 					}
 					is DryCoconut -> {
 						updateCrop(superCrop.copy(isReadyToHarvest = rth))
 						mixPanel.track("DCQuestions", JSONObject().apply {
 							put("rth", rth)
 						})
+						cleverTap.pushEvent("DCQuestions", mapOf(
+							"rth" to rth
+						))
 					}
 					is TenderCoconut -> {
 						updateCrop(superCrop.copy(isReadyToHarvest = rth))
 						mixPanel.track("TCQuestions", JSONObject().apply {
 							put("rth", rth)
 						})
+						cleverTap.pushEvent("TCQuestions", mapOf(
+							"rth" to rth
+						))
 					}
 					is Turmeric -> {
 						updateCrop(superCrop.copy(isReadyToHarvest = rth))
 						mixPanel.track("TurmericQuestions", JSONObject().apply {
 							put("rth", rth)
 						})
+						cleverTap.pushEvent("TurmericQuestions", mapOf(
+							"rth" to rth
+						))
 					}
 				}
 				

@@ -148,4 +148,7 @@ dependencies {
 	//in app updates
 	implementation(libs.app.update)
 	implementation(libs.app.update.ktx)
+	//clervertap
+//	implementation(libs.clevertap.hms.sdk)
+	implementation(libs.clevertap.android.sdk)
 }

@@ -75,6 +75,13 @@
             </intent-filter>
         </service>
 
+        <meta-data
+            android:name="CLEVERTAP_ACCOUNT_ID"
+            android:value="TEST-5R4-ZKR-R47Z"/>
+        <meta-data
+            android:name="CLEVERTAP_TOKEN"
+            android:value="231-425"/>
+
     </application>
 
 </manifest>

@@ -49,6 +49,7 @@ import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.clevertap.android.sdk.CleverTapAPI
 import com.mixpanel.android.mpmetrics.MixpanelAPI
 import enp.oneroot.farmerMarketplace.R
 import enp.oneroot.farmerMarketplace.core.domain.CropTypes
@@ -76,6 +77,7 @@ fun HomeTabLayout(
 	selectedCrop: Crop
 ) {
 	val mixPanel: MixpanelAPI = koinInject()
+	val cleverTap: CleverTapAPI = koinInject()
 	var cropList by remember(crops) {
 		mutableStateOf(crops)
 	}
@@ -148,6 +150,7 @@ fun HomeTabLayout(
 						selected = selectedIndex == cropList.size,
 						onClick = {
 							mixPanel.track("ComingSoonCropClicked")
+							cleverTap.pushEvent("ComingSoonCropClicked")
 							selectedTab = Crop()
 							selectedIndex = cropList.size + 1
 							onClick(null)

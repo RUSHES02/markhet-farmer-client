@@ -41,7 +41,7 @@ interface AuthenticationRepository {
 	
 	suspend fun getCoordinates(address: String): Result<Coordinates, NetworkError>
 	
-	suspend fun updateTokens(farmerId: String, fcmToken: String, deviceId: String): Result<Unit, NetworkError>
+	suspend fun updateTokens(farmerId: String, fcmToken: String): Result<Unit, NetworkError>
 	
 	suspend fun addExtraCrops(extraCrops: List<String>, id: String): Result<Unit, NetworkError>
 	

@@ -1,5 +1,6 @@
 package enp.oneroot.farmerMarketplace
 
+import android.app.Activity
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
@@ -7,6 +8,7 @@ import android.content.IntentSender
 import android.os.Build
 import android.os.Bundle
 import android.util.Log
+import android.widget.Toast
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.annotation.RequiresApi
@@ -172,29 +174,9 @@ class MainActivity : AppCompatActivity() {
 			}
 			if (isUpdateAllowed && isUpdateAvailable) {
 				startUpdateFlow(info)
+			} else if (isUpdateAvailable) {
+				forceCloseApp()
 			}
-		}
-	}
-	
-	override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
-		super.onActivityResult(requestCode, resultCode, data)
-		if (resultCode == 123){
-			if (resultCode != RESULT_OK){
-				println("Something went wrong updating...")
-			}
-		}
-	}
-	
-	override fun onNewIntent(intent: Intent) {
-		super.onNewIntent(intent)
-		setIntent(intent)
-		handleIntent(intent)
-	}
-	
-	private fun handleIntent(intent: Intent?) {
-		val intentData = intent?.data?.toString()
-		intentData?.let { deepLink ->
-			navController.handleDeepLink(intent)
 		}
 	}
 	
@@ -214,6 +196,34 @@ class MainActivity : AppCompatActivity() {
 			)
 		} catch (e: IntentSender.SendIntentException) {
 			Log.e("MainActivity", "Failed to start update flow", e)
+			forceCloseApp()
+		}
+	}
+	
+	private fun forceCloseApp() {
+		Toast.makeText(this, "This update is required!", Toast.LENGTH_LONG).show()
+		finishAffinity()
+	}
+	
+	override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+		super.onActivityResult(requestCode, resultCode, data)
+		if (resultCode == 123){
+			if (resultCode != RESULT_OK){
+				forceCloseApp()
+			}
+		}
+	}
+	
+	override fun onNewIntent(intent: Intent) {
+		super.onNewIntent(intent)
+		setIntent(intent)
+		handleIntent(intent)
+	}
+	
+	private fun handleIntent(intent: Intent?) {
+		val intentData = intent?.data?.toString()
+		intentData?.let { deepLink ->
+			navController.handleDeepLink(intent)
 		}
 	}
 }

@@ -44,6 +44,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.clevertap.android.sdk.CleverTapAPI
 import com.google.accompanist.permissions.ExperimentalPermissionsApi
 import com.google.accompanist.permissions.rememberMultiplePermissionsState
 import com.mixpanel.android.mpmetrics.MixpanelAPI
@@ -105,16 +106,14 @@ fun HomeScreen(
 	toMarketPrices: () -> Unit
 ) {
 	val mixPanel: MixpanelAPI = koinInject()
+	val cleverTap: CleverTapAPI = koinInject()
 	LaunchedEffect(isFirstSession) {
-		if (isFirstSession){
-			mixPanel.track("HomePage", JSONObject().apply {
-				put("firstSession", true)
-			})
-		}else {
-			mixPanel.track("HomePage", JSONObject().apply {
-				put("firstSession", false)
-			})
-		}
+		mixPanel.track("HomePage", JSONObject().apply {
+			put("firstSession", isFirstSession)
+		})
+		cleverTap.pushEvent("HomePage", mapOf(
+			"firstSession" to isFirstSession
+		))
 	}
 	val context = LocalContext.current
 	
@@ -274,6 +273,9 @@ fun HomeScreen(
 				mixPanel.track("Call", JSONObject().apply {
 					put("source", "Recommendation")
 				})
+				cleverTap.pushEvent("Call", mapOf(
+					"source" to "Recommendation"
+				))
 			},
 			buyerOverviewUI =   buyerRecommendationState.data!!.toBuyerOverUi(context)
 		)

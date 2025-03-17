@@ -45,6 +45,7 @@ import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.clevertap.android.sdk.CleverTapAPI
 import com.mixpanel.android.mpmetrics.MixpanelAPI
 import enp.oneroot.farmerMarketplace.BuildConfig
 import enp.oneroot.farmerMarketplace.R
@@ -78,10 +79,12 @@ fun ProfileScreen(
 ) {
 	val context = LocalContext.current
 	val mixPanel: MixpanelAPI = koinInject()
+	val cleverTap: CleverTapAPI = koinInject()
 	val lngTag = AppCompatDelegate.getApplicationLocales().toLanguageTags()
 	LaunchedEffect(Unit) {
 		getBuyerDetails()
 		mixPanel.track("ProfilePage")
+		cleverTap.pushEvent("ProfilePage")
 	}
 	LaunchedEffect(Unit) {
 		getBuyerDetails()
@@ -260,6 +263,9 @@ fun ProfileScreen(
 						mixPanel.track("CustomerService", JSONObject().apply {
 							put("source", "Profile")
 						})
+						cleverTap.pushEvent("CustomerService", mapOf(
+							"source" to "Profile"
+						))
 					},
 				horizontalArrangement = Arrangement.spacedBy(4.dp)
 			) {

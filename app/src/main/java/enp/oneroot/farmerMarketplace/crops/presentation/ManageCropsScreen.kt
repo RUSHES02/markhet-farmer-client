@@ -46,6 +46,7 @@ import enp.oneroot.farmerMarketplace.ui.theme.surfaceColor
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.res.stringResource
+import com.clevertap.android.sdk.CleverTapAPI
 import com.mixpanel.android.mpmetrics.MixpanelAPI
 import enp.oneroot.farmerMarketplace.authentication.presentation.components.CropTile
 import enp.oneroot.farmerMarketplace.core.presentation.components.LoadingOverlay
@@ -64,14 +65,16 @@ fun ManageCropsScreen(
 	deleteCropState: CropState,
 	extraCropList: List<String> = emptyList<String>()
 ) {
-	val mixpanel: MixpanelAPI = koinInject()
+	val mixPanel: MixpanelAPI = koinInject()
+	val cleverTap: CleverTapAPI = koinInject()
 	val addedCropTypes = savedCropList.map { it.cropType }
 	val cropsNotAdded = CropTypes.entries.filterNot { it in addedCropTypes }
 	var loadingIndicator by remember {
 		mutableStateOf(false)
 	}
 	LaunchedEffect(Unit) {
-		mixpanel.track("CropManagementPage")
+		mixPanel.track("CropManagementPage")
+		cleverTap.pushEvent("CropManagementPage")
 	}
 	LaunchedEffect(deleteCropState.loading) {
 		loadingIndicator = deleteCropState.loading
@@ -113,10 +116,14 @@ fun ManageCropsScreen(
 							cropType = crop,
 							onAdd = { newCrop ->
 								addCrop(newCrop)
-								mixpanel.track("CropAdded", JSONObject().apply {
+								mixPanel.track("CropAdded", JSONObject().apply {
 									put("source", "CropManagement")
 									put("crop", crop)
 								})
+								cleverTap.pushEvent("CropAdded", mapOf(
+									"source" to "CropManagement",
+									"crop" to crop
+								))
 							}
 						)
 					}
@@ -137,9 +144,12 @@ fun ManageCropsScreen(
 							crop = crop,
 							onDelete = { cropType, cropId ->
 								onDelete(cropType, cropId)
-								mixpanel.track("CropDeleted", JSONObject().apply {
+								mixPanel.track("CropDeleted", JSONObject().apply {
 									put("crop", crop)
 								})
+								cleverTap.pushEvent("CropDeleted", mapOf(
+									"crop" to crop
+								))
 							}
 						)
 					}
