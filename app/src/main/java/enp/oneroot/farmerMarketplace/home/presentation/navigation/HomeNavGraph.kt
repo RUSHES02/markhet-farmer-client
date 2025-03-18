@@ -78,7 +78,7 @@ fun NavGraphBuilder.homeNavGraph(
 				},
 				serviceNumberState = serviceNumberState,
 				createCall = { toId, cropType, cropId ->
-					homeViewModel.createCall(
+					homeViewModel.initiateCall(
 						toId = toId,
 						cropType = cropType,
 						cropId = cropId

@@ -36,7 +36,7 @@ fun NavGraphBuilder.bookingsNavGraph(
 				updateReservationState = updateReservationState,
 				serviceNumberState = serviceNumberState,
 				createCall = { toId, cropType, cropId ->
-					bookingsViewModel.createCall(
+					bookingsViewModel.initiateCall(
 						toId = toId,
 						cropType = cropType,
 						cropId = cropId
