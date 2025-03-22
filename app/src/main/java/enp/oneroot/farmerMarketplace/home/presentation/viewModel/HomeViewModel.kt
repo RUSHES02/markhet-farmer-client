@@ -428,6 +428,7 @@ class HomeViewModel (
 	val updateCropState = _updateCropState.asStateFlow()
 	fun updateCrop(superCrop: SuperCrop){
 		viewModelScope.launch(Dispatchers.IO){
+			Log.d(TAG, "updateCrop: $superCrop")
 			_updateCropState.update { it.copy(loading = true) }
 			cropsRepository
 				.updateCrop(superCrop)

@@ -1,5 +1,6 @@
 package enp.oneroot.farmerMarketplace.home.presentation.components
 
+import android.util.Log
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -68,6 +69,8 @@ fun CropInfoCard(
 		)
 	}
 	
+	Log.d("CropInfoCard", "CropInfoCard: $cropInfoUi")
+	
 	Column(
 		modifier = modifier
 			.wrapContentHeight()
@@ -112,6 +115,9 @@ fun CropInfoCard(
 			}
 		}
 		
+		Log.d("CropInfoCard", "CropInfoCard: ${
+			if (cropInfoUi.readyToHarvest) ConfirmationState.CONFIRMED else ConfirmationState.DEFAULT
+		}")
 		RTHButton(
 			modifier = Modifier
 				.fillMaxWidth(),
@@ -119,6 +125,7 @@ fun CropInfoCard(
 			onConfirmed = {rth ->
 				when (superCrop){
 					is Banana -> {
+						Log.d("CropInfoCard", "updateCrop Banana: $rth")
 						updateCrop(superCrop.copy(isReadyToHarvest = rth))
 						mixPanel.track("BananaQuestions", JSONObject().apply {
 							put("rth", rth)
@@ -128,6 +135,7 @@ fun CropInfoCard(
 						))
 					}
 					is DryCoconut -> {
+						Log.d("CropInfoCard", "updateCrop DC: $rth")
 						updateCrop(superCrop.copy(isReadyToHarvest = rth))
 						mixPanel.track("DCQuestions", JSONObject().apply {
 							put("rth", rth)
@@ -137,6 +145,7 @@ fun CropInfoCard(
 						))
 					}
 					is TenderCoconut -> {
+						Log.d("CropInfoCard", "updateCrop TC: $rth")
 						updateCrop(superCrop.copy(isReadyToHarvest = rth))
 						mixPanel.track("TCQuestions", JSONObject().apply {
 							put("rth", rth)
@@ -146,6 +155,7 @@ fun CropInfoCard(
 						))
 					}
 					is Turmeric -> {
+						Log.d("CropInfoCard", "updateCrop Turmeric: $rth")
 						updateCrop(superCrop.copy(isReadyToHarvest = rth))
 						mixPanel.track("TurmericQuestions", JSONObject().apply {
 							put("rth", rth)
