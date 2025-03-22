@@ -24,6 +24,7 @@ import enp.oneroot.farmerMarketplace.crops.domain.modal.SuperCrop
 import enp.oneroot.farmerMarketplace.home.domain.modal.Coordinates
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -416,6 +417,7 @@ class AuthenticationViewModel(
 								.mapValues { it.value!! }
 							cleverTap.onUserLogin(profileUpdate)
 						}
+						delay(1000)
 						_authenticationState.update {
 							it.copy(
 								loading = false,

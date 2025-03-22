@@ -79,10 +79,7 @@ fun AuthDetailsScreen(
 	}
 	LaunchedEffect(authState) {
 		if (authState.success) {
-			loadingIndicator = false
 			onSuccess()
-		}else{
-			loadingIndicator = false
 		}
 	}
 	
