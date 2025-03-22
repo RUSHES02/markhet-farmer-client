@@ -51,6 +51,7 @@ import com.mixpanel.android.mpmetrics.MixpanelAPI
 import enp.oneroot.farmerMarketplace.R
 import enp.oneroot.farmerMarketplace.authentication.presentation.components.CropTile
 import enp.oneroot.farmerMarketplace.calls.presentation.state.CreateCallState
+import enp.oneroot.farmerMarketplace.calls.presentation.state.ServiceNumState
 import enp.oneroot.farmerMarketplace.core.domain.CropTypes
 import enp.oneroot.farmerMarketplace.core.domain.modal.Farmer
 import enp.oneroot.farmerMarketplace.core.presentation.components.LoadingOverlay
@@ -97,7 +98,7 @@ fun HomeScreen(
 	priceState: BuyerListState,
 	loadNextPrices: (CropTypes) -> Unit,
 	toManageCropScreen: () -> Unit,
-	callState: CreateCallState,
+	serviceNumberState: ServiceNumState,
 	createCall: (String, CropTypes, String) -> Unit,
 	clearCallState: () -> Unit,
 	deepLinkBuyerId: String? = null,
@@ -186,12 +187,12 @@ fun HomeScreen(
 	var loadingIndicator by remember {
 		mutableStateOf(false)
 	}
-	var serviceNumber by remember(callState) {
-		mutableStateOf(callState.phoneNumber)
+	var serviceNumber by remember(serviceNumberState) {
+		mutableStateOf(serviceNumberState.data)
 	}
-	LaunchedEffect(callState) {
-		if (callState.success) {
-			serviceNumber = callState.phoneNumber
+	LaunchedEffect(serviceNumberState) {
+		if (serviceNumberState.success) {
+			serviceNumber = serviceNumberState.data
 			val dialIntent = Intent(Intent.ACTION_DIAL).apply {
 				data = Uri.parse("tel:$serviceNumber")
 			}
@@ -209,8 +210,8 @@ fun HomeScreen(
 			}
 		}
 	}
-	LaunchedEffect(callState.loading) {
-		loadingIndicator = callState.loading
+	LaunchedEffect(serviceNumberState.loading) {
+		loadingIndicator = serviceNumberState.loading
 	}
 	LaunchedEffect(cropState.loading) {
 		loadingIndicator = cropState.loading
@@ -428,7 +429,7 @@ private fun HomeScreenPreview() {
 		updateCrop = { },
 		clearCropState = {},
 		farmer = Farmer(),
-		callState = CreateCallState(),
+		serviceNumberState = ServiceNumState(),
 		createCall = { a, b, c -> },
 		clearCallState = { },
 		updateCropState = CropState(),
