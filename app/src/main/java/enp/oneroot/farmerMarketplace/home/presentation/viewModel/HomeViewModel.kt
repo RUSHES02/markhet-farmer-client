@@ -485,6 +485,8 @@ class HomeViewModel (
 		}
 	}
 	
+	private val _callState = MutableStateFlow(CreateCallState())
+	val callState = _callState.asStateFlow()
 	fun initiateCall(
 		cropType: CropTypes,
 		toId: String,
@@ -492,20 +494,19 @@ class HomeViewModel (
 	){
 		viewModelScope.launch(Dispatchers.IO) {
 			_callState.update { it.copy(loading = true) }
-			getServiceNum()
-			if (serviceCallState.value.success){
-				createCall(
-					toId = toId,
-					cropType = cropType,
-					cropId = cropId,
-					serviceNumber = serviceCallState.value.data
-				)
-			}
+			getServiceNum(
+				toId = toId,
+				cropType = cropType,
+				cropId = cropId,
+			)
 		}
 	}
 	private val _serviceCallState = MutableStateFlow(ServiceNumState())
-	val serviceCallState = _serviceCallState.asStateFlow()
-	private fun getServiceNum(){
+	private fun getServiceNum(
+		cropType: CropTypes,
+		toId: String,
+		cropId: String
+	){
 		viewModelScope.launch(Dispatchers.IO) {
 			_serviceCallState.update { it.copy(loading = true) }
 			callsRepository
@@ -518,6 +519,12 @@ class HomeViewModel (
 							data = number
 						)
 					}
+					createCall(
+						toId = toId,
+						cropType = cropType,
+						cropId = cropId,
+						serviceNumber = number
+					)
 				}
 				.onError {
 					_serviceCallState.update {
@@ -530,7 +537,7 @@ class HomeViewModel (
 		}
 	}
 	
-	fun clearServiceState(){
+	fun clearCallState(){
 		_serviceCallState.update {
 			it.copy(
 				loading = false,
@@ -538,9 +545,15 @@ class HomeViewModel (
 				data = ""
 			)
 		}
+		_callState.update {
+			it.copy(
+				loading = false,
+				success = false,
+				phoneNumber = ""
+			)
+		}
 	}
 	
-	private val _callState = MutableStateFlow(CreateCallState())
 	private fun createCall(
 		toId: String,
 		cropType: CropTypes,
@@ -561,7 +574,7 @@ class HomeViewModel (
 						it.copy(
 							loading = false,
 							success = true,
-							data = call
+							phoneNumber = serviceNumber,
 						)
 					}
 				}

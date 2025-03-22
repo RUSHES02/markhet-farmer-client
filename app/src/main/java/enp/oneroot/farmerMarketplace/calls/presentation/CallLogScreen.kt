@@ -38,7 +38,7 @@ import enp.oneroot.farmerMarketplace.calls.presentation.components.CallHolder
 import enp.oneroot.farmerMarketplace.calls.presentation.components.CallHolderLoader
 import enp.oneroot.farmerMarketplace.calls.presentation.mapper.toCallHolderUi
 import enp.oneroot.farmerMarketplace.calls.presentation.state.CallRecordState
-import enp.oneroot.farmerMarketplace.calls.presentation.state.ServiceNumState
+import enp.oneroot.farmerMarketplace.calls.presentation.state.CreateCallState
 import enp.oneroot.farmerMarketplace.core.domain.CropTypes
 import enp.oneroot.farmerMarketplace.core.presentation.components.CustomAppBar
 import enp.oneroot.farmerMarketplace.core.presentation.components.CustomButton
@@ -57,9 +57,9 @@ fun CallLogScreen(
 	callRecordsState: CallRecordState,
 	getCallRecord: () -> Unit,
 	refreshCallRecord: () -> Unit,
-	serviceNumberState: ServiceNumState,
+	callState: CreateCallState,
 	createCall: (String, CropTypes, String) -> Unit,
-	clearServiceNumber: () -> Unit
+	clearCallState: () -> Unit
 ) {
 	val context = LocalContext.current
 	val mixPanel: MixpanelAPI = koinInject()
@@ -77,8 +77,8 @@ fun CallLogScreen(
 		)
 	}
 	val lazyListState = rememberLazyListState()
-	var serviceNumber by remember(serviceNumberState) {
-		mutableStateOf(serviceNumberState.data)
+	var serviceNumber by remember(callState) {
+		mutableStateOf(callState.phoneNumber)
 	}
 	
 	var isRefreshing by remember{mutableStateOf(false)}
@@ -91,24 +91,24 @@ fun CallLogScreen(
 	var loadingIndicator by remember {
 		mutableStateOf(false)
 	}
-	LaunchedEffect(serviceNumberState) {
-		if (serviceNumberState.success) {
+	LaunchedEffect(callState) {
+		if (callState.success) {
 			mixPanel.track("CustomerService", JSONObject().apply {
 				put("source", "CallLog")
 			})
 			cleverTap.pushEvent("CustomerService", mapOf(
 				"source" to "CallLog"
 			))
-			serviceNumber = serviceNumberState.data
+			serviceNumber = callState.phoneNumber
 			val dialIntent = Intent(Intent.ACTION_DIAL).apply {
 				data = Uri.parse("tel:$serviceNumber")
 			}
 			context.startActivity(dialIntent)
-			clearServiceNumber()
+			clearCallState()
 		}
 	}
-	LaunchedEffect(serviceNumberState.loading) {
-		loadingIndicator = serviceNumberState.loading
+	LaunchedEffect(callState.loading) {
+		loadingIndicator = callState.loading
 	}
 	val today = LocalDate.now()
 	val yesterday = today.minusDays(1)

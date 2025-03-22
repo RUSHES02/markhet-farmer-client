@@ -45,7 +45,7 @@ import enp.oneroot.farmerMarketplace.bookings.presentation.mapper.toBookingUi
 import enp.oneroot.farmerMarketplace.bookings.presentation.modals.BookingUi
 import enp.oneroot.farmerMarketplace.bookings.presentation.state.BookingListState
 import enp.oneroot.farmerMarketplace.bookings.presentation.state.BookingState
-import enp.oneroot.farmerMarketplace.calls.presentation.state.ServiceNumState
+import enp.oneroot.farmerMarketplace.calls.presentation.state.CreateCallState
 import enp.oneroot.farmerMarketplace.core.domain.CropTypes
 import enp.oneroot.farmerMarketplace.core.presentation.components.CustomAppBar
 import enp.oneroot.farmerMarketplace.core.presentation.components.LoadingOverlay
@@ -65,9 +65,9 @@ fun BookingsScreen(
 	getBookings: (CropTypes) -> Unit,
 	updateReservation: (String, BookingStatus) -> Unit,
 	updateReservationState: BookingState,
-	serviceNumberState: ServiceNumState,
+	serviceNumberState: CreateCallState,
 	createCall: (String, CropTypes, String) -> Unit,
-	clearServiceNumState: () -> Unit
+	clearCallState: () -> Unit
 ) {
 	val context = LocalContext.current
 	val mixPanel: MixpanelAPI = koinInject()
@@ -148,16 +148,16 @@ fun BookingsScreen(
 	}
 	
 	var serviceNumber by remember(serviceNumberState) {
-		mutableStateOf(serviceNumberState.data)
+		mutableStateOf(serviceNumberState.phoneNumber)
 	}
 	LaunchedEffect(serviceNumberState) {
 		if (serviceNumberState.success) {
-			serviceNumber = serviceNumberState.data
+			serviceNumber = serviceNumberState.phoneNumber
 			val dialIntent = Intent(Intent.ACTION_DIAL).apply {
 				data = Uri.parse("tel:$serviceNumber")
 			}
 			context.startActivity(dialIntent)
-			clearServiceNumState()
+			clearCallState()
 		}
 	}
 	LaunchedEffect(serviceNumberState.loading) {
