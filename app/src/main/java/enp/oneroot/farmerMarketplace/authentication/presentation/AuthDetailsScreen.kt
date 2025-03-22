@@ -79,10 +79,7 @@ fun AuthDetailsScreen(
 	}
 	LaunchedEffect(authState) {
 		if (authState.success) {
-			loadingIndicator = false
 			onSuccess()
-		}else{
-			loadingIndicator = false
 		}
 	}
 	
@@ -143,7 +140,7 @@ fun AuthDetailsScreen(
 				),
 			)
 			
-			if (pincode.length == 6) {
+			if (villageList.isNotEmpty()) {
 				CustomDropDown(
 					menuList = villageList.map { it.village.toString() },
 					onValueChange = {

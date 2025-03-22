@@ -1,5 +1,7 @@
 package enp.oneroot.farmerMarketplace.home.domain.util
 
+import android.util.Log
+
 
 object ProgressCheck{
 	fun countNullProperties(data: Any): Int {
@@ -17,6 +19,7 @@ object ProgressCheck{
 	fun calculateProgress(data: Any): Float {
 		val totalProperties = countTotalProperties(data)
 		val nullProperties = countNullProperties(data)
+		Log.d("progress", "total: $totalProperties, null: $nullProperties")
 		return (totalProperties - nullProperties) / totalProperties.toFloat()
 	}
 }

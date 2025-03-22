@@ -98,7 +98,6 @@ class AuthenticationRepositoryImpl(
 	override suspend fun updateTokens(
 		farmerId: String,
 		fcmToken: String,
-		deviceId: String
 	): Result<Unit, NetworkError> {
 		val response = authDataSource
 			.updateFcmToken(
@@ -107,13 +106,13 @@ class AuthenticationRepositoryImpl(
 					fcmToken = fcmToken
 				)
 			)
-		authDataSource
-			.updateDeviceId(
-				id = farmerId,
-				request = UpdateDeviceIdRequest(
-					deviceId = deviceId
-				)
-			)
+//		authDataSource
+//			.updateDeviceId(
+//				id = farmerId,
+//				request = UpdateDeviceIdRequest(
+//					deviceId = deviceId
+//				)
+//			)
 		return response
 	}
 	

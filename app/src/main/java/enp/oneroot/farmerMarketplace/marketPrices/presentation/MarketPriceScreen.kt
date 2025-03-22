@@ -20,6 +20,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.clevertap.android.sdk.CleverTapAPI
 import com.mixpanel.android.mpmetrics.MixpanelAPI
 import enp.oneroot.farmerMarketplace.core.domain.CropTypes
 import enp.oneroot.farmerMarketplace.core.presentation.components.CropsTabLayout
@@ -42,6 +43,8 @@ fun MarketPriceScreen(
 	onBackClick: () -> Unit,
 ) {
 	val mixPanel: MixpanelAPI = koinInject()
+	val cleverTap: CleverTapAPI = koinInject()
+	
 	val context = LocalContext.current
 	var selectedTab by remember {
 		mutableStateOf(savedCropListState.cropList.firstOrNull() ?: Crop())
@@ -63,6 +66,9 @@ fun MarketPriceScreen(
 			mixPanel.track("MarketPricePage", JSONObject().apply {
 				put("crop", selectedTab.cropType)
 			})
+			cleverTap.pushEvent("MarketPricePage", mapOf(
+				"crop" to selectedTab.cropType
+			))
 			getMarketPrice(selectedTab.cropType!!)
 		}
 	}

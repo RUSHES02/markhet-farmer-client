@@ -12,6 +12,7 @@ import androidx.core.net.toUri
 import com.google.firebase.messaging.FirebaseMessagingService
 import com.google.firebase.messaging.RemoteMessage
 import enp.oneroot.farmerMarketplace.R
+import java.util.UUID
 
 /**
  * MyFirebaseMessagingService
@@ -115,10 +116,11 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
             setPackage(packageName)
             flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP
         }
+        val requestCode = (System.currentTimeMillis() % Int.MAX_VALUE).toInt()
         
         val pendingIntent = PendingIntent.getActivity(
             this,
-            0,
+            requestCode,
             intent,
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
@@ -139,7 +141,7 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
         ) {
             return
         }
-        val notificationId = System.currentTimeMillis().toInt()
+        val notificationId = UUID.randomUUID().hashCode()
         notificationManager.notify(notificationId, notificationBuilder.build())
     }
 }

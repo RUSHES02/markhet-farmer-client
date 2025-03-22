@@ -29,6 +29,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.clevertap.android.sdk.CleverTapAPI
 import com.mixpanel.android.mpmetrics.MixpanelAPI
 import enp.oneroot.farmerMarketplace.R
 import enp.oneroot.farmerMarketplace.core.presentation.components.ButtonType
@@ -57,6 +58,7 @@ fun BananaQuestionContainer(
 ){
 	
 	val mixPanel: MixpanelAPI = koinInject()
+	val cleverTap: CleverTapAPI = koinInject()
 	val context = LocalContext.current
 	var bananaObject by remember {
 		mutableStateOf(banana)
@@ -68,6 +70,9 @@ fun BananaQuestionContainer(
 		mixPanel.track("BananaQuestions", JSONObject().apply {
 			put("stage", "Step1")
 		})
+		cleverTap.pushEvent("BananaQuestions", mapOf(
+			"stage" to "Step1"
+		))
 	}
 	Box(
 	
@@ -84,6 +89,9 @@ fun BananaQuestionContainer(
 					mixPanel.track("BananaQuestions", JSONObject().apply {
 						put("stage", "Step2")
 					})
+					cleverTap.pushEvent("BananaQuestions", mapOf(
+						"stage" to "Step2"
+					))
 				},
 				banana = bananaObject
 			)
@@ -100,6 +108,9 @@ fun BananaQuestionContainer(
 					mixPanel.track("BananaQuestions", JSONObject().apply {
 						put("stage", "Submit")
 					})
+					cleverTap.pushEvent("BananaQuestions", mapOf(
+						"stage" to "Submit"
+					))
 				},
 				onBack = {
 					slide = 1

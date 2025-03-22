@@ -17,6 +17,7 @@ import io.ktor.client.plugins.logging.ANDROID
 import io.ktor.client.plugins.logging.LogLevel
 import io.ktor.client.plugins.logging.Logger
 import io.ktor.client.plugins.logging.Logging
+import io.ktor.client.request.header
 import io.ktor.client.request.post
 import io.ktor.client.request.setBody
 import io.ktor.http.ContentType
@@ -30,12 +31,37 @@ import kotlin.time.Duration.Companion.seconds
 
 object HttpClientFactory {
 	private val mutex = Mutex()
+	/**
+	 * Creates and configures an [HttpClient] for making API requests, including token refresh handling.
+	 *
+	 * This function sets up two HTTP clients:
+	 * 1. **refreshClient:** Used specifically for refreshing access tokens.
+	 * 2. **client:** The main HTTP client used for general API requests.
+	 *
+	 * The `client` is configured with:
+	 *   - Logging: Logs all requests and responses.
+	 *   - Content Negotiation: Handles JSON serialization and deserialization.
+	 *   - Authentication: Uses Bearer token authentication with automatic token refresh.
+	 *   - Default Request Settings: Sets the default content type to `application/json`.
+	 *
+	 * The `refreshClient` is configured with:
+	 *    - Content Negotiation: Handles JSON serialization and deserialization.
+	 *    - Timeout: Sets connect, request and socket timeouts to 60 seconds.
+	 *
+	 * **Token Refresh Logic:**
+	 *   - The `refreshTokens` block within the `Auth` plugin handles the token refresh process.
+	 *   - It first checks if a refresh token is available. If not, it clears the stored tokens and throws an exception.
+	 *   - It makes a `POST` request to the `/auth/refresh` endpoint with the refresh token.
+	 *   - If the request is successful, it updates the stored access and refresh tokens.
+	 *   - If the request fails or an exception occurs, it clears the stored tokens and throws an exception.
+	 *   - It uses a `Mutex` to ensure that only one token refresh request is active
+	 */
 	fun create (
 		engine: HttpClientEngine,
 		tokenManager: TokenManager,
 	): HttpClient {
-//		val TAG = "HttpClientFactory"
 		
+		// Http client for refresh tokens
 		val refreshClient = HttpClient(engine) {
 			install(ContentNegotiation) {
 				json(
@@ -54,6 +80,7 @@ object HttpClientFactory {
 			}
 		}
 		
+		// Http client for main requests
 		val client = HttpClient(engine){
 			install(Logging){
 				level = LogLevel.ALL
@@ -71,41 +98,45 @@ object HttpClientFactory {
 				)
 			}
 			
-			install(HttpTimeout) {
-				connectTimeoutMillis = 60.seconds.inWholeMilliseconds
-				requestTimeoutMillis = 60.seconds.inWholeMilliseconds
-				socketTimeoutMillis = 60.seconds.inWholeMilliseconds
-			}
-			
 			defaultRequest {
 				contentType(ContentType.Application.Json)
+				val accessToken = tokenManager.getAccessToken()
+				if (!accessToken.isNullOrBlank()) {
+					Log.d("HttpClient", "Adding Authorization Header: Bearer $accessToken")
+					header("Authorization", "Bearer $accessToken")
+				} else {
+					Log.d("HttpClient", "No access token found, request sent without Authorization header!")
+				}
 			}
 			
 			install(Auth){
+				
 				bearer {
 					loadTokens {
 						val accessToken: String? = tokenManager.getAccessToken()
 						val refreshToken = tokenManager.getRefreshToken()
-						
-						if (accessToken != null && refreshToken != null) {
+
+//						if (accessToken != null && refreshToken != null) {
+						accessToken?.let {
 							BearerTokens(
 								accessToken = accessToken,
-								refreshToken = refreshToken
+								refreshToken = refreshToken!!
 							)
-						} else {
-							// Handle case when tokens are not available
-							Log.d("HttpClient", "ApiCall Error: Tokens are null, cannot load BearerTokens")
-							throw Throwable("Tokens are null, cannot load BearerTokens")
 						}
+//						} else {
+//							// Handle case when tokens are not available
+//							Log.d("HttpClient", "loadTokens: Tokens are null $accessToken")
+//							throw Throwable("Tokens are null, cannot load BearerTokens")
+//						}
 					}
 					refreshTokens {
 						mutex.withLock {
 							val refreshToken = tokenManager.getRefreshToken()
+							val accessToken = tokenManager.getAccessToken()
+							Log.d("HttpClient", "refreshTokens: $accessToken")
 							try {
-								Log.d("HttpClient", "refreshTokens1: $refreshToken")
 								if (refreshToken.isNullOrBlank()) {
-									tokenManager.clearToken()
-									Log.d("HttpClient", "refreshTokens2: $refreshToken")
+									Log.d("HttpClient", "refreshTokens: Refresh token is null")
 									throw Throwable("Refresh token is null")
 								}
 								
@@ -119,12 +150,10 @@ object HttpClientFactory {
 								}
 								when (result){
 									is Result.Error -> {
-										Log.e("HttpClient", "Refresh Error: ${result.error.message}")
-										tokenManager.clearToken()
 										null
 									}
 									is Result.Success -> {
-										Log.d("HttpClient", "Refresh Success: ${result.data.data.refreshToken}")
+										Log.d("HttpClient", "refreshTokens: ${result.data.data.accessToken}")
 										tokenManager.saveAccessTokens(
 											accessToken = result.data.data.accessToken,
 											refreshToken = result.data.data.refreshToken
@@ -137,8 +166,7 @@ object HttpClientFactory {
 								}
 								
 							} catch (e: Exception){
-								Log.d("HttpClient", "${e.message}")
-								tokenManager.clearToken()
+								Log.d("HttpClient", "refreshTokens: ${e.message}")
 								throw Throwable("Failed to refresh tokens")
 							}
 							finally {
@@ -150,7 +178,13 @@ object HttpClientFactory {
 					
 					sendWithoutRequest { request ->
 						val accessToken = tokenManager.getAccessToken()
+						Log.d("HttpClient", "sendWithoutToken: $accessToken")
+						Log.d("HttpClient", "sendWithoutToken: ${accessToken != null && (
+							request.url.host == "ec2-43-204-114-19.ap-south-1.compute.amazonaws.com" &&
+								request.url.port == 8001 || request.url.port == 8000
+							)}")
 						accessToken != null && (
+							
 							request.url.host == "ec2-43-204-114-19.ap-south-1.compute.amazonaws.com" &&
 								request.url.port == 8001 || request.url.port == 8000
 							)

@@ -32,6 +32,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
+import com.clevertap.android.sdk.CleverTapAPI
 import com.mixpanel.android.mpmetrics.MixpanelAPI
 import enp.oneroot.farmerMarketplace.BuildConfig
 import enp.oneroot.farmerMarketplace.R
@@ -44,7 +45,7 @@ import enp.oneroot.farmerMarketplace.bookings.presentation.mapper.toBookingUi
 import enp.oneroot.farmerMarketplace.bookings.presentation.modals.BookingUi
 import enp.oneroot.farmerMarketplace.bookings.presentation.state.BookingListState
 import enp.oneroot.farmerMarketplace.bookings.presentation.state.BookingState
-import enp.oneroot.farmerMarketplace.calls.presentation.state.ServiceNumState
+import enp.oneroot.farmerMarketplace.calls.presentation.state.CreateCallState
 import enp.oneroot.farmerMarketplace.core.domain.CropTypes
 import enp.oneroot.farmerMarketplace.core.presentation.components.CustomAppBar
 import enp.oneroot.farmerMarketplace.core.presentation.components.LoadingOverlay
@@ -64,14 +65,16 @@ fun BookingsScreen(
 	getBookings: (CropTypes) -> Unit,
 	updateReservation: (String, BookingStatus) -> Unit,
 	updateReservationState: BookingState,
-	serviceNumberState: ServiceNumState,
+	serviceNumberState: CreateCallState,
 	createCall: (String, CropTypes, String) -> Unit,
-	clearServiceNumState: () -> Unit
+	clearCallState: () -> Unit
 ) {
 	val context = LocalContext.current
 	val mixPanel: MixpanelAPI = koinInject()
+	val cleverTap: CleverTapAPI = koinInject()
 	LaunchedEffect(Unit) {
 		mixPanel.track("BookingsPage")
+		cleverTap.pushEvent("BookingsPage")
 	}
 	
 	var selectedTab by remember {
@@ -145,16 +148,16 @@ fun BookingsScreen(
 	}
 	
 	var serviceNumber by remember(serviceNumberState) {
-		mutableStateOf(serviceNumberState.data)
+		mutableStateOf(serviceNumberState.phoneNumber)
 	}
 	LaunchedEffect(serviceNumberState) {
 		if (serviceNumberState.success) {
-			serviceNumber = serviceNumberState.data
+			serviceNumber = serviceNumberState.phoneNumber
 			val dialIntent = Intent(Intent.ACTION_DIAL).apply {
 				data = Uri.parse("tel:$serviceNumber")
 			}
 			context.startActivity(dialIntent)
-			clearServiceNumState()
+			clearCallState()
 		}
 	}
 	LaunchedEffect(serviceNumberState.loading) {
@@ -174,6 +177,9 @@ fun BookingsScreen(
 					mixPanel.track("CustomerService", JSONObject().apply {
 						put("source", "Bookings")
 					})
+					cleverTap.pushEvent("CustomerService", mapOf(
+						"source" to "Bookings"
+					))
 				}
 			)	
 		}
@@ -229,6 +235,9 @@ fun BookingsScreen(
 									mixPanel.track("Call", JSONObject().apply {
 										put("source", "BookingHolder")
 									})
+									cleverTap.pushEvent("Call", mapOf(
+										"source" to "BookingHolder"
+									))
 								},
 							)
 						}

@@ -20,6 +20,7 @@ import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -51,13 +52,21 @@ enum class ConfirmationState {
 @Composable
 fun RTHButton(
 	modifier: Modifier = Modifier.fillMaxWidth(),
-	dragSize: Dp = 50.dp, // Height of the draggable control
+	dragSize: Dp = 50.dp,
 	initialConfirmationState: ConfirmationState = ConfirmationState.DEFAULT,
 	onConfirmed: (Boolean) -> Unit = {}
 ) {
-	val swipeableState = rememberSwipeableState(initialValue = initialConfirmationState)
+	val rememberedState = rememberUpdatedState(initialConfirmationState) // Ensure updates are tracked
+	val swipeableState = remember { SwipeableState(initialConfirmationState) } // Don't use rememberSwipeableState
 	var isInitialLaunch by remember { mutableStateOf(true) }
 	val trackWidth = remember { mutableStateOf(0) }
+	
+	LaunchedEffect(rememberedState.value) {
+		// Ensures the state updates when the prop changes
+		if (swipeableState.currentValue != rememberedState.value) {
+			swipeableState.animateTo(rememberedState.value)
+		}
+	}
 	
 	val dragSizePx = with(LocalDensity.current) { dragSize.toPx() }
 	val sizePx = with(LocalDensity.current) { trackWidth.value - dragSizePx }
@@ -141,13 +150,14 @@ fun RTHButton(
 	
 	// Trigger onConfirmed callback when state changes to CONFIRMED
 	LaunchedEffect(swipeableState.currentValue) {
-		if (isInitialLaunch) {
-			isInitialLaunch = false
-		} else {
+		if (!isInitialLaunch) {
 			onConfirmed(swipeableState.currentValue == ConfirmationState.CONFIRMED)
+		} else {
+			isInitialLaunch = false
 		}
 	}
 }
+
 
 @Composable
 private fun DraggableControl(

@@ -1,6 +1,7 @@
 package enp.oneroot.farmerMarketplace.core.di
 
 import androidx.room.Room
+import com.clevertap.android.sdk.CleverTapAPI
 import com.mixpanel.android.mpmetrics.MixpanelAPI
 import enp.oneroot.farmerMarketplace.BuildConfig
 import enp.oneroot.farmerMarketplace.core.data.local.CropTypeManager
@@ -24,6 +25,10 @@ import org.koin.dsl.module
 val appModule = module {
 	single {
 		MixpanelAPI.getInstance(androidContext(), BuildConfig.MIXPANEL, false)
+	}
+	single {
+		CleverTapAPI.setDebugLevel(CleverTapAPI.LogLevel.DEBUG)
+		CleverTapAPI.getDefaultInstance(androidContext())
 	}
 	singleOf(::TokenManager)
 	singleOf(::CropTypeManager)

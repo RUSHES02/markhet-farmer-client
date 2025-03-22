@@ -30,6 +30,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.clevertap.android.sdk.CleverTapAPI
 import com.mixpanel.android.mpmetrics.MixpanelAPI
 import enp.oneroot.farmerMarketplace.BuildConfig
 import enp.oneroot.farmerMarketplace.R
@@ -37,7 +38,7 @@ import enp.oneroot.farmerMarketplace.calls.presentation.components.CallHolder
 import enp.oneroot.farmerMarketplace.calls.presentation.components.CallHolderLoader
 import enp.oneroot.farmerMarketplace.calls.presentation.mapper.toCallHolderUi
 import enp.oneroot.farmerMarketplace.calls.presentation.state.CallRecordState
-import enp.oneroot.farmerMarketplace.calls.presentation.state.ServiceNumState
+import enp.oneroot.farmerMarketplace.calls.presentation.state.CreateCallState
 import enp.oneroot.farmerMarketplace.core.domain.CropTypes
 import enp.oneroot.farmerMarketplace.core.presentation.components.CustomAppBar
 import enp.oneroot.farmerMarketplace.core.presentation.components.CustomButton
@@ -56,15 +57,17 @@ fun CallLogScreen(
 	callRecordsState: CallRecordState,
 	getCallRecord: () -> Unit,
 	refreshCallRecord: () -> Unit,
-	serviceNumberState: ServiceNumState,
+	callState: CreateCallState,
 	createCall: (String, CropTypes, String) -> Unit,
-	clearServiceNumber: () -> Unit
+	clearCallState: () -> Unit
 ) {
 	val context = LocalContext.current
 	val mixPanel: MixpanelAPI = koinInject()
+	val cleverTap: CleverTapAPI = koinInject()
 	
 	LaunchedEffect(Unit) {
 		mixPanel.track("CallLogPage")
+		cleverTap.pushEvent("CallLogPage")
 	}
 	var callRecordList = remember(callRecordsState.calls) {
 		mutableStateOf(
@@ -74,8 +77,8 @@ fun CallLogScreen(
 		)
 	}
 	val lazyListState = rememberLazyListState()
-	var serviceNumber by remember(serviceNumberState) {
-		mutableStateOf(serviceNumberState.data)
+	var serviceNumber by remember(callState) {
+		mutableStateOf(callState.phoneNumber)
 	}
 	
 	var isRefreshing by remember{mutableStateOf(false)}
@@ -88,21 +91,24 @@ fun CallLogScreen(
 	var loadingIndicator by remember {
 		mutableStateOf(false)
 	}
-	LaunchedEffect(serviceNumberState) {
-		if (serviceNumberState.success) {
+	LaunchedEffect(callState) {
+		if (callState.success) {
 			mixPanel.track("CustomerService", JSONObject().apply {
 				put("source", "CallLog")
 			})
-			serviceNumber = serviceNumberState.data
+			cleverTap.pushEvent("CustomerService", mapOf(
+				"source" to "CallLog"
+			))
+			serviceNumber = callState.phoneNumber
 			val dialIntent = Intent(Intent.ACTION_DIAL).apply {
 				data = Uri.parse("tel:$serviceNumber")
 			}
 			context.startActivity(dialIntent)
-			clearServiceNumber()
+			clearCallState()
 		}
 	}
-	LaunchedEffect(serviceNumberState.loading) {
-		loadingIndicator = serviceNumberState.loading
+	LaunchedEffect(callState.loading) {
+		loadingIndicator = callState.loading
 	}
 	val today = LocalDate.now()
 	val yesterday = today.minusDays(1)
@@ -126,6 +132,7 @@ fun CallLogScreen(
 				isRefreshing = isRefreshing,
 				onRefresh = {
 					mixPanel.track("PullToRefresh")
+					cleverTap.pushEvent("PullToRefresh")
 					refreshCallRecord()
 				},
 				state = pullToRefreshState,
@@ -159,6 +166,9 @@ fun CallLogScreen(
 								mixPanel.track("CustomerService", JSONObject().apply {
 									put("source", "CallLog")
 								})
+								cleverTap.pushEvent("CustomerService", mapOf(
+									"source" to "CallLog"
+								))
 							},
 							icon = R.drawable.ic_customer_sup
 						)
@@ -197,6 +207,9 @@ fun CallLogScreen(
 								mixPanel.track("Call", JSONObject().apply {
 									put("source", "CallHolder")
 								})
+								cleverTap.pushEvent("Call", mapOf(
+									"source" to "CallHolder"
+								))
 							},
 						)
 					}

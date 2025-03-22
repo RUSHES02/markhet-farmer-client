@@ -33,6 +33,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.clevertap.android.sdk.CleverTapAPI
 import com.mixpanel.android.mpmetrics.MixpanelAPI
 import enp.oneroot.farmerMarketplace.R
 import enp.oneroot.farmerMarketplace.core.presentation.components.ButtonType
@@ -58,6 +59,8 @@ fun TurmericQuestionContainer(
 	updateCrop: (SuperCrop) -> Unit
 ){
 	val mixPanel: MixpanelAPI = koinInject()
+	val cleverTap: CleverTapAPI = koinInject()
+	
 	val TAG = "TurmericQues"
 	var turmericObject by remember {
 		mutableStateOf(turmeric)
@@ -72,6 +75,9 @@ fun TurmericQuestionContainer(
 		mixPanel.track("TurmericQuestions", JSONObject().apply {
 			put("stage", "Step1")
 		})
+		cleverTap.pushEvent("TurmericQuestions", mapOf(
+			"stage" to "Step1"
+		))
 	}
 	Box(
 	
@@ -89,6 +95,9 @@ fun TurmericQuestionContainer(
 					mixPanel.track("TurmericQuestions", JSONObject().apply {
 						put("stage", "Step2")
 					})
+					cleverTap.pushEvent("TurmericQuestions", mapOf(
+						"stage" to "Step2"
+					))
 				},
 				turmeric = turmericObject
 			)
@@ -105,6 +114,9 @@ fun TurmericQuestionContainer(
 					mixPanel.track("TurmericQuestions", JSONObject().apply {
 						put("stage", "Submit")
 					})
+					cleverTap.pushEvent("TurmericQuestions", mapOf(
+						"stage" to "Submit"
+					))
 				},
 				onBack = {
 					slide = 1

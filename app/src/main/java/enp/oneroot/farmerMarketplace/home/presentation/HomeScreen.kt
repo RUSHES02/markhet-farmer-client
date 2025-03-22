@@ -44,12 +44,13 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.clevertap.android.sdk.CleverTapAPI
 import com.google.accompanist.permissions.ExperimentalPermissionsApi
 import com.google.accompanist.permissions.rememberMultiplePermissionsState
 import com.mixpanel.android.mpmetrics.MixpanelAPI
 import enp.oneroot.farmerMarketplace.R
 import enp.oneroot.farmerMarketplace.authentication.presentation.components.CropTile
-import enp.oneroot.farmerMarketplace.calls.presentation.state.ServiceNumState
+import enp.oneroot.farmerMarketplace.calls.presentation.state.CreateCallState
 import enp.oneroot.farmerMarketplace.core.domain.CropTypes
 import enp.oneroot.farmerMarketplace.core.domain.modal.Farmer
 import enp.oneroot.farmerMarketplace.core.presentation.components.LoadingOverlay
@@ -96,25 +97,23 @@ fun HomeScreen(
 	priceState: BuyerListState,
 	loadNextPrices: (CropTypes) -> Unit,
 	toManageCropScreen: () -> Unit,
-	serviceNumberState: ServiceNumState,
+	callState: CreateCallState,
 	createCall: (String, CropTypes, String) -> Unit,
-	clearServiceNumState: () -> Unit,
+	clearCallState: () -> Unit,
 	deepLinkBuyerId: String? = null,
 	getBuyerRecom: (String) -> Unit,
 	buyerRecomState: BuyerNotiState,
 	toMarketPrices: () -> Unit
 ) {
 	val mixPanel: MixpanelAPI = koinInject()
+	val cleverTap: CleverTapAPI = koinInject()
 	LaunchedEffect(isFirstSession) {
-		if (isFirstSession){
-			mixPanel.track("HomePage", JSONObject().apply {
-				put("firstSession", true)
-			})
-		}else {
-			mixPanel.track("HomePage", JSONObject().apply {
-				put("firstSession", false)
-			})
-		}
+		mixPanel.track("HomePage", JSONObject().apply {
+			put("firstSession", isFirstSession)
+		})
+		cleverTap.pushEvent("HomePage", mapOf(
+			"firstSession" to isFirstSession
+		))
 	}
 	val context = LocalContext.current
 	
@@ -187,17 +186,17 @@ fun HomeScreen(
 	var loadingIndicator by remember {
 		mutableStateOf(false)
 	}
-	var serviceNumber by remember(serviceNumberState) {
-		mutableStateOf(serviceNumberState.data)
+	var serviceNumber by remember(callState) {
+		mutableStateOf(callState.phoneNumber)
 	}
-	LaunchedEffect(serviceNumberState) {
-		if (serviceNumberState.success) {
-			serviceNumber = serviceNumberState.data
+	LaunchedEffect(callState) {
+		if (callState.success) {
+			serviceNumber = callState.phoneNumber
 			val dialIntent = Intent(Intent.ACTION_DIAL).apply {
 				data = Uri.parse("tel:$serviceNumber")
 			}
 			context.startActivity(dialIntent)
-			clearServiceNumState()
+			clearCallState()
 		}
 	}
 	LaunchedEffect(updateCropState.loading) {
@@ -210,8 +209,8 @@ fun HomeScreen(
 			}
 		}
 	}
-	LaunchedEffect(serviceNumberState.loading) {
-		loadingIndicator = serviceNumberState.loading
+	LaunchedEffect(callState.loading) {
+		loadingIndicator = callState.loading
 	}
 	LaunchedEffect(cropState.loading) {
 		loadingIndicator = cropState.loading
@@ -274,6 +273,9 @@ fun HomeScreen(
 				mixPanel.track("Call", JSONObject().apply {
 					put("source", "Recommendation")
 				})
+				cleverTap.pushEvent("Call", mapOf(
+					"source" to "Recommendation"
+				))
 			},
 			buyerOverviewUI =   buyerRecommendationState.data!!.toBuyerOverUi(context)
 		)
@@ -426,9 +428,9 @@ private fun HomeScreenPreview() {
 		updateCrop = { },
 		clearCropState = {},
 		farmer = Farmer(),
-		serviceNumberState = ServiceNumState(),
+		callState = CreateCallState(),
 		createCall = { a, b, c -> },
-		clearServiceNumState = { },
+		clearCallState = { },
 		updateCropState = CropState(),
 		isFirstSession = false,
 		updateFarmsState = UpdateFarmsState(),

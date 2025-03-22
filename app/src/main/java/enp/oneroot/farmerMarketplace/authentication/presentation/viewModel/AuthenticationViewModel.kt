@@ -3,8 +3,10 @@ package enp.oneroot.farmerMarketplace.authentication.presentation.viewModel
 import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.clevertap.android.sdk.CleverTapAPI
 import com.mixpanel.android.mpmetrics.MixpanelAPI
 import enp.oneroot.farmerMarketplace.authentication.domain.AuthenticationRepository
+import enp.oneroot.farmerMarketplace.authentication.domain.modal.Auth
 import enp.oneroot.farmerMarketplace.authentication.domain.modal.PincodeInfo
 import enp.oneroot.farmerMarketplace.authentication.presentation.state.AuthenticationState
 import enp.oneroot.farmerMarketplace.authentication.presentation.state.OnBoardingUserSate
@@ -22,12 +24,14 @@ import enp.oneroot.farmerMarketplace.crops.domain.modal.SuperCrop
 import enp.oneroot.farmerMarketplace.home.domain.modal.Coordinates
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import org.json.JSONObject
 
 class AuthenticationViewModel(
@@ -35,7 +39,8 @@ class AuthenticationViewModel(
 	private val cropsRepository: CropsRepository,
 	private val tokenManager: TokenManager,
 	private val coordinateManager: FarmerCoordinateManager,
-	private val mixpanel: MixpanelAPI
+	private val mixpanel: MixpanelAPI,
+	private val cleverTap: CleverTapAPI
 ): ViewModel() {
 //	private var client: StreamVideo? = null
 	
@@ -276,40 +281,12 @@ class AuthenticationViewModel(
 								)
 							)
 						}
-						if (auth.status != 404) {
-							_authenticationState.update {
-								it.copy(
-									auth = auth,
-									state = auth.status
-								)
-							}
-							tokenManager.saveAccessTokens(
-								accessToken = auth.accessToken!!,
-								refreshToken = auth.refreshToken!!
-							)
-							tokenManager.saveFcmToken(
+						if (auth.status != 404) { //if the user is already registered
+							
+							loginUser(
+								auth = auth,
 								fcmToken = fcmToken
 							)
-							
-							getCoordinates("${auth.farmer.village!!}, ${auth.farmer.pincode}")
-							getFarm()
-							saveUser()
-							updateFcmToken(
-								farmerId = auth.farmer.farmerId!!,
-								fcmToken = fcmToken,
-								deviceId = deviceId
-							)
-							mixpanel.identify(auth.farmer.farmerId, true)
-							mixpanel.people.set("name", auth.farmer.name)
-							mixpanel.people.set("mobileNumber", auth.farmer.mobileNumber)
-							mixpanel.people.set("village", auth.farmer.village)
-							mixpanel.people.set("language", auth.farmer.language)
-							_authenticationState.update {
-								it.copy(
-									loading = false,
-									success = true,
-								)
-							}
 						}else{
 							_authenticationState.update {
 								it.copy(
@@ -330,6 +307,57 @@ class AuthenticationViewModel(
 						}
 						_events.send(ErrorEvent.Error(it))
 					}
+			}
+		}
+	}
+	
+	private fun loginUser(auth: Auth, fcmToken: String) {
+		viewModelScope.launch(Dispatchers.IO) {
+			//save the access tokens
+			withContext(Dispatchers.IO) {
+				
+				tokenManager.saveAccessTokens(
+					accessToken = auth.accessToken!!,
+					refreshToken = auth.refreshToken!!
+				)
+				tokenManager.saveFcmToken(fcmToken)
+			}
+			//save the crop selected by the buyer
+			//
+			getCoordinates("${auth.farmer.village!!}, ${auth.farmer.pincode}")
+//			priceRepository.getDailyPrice()
+			_authenticationState.update {
+				it.copy(
+					auth = auth,
+				)
+			}
+			updateFcmToken(
+				farmerId = auth.farmer.farmerId!!,
+				fcmToken = fcmToken
+			)
+			saveUser()
+			mixpanel.identify(auth.farmer.farmerId, true)
+			mixpanel.people.set("name", auth.farmer.name)
+			mixpanel.people.set("mobileNumber", auth.farmer.mobileNumber)
+			mixpanel.people.set("village", auth.farmer.village)
+			mixpanel.people.set("language", auth.farmer.language)
+			auth.farmer.let { farmer ->
+				val profileUpdate = mapOf(
+					"Identity" to farmer.farmerId,
+					"Name" to farmer.name,
+					"Phone" to farmer.mobileNumber,
+					"Village" to farmer.village,
+					"Language" to farmer.language
+				).filterValues { it != null }
+					.mapValues { it.value!! }
+				cleverTap.onUserLogin(profileUpdate)
+			}
+			_authenticationState.update {
+				it.copy(
+					loading = false,
+					success = true,
+					state = auth.status
+				)
 			}
 		}
 	}
@@ -378,6 +406,18 @@ class AuthenticationViewModel(
 						mixpanel.track("RegistrationPage", JSONObject().apply {
 							put("success", true)
 						})
+						auth.farmer.let { farmer ->
+							val profileUpdate = mapOf(
+								"Identity" to farmer.farmerId,
+								"Name" to farmer.name,
+								"Phone" to farmer.mobileNumber,
+								"Village" to farmer.village,
+								"Language" to farmer.language
+							).filterValues { it != null }
+								.mapValues { it.value!! }
+							cleverTap.onUserLogin(profileUpdate)
+						}
+						delay(1000)
 						_authenticationState.update {
 							it.copy(
 								loading = false,
@@ -461,13 +501,11 @@ class AuthenticationViewModel(
 	private suspend fun updateFcmToken(
 		farmerId: String,
 		fcmToken: String,
-		deviceId: String
 	){
 		authenticationRepository
 			.updateTokens(
 				farmerId = farmerId,
 				fcmToken = fcmToken,
-				deviceId = deviceId
 			)
 	}
 	

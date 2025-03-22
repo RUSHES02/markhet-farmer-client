@@ -1,5 +1,6 @@
 package enp.oneroot.farmerMarketplace.home.presentation.components
 
+import android.util.Log
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -25,6 +26,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.clevertap.android.sdk.CleverTapAPI
 import com.mixpanel.android.mpmetrics.MixpanelAPI
 import enp.oneroot.farmerMarketplace.R
 import enp.oneroot.farmerMarketplace.core.presentation.components.CustomButton
@@ -49,6 +51,7 @@ fun CropInfoCard(
 	updateCrop: (SuperCrop) -> Unit
 ) {
 	val mixPanel: MixpanelAPI = koinInject()
+	val cleverTap: CleverTapAPI = koinInject()
 	val cropInfoUi = superCrop.toCropInfoUi()
 	
 	var questionDialog by remember {
@@ -65,6 +68,8 @@ fun CropInfoCard(
 			}
 		)
 	}
+	
+	Log.d("CropInfoCard", "CropInfoCard: $cropInfoUi")
 	
 	Column(
 		modifier = modifier
@@ -110,6 +115,9 @@ fun CropInfoCard(
 			}
 		}
 		
+		Log.d("CropInfoCard", "CropInfoCard: ${
+			if (cropInfoUi.readyToHarvest) ConfirmationState.CONFIRMED else ConfirmationState.DEFAULT
+		}")
 		RTHButton(
 			modifier = Modifier
 				.fillMaxWidth(),
@@ -117,28 +125,44 @@ fun CropInfoCard(
 			onConfirmed = {rth ->
 				when (superCrop){
 					is Banana -> {
+						Log.d("CropInfoCard", "updateCrop Banana: $rth")
 						updateCrop(superCrop.copy(isReadyToHarvest = rth))
 						mixPanel.track("BananaQuestions", JSONObject().apply {
 							put("rth", rth)
 						})
+						cleverTap.pushEvent("BananaQuestions", mapOf(
+							"rth" to rth
+						))
 					}
 					is DryCoconut -> {
+						Log.d("CropInfoCard", "updateCrop DC: $rth")
 						updateCrop(superCrop.copy(isReadyToHarvest = rth))
 						mixPanel.track("DCQuestions", JSONObject().apply {
 							put("rth", rth)
 						})
+						cleverTap.pushEvent("DCQuestions", mapOf(
+							"rth" to rth
+						))
 					}
 					is TenderCoconut -> {
+						Log.d("CropInfoCard", "updateCrop TC: $rth")
 						updateCrop(superCrop.copy(isReadyToHarvest = rth))
 						mixPanel.track("TCQuestions", JSONObject().apply {
 							put("rth", rth)
 						})
+						cleverTap.pushEvent("TCQuestions", mapOf(
+							"rth" to rth
+						))
 					}
 					is Turmeric -> {
+						Log.d("CropInfoCard", "updateCrop Turmeric: $rth")
 						updateCrop(superCrop.copy(isReadyToHarvest = rth))
 						mixPanel.track("TurmericQuestions", JSONObject().apply {
 							put("rth", rth)
 						})
+						cleverTap.pushEvent("TurmericQuestions", mapOf(
+							"rth" to rth
+						))
 					}
 				}
 				

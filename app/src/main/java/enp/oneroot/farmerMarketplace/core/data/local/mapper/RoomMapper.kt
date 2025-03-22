@@ -25,7 +25,10 @@ fun Farmer.toFarmerEntity(): FarmerEntity{
 	)
 }
 
-fun FarmerEntity.toFarmer(): Farmer{
+fun FarmerEntity?.toFarmer(): Farmer{
+	if (this == null) {
+		return Farmer()
+	}
 	return Farmer(
 		farmerId = farmerId,
 		crops = selectedCrops.map { getCropType(it) },
