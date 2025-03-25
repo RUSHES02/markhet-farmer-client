@@ -74,7 +74,9 @@ fun BookingsScreen(
 	val cleverTap: CleverTapAPI = koinInject()
 	LaunchedEffect(Unit) {
 		mixPanel.track("BookingsPage")
-		cleverTap.pushEvent("BookingsPage")
+		cleverTap.pushEvent("BookingsPage", mapOf(
+			"Identity" to "FARMER",
+		))
 	}
 	
 	var selectedTab by remember {
@@ -178,6 +180,7 @@ fun BookingsScreen(
 						put("source", "Bookings")
 					})
 					cleverTap.pushEvent("CustomerService", mapOf(
+						"Identity" to "FARMER",
 						"source" to "Bookings"
 					))
 				}
@@ -236,6 +239,7 @@ fun BookingsScreen(
 										put("source", "BookingHolder")
 									})
 									cleverTap.pushEvent("Call", mapOf(
+										"Identity" to "FARMER",
 										"source" to "BookingHolder"
 									))
 								},

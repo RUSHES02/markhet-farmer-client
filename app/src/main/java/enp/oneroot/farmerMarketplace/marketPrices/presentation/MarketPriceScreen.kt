@@ -67,6 +67,7 @@ fun MarketPriceScreen(
 				put("crop", selectedTab.cropType)
 			})
 			cleverTap.pushEvent("MarketPricePage", mapOf(
+				"Identity" to "FARMER",
 				"crop" to selectedTab.cropType
 			))
 			getMarketPrice(selectedTab.cropType!!)

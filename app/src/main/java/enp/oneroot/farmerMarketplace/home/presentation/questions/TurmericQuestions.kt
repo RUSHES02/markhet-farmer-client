@@ -76,6 +76,7 @@ fun TurmericQuestionContainer(
 			put("stage", "Step1")
 		})
 		cleverTap.pushEvent("TurmericQuestions", mapOf(
+			"Identity" to "FARMER",
 			"stage" to "Step1"
 		))
 	}
@@ -96,6 +97,7 @@ fun TurmericQuestionContainer(
 						put("stage", "Step2")
 					})
 					cleverTap.pushEvent("TurmericQuestions", mapOf(
+						"Identity" to "FARMER",
 						"stage" to "Step2"
 					))
 				},
@@ -115,6 +117,7 @@ fun TurmericQuestionContainer(
 						put("stage", "Submit")
 					})
 					cleverTap.pushEvent("TurmericQuestions", mapOf(
+						"Identity" to "FARMER",
 						"stage" to "Submit"
 					))
 				},

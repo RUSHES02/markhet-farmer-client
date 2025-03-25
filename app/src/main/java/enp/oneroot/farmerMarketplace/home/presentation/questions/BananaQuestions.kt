@@ -71,6 +71,7 @@ fun BananaQuestionContainer(
 			put("stage", "Step1")
 		})
 		cleverTap.pushEvent("BananaQuestions", mapOf(
+			"Identity" to "FARMER",
 			"stage" to "Step1"
 		))
 	}
@@ -90,6 +91,7 @@ fun BananaQuestionContainer(
 						put("stage", "Step2")
 					})
 					cleverTap.pushEvent("BananaQuestions", mapOf(
+						"Identity" to "FARMER",
 						"stage" to "Step2"
 					))
 				},
@@ -109,6 +111,7 @@ fun BananaQuestionContainer(
 						put("stage", "Submit")
 					})
 					cleverTap.pushEvent("BananaQuestions", mapOf(
+						"Identity" to "FARMER",
 						"stage" to "Submit"
 					))
 				},

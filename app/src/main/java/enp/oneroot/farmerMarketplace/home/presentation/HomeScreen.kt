@@ -112,6 +112,7 @@ fun HomeScreen(
 			put("firstSession", isFirstSession)
 		})
 		cleverTap.pushEvent("HomePage", mapOf(
+			"Identity" to "FARMER",
 			"firstSession" to isFirstSession
 		))
 	}
@@ -274,6 +275,7 @@ fun HomeScreen(
 					put("source", "Recommendation")
 				})
 				cleverTap.pushEvent("Call", mapOf(
+					"Identity" to "FARMER",
 					"source" to "Recommendation"
 				))
 			},

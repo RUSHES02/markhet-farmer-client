@@ -69,6 +69,7 @@ fun TenderCoconutQuestionContainer(
 			put("stage", "Step1")
 		})
 		cleverTap.pushEvent("TCQuestions", mapOf(
+			"Identity" to "FARMER",
 			"stage" to "Step1"
 		))
 	}
@@ -89,6 +90,7 @@ fun TenderCoconutQuestionContainer(
 						put("stage", "Step2")
 					})
 					cleverTap.pushEvent("TCQuestions", mapOf(
+						"Identity" to "FARMER",
 						"stage" to "Step2"
 					))
 				},
@@ -108,6 +110,7 @@ fun TenderCoconutQuestionContainer(
 						put("stage", "Submit")
 					})
 					cleverTap.pushEvent("TCQuestions", mapOf(
+						"Identity" to "FARMER",
 						"stage" to "Submit"
 					))
 				},

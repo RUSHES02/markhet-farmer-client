@@ -130,7 +130,7 @@ class MainActivity : AppCompatActivity() {
 							navController = navController,
 							modifier = Modifier
 						)
-						
+						0
 						if (BuildConfig.IS_DEBUG_BUILD) {
 							Box(
 								modifier = Modifier

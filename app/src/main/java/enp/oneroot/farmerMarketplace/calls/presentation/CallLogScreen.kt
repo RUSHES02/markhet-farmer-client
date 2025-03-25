@@ -67,7 +67,9 @@ fun CallLogScreen(
 	
 	LaunchedEffect(Unit) {
 		mixPanel.track("CallLogPage")
-		cleverTap.pushEvent("CallLogPage")
+		cleverTap.pushEvent("CallLogPage", mapOf(
+			"Identity" to "FARMER",
+		))
 	}
 	var callRecordList = remember(callRecordsState.calls) {
 		mutableStateOf(
@@ -97,6 +99,7 @@ fun CallLogScreen(
 				put("source", "CallLog")
 			})
 			cleverTap.pushEvent("CustomerService", mapOf(
+				"Identity" to "FARMER",
 				"source" to "CallLog"
 			))
 			serviceNumber = callState.phoneNumber
@@ -132,7 +135,9 @@ fun CallLogScreen(
 				isRefreshing = isRefreshing,
 				onRefresh = {
 					mixPanel.track("PullToRefresh")
-					cleverTap.pushEvent("PullToRefresh")
+					cleverTap.pushEvent("PullToRefresh", mapOf(
+						"Identity" to "FARMER",
+					))
 					refreshCallRecord()
 				},
 				state = pullToRefreshState,
@@ -167,6 +172,7 @@ fun CallLogScreen(
 									put("source", "CallLog")
 								})
 								cleverTap.pushEvent("CustomerService", mapOf(
+									"Identity" to "FARMER",
 									"source" to "CallLog"
 								))
 							},
@@ -208,6 +214,7 @@ fun CallLogScreen(
 									put("source", "CallHolder")
 								})
 								cleverTap.pushEvent("Call", mapOf(
+									"Identity" to "FARMER",
 									"source" to "CallHolder"
 								))
 							},

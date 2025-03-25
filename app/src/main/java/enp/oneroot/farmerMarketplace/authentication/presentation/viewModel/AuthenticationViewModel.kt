@@ -343,7 +343,8 @@ class AuthenticationViewModel(
 			mixpanel.people.set("language", auth.farmer.language)
 			auth.farmer.let { farmer ->
 				val profileUpdate = mapOf(
-					"Identity" to farmer.farmerId,
+					"Identity" to "FARMER",
+					"UserId" to farmer.farmerId,
 					"Name" to farmer.name,
 					"Phone" to farmer.mobileNumber,
 					"Village" to farmer.village,
@@ -408,7 +409,8 @@ class AuthenticationViewModel(
 						})
 						auth.farmer.let { farmer ->
 							val profileUpdate = mapOf(
-								"Identity" to farmer.farmerId,
+								"Identity" to "FARMER",
+								"UserId" to farmer.farmerId,
 								"Name" to farmer.name,
 								"Phone" to farmer.mobileNumber,
 								"Village" to farmer.village,

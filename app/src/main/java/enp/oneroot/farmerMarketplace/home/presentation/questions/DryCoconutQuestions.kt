@@ -69,6 +69,7 @@ fun DryCoconutQuestionContainer(
 			put("stage", "Step1")
 		})
 		cleverTap.pushEvent("DCQuestions", mapOf(
+			"Identity" to "FARMER",
 			"stage" to "Step1"
 		))
 	}
@@ -90,6 +91,7 @@ fun DryCoconutQuestionContainer(
 						put("stage", "Step2")
 					})
 					cleverTap.pushEvent("DCQuestions", mapOf(
+						"Identity" to "FARMER",
 						"stage" to "Step2"
 					))
 				},
@@ -108,6 +110,7 @@ fun DryCoconutQuestionContainer(
 						put("stage", "Submit")
 					})
 					cleverTap.pushEvent("DCQuestions", mapOf(
+						"Identity" to "FARMER",
 						"stage" to "Submit"
 					))
 				},
