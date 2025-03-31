@@ -9,6 +9,7 @@ import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.composable
 import androidx.navigation.navigation
+import enp.oneroot.farmerMarketplace.core.data.fcm.NotificationRoutes
 import enp.oneroot.farmerMarketplace.core.presentation.navigation.sharedViewModel
 import enp.oneroot.farmerMarketplace.home.presentation.HomeScreen
 import enp.oneroot.farmerMarketplace.crops.presentation.ManageCropsScreen
@@ -20,7 +21,9 @@ import kotlinx.serialization.Serializable
 @RequiresApi(Build.VERSION_CODES.TIRAMISU)
 fun NavGraphBuilder.homeNavGraph(
 	navController: NavHostController,
-	buyerId: String? = null
+	buyerId: String? = null,
+	notificationRoute: NotificationRoutes? = null,
+	showBottomBar: (Boolean) -> Unit
 )  {
 	val TAG = "HomeNavGraph"
 	navigation<HomeNavGraph>(
@@ -47,6 +50,17 @@ fun NavGraphBuilder.homeNavGraph(
 			}
 			LaunchedEffect(farmerDetails) {
 				Log.d(TAG,"getFarmerDetails $farmerDetails")
+			}
+			LaunchedEffect(Unit) {
+				// enable the bottom bar for this screen
+				showBottomBar(true)
+				// if the view model is initialized and a deep link is present, navigate to the farm details screen
+				if (homeViewModel.initialize.value) {
+					notificationRoute?.let {
+						if (it == NotificationRoutes.PRICE) navController.navigate(MarketPrices)
+						homeViewModel.initialize.value = false
+					}
+				}
 			}
 			HomeScreen(
 				farmer = farmerDetails,
@@ -99,6 +113,9 @@ fun NavGraphBuilder.homeNavGraph(
 			val savedCropListState = homeViewModel.savedCropListState.collectAsState().value
 			val createCropState = homeViewModel.createCropState.collectAsState().value
 			val deleteCropState = homeViewModel.deleteCropState.collectAsState().value
+			LaunchedEffect(Unit) {
+				showBottomBar(false)
+			}
 			ManageCropsScreen(
 				savedCropList = savedCropListState.cropList,
 				onDelete = { cropType, cropId ->
@@ -118,6 +135,9 @@ fun NavGraphBuilder.homeNavGraph(
 			val homeViewModel: HomeViewModel = entry.sharedViewModel<HomeViewModel>(navController)
 			val savedCropListState = homeViewModel.savedCropListState.collectAsState().value
 			val currentMarketPriceList = homeViewModel.currentMarketPriceList.collectAsState().value
+			LaunchedEffect(Unit) {
+				showBottomBar(false)
+			}
 			MarketPriceScreen(
 				savedCropListState = savedCropListState,
 				getMarketPrice = {cropType ->

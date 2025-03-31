@@ -9,6 +9,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.navDeepLink
 import androidx.navigation.navigation
 import androidx.navigation.toRoute
+import enp.oneroot.farmerMarketplace.core.data.fcm.NotificationRoutes
 import enp.oneroot.farmerMarketplace.core.presentation.navigation.AppNavGraph
 import enp.oneroot.farmerMarketplace.mainContainer.BottomNavContainer
 import kotlinx.serialization.SerialName
@@ -29,6 +30,9 @@ fun NavGraphBuilder.appNavGraph(
 				),
 				navDeepLink<MainContainer>(
 					basePath = "https://oneroot.farm/farmer/buyer/{buyer_id}",
+				),
+				navDeepLink<MainContainer>(
+					basePath = "https://oneroot.farm/farmer/{page}"
 				)
 			),
 		){
@@ -36,7 +40,8 @@ fun NavGraphBuilder.appNavGraph(
 			val args = it.toRoute<MainContainer>()
 			BottomNavContainer(
 				parentNavHost = navHostController,
-				buyerId = args.buyerId
+				buyerId = args.buyerId,
+				notificationRoute = args.notificationRoute
 			)
 		}
 	}
@@ -49,5 +54,7 @@ object BottomNavGraph
 @Serializable
 data class MainContainer(
 	@SerialName("buyer_id")
-	val buyerId: String? = null
+	val buyerId: String? = null,
+	@SerialName("page")
+	val notificationRoute: NotificationRoutes? = null
 )
