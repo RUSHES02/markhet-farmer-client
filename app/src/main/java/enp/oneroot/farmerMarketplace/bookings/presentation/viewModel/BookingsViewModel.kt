@@ -25,6 +25,7 @@ import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlin.onSuccess
 
 class BookingsViewModel(
 	private val bookingsRepository: BookingsRepository,
@@ -32,16 +33,16 @@ class BookingsViewModel(
 	private val cropsRepository: CropsRepository,
 	private val callsRepository: CallsRepository
 ): ViewModel() {
-	
+
 	private val _farmerDetails = MutableStateFlow(Farmer())
 	val farmerDetails = _farmerDetails.asStateFlow()
-	
-	fun getFarmerDetails(){
+
+	fun getFarmerDetails() {
 		viewModelScope.launch(Dispatchers.IO) {
 			_farmerDetails.value = homeRepository.getFarmerDetails().first()
 		}
 	}
-	
+
 	private val _savedCropListState = MutableStateFlow(GetCropListState())
 	val savedCropListState = _savedCropListState
 		.onStart {
@@ -53,9 +54,9 @@ class BookingsViewModel(
 			started = SharingStarted.WhileSubscribed(1000L),
 			initialValue = GetCropListState()
 		)
-	
-	fun getSavedCrops(){
-		viewModelScope.launch(Dispatchers.IO){
+
+	fun getSavedCrops() {
+		viewModelScope.launch(Dispatchers.IO) {
 			_savedCropListState.update { it.copy(loading = true) }
 			val cropList = cropsRepository.getCropList()
 			_savedCropListState.update {
@@ -67,7 +68,7 @@ class BookingsViewModel(
 			}
 		}
 	}
-	
+
 	private val _bookingsListState = mutableMapOf<CropTypes, MutableStateFlow<BookingListState>>()
 	val currentBookingList = MutableStateFlow(BookingListState())
 	fun getBookingsByCrop(cropType: CropTypes) {
@@ -78,15 +79,16 @@ class BookingsViewModel(
 		currentBookingList.update {
 			it.copy(
 				bookingsList = _bookingsListState[cropType]?.value?.bookingsList ?: emptyList()
-			) }
+			)
+		}
 	}
-	
-	fun fetchBookingsByCrop(cropType: CropTypes){
+
+	fun fetchBookingsByCrop(cropType: CropTypes) {
 		viewModelScope.launch(Dispatchers.IO) {
 			currentBookingList.update { it.copy(loading = true) }
 			bookingsRepository
 				.getBookingsByCrop(cropType)
-				.onSuccess {result ->
+				.onSuccess { result ->
 					val bookingListState = _bookingsListState[cropType] ?: return@onSuccess
 					bookingListState.update {
 						it.copy(
@@ -116,11 +118,11 @@ class BookingsViewModel(
 				}
 		}
 	}
-	
+
 	private val _updateReservationState = MutableStateFlow(BookingState())
 	val updateReservationState = _updateReservationState.asStateFlow()
-	fun updateReservationStatus(reservationId: String, status: BookingStatus){
-		viewModelScope.launch(Dispatchers.IO){
+	fun updateReservationStatus(reservationId: String, status: BookingStatus) {
+		viewModelScope.launch(Dispatchers.IO) {
 			_updateReservationState.update { it.copy(loading = true) }
 			bookingsRepository
 				.updateBooking(
@@ -148,46 +150,30 @@ class BookingsViewModel(
 				}
 		}
 	}
-	
+
 	private val _callState = MutableStateFlow(CreateCallState())
-	fun createCall(
-		toId: String,
+	val callState = _callState.asStateFlow()
+	fun initiateCall(
 		cropType: CropTypes,
+		toId: String,
 		cropId: String
 	) {
 		viewModelScope.launch(Dispatchers.IO) {
 			_callState.update { it.copy(loading = true) }
-			callsRepository
-				.createCall(
-					fromId = _farmerDetails.value.farmerId!!,
-					toId = toId,
-					cropType = cropType,
-					cropId = cropId
-				)
-				.onSuccess {call ->
-					_callState.update {
-						it.copy(
-							loading = false,
-							success = true,
-							data = call
-						)
-					}
-					getServiceNum()
-				}
-				.onError {
-					_callState.update {
-						it.copy(
-							loading = false,
-							success = false
-						)
-					}
-				}
+			getServiceNum(
+				toId = toId,
+				cropType = cropType,
+				cropId = cropId,
+			)
 		}
 	}
-	
+
 	private val _serviceCallState = MutableStateFlow(ServiceNumState())
-	val serviceCallState = _serviceCallState.asStateFlow()
-	private fun getServiceNum(){
+	private fun getServiceNum(
+		cropType: CropTypes,
+		toId: String,
+		cropId: String
+	) {
 		viewModelScope.launch(Dispatchers.IO) {
 			_serviceCallState.update { it.copy(loading = true) }
 			callsRepository
@@ -200,6 +186,12 @@ class BookingsViewModel(
 							data = number
 						)
 					}
+					createCall(
+						toId = toId,
+						cropType = cropType,
+						cropId = cropId,
+						serviceNumState = number
+					)
 				}
 				.onError {
 					_serviceCallState.update {
@@ -211,14 +203,56 @@ class BookingsViewModel(
 				}
 		}
 	}
-	
-	fun clearServiceState(){
+
+	fun clearCallState() {
 		_serviceCallState.update {
 			it.copy(
 				loading = false,
 				success = false,
 				data = ""
 			)
+		}
+		_callState.update {
+			it.copy(
+				loading = false,
+				success = false,
+				phoneNumber = ""
+			)
+		}
+	}
+
+	private fun createCall(
+		toId: String,
+		cropType: CropTypes,
+		cropId: String,
+		serviceNumState: String
+	) {
+		viewModelScope.launch(Dispatchers.IO) {
+			callsRepository
+				.createCall(
+					fromId = _farmerDetails.value.farmerId!!,
+					toId = toId,
+					cropType = cropType,
+					cropId = cropId,
+					serviceNumber = serviceNumState
+				)
+				.onSuccess { call ->
+					_callState.update {
+						it.copy(
+							loading = false,
+							success = true,
+							phoneNumber = serviceNumState
+						)
+					}
+				}
+				.onError {
+					_callState.update {
+						it.copy(
+							loading = false,
+							success = false
+						)
+					}
+				}
 		}
 	}
 }

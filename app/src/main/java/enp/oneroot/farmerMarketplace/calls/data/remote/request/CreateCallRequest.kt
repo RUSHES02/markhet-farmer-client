@@ -8,4 +8,5 @@ data class CreateCallRequest(
     val cropName: String,
     val fromId: String,
     val toId: String,
+    val serviceNumber: String
 )

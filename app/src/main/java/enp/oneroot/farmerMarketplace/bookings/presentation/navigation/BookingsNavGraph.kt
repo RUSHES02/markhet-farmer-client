@@ -24,7 +24,7 @@ fun NavGraphBuilder.bookingsNavGraph(
 			val savedCropListState = bookingsViewModel.savedCropListState.collectAsState().value
 			val bookingsListState = bookingsViewModel.currentBookingList.collectAsState().value
 			val updateReservationState = bookingsViewModel.updateReservationState.collectAsState().value
-			val callState = bookingsViewModel.serviceCallState.collectAsState().value
+			val callState = bookingsViewModel.callState.collectAsState().value
 			BookingsScreen(
 				navController = navHostController,
 				savedCropListState = savedCropListState,
@@ -36,15 +36,15 @@ fun NavGraphBuilder.bookingsNavGraph(
 					bookingsViewModel.updateReservationStatus(reservationId, status)
 				},
 				updateReservationState = updateReservationState,
-				serviceNumberState = callState,
+				callState = callState,
 				createCall = { toId, cropType, cropId ->
-					bookingsViewModel.createCall(
+					bookingsViewModel.initiateCall(
 						toId = toId,
 						cropType = cropType,
 						cropId = cropId
 					)
 				},
-				clearCallState = bookingsViewModel::clearServiceState
+				clearCallState = bookingsViewModel::clearCallState
 			)
 		}
 	}
