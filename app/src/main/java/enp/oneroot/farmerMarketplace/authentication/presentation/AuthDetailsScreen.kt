@@ -77,7 +77,7 @@ fun AuthDetailsScreen(
 	LaunchedEffect(authState.loading) {
 		loadingIndicator = authState.loading
 	}
-	LaunchedEffect(authState) {
+	LaunchedEffect(authState.success) {
 		if (authState.success) {
 			onSuccess()
 		}

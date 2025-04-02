@@ -173,7 +173,7 @@ fun CallLogScreen(
 								})
 								cleverTap.pushEvent("CustomerService", mapOf(
 									"Identity" to "FARMER",
-									"source" to "CallLog"
+									"source" to "CallLog",
 								))
 							},
 							icon = R.drawable.ic_customer_sup
@@ -215,7 +215,8 @@ fun CallLogScreen(
 								})
 								cleverTap.pushEvent("Call", mapOf(
 									"Identity" to "FARMER",
-									"source" to "CallHolder"
+									"source" to "CallHolder",
+									"BuyerId" to toId,
 								))
 							},
 						)

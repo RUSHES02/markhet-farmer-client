@@ -276,7 +276,8 @@ fun HomeScreen(
 				})
 				cleverTap.pushEvent("Call", mapOf(
 					"Identity" to "FARMER",
-					"source" to "Recommendation"
+					"source" to "Recommendation",
+					"BuyerId" to toId,
 				))
 			},
 			buyerOverviewUI =   buyerRecommendationState.data!!.toBuyerOverUi(context)

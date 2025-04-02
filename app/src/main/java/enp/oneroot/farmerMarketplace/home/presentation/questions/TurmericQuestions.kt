@@ -77,7 +77,12 @@ fun TurmericQuestionContainer(
 		})
 		cleverTap.pushEvent("TurmericQuestions", mapOf(
 			"Identity" to "FARMER",
-			"stage" to "Step1"
+			"Stage" to "Step1",
+			"RTH" to turmericObject.isReadyToHarvest,
+			"Variety" to turmericObject.variety,
+			"Quantity" to turmericObject.totalQuantity,
+			"CropId" to turmericObject.cropId,
+			"CropName" to "Turmeric"
 		))
 	}
 	Box(
@@ -98,7 +103,12 @@ fun TurmericQuestionContainer(
 					})
 					cleverTap.pushEvent("TurmericQuestions", mapOf(
 						"Identity" to "FARMER",
-						"stage" to "Step2"
+						"Stage" to "Step2",
+						"RTH" to turmericObject.isReadyToHarvest,
+						"Variety" to turmericObject.variety,
+						"CropId" to turmericObject.cropId,
+						"Quantity" to turmericObject.totalQuantity,
+						"CropName" to "Turmeric"
 					))
 				},
 				turmeric = turmericObject
@@ -118,7 +128,12 @@ fun TurmericQuestionContainer(
 					})
 					cleverTap.pushEvent("TurmericQuestions", mapOf(
 						"Identity" to "FARMER",
-						"stage" to "Submit"
+						"Stage" to "Submit",
+						"RTH" to turmericObject.isReadyToHarvest,
+						"Variety" to turmericObject.variety,
+						"Quantity" to turmericObject.totalQuantity,
+						"CropId" to turmericObject.cropId,
+						"CropName" to "Turmeric"
 					))
 				},
 				onBack = {

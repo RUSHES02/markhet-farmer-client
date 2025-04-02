@@ -240,7 +240,8 @@ fun BookingsScreen(
 									})
 									cleverTap.pushEvent("Call", mapOf(
 										"Identity" to "FARMER",
-										"source" to "BookingHolder"
+										"source" to "BookingHolder",
+										"BuyerId" to toId,
 									))
 								},
 							)

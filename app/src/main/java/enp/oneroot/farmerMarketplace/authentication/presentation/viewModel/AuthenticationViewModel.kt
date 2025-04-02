@@ -342,16 +342,17 @@ class AuthenticationViewModel(
 			mixpanel.people.set("village", auth.farmer.village)
 			mixpanel.people.set("language", auth.farmer.language)
 			auth.farmer.let { farmer ->
-				val profileUpdate = mapOf(
-					"Identity" to "FARMER",
+				cleverTap.onUserLogin(mapOf(
+					"UserType" to "FARMER",
 					"UserId" to farmer.farmerId,
-					"Name" to farmer.name,
-					"Phone" to farmer.mobileNumber,
+					"UserName" to farmer.name,
+					"MobileNumber" to farmer.mobileNumber,
 					"Village" to farmer.village,
+					"Pincode" to farmer.pincode,
+					"District" to farmer.district,
+					"Taluk" to farmer.taluk,
 					"Language" to farmer.language
-				).filterValues { it != null }
-					.mapValues { it.value!! }
-				cleverTap.onUserLogin(profileUpdate)
+				))
 			}
 			_authenticationState.update {
 				it.copy(
@@ -408,17 +409,19 @@ class AuthenticationViewModel(
 							put("success", true)
 						})
 						auth.farmer.let { farmer ->
-							val profileUpdate = mapOf(
-								"Identity" to "FARMER",
+							cleverTap.onUserLogin(mapOf(
+								"UserType" to "FARMER",
 								"UserId" to farmer.farmerId,
-								"Name" to farmer.name,
-								"Phone" to farmer.mobileNumber,
+								"UserName" to farmer.name,
+								"MobileNumber" to farmer.mobileNumber,
 								"Village" to farmer.village,
+								"Pincode" to farmer.pincode,
+								"District" to farmer.district,
+								"Taluk" to farmer.taluk,
 								"Language" to farmer.language
-							).filterValues { it != null }
-								.mapValues { it.value!! }
-							cleverTap.onUserLogin(profileUpdate)
+							))
 						}
+						cleverTap.pushFcmRegistrationId(fcmToken, true)
 						delay(1000)
 						_authenticationState.update {
 							it.copy(
@@ -509,6 +512,7 @@ class AuthenticationViewModel(
 				farmerId = farmerId,
 				fcmToken = fcmToken,
 			)
+		cleverTap.pushFcmRegistrationId(fcmToken, true)
 	}
 	
 	private suspend fun createCrops(){

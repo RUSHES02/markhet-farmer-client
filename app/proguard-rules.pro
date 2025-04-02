@@ -62,3 +62,6 @@
 -keepclassmembers class * {
     @com.google.android.gms.common.annotation.KeepName *;
 }
+
+-keep class com.clevertap.android.** { *; }
+-keepattributes *Annotation*
