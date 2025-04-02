@@ -45,6 +45,7 @@ import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import kotlin.onSuccess
 
 class HomeViewModel (
 	private val homeRepository: HomeRepository,
@@ -486,46 +487,30 @@ class HomeViewModel (
 			)
 		}
 	}
-	
+
 	private val _callState = MutableStateFlow(CreateCallState())
-	fun createCall(
-		toId: String,
+	val callState = _callState.asStateFlow()
+	fun initiateCall(
 		cropType: CropTypes,
+		toId: String,
 		cropId: String
-	) {
+	){
 		viewModelScope.launch(Dispatchers.IO) {
 			_callState.update { it.copy(loading = true) }
-			callsRepository
-				.createCall(
-					fromId = _farmerDetails.value.farmerId!!,
-					toId = toId,
-					cropType = cropType,
-					cropId = cropId
-				)
-				.onSuccess {call ->
-					_callState.update {
-						it.copy(
-							loading = false,
-							success = true,
-							data = call
-						)
-					}
-					getServiceNum()
-				}
-				.onError {
-					_callState.update {
-						it.copy(
-							loading = false,
-							success = false
-						)
-					}
-				}
+			getServiceNum(
+				toId = toId,
+				cropType = cropType,
+				cropId = cropId,
+			)
 		}
 	}
-	
+
 	private val _serviceCallState = MutableStateFlow(ServiceNumState())
-	val serviceCallState = _serviceCallState.asStateFlow()
-	private fun getServiceNum(){
+	private fun getServiceNum(
+		cropType: CropTypes,
+		toId: String,
+		cropId: String
+	){
 		viewModelScope.launch(Dispatchers.IO) {
 			_serviceCallState.update { it.copy(loading = true) }
 			callsRepository
@@ -538,6 +523,12 @@ class HomeViewModel (
 							data = number
 						)
 					}
+					createCall(
+						toId = toId,
+						cropType = cropType,
+						cropId = cropId,
+						serviceNumState = number
+					)
 				}
 				.onError {
 					_serviceCallState.update {
@@ -549,14 +540,56 @@ class HomeViewModel (
 				}
 		}
 	}
-	
-	fun clearServiceState(){
+
+	fun clearCallState(){
 		_serviceCallState.update {
 			it.copy(
 				loading = false,
 				success = false,
 				data = ""
 			)
+		}
+		_callState.update {
+			it.copy(
+				loading = false,
+				success = false,
+				phoneNumber = ""
+			)
+		}
+	}
+
+	private fun createCall(
+		toId: String,
+		cropType: CropTypes,
+		cropId: String,
+		serviceNumState: String
+	) {
+		viewModelScope.launch(Dispatchers.IO) {
+			callsRepository
+				.createCall(
+					fromId = _farmerDetails.value.farmerId!!,
+					toId = toId,
+					cropType = cropType,
+					cropId = cropId,
+					serviceNumber = serviceNumState
+				)
+				.onSuccess {call ->
+					_callState.update {
+						it.copy(
+							loading = false,
+							success = true,
+							phoneNumber = serviceNumState
+						)
+					}
+				}
+				.onError {
+					_callState.update {
+						it.copy(
+							loading = false,
+							success = false
+						)
+					}
+				}
 		}
 	}
 	

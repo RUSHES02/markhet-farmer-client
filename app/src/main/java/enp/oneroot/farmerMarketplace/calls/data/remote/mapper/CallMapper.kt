@@ -67,7 +67,6 @@ fun CallDto.toCall(): Call {
 			is DryCoconutDto -> {
 				crop.toDryCoconut()
 			}
-			
 			is TurmericDto -> {
 				crop.toTurmeric()
 			}

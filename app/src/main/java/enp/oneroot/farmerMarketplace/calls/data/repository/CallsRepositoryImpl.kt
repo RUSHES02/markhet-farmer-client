@@ -1,6 +1,5 @@
 package enp.oneroot.farmerMarketplace.calls.data.repository
 
-import androidx.appcompat.app.AppCompatDelegate
 import enp.oneroot.farmerMarketplace.calls.domain.CallsRepository
 import enp.oneroot.farmerMarketplace.calls.data.remote.mapper.toCall
 import enp.oneroot.farmerMarketplace.calls.data.remote.networking.CallDataSource
@@ -20,6 +19,7 @@ class CallsRepositoryImpl(
 		toId: String,
 		cropType: CropTypes,
 		cropId: String,
+		serviceNumber: String
 	): Result<Call, NetworkError> {
 		val response = callDataSource.createCall(
 			request = CreateCallRequest(
@@ -27,15 +27,15 @@ class CallsRepositoryImpl(
 				toId = toId,
 				cropName = getCropName(cropType),
 				cropId = cropId,
+				serviceNumber = serviceNumber
 			)
 		).map { it.data.toCall() }
 		return response
 	}
-	
+
 	override suspend fun getCallRecords(page: Int, limit: Int): Result<List<Call>, NetworkError> {
-		val language = AppCompatDelegate.getApplicationLocales().toLanguageTags()
 		val response = callDataSource
-			.getCallLogs(page, limit, language = language)
+			.getCallLogs(page, limit)
 			.map { it.data
 				.map { it.toCall() }}
 		return response
