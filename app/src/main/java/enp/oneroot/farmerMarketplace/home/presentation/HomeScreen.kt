@@ -98,7 +98,7 @@ fun HomeScreen(
 	priceState: BuyerListState,
 	loadNextPrices: (CropTypes) -> Unit,
 	toManageCropScreen: () -> Unit,
-	serviceNumberState: ServiceNumState,
+	callState: CreateCallState,
 	createCall: (String, CropTypes, String) -> Unit,
 	clearCallState: () -> Unit,
 	deepLinkBuyerId: String? = null,
@@ -188,18 +188,21 @@ fun HomeScreen(
 	var loadingIndicator by remember {
 		mutableStateOf(false)
 	}
-	var serviceNumber by remember(serviceNumberState) {
-		mutableStateOf(serviceNumberState.data)
+	var serviceNumber by remember(callState) {
+		mutableStateOf(callState.phoneNumber)
 	}
-	LaunchedEffect(serviceNumberState) {
-		if (serviceNumberState.success) {
-			serviceNumber = serviceNumberState.data
+	LaunchedEffect(callState) {
+		if (callState.success) {
+			serviceNumber = callState.phoneNumber
 			val dialIntent = Intent(Intent.ACTION_DIAL).apply {
 				data = Uri.parse("tel:$serviceNumber")
 			}
 			context.startActivity(dialIntent)
 			clearCallState()
 		}
+	}
+	LaunchedEffect(callState.loading) {
+		loadingIndicator = callState.loading
 	}
 	LaunchedEffect(updateCropState.loading) {
 		loadingIndicator = updateFarmsState.loading
@@ -210,9 +213,6 @@ fun HomeScreen(
 				getCropDetails(selectedTab.cropType!!, selectedTab.cropId!!)
 			}
 		}
-	}
-	LaunchedEffect(serviceNumberState.loading) {
-		loadingIndicator = serviceNumberState.loading
 	}
 	LaunchedEffect(cropState.loading) {
 		loadingIndicator = cropState.loading
@@ -432,7 +432,7 @@ private fun HomeScreenPreview() {
 		updateCrop = { },
 		clearCropState = {},
 		farmer = Farmer(),
-		serviceNumberState = ServiceNumState(),
+		callState = CreateCallState(),
 		createCall = { a, b, c -> },
 		clearCallState = { },
 		updateCropState = CropState(),

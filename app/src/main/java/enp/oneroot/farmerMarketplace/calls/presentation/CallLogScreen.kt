@@ -38,7 +38,7 @@ import enp.oneroot.farmerMarketplace.calls.presentation.components.CallHolder
 import enp.oneroot.farmerMarketplace.calls.presentation.components.CallHolderLoader
 import enp.oneroot.farmerMarketplace.calls.presentation.mapper.toCallHolderUi
 import enp.oneroot.farmerMarketplace.calls.presentation.state.CallRecordState
-import enp.oneroot.farmerMarketplace.calls.presentation.state.ServiceNumState
+import enp.oneroot.farmerMarketplace.calls.presentation.state.CreateCallState
 import enp.oneroot.farmerMarketplace.core.domain.CropTypes
 import enp.oneroot.farmerMarketplace.core.presentation.components.CustomAppBar
 import enp.oneroot.farmerMarketplace.core.presentation.components.CustomButton
@@ -57,7 +57,7 @@ fun CallLogScreen(
 	callRecordsState: CallRecordState,
 	getCallRecord: () -> Unit,
 	refreshCallRecord: () -> Unit,
-	serviceNumberState: ServiceNumState,
+	callState: CreateCallState,
 	createCall: (String, CropTypes, String) -> Unit,
 	clearCallState: () -> Unit
 ) {
@@ -79,16 +79,16 @@ fun CallLogScreen(
 		)
 	}
 	val lazyListState = rememberLazyListState()
-	var serviceNumber by remember(serviceNumberState) {
-		mutableStateOf(serviceNumberState.data)
+	var serviceNumber by remember(callState) {
+		mutableStateOf(callState.phoneNumber)
 	}
 	
 	var loadingIndicator by remember {
 		mutableStateOf(false)
 	}
-	LaunchedEffect(serviceNumberState) {
-		if (serviceNumberState.success) {
-			serviceNumber = serviceNumberState.data
+	LaunchedEffect(callState) {
+		if (callState.success) {
+			serviceNumber = callState.phoneNumber
 			val dialIntent = Intent(Intent.ACTION_DIAL).apply {
 				data = Uri.parse("tel:$serviceNumber")
 			}
@@ -96,8 +96,8 @@ fun CallLogScreen(
 			clearCallState()
 		}
 	}
-	LaunchedEffect(serviceNumberState.loading) {
-		loadingIndicator = serviceNumberState.loading
+	LaunchedEffect(callState.loading) {
+		loadingIndicator = callState.loading
 	}
 	
 	var isRefreshing by remember{mutableStateOf(false)}
@@ -106,9 +106,6 @@ fun CallLogScreen(
 		if (pullToRefreshState.isAnimating) {
 			isRefreshing = true
 		}
-	}
-var loadingIndicator by remember {
-		mutableStateOf(false)
 	}
 	LaunchedEffect(callState) {
 		if (callState.success) {
@@ -127,8 +124,11 @@ var loadingIndicator by remember {
 			clearCallState()
 		}
 	}
-	LaunchedEffect(serviceNumberState.loading) {
-		loadingIndicator = serviceNumberState.loading
+	LaunchedEffect(callState.loading) {
+		loadingIndicator = callState.loading
+	}
+	LaunchedEffect(callState.loading) {
+		loadingIndicator = callState.loading
 	}
 	val today = LocalDate.now()
 	val yesterday = today.minusDays(1)

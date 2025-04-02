@@ -37,7 +37,7 @@ fun NavGraphBuilder.homeNavGraph(
 			val updateFarmsState = homeViewModel.updateFarmsState.collectAsState().value
 			val cropState = homeViewModel.cropDetailsState.collectAsState()
 			val currentPriceList = homeViewModel.currentPriceList.collectAsState().value
-			val callState = homeViewModel.serviceCallState.collectAsState().value
+			val callState = homeViewModel.callState.collectAsState().value
 			val updateCropState = homeViewModel.updateCropState.collectAsState().value
 			val buyerRecommendationState = homeViewModel.buyerRecommendationState.collectAsState().value
 			LaunchedEffect(Unit) {
@@ -90,15 +90,15 @@ fun NavGraphBuilder.homeNavGraph(
 					Log.d(TAG, "manage screen")
 					navController.navigate(ManageCrops)
 				},
-				serviceNumberState = callState,
+				callState = callState,
 				createCall = { toId, cropType, cropId ->
-					homeViewModel.createCall(
+					homeViewModel.initiateCall(
 						toId = toId,
 						cropType = cropType,
 						cropId = cropId
 					)
 				},
-				clearCallState = homeViewModel::clearCropState,
+				clearCallState = homeViewModel::clearCallState,
 				deepLinkBuyerId = buyerId,
 				getBuyerRecom = { buyerId ->
 					homeViewModel.getBuyerRecommendation(buyerId)
