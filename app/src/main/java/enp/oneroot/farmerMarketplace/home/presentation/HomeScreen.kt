@@ -201,6 +201,9 @@ fun HomeScreen(
 			clearCallState()
 		}
 	}
+	LaunchedEffect(callState.loading) {
+		loadingIndicator = callState.loading
+	}
 	LaunchedEffect(updateCropState.loading) {
 		loadingIndicator = updateFarmsState.loading
 	}
@@ -210,9 +213,6 @@ fun HomeScreen(
 				getCropDetails(selectedTab.cropType!!, selectedTab.cropId!!)
 			}
 		}
-	}
-	LaunchedEffect(serviceNumberState.loading) {
-		loadingIndicator = serviceNumberState.loading
 	}
 	LaunchedEffect(cropState.loading) {
 		loadingIndicator = cropState.loading
