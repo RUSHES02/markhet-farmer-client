@@ -34,7 +34,6 @@ appUpdateKtx = "2.1.0"
 firebaseCrashlytics = "19.4.2"
 googleFirebaseCrashlytics = "3.0.3"
 clevertapAndroidSdk = "7.3.0"
-clevertapHmsSdk = "1.3.4"
 
 [libraries]
 #AndroidX Core & Jetpack Components
