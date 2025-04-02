@@ -69,7 +69,12 @@ fun TenderCoconutQuestionContainer(
 			put("stage", "Step1")
 		})
 		cleverTap.pushEvent("TCQuestions", mapOf(
-			"stage" to "Step1"
+			"Identity" to "FARMER",
+			"Stage" to "Step1",
+			"Variety" to tenderCoconutObject.variety,
+			"Trees" to tenderCoconutObject.numberOfTrees,
+			"RTH" to tenderCoconutObject.isReadyToHarvest,
+			"CropId" to tenderCoconutObject.cropId
 		))
 	}
 	Box(
@@ -89,7 +94,12 @@ fun TenderCoconutQuestionContainer(
 						put("stage", "Step2")
 					})
 					cleverTap.pushEvent("TCQuestions", mapOf(
-						"stage" to "Step2"
+						"Identity" to "FARMER",
+						"Stage" to "Step2",
+						"Variety" to tenderCoconutObject.variety,
+						"Trees" to tenderCoconutObject.numberOfTrees,
+						"RTH" to tenderCoconutObject.isReadyToHarvest,
+						"CropId" to tenderCoconutObject.cropId
 					))
 				},
 				tenderCoconut = tenderCoconutObject
@@ -108,7 +118,12 @@ fun TenderCoconutQuestionContainer(
 						put("stage", "Submit")
 					})
 					cleverTap.pushEvent("TCQuestions", mapOf(
-						"stage" to "Submit"
+						"Identity" to "FARMER",
+						"Stage" to "Submit",
+						"Variety" to tenderCoconutObject.variety,
+						"Trees" to tenderCoconutObject.numberOfTrees,
+						"RTH" to tenderCoconutObject.isReadyToHarvest,
+						"CropId" to tenderCoconutObject.cropId
 					))
 				},
 				onBack = {

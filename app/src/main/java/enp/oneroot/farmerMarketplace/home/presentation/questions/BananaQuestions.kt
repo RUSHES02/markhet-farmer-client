@@ -71,7 +71,13 @@ fun BananaQuestionContainer(
 			put("stage", "Step1")
 		})
 		cleverTap.pushEvent("BananaQuestions", mapOf(
-			"stage" to "Step1"
+			"Identity" to "FARMER",
+			"stage" to "Step1",
+			"Variety" to bananaObject.variety,
+			"Trees" to bananaObject.numberOfTrees,
+			"RTH" to bananaObject.isReadyToHarvest,
+			"CropId" to bananaObject.cropId,
+			"CropName" to "Banana"
 		))
 	}
 	Box(
@@ -90,7 +96,13 @@ fun BananaQuestionContainer(
 						put("stage", "Step2")
 					})
 					cleverTap.pushEvent("BananaQuestions", mapOf(
-						"stage" to "Step2"
+						"Identity" to "FARMER",
+						"Stage" to "Step2",
+						"Variety" to bananaObject.variety,
+						"Trees" to bananaObject.numberOfTrees,
+						"RTH" to bananaObject.isReadyToHarvest,
+						"CropId" to bananaObject.cropId,
+						"CropName" to "Banana"
 					))
 				},
 				banana = bananaObject
@@ -109,7 +121,13 @@ fun BananaQuestionContainer(
 						put("stage", "Submit")
 					})
 					cleverTap.pushEvent("BananaQuestions", mapOf(
-						"stage" to "Submit"
+						"Identity" to "FARMER",
+						"Stage" to "Submit",
+						"Variety" to bananaObject.variety,
+						"Trees" to bananaObject.numberOfTrees,
+						"RTH" to bananaObject.isReadyToHarvest,
+						"CropId" to bananaObject.cropId,
+						"CropName" to "Banana"
 					))
 				},
 				onBack = {

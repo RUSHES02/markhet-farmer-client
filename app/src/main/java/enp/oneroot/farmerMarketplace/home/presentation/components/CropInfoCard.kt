@@ -131,7 +131,12 @@ fun CropInfoCard(
 							put("rth", rth)
 						})
 						cleverTap.pushEvent("BananaQuestions", mapOf(
-							"rth" to rth
+							"RTH" to rth,
+							"Identity" to "FARMER",
+							"CropId" to superCrop.cropId,
+							"CropName" to "Banana",
+							"Variety" to superCrop.variety,
+							"Trees" to superCrop.numberOfTrees
 						))
 					}
 					is DryCoconut -> {
@@ -141,7 +146,12 @@ fun CropInfoCard(
 							put("rth", rth)
 						})
 						cleverTap.pushEvent("DCQuestions", mapOf(
-							"rth" to rth
+							"RTH" to rth,
+							"Identity" to "FARMER",
+							"CropId" to superCrop.cropId,
+							"CropName" to "Banana",
+							"Variety" to superCrop.variety,
+							"Trees" to superCrop.numberOfTrees
 						))
 					}
 					is TenderCoconut -> {
@@ -151,7 +161,12 @@ fun CropInfoCard(
 							put("rth", rth)
 						})
 						cleverTap.pushEvent("TCQuestions", mapOf(
-							"rth" to rth
+							"RTH" to rth,
+							"Identity" to "FARMER",
+							"CropId" to superCrop.cropId,
+							"CropName" to "Banana",
+							"Variety" to superCrop.variety,
+							"Trees" to superCrop.numberOfTrees
 						))
 					}
 					is Turmeric -> {
@@ -161,7 +176,12 @@ fun CropInfoCard(
 							put("rth", rth)
 						})
 						cleverTap.pushEvent("TurmericQuestions", mapOf(
-							"rth" to rth
+							"RTH" to rth,
+							"Identity" to "FARMER",
+							"CropId" to superCrop.cropId,
+							"CropName" to "Banana",
+							"Variety" to superCrop.variety,
+							"Quantity" to superCrop.totalQuantity
 						))
 					}
 				}

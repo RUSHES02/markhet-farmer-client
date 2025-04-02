@@ -69,7 +69,13 @@ fun DryCoconutQuestionContainer(
 			put("stage", "Step1")
 		})
 		cleverTap.pushEvent("DCQuestions", mapOf(
-			"stage" to "Step1"
+			"Identity" to "FARMER",
+			"Stage" to "Step1",
+			"Variety" to dryCoconutObject.variety,
+			"Trees" to dryCoconutObject.numberOfTrees,
+			"RTH" to dryCoconutObject.isReadyToHarvest,
+			"CropId" to dryCoconutObject.cropId,
+			"CropName" to "Dry Coconut"
 		))
 	}
 	Box(
@@ -90,7 +96,13 @@ fun DryCoconutQuestionContainer(
 						put("stage", "Step2")
 					})
 					cleverTap.pushEvent("DCQuestions", mapOf(
-						"stage" to "Step2"
+						"Identity" to "FARMER",
+						"Stage" to "Step2",
+						"Variety" to dryCoconutObject.variety,
+						"Trees" to dryCoconutObject.numberOfTrees,
+						"RTH" to dryCoconutObject.isReadyToHarvest,
+						"CropId" to dryCoconutObject.cropId,
+						"CropName" to "Dry Coconut"
 					))
 				},
 				dryCoconut = dryCoconutObject
@@ -108,7 +120,13 @@ fun DryCoconutQuestionContainer(
 						put("stage", "Submit")
 					})
 					cleverTap.pushEvent("DCQuestions", mapOf(
-						"stage" to "Submit"
+						"Identity" to "FARMER",
+						"Stage" to "Submit",
+						"Variety" to dryCoconutObject.variety,
+						"Trees" to dryCoconutObject.numberOfTrees,
+						"RTH" to dryCoconutObject.isReadyToHarvest,
+						"CropId" to dryCoconutObject.cropId,
+						"CropName" to "Dry Coconut"
 					))
 				},
 				onBack = {

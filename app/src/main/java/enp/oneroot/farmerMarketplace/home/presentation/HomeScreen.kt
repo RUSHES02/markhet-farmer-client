@@ -113,6 +113,7 @@ fun HomeScreen(
 			put("firstSession", isFirstSession)
 		})
 		cleverTap.pushEvent("HomePage", mapOf(
+			"Identity" to "FARMER",
 			"firstSession" to isFirstSession
 		))
 	}
@@ -275,7 +276,9 @@ fun HomeScreen(
 					put("source", "Recommendation")
 				})
 				cleverTap.pushEvent("Call", mapOf(
-					"source" to "Recommendation"
+					"Identity" to "FARMER",
+					"source" to "Recommendation",
+					"BuyerId" to toId,
 				))
 			},
 			buyerOverviewUI =   buyerRecommendationState.data!!.toBuyerOverUi(context)

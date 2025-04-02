@@ -37,6 +37,7 @@ import androidx.core.view.WindowCompat
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.rememberNavController
+import com.clevertap.android.sdk.CleverTapAPI
 import com.google.android.play.core.appupdate.AppUpdateInfo
 import com.google.android.play.core.appupdate.AppUpdateManager
 import com.google.android.play.core.appupdate.AppUpdateManagerFactory
@@ -79,6 +80,7 @@ class MainActivity : AppCompatActivity() {
 			var fetchedFcmToken by remember {
 				mutableStateOf("")
 			}
+			val cleverTap: CleverTapAPI = koinInject()
 			
 			val list = AppSignatureHashHelper(this).appSignatures
 			Log.d(TAG, "onCreate: $list")
@@ -94,6 +96,7 @@ class MainActivity : AppCompatActivity() {
 								userId = ""
 							)
 							tokenManager.saveFcmToken(fetchedFcmToken.toString())
+							cleverTap.pushFcmRegistrationId(fetchedFcmToken.toString(), true)
 						}
 					}
 				}
@@ -130,7 +133,7 @@ class MainActivity : AppCompatActivity() {
 							navController = navController,
 							modifier = Modifier
 						)
-						
+						0
 						if (BuildConfig.IS_DEBUG_BUILD) {
 							Box(
 								modifier = Modifier

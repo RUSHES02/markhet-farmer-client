@@ -84,7 +84,9 @@ fun ProfileScreen(
 	LaunchedEffect(Unit) {
 		getBuyerDetails()
 		mixPanel.track("ProfilePage")
-		cleverTap.pushEvent("ProfilePage")
+		cleverTap.pushEvent("ProfilePage", mapOf(
+			"Identity" to "FARMER",
+		))
 	}
 	LaunchedEffect(Unit) {
 		getBuyerDetails()
@@ -264,6 +266,7 @@ fun ProfileScreen(
 							put("source", "Profile")
 						})
 						cleverTap.pushEvent("CustomerService", mapOf(
+							"Identity" to "FARMER",
 							"source" to "Profile"
 						))
 					},

@@ -7,6 +7,7 @@ import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.composable
 import androidx.navigation.navigation
+import enp.oneroot.farmerMarketplace.core.data.fcm.NotificationRoutes
 import enp.oneroot.farmerMarketplace.core.presentation.navigation.AuthenticationGraph
 import enp.oneroot.farmerMarketplace.core.presentation.navigation.sharedViewModel
 import enp.oneroot.farmerMarketplace.crops.presentation.ManageCropsScreen
@@ -21,6 +22,7 @@ fun NavGraphBuilder.profileNavGraph(
 	navController: NavHostController,
 	toBookings: () -> Unit,
 	parentNavHost: NavHostController,
+	notificationRoute: NotificationRoutes? = null
 ){
 	navigation<ProfileNavGraph>(
 		startDestination = Profile

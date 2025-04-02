@@ -60,7 +60,8 @@ class HomeViewModel (
 	private val TAG = "HomeViewModel"
 	private val _events = Channel<ErrorEvent>()
 	val events = _events.receiveAsFlow()
-	
+	var initialize = MutableStateFlow(true)
+
 	private val _farmerDetails = MutableStateFlow(Farmer())
 	val farmerDetails = _farmerDetails
 		.onStart {

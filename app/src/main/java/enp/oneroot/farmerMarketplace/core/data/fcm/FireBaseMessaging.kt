@@ -4,14 +4,17 @@ import android.Manifest
 import android.app.PendingIntent
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.os.Bundle
 import android.util.Log
 import androidx.core.app.ActivityCompat
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.net.toUri
+import com.clevertap.android.sdk.CleverTapAPI
 import com.google.firebase.messaging.FirebaseMessagingService
 import com.google.firebase.messaging.RemoteMessage
 import enp.oneroot.farmerMarketplace.R
+import java.util.Locale
 import java.util.UUID
 
 /**
@@ -49,16 +52,38 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
      */
     override fun onMessageReceived(remoteMessage: RemoteMessage) {
         super.onMessageReceived(remoteMessage)
-        // data play load is used for showing the notification
-        val deepLink: String? = remoteMessage.data["link"]
-        Log.d("FCM", "Received tittle: ${remoteMessage.data["title"]}")
-        Log.d("FCM", "Received body: ${remoteMessage.data["body"]}")
-        
-        showNotification(
-            title = remoteMessage.data["title"] ?: "Markhet Farmer",
-            message = remoteMessage.data["body"] ?: "Missed to check the app",
-            deepLink = deepLink
-        )
+
+        // Check if it's from CleverTap
+        if (remoteMessage.data.isNotEmpty()) {
+            val extras = Bundle()
+            Log.d("FCM","${remoteMessage.data}")
+            for ((key, value) in remoteMessage.data) {
+                extras.putString(key, value)
+            }
+
+            // Process CleverTap Push Notification to avoid duplicates
+            CleverTapAPI.processPushNotification(applicationContext, extras)
+
+            // Manually process non-CleverTap notifications
+            val deepLink: String? = remoteMessage.data["wzrk_dl"] ?: remoteMessage.data["link"]
+            val page = remoteMessage.data["page"]
+            val notificationRoute = "https://oneroot.farm/farmer/" +
+                    when(page?.toUpperCase(Locale.ROOT)){
+                        "HOME" -> NotificationRoutes.HOME
+                        "PROFILE" -> NotificationRoutes.PROFILE
+                        "CALLS" -> NotificationRoutes.CALLS
+                        "BOOKINGS" -> NotificationRoutes.BOOKINGS
+                        "PRICE" -> NotificationRoutes.PRICE
+                        else -> NotificationRoutes.HOME
+                    }
+            Log.d("FCM", "Page: $page")
+            Log.d("FCM", "NotificationRoute: $notificationRoute")
+            showNotification(
+                title = remoteMessage.data["nt"] ?: remoteMessage.data["title"] ?: "Markhet Farmer",
+                message = remoteMessage.data["nm"] ?: remoteMessage.data["body"] ?: "Missed to check the app",
+                deepLink = if(deepLink != null) deepLink else notificationRoute,
+            )
+        }
     }
     
     /**
@@ -66,6 +91,7 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
      */
     override fun onNewToken(token: String) {
         super.onNewToken(token)
+        CleverTapAPI.getDefaultInstance(applicationContext)?.pushFcmRegistrationId(token, true)
         val intent = Intent("NEW_TOKEN_ACTION")
         intent.putExtra("token", token)
         sendBroadcast(intent)
@@ -104,7 +130,7 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
      * **Note:** This function assumes that `this` refers to a Context instance
      *
      */
-    fun showNotification(
+    private fun showNotification(
         title: String,
         message: String,
         deepLink: String? = null

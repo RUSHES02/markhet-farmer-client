@@ -8,11 +8,13 @@ import androidx.navigation.navigation
 import enp.oneroot.farmerMarketplace.calls.presentation.CallLogScreen
 import enp.oneroot.farmerMarketplace.mainContainer.presentation.navigation.CallNavGraph
 import enp.oneroot.farmerMarketplace.calls.presentation.viewModel.CallsViewModel
+import enp.oneroot.farmerMarketplace.core.data.fcm.NotificationRoutes
 import enp.oneroot.farmerMarketplace.core.presentation.navigation.sharedViewModel
 import kotlinx.serialization.Serializable
 
 fun NavGraphBuilder.callNavGraph(
-	navController: NavHostController
+	navController: NavHostController,
+	notificationRoute: NotificationRoutes? = null
 ){
 	navigation<CallNavGraph>(
 		startDestination = CallLog,

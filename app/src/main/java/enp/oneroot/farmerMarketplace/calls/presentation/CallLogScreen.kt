@@ -67,7 +67,9 @@ fun CallLogScreen(
 	
 	LaunchedEffect(Unit) {
 		mixPanel.track("CallLogPage")
-		cleverTap.pushEvent("CallLogPage")
+		cleverTap.pushEvent("CallLogPage", mapOf(
+			"Identity" to "FARMER",
+		))
 	}
 	var callRecordList = remember(callRecordsState.calls) {
 		mutableStateOf(
@@ -105,10 +107,19 @@ fun CallLogScreen(
 			isRefreshing = true
 		}
 	}
-	
-	LaunchedEffect(serviceNumberState) {
-		if (serviceNumberState.success) {
-			serviceNumber = serviceNumberState.data
+var loadingIndicator by remember {
+		mutableStateOf(false)
+	}
+	LaunchedEffect(callState) {
+		if (callState.success) {
+			mixPanel.track("CustomerService", JSONObject().apply {
+				put("source", "CallLog")
+			})
+			cleverTap.pushEvent("CustomerService", mapOf(
+				"Identity" to "FARMER",
+				"source" to "CallLog"
+			))
+			serviceNumber = callState.phoneNumber
 			val dialIntent = Intent(Intent.ACTION_DIAL).apply {
 				data = Uri.parse("tel:$serviceNumber")
 			}
@@ -141,7 +152,9 @@ fun CallLogScreen(
 				isRefreshing = isRefreshing,
 				onRefresh = {
 					mixPanel.track("PullToRefresh")
-					cleverTap.pushEvent("PullToRefresh")
+					cleverTap.pushEvent("PullToRefresh", mapOf(
+						"Identity" to "FARMER",
+					))
 					refreshCallRecord()
 				},
 				state = pullToRefreshState,
@@ -176,7 +189,8 @@ fun CallLogScreen(
 									put("source", "CallLog")
 								})
 								cleverTap.pushEvent("CustomerService", mapOf(
-									"source" to "CallLog"
+									"Identity" to "FARMER",
+									"source" to "CallLog",
 								))
 							},
 							icon = R.drawable.ic_customer_sup
@@ -217,7 +231,9 @@ fun CallLogScreen(
 									put("source", "CallHolder")
 								})
 								cleverTap.pushEvent("Call", mapOf(
-									"source" to "CallHolder"
+									"Identity" to "FARMER",
+									"source" to "CallHolder",
+									"BuyerId" to toId,
 								))
 							},
 						)
