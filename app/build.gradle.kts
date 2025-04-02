@@ -38,7 +38,7 @@ android {
 		targetSdk = 35
 		versionCode = 45
 		
-		versionName = "2.1.3"
+		versionName = "2.2.0"
 		
 		testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 		vectorDrawables {
@@ -61,9 +61,6 @@ android {
 			buildConfigField("String", "BASE_URL", "\"${properties.getProperty("DEV_URL")}\"")
 			buildConfigField("String", "MIXPANEL", "\"${properties.getProperty("MIXPANEL")}\"")
 			buildConfigField("Boolean", "IS_DEBUG_BUILD", "true")
-
-			manifestPlaceholders["clevertap_acc_id"] = properties.getProperty("DEBUG_CT_ACC_ID")
-			manifestPlaceholders["clevertap_token"] = properties.getProperty("DEBUG_CT_TOKEN")
 		}
 		release {
 			val properties = Properties()
@@ -71,9 +68,7 @@ android {
 			buildConfigField("String", "BASE_URL", "\"${properties.getProperty("PROD_URL")}\"")
 			buildConfigField("String", "MIXPANEL", "\"${properties.getProperty("PROD_MIXPANEL")}\"")
 			buildConfigField("Boolean", "IS_DEBUG_BUILD", "false")
-
-			manifestPlaceholders["clevertap_acc_id"] = properties.getProperty("RELEASE_CT_ACC_ID")
-			manifestPlaceholders["clevertap_token"] = properties.getProperty("RELEASE_CT_TOKEN")
+			
 			isMinifyEnabled = true
 //			isShrinkResources = true
 			proguardFiles(
