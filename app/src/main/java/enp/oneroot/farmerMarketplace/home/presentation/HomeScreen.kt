@@ -104,7 +104,8 @@ fun HomeScreen(
 	deepLinkBuyerId: String? = null,
 	getBuyerRecom: (String) -> Unit,
 	buyerRecomState: BuyerNotiState,
-	toMarketPrices: () -> Unit
+	toMarketPrices: () -> Unit,
+	showMarketPrices: Boolean
 ) {
 	val mixPanel: MixpanelAPI = koinInject()
 	val cleverTap: CleverTapAPI = koinInject()
@@ -292,6 +293,7 @@ fun HomeScreen(
 				toMarketPrices = {
 					toMarketPrices()
 				},
+				showMarketPrices = showMarketPrices
 			)
 		}
 	) { innerPadding ->
@@ -442,6 +444,7 @@ private fun HomeScreenPreview() {
 		getBuyerRecom = { },
 		buyerRecomState = BuyerNotiState(),
 		toMarketPrices = {},
+		showMarketPrices = false
 	)
 }
 

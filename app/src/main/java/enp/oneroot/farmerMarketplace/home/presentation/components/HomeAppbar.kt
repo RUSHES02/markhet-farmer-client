@@ -63,6 +63,7 @@ import org.koin.compose.koinInject
 fun HomeAppbar(
 	name: String,
 	toMarketPrices: () -> Unit,
+	showMarketPrices: Boolean = true,
 ) {
 	var farmerName by remember(name) {
 		mutableStateOf(name)
@@ -71,6 +72,8 @@ fun HomeAppbar(
 	LaunchedEffect(name) {
 		farmerName = name
 	}
+
+
 	val context = LocalContext.current
 	Row(
 		modifier = Modifier
@@ -89,11 +92,13 @@ fun HomeAppbar(
 				style = MaterialTheme.typography.headlineSmall,
 				color = greyPrimary1,
 			)
-			MarketPrices(
-				onClick = {
-					toMarketPrices()
-				}
-			)
+			if (showMarketPrices) {
+				MarketPrices(
+					onClick = {
+						toMarketPrices()
+					}
+				)
+			}
 		}
 		
 		Spacer(modifier = Modifier.weight(1f))
@@ -146,7 +151,7 @@ private fun MarketPrices(
 		modifier = Modifier
 			.clip(RoundedCornerShape(20f))
 			.background(secondaryColor2Trans1)
-			.clickable{
+			.clickable {
 				onClick()
 			}
 			.border(

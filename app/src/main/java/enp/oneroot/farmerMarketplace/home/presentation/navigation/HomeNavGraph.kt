@@ -40,6 +40,7 @@ fun NavGraphBuilder.homeNavGraph(
 			val callState = homeViewModel.callState.collectAsState().value
 			val updateCropState = homeViewModel.updateCropState.collectAsState().value
 			val buyerRecommendationState = homeViewModel.buyerRecommendationState.collectAsState().value
+			val showMarketPrices = homeViewModel.showMarketPrice.collectAsState().value
 			LaunchedEffect(Unit) {
 				homeViewModel.getSavedCrops()
 				homeViewModel.getFarmerDetails()
@@ -104,6 +105,7 @@ fun NavGraphBuilder.homeNavGraph(
 					homeViewModel.getBuyerRecommendation(buyerId)
 				},
 				buyerRecomState = buyerRecommendationState,
+				showMarketPrices = showMarketPrices
 			)
 		}
 		

@@ -36,7 +36,7 @@ android {
 		applicationId = "enp.oneroot.farmerMarketplace"
 		minSdk = 27
 		targetSdk = 35
-		versionCode = 45
+		versionCode = 46
 		
 		versionName = "2.2.0"
 		
@@ -108,6 +108,7 @@ dependencies {
 	implementation(libs.firebase.messaging)
 	implementation(libs.androidx.runner)
 	implementation(libs.firebase.crashlytics)
+	implementation(libs.firebase.firestore)
 	testImplementation(libs.junit)
 	androidTestImplementation(libs.androidx.junit)
 	androidTestImplementation(libs.androidx.espresso.core)

@@ -3,6 +3,7 @@ package enp.oneroot.farmerMarketplace.home.presentation.viewModel
 import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.google.firebase.firestore.FirebaseFirestore
 import enp.oneroot.farmerMarketplace.calls.domain.CallsRepository
 import enp.oneroot.farmerMarketplace.calls.presentation.state.CreateCallState
 import enp.oneroot.farmerMarketplace.calls.presentation.state.ServiceNumState
@@ -68,6 +69,7 @@ class HomeViewModel (
 		.onStart {
 			isFirstSession()
 			getFarm()
+			showMarketPrice()
 		}
 		.stateIn(
 			scope = viewModelScope,
@@ -100,7 +102,29 @@ class HomeViewModel (
 			}
 		}
 	}
-	
+
+	val db = FirebaseFirestore.getInstance()
+	val docRef = db.collection("ui").document("farmer")
+
+	private val _showMarketPrice = MutableStateFlow(false)
+	val showMarketPrice = _showMarketPrice.asStateFlow()
+
+	fun showMarketPrice(){
+		docRef.get()
+			.addOnSuccessListener { document ->
+				if (document != null && document.exists()) {
+					_showMarketPrice.update {
+                        document.getBoolean("marketPrice") == true
+					}
+				} else {
+					Log.d("Firestore", "No such document")
+				}
+			}
+			.addOnFailureListener { exception ->
+				Log.w("Firestore", "Error getting document", exception)
+			}
+	}
+
 	private val _savedCropListState = MutableStateFlow(GetCropListState())
 	val savedCropListState = _savedCropListState.asStateFlow()
 	fun getSavedCrops(){
