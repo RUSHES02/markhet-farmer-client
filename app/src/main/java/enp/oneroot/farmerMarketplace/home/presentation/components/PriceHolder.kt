@@ -3,6 +3,7 @@ package enp.oneroot.farmerMarketplace.home.presentation.components
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -28,27 +29,32 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import enp.oneroot.farmerMarketplace.R
 import enp.oneroot.farmerMarketplace.core.domain.CropTypes
 import enp.oneroot.farmerMarketplace.core.presentation.modal.BuyerOverviewUI
 import enp.oneroot.farmerMarketplace.home.presentation.modals.PriceUi
+import enp.oneroot.farmerMarketplace.ui.theme.colorText
+import enp.oneroot.farmerMarketplace.ui.theme.dangerColor
 import enp.oneroot.farmerMarketplace.ui.theme.greyPrimary2
 import enp.oneroot.farmerMarketplace.ui.theme.greyPrimary3
+import enp.oneroot.farmerMarketplace.ui.theme.pendingColor
 import enp.oneroot.farmerMarketplace.ui.theme.primaryColor1
 import enp.oneroot.farmerMarketplace.ui.theme.primaryColor2
+import enp.oneroot.farmerMarketplace.ui.theme.primaryColor3
 import enp.oneroot.farmerMarketplace.ui.theme.secondaryColor1
+import enp.oneroot.farmerMarketplace.ui.theme.secondaryColor2
 import enp.oneroot.farmerMarketplace.ui.theme.secondaryColor2Trans1
-import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.style.TextDecoration
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -125,7 +131,7 @@ fun PriceHolder(
 							tint = secondaryColor1
 						)
 					}
-					
+
 					if (buyerOverviewUi.subHeading.isNotEmpty()) {
 						VerticalDivider(
 							thickness = 2.dp,
@@ -153,6 +159,26 @@ fun PriceHolder(
 							}
 						}
 					}
+				}
+
+				val activeStatusText = if (buyerOverviewUi.isActive) stringResource(R.string.active)
+				else stringResource(R.string.inactive)
+				val activeStatusBg = if (buyerOverviewUi.isActive) secondaryColor2 else dangerColor
+				Box(
+					modifier = Modifier
+						.clip(RoundedCornerShape(50f))
+						.background(activeStatusBg)
+						.padding(
+							horizontal = 8.dp,
+							vertical = 4.dp
+						),
+					contentAlignment = Alignment.Companion.Center,
+				) {
+					Text(
+						text = activeStatusText,
+						color = primaryColor3,
+						style = MaterialTheme.typography.labelMedium,
+					)
 				}
 				
 				buyerOverviewUi.dailyPrices.forEachIndexed { i, priceUi ->
@@ -263,6 +289,7 @@ private fun PriceHolderPreview() {
 		buyerOverviewUi = BuyerOverviewUI(
 			name = "Abhijaan",
 			isBuyerVerified = true,
+			isActive = true,
 			subHeading = listOf("taluk"),
 			lastUpdated = "Updated 2 days ago",
 			buyerId = "TODO()",

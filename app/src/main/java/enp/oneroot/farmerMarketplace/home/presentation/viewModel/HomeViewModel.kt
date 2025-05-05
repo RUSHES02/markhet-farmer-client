@@ -3,7 +3,8 @@ package enp.oneroot.farmerMarketplace.home.presentation.viewModel
 import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.google.firebase.firestore.FirebaseFirestore
+import com.google.firebase.firestore.ktx.firestore
+import com.google.firebase.ktx.Firebase
 import enp.oneroot.farmerMarketplace.calls.domain.CallsRepository
 import enp.oneroot.farmerMarketplace.calls.presentation.state.CreateCallState
 import enp.oneroot.farmerMarketplace.calls.presentation.state.ServiceNumState
@@ -46,7 +47,6 @@ import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
-import kotlin.onSuccess
 
 class HomeViewModel (
 	private val homeRepository: HomeRepository,
@@ -103,7 +103,7 @@ class HomeViewModel (
 		}
 	}
 
-	val db = FirebaseFirestore.getInstance()
+	val db = Firebase.firestore
 	val docRef = db.collection("ui").document("farmer")
 
 	private val _showMarketPrice = MutableStateFlow(false)
@@ -114,8 +114,10 @@ class HomeViewModel (
 			.addOnSuccessListener { document ->
 				if (document != null && document.exists()) {
 					_showMarketPrice.update {
-                        document.getBoolean("marketPrice") == true
+                        document.getBoolean("marketPlace") == true
 					}
+					Log.d("Firestore", "DocumentSnapshot data: ${document.getBoolean("marketPlace")}")
+
 				} else {
 					Log.d("Firestore", "No such document")
 				}

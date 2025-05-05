@@ -148,4 +148,6 @@
     <string name="view_more">View More</string>
     <string name="close">Close</string>
     <string name="market_prices">Market Prices</string>
+    <string name="active">Active</string>
+    <string name="inactive">Inactive</string>
 </resources>

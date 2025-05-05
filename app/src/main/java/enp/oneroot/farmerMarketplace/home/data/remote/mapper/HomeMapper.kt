@@ -29,7 +29,8 @@ fun BuyerDto.toBuyer(parsedMeta: Map<String, Any?> = emptyMap()): Buyer {
 		val distanceScore = 100 - (distance / 100 * 100).toInt()
 		Log.d("BuyerScore", "DistanceScore: $distanceScore || $distance")
 		val priceScore = (dailyPrices?.size ?: 0) * 5
-		return (if (distanceScore > 0) distanceScore else 0 ) + priceScore
+		val activeScore = if (parsedMeta["isActive"].toString().toBoolean()) 10 else 0
+		return (if (distanceScore > 0) distanceScore else 0 ) + priceScore + activeScore
 	}
 	
 	fun setCoordinates(): Coordinates {
@@ -43,6 +44,7 @@ fun BuyerDto.toBuyer(parsedMeta: Map<String, Any?> = emptyMap()): Buyer {
 		district = district,
 		buyerId = id,
 		isVerified = isVerified == true,
+		isActive = parsedMeta["isActive"].toString().toBoolean() == true,
 		language = language,
 		mobileNumber = mobileNumber,
 		name = name,

@@ -27,6 +27,7 @@ fun Buyer.toBuyerOverUi(context: Context): BuyerOverviewUI {
 	return BuyerOverviewUI(
 		name = extractName(),
 		isBuyerVerified = isVerified,
+		isActive = isActive,
 		subHeading = listOf(taluk),
 		buyerId = buyerId,
 		cropType = cropType,

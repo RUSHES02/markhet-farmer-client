@@ -7,6 +7,7 @@ data class BuyerOverviewUI(
 	val name: String,
 	val isBuyerVerified: Boolean = false,
 	val subHeading: List<String?>,
+	val isActive: Boolean = true,
 	val lastUpdated: String,
 	val cropId: String? = null,
 	val buyerId: String,

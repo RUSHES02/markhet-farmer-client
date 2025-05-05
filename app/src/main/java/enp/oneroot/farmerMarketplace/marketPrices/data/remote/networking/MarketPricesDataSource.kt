@@ -19,7 +19,7 @@ class MarketPricesDataSource(
 	suspend fun fetchMarketPrices(crop: String): Result<List<Market>, NetworkError> {
 		return safeCall<MarketResponse> {
 			httpClient.get(
-				urlString = constructUrl("/markets")
+				urlString = constructUrl("/markets/farmers")
 			){
 				parameter("page", 1)
 				parameter("limit", 100)

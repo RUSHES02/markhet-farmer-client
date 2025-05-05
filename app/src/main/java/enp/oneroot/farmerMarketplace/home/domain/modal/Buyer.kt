@@ -6,6 +6,7 @@ data class Buyer(
 	val district: String? = null,
 	val buyerId: String,
 	val isVerified: Boolean = false,
+	val isActive: Boolean = true,
 	val language: String? = null,
 	val mobileNumber: String? = null,
 	val name: String? = null,
