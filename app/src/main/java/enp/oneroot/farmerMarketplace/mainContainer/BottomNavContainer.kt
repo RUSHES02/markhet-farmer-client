@@ -43,13 +43,15 @@ import enp.oneroot.farmerMarketplace.ui.theme.secondaryColor1
 import enp.oneroot.farmerMarketplace.ui.theme.surfaceColor
 import enp.oneroot.farmerMarketplace.R
 import enp.oneroot.farmerMarketplace.core.data.fcm.NotificationRoutes
+import enp.oneroot.farmerMarketplace.core.domain.CropTypes
 
 @RequiresApi(Build.VERSION_CODES.TIRAMISU)
 @Composable
 fun BottomNavContainer(
 	parentNavHost: NavHostController,
 	buyerId: String? = null,
-	notificationRoute: NotificationRoutes? = null
+	notificationRoute: NotificationRoutes? = null,
+	rth: CropTypes? = null
 ){
 	
 	val context = LocalContext.current
@@ -178,6 +180,7 @@ fun BottomNavContainer(
 					navController = navController,
 					buyerId = buyerId,
 					notificationRoute = notificationRoute,
+					rth = rth,
 					showBottomBar = {
 						navBarVisible = it
 					}

@@ -16,10 +16,16 @@ import enp.oneroot.farmerMarketplace.core.domain.util.ErrorEvent
 import enp.oneroot.farmerMarketplace.core.domain.util.onError
 import enp.oneroot.farmerMarketplace.core.domain.util.onSuccess
 import enp.oneroot.farmerMarketplace.core.presentation.utils.CropHelper
+import enp.oneroot.farmerMarketplace.core.presentation.utils.DateCalculator
 import enp.oneroot.farmerMarketplace.core.presentation.utils.DistanceCalculator
 import enp.oneroot.farmerMarketplace.core.presentation.utils.NetworkMonitor
+import enp.oneroot.farmerMarketplace.crops.data.remote.dto.TenderCoconutDto
 import enp.oneroot.farmerMarketplace.crops.domain.CropsRepository
+import enp.oneroot.farmerMarketplace.crops.domain.modal.Banana
+import enp.oneroot.farmerMarketplace.crops.domain.modal.DryCoconut
 import enp.oneroot.farmerMarketplace.crops.domain.modal.SuperCrop
+import enp.oneroot.farmerMarketplace.crops.domain.modal.TenderCoconut
+import enp.oneroot.farmerMarketplace.crops.domain.modal.Turmeric
 import enp.oneroot.farmerMarketplace.home.data.repository.GetBuyersPaginator
 import enp.oneroot.farmerMarketplace.home.domain.HomeRepository
 import enp.oneroot.farmerMarketplace.home.domain.modal.Buyer
@@ -512,6 +518,65 @@ class HomeViewModel (
 				success = false
 			)
 		}
+	}
+
+	fun confirmRTH(
+		readyInDays: Int,
+		cropType: CropTypes,
+	){
+		val cropId = savedCropListState.value.cropList.find { it.cropType == cropType }!!.cropId
+		getCropById(cropType, cropId!!)
+		var crop = cropDetailsState.value.crop!!
+		when (crop) {
+			is Banana -> {
+				if (readyInDays > 0) {
+					crop.copy(
+						nextHarvestDate = DateCalculator.addDaysToToday(readyInDays.toLong())
+					)
+				}else {
+					crop.copy(
+						isReadyToHarvest = true,
+					)
+				}
+			}
+
+			is TenderCoconut -> {
+				if (readyInDays > 0) {
+					crop.copy(
+						nextHarvestDate = DateCalculator.addDaysToToday(readyInDays.toLong())
+					)
+				}else {
+					crop.copy(
+						isReadyToHarvest = true,
+					)
+				}
+			}
+
+			is DryCoconut -> {
+				if (readyInDays > 0) {
+					crop.copy(
+						nextHarvestDate = DateCalculator.addDaysToToday(readyInDays.toLong())
+					)
+				}else {
+					crop.copy(
+						isReadyToHarvest = true,
+					)
+				}
+			}
+
+			is Turmeric -> {
+				if (readyInDays > 0) {
+					crop.copy(
+						nextHarvestDate = DateCalculator.addDaysToToday(readyInDays.toLong())
+					)
+				}else {
+					crop.copy(
+						isReadyToHarvest = true,
+					)
+				}
+			}
+		}
+		updateCrop(crop)
 	}
 
 	private val _callState = MutableStateFlow(CreateCallState())

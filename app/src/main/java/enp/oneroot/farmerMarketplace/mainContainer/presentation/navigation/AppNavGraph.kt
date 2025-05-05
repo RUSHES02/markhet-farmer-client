@@ -11,6 +11,7 @@ import androidx.navigation.navigation
 import androidx.navigation.toRoute
 import enp.oneroot.farmerMarketplace.core.data.fcm.NotificationRoutes
 import enp.oneroot.farmerMarketplace.core.presentation.navigation.AppNavGraph
+import enp.oneroot.farmerMarketplace.core.presentation.utils.CropHelper
 import enp.oneroot.farmerMarketplace.mainContainer.BottomNavContainer
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
@@ -33,6 +34,9 @@ fun NavGraphBuilder.appNavGraph(
 				),
 				navDeepLink<MainContainer>(
 					basePath = "https://oneroot.farm/farmer/{page}"
+				),
+				navDeepLink<MainContainer>(
+					basePath = "https://oneroot.farm/farmer/rth/{crop}"
 				)
 			),
 		){
@@ -41,8 +45,10 @@ fun NavGraphBuilder.appNavGraph(
 			BottomNavContainer(
 				parentNavHost = navHostController,
 				buyerId = args.buyerId,
-				notificationRoute = args.notificationRoute
+				notificationRoute = args.notificationRoute,
+				rth = args.crop?.let {  CropHelper.getCropType(args.crop) }
 			)
+			Log.d("AppNavGraph", "RTH: ${args.crop}")
 		}
 	}
 }
@@ -56,5 +62,7 @@ data class MainContainer(
 	@SerialName("buyer_id")
 	val buyerId: String? = null,
 	@SerialName("page")
-	val notificationRoute: NotificationRoutes? = null
+	val notificationRoute: NotificationRoutes? = null,
+	@SerialName("crop")
+	val crop: String? = null
 )

@@ -150,4 +150,10 @@
     <string name="market_prices">Market Prices</string>
     <string name="active">Active</string>
     <string name="inactive">Inactive</string>
+    <string name="is_your_harvest_ready_today">Is your %1$s harvest ready Today?</string>
+    <string name="in_3_days">In 3 days</string>
+    <string name="in_7_days">In 7 days</string>
+    <string name="in_12_days">In 12 days</string>
+    <string name="other">Other</string>
+    <string name="when_will_your_harvest_be_ready">When will your harvest be ready?</string>
 </resources>

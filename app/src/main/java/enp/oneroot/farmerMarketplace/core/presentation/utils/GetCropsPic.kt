@@ -73,6 +73,8 @@ class CropHelper {
 				"DRY COCONUT" -> CropTypes.DRY_COCONUT
 				"TURMERIC" -> CropTypes.TURMERIC
 				"BANANA" -> CropTypes.BANANA
+				"TENDER_COCONUT" -> CropTypes.TENDER_COCONUT
+				"DRY_COCONUT" -> CropTypes.DRY_COCONUT
 				else -> CropTypes.TENDER_COCONUT
 			}
 		}

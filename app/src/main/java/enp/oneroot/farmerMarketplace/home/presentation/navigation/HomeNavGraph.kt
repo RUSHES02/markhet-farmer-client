@@ -10,9 +10,11 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.composable
 import androidx.navigation.navigation
 import enp.oneroot.farmerMarketplace.core.data.fcm.NotificationRoutes
+import enp.oneroot.farmerMarketplace.core.domain.CropTypes
 import enp.oneroot.farmerMarketplace.core.presentation.navigation.sharedViewModel
 import enp.oneroot.farmerMarketplace.home.presentation.HomeScreen
 import enp.oneroot.farmerMarketplace.crops.presentation.ManageCropsScreen
+import enp.oneroot.farmerMarketplace.home.presentation.RthCheckScreen
 import enp.oneroot.farmerMarketplace.home.presentation.viewModel.HomeViewModel
 import enp.oneroot.farmerMarketplace.mainContainer.presentation.navigation.HomeNavGraph
 import enp.oneroot.farmerMarketplace.marketPrices.presentation.MarketPriceScreen
@@ -23,6 +25,7 @@ fun NavGraphBuilder.homeNavGraph(
 	navController: NavHostController,
 	buyerId: String? = null,
 	notificationRoute: NotificationRoutes? = null,
+	rth: CropTypes? = null,
 	showBottomBar: (Boolean) -> Unit
 )  {
 	val TAG = "HomeNavGraph"
@@ -44,6 +47,8 @@ fun NavGraphBuilder.homeNavGraph(
 			LaunchedEffect(Unit) {
 				homeViewModel.getSavedCrops()
 				homeViewModel.getFarmerDetails()
+				Log.d("HomeScreen", "RTH: ${savedCropListState.cropList}")
+
 			}
 			
 			LaunchedEffect(currentPriceList) {
@@ -60,6 +65,21 @@ fun NavGraphBuilder.homeNavGraph(
 					notificationRoute?.let {
 						if (it == NotificationRoutes.PRICE) navController.navigate(MarketPrices)
 						homeViewModel.initialize.value = false
+					}
+				}
+			}
+			LaunchedEffect(savedCropListState.loading) {
+				if (!savedCropListState.loading){
+					if (homeViewModel.initialize.value) {
+						rth?.let {
+							if (savedCropListState.cropList.find { crop -> crop.cropType == it } != null) {
+								navController.navigate(RthCheckScreen)
+							}
+							Log.d("HomeScreen", "RTH: ${savedCropListState.cropList}")
+
+							Log.d("HomeScreen", "RTH: $rth || ${savedCropListState.cropList.find { crop -> crop.cropType == it }}")
+							homeViewModel.initialize.value = false
+						}
 					}
 				}
 			}
@@ -151,6 +171,36 @@ fun NavGraphBuilder.homeNavGraph(
 			    },
 			)
 		}
+
+		composable<RthCheckScreen> {entry ->
+			val homeViewModel: HomeViewModel = entry.sharedViewModel<HomeViewModel>(navController)
+			val cropState = homeViewModel.updateCropState.collectAsState().value
+
+			LaunchedEffect(Unit) {
+				showBottomBar(false)
+				Log.d("RthCheckScreen", "RTH: $rth")
+			}
+
+			LaunchedEffect(cropState.success) {
+				if (cropState.success){
+					navController.popBackStack()
+					homeViewModel.clearCropState()
+				}
+			}
+			RthCheckScreen(
+                onBackClick = {
+                    navController.popBackStack()
+                },
+                cropType = rth!!,
+                rthInDays = { days ->
+					homeViewModel.confirmRTH(
+						cropType = rth,
+						readyInDays = days
+					)
+				},
+				isLoading = cropState.loading
+            )
+		}
 	}
 }
 
@@ -162,3 +212,6 @@ object ManageCrops
 
 @Serializable
 object MarketPrices
+
+@Serializable
+object RthCheckScreen
