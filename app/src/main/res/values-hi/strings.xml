@@ -148,4 +148,8 @@
     <string name="view_more">और देखें</string>
     <string name="close">बंद करें</string>
     <string name="market_prices">बाजार मूल्य</string>
+    <string name="active">सक्रिय</string>
+    <string name="inactive">निष्क्रिय</string>
+    <string name="is_your_harvest_ready_today">क्या आपकी %1$s की फसल आज तैयार है?</string>
+    <string name="when_will_your_harvest_be_ready">आपकी फसल कब तैयार होगी?</string>
 </resources>

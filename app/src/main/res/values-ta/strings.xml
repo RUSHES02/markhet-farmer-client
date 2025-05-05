@@ -148,4 +148,8 @@
     <string name="view_more">மேலும் பார்க்க</string>
     <string name="close">மூடுக</string>
     <string name="market_prices">சந்தை விலைகள்</string>
+    <string name="active">செயலில்</string>
+    <string name="inactive">செயலிழந்தது</string>
+    <string name="is_your_harvest_ready_today">உங்கள் %1$s அறுவடை இன்று தயாரா?</string>
+    <string name="when_will_your_harvest_be_ready">உங்கள் அறுவடை எப்போது தயாராகும்?</string>
 </resources>

@@ -148,4 +148,8 @@
     <string name="view_more">ಇನ್ನಷ್ಟು ವೀಕ್ಷಿಸಿ</string>
     <string name="close">ಮುಚ್ಚಿ</string>
     <string name="market_prices">ಮಾರುಕಟ್ಟೆ ಬೆಲೆಗಳು</string>
+    <string name="active">ಸಕ್ರಿಯ</string>
+    <string name="inactive">ನಿಷ್ಕ್ರಿಯ</string>
+    <string name="is_your_harvest_ready_today">ನಿಮ್ಮ %1$s ಬೆಳೆ ಇಂದು ತಯಾರಾಗಿದೆಯೆ?</string>
+    <string name="when_will_your_harvest_be_ready">ನಿಮ್ಮ ಬೆಳೆ ಯಾವಾಗ ತಯಾರಾಗುತ್ತದೆ?</string>
 </resources>
