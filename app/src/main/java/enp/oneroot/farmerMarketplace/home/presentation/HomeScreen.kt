@@ -357,32 +357,34 @@ fun HomeScreen(
 										loadNextPrices(selectedTab.cropType!!)
 									}
 									Log.d("HomeScreen", "BuyerScore: ${cropPricesState.priceList[i].score}")
-									PriceHolder(
-										modifier = Modifier
-											.fillMaxWidth(),
-										buyerOverviewUi = priceUi,
-										onCall = { toId, cropType ->
-											createCall(
-												toId,
-												cropType,
-												cropDetailsState.crop!!.cropId
-											)
-											mixPanel.track("Call", JSONObject().apply {
-												put("source", "Home")
-											})
-										},
-										onClick = {
-											buyerNotificationDialog = true
-											buyerRecommendationState = BuyerNotiState(
-												data =  cropPricesState.priceList[i]
-											)
-										},
-										expandable = true,
-										onExpand = { expanded ->
-											expandedCard = if (!expanded) i else -1
-										},
-										expanded = expandedCard == i
-									)
+									if (priceUi.isActive) {
+										PriceHolder(
+											modifier = Modifier
+												.fillMaxWidth(),
+											buyerOverviewUi = priceUi,
+											onCall = { toId, cropType ->
+												createCall(
+													toId,
+													cropType,
+													cropDetailsState.crop!!.cropId
+												)
+												mixPanel.track("Call", JSONObject().apply {
+													put("source", "Home")
+												})
+											},
+											onClick = {
+												buyerNotificationDialog = true
+												buyerRecommendationState = BuyerNotiState(
+													data = cropPricesState.priceList[i]
+												)
+											},
+											expandable = true,
+											onExpand = { expanded ->
+												expandedCard = if (!expanded) i else -1
+											},
+											expanded = expandedCard == i
+										)
+									}
 								}
 								
 								if (cropPricesState.isLoading) {

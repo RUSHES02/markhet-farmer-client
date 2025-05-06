@@ -160,26 +160,6 @@ fun PriceHolder(
 						}
 					}
 				}
-
-				val activeStatusText = if (buyerOverviewUi.isActive) stringResource(R.string.active)
-				else stringResource(R.string.inactive)
-				val activeStatusBg = if (buyerOverviewUi.isActive) secondaryColor2 else dangerColor
-				Box(
-					modifier = Modifier
-						.clip(RoundedCornerShape(50f))
-						.background(activeStatusBg)
-						.padding(
-							horizontal = 8.dp,
-							vertical = 4.dp
-						),
-					contentAlignment = Alignment.Companion.Center,
-				) {
-					Text(
-						text = activeStatusText,
-						color = primaryColor3,
-						style = MaterialTheme.typography.labelMedium,
-					)
-				}
 				
 				buyerOverviewUi.dailyPrices.forEachIndexed { i, priceUi ->
 					if (!expandState && i > 0) return@forEachIndexed
