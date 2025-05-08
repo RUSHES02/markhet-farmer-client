@@ -8,6 +8,7 @@ import enp.oneroot.farmerMarketplace.home.data.remote.dto.PricesDto
 import enp.oneroot.farmerMarketplace.home.domain.modal.Buyer
 import enp.oneroot.farmerMarketplace.home.domain.modal.Coordinates
 import enp.oneroot.farmerMarketplace.home.domain.modal.Price
+import java.time.Instant
 
 
 fun PricesDto.toPrice(): Price {
@@ -56,7 +57,17 @@ fun BuyerDto.toBuyer(parsedMeta: Map<String, Any?> = emptyMap()): Buyer {
 		taluk = taluk,
 		village = village,
 		cropType = getCropType(cropNames[0]),
-		dailyPrices = dailyPrices?.map { it.toPrice() } ?: emptyList(),
+//		dailyPrices = dailyPrices?.map { it.toPrice() } ?: emptyList(),
+		dailyPrices = dailyPrices
+			?.groupBy { it.cropVariety }
+			?.mapValues { (_, prices) ->
+				prices.maxByOrNull {
+					runCatching { Instant.parse(it.updatedAt) }.getOrDefault(Instant.EPOCH)
+				}
+			}
+			?.values
+			?.mapNotNull { it?.toPrice() }
+			?: emptyList(),
 		coordinates = setCoordinates(),
 		setScore = { farmerCoordinates, buyerCoordinates ->
 			setScore(farmerCoordinates, buyerCoordinates)

@@ -12,13 +12,13 @@ class CropHelper {
 				"en" to "Tender Coconut",
 				"kn" to "ಎಳನೀರು",
 				"hi" to "नारियल पानी",
-				"ta" to "மென்மையான தேங்காய்"
+				"ta" to "இளநீர்"
 			),
 			CropTypes.DRY_COCONUT to mapOf(
 				"en" to "Dry Coconut",
 				"kn" to "ಒಣ ತೆಂಗಿನಕಾಯಿ",
 				"hi" to "सूखा नारियल",
-				"ta" to "உலர்ந்த தேங்காய்"
+				"ta" to "தேங்காய்"
 			),
 			CropTypes.TURMERIC to mapOf(
 				"en" to "Turmeric",
@@ -30,7 +30,7 @@ class CropHelper {
 				"en" to "Banana",
 				"kn" to "ಬಾಳೆಹಣ್ಣು",
 				"hi" to "केला",
-				"ta" to "செய்"
+				"ta" to "வாழை"
 			)
 		)
 		val extraCropsMap = mapOf(

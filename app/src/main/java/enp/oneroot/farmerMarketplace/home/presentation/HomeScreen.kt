@@ -51,7 +51,6 @@ import com.mixpanel.android.mpmetrics.MixpanelAPI
 import enp.oneroot.farmerMarketplace.R
 import enp.oneroot.farmerMarketplace.authentication.presentation.components.CropTile
 import enp.oneroot.farmerMarketplace.calls.presentation.state.CreateCallState
-import enp.oneroot.farmerMarketplace.calls.presentation.state.ServiceNumState
 import enp.oneroot.farmerMarketplace.core.domain.CropTypes
 import enp.oneroot.farmerMarketplace.core.domain.modal.Farmer
 import enp.oneroot.farmerMarketplace.core.presentation.components.LoadingOverlay
@@ -67,7 +66,7 @@ import enp.oneroot.farmerMarketplace.home.presentation.state.BuyerListState
 import enp.oneroot.farmerMarketplace.home.presentation.state.CropState
 import enp.oneroot.farmerMarketplace.home.presentation.state.GetCropListState
 import enp.oneroot.farmerMarketplace.home.presentation.state.GetCropState
-import enp.oneroot.farmerMarketplace.home.presentation.state.UpdateFarmsState
+import enp.oneroot.farmerMarketplace.home.presentation.state.FarmsState
 import enp.oneroot.farmerMarketplace.notification.presentation.components.BuyerNotification
 import enp.oneroot.farmerMarketplace.notification.presentation.state.BuyerNotiState
 import enp.oneroot.farmerMarketplace.ui.theme.greyPrimary2
@@ -88,7 +87,7 @@ fun HomeScreen(
 	farmer: Farmer,
 	isFirstSession: Boolean,
 	savedCropListState: GetCropListState,
-	updateFarmsState: UpdateFarmsState,
+	farmsState: FarmsState,
 	getCropDetails: (CropTypes, String) -> Unit,
 	updateCrop: (SuperCrop) -> Unit,
 	updateCropState: CropState,
@@ -206,10 +205,10 @@ fun HomeScreen(
 		loadingIndicator = callState.loading
 	}
 	LaunchedEffect(updateCropState.loading) {
-		loadingIndicator = updateFarmsState.loading
+		loadingIndicator = farmsState.loading
 	}
-	LaunchedEffect(updateFarmsState.success) {
-		if (updateFarmsState.success){
+	LaunchedEffect(farmsState.success) {
+		if (farmsState.success){
 			if (savedCropListState.cropList.isNotEmpty()) {
 				getCropDetails(selectedTab.cropType!!, selectedTab.cropId!!)
 			}
@@ -441,7 +440,7 @@ private fun HomeScreenPreview() {
 		clearCallState = { },
 		updateCropState = CropState(),
 		isFirstSession = false,
-		updateFarmsState = UpdateFarmsState(),
+		farmsState = FarmsState(),
 		deepLinkBuyerId = "TODO()",
 		getBuyerRecom = { },
 		buyerRecomState = BuyerNotiState(),

@@ -19,7 +19,6 @@ import enp.oneroot.farmerMarketplace.core.presentation.utils.CropHelper
 import enp.oneroot.farmerMarketplace.core.presentation.utils.DateCalculator
 import enp.oneroot.farmerMarketplace.core.presentation.utils.DistanceCalculator
 import enp.oneroot.farmerMarketplace.core.presentation.utils.NetworkMonitor
-import enp.oneroot.farmerMarketplace.crops.data.remote.dto.TenderCoconutDto
 import enp.oneroot.farmerMarketplace.crops.domain.CropsRepository
 import enp.oneroot.farmerMarketplace.crops.domain.modal.Banana
 import enp.oneroot.farmerMarketplace.crops.domain.modal.DryCoconut
@@ -33,7 +32,7 @@ import enp.oneroot.farmerMarketplace.home.presentation.state.BuyerListState
 import enp.oneroot.farmerMarketplace.home.presentation.state.CropState
 import enp.oneroot.farmerMarketplace.home.presentation.state.GetCropListState
 import enp.oneroot.farmerMarketplace.home.presentation.state.GetCropState
-import enp.oneroot.farmerMarketplace.home.presentation.state.UpdateFarmsState
+import enp.oneroot.farmerMarketplace.home.presentation.state.FarmsState
 import enp.oneroot.farmerMarketplace.marketPrices.domain.MarketPriceRepository
 import enp.oneroot.farmerMarketplace.marketPrices.presentation.state.MarketPriceState
 import enp.oneroot.farmerMarketplace.notification.domain.NotificationRepository
@@ -73,6 +72,7 @@ class HomeViewModel (
 	private val _farmerDetails = MutableStateFlow(Farmer())
 	val farmerDetails = _farmerDetails
 		.onStart {
+			getFarmerDetails()
 			isFirstSession()
 			getFarm()
 			showMarketPrice()
@@ -88,6 +88,7 @@ class HomeViewModel (
 			val farmer = homeRepository.getFarmerDetails().first()
 			_farmerDetails.update { farmer }
 			Log.d(TAG, "getFarmerDetails: ${_farmerDetails.value}")
+			Log.d("FarmerDetails", "FarmId: ${_farmerDetails.value.farmId}")
 		}
 	}
 	
@@ -150,12 +151,12 @@ class HomeViewModel (
 		}
 	}
 	
-	private val _updateFarmsState = MutableStateFlow(UpdateFarmsState())
-	val updateFarmsState = _updateFarmsState.asStateFlow()
+	private val _farmsState = MutableStateFlow(FarmsState())
+	val farmsState = _farmsState.asStateFlow()
 	
 	private suspend fun getFarm(){
 		if (networkMonitor.isConnected.value) {
-			_updateFarmsState.update { it.copy(loading = true) }
+			_farmsState.update { it.copy(loading = true) }
 			cropsRepository
 				.getFarm()
 				.onSuccess { farm ->
@@ -169,10 +170,11 @@ class HomeViewModel (
 							)
 						}
 					}
-					_updateFarmsState.update {
+					_farmsState.update {
 						it.copy(
 							loading = false,
-							success = true
+							success = true,
+							farm = farm
 						)
 					}
 					val deletedCrops = savedCropListState.value.cropList.filter { crop ->
@@ -187,7 +189,7 @@ class HomeViewModel (
 					getSavedCrops()
 				}
 				.onError {
-					_updateFarmsState.update {
+					_farmsState.update {
 						it.copy(
 							loading = false,
 							success = false
@@ -208,7 +210,7 @@ class HomeViewModel (
 	val cropDetailsState = _cropDetail.asStateFlow()
 
 	fun getCropById(cropType: CropTypes, id: String){
-		if (!_updateFarmsState.value.loading) {
+		if (!_farmsState.value.loading) {
 			viewModelScope.launch(Dispatchers.IO) {
 				_cropDetail.value = GetCropState(loading = true)
 				val cropDetail = cropsRepository.getCropDetails(cropType, id)
@@ -384,8 +386,8 @@ class HomeViewModel (
 	fun createCrops(cropType: CropTypes){
 		viewModelScope.launch(Dispatchers.IO) {
 			_createCropState.update { it.copy(loading = true) }
-			val farmId = _farmerDetails.value.farmId
-			Log.d(TAG, " Farm Id: $farmId")
+			val farmId = _farmsState.value.farm.farmId
+			Log.d("CreateCrops", " FarmId: $farmId")
 			cropsRepository
 				.createCrops(
 					farmId = farmId!!,

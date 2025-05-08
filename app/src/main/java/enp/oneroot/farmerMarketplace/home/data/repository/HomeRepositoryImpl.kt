@@ -24,6 +24,7 @@ import enp.oneroot.farmerMarketplace.home.domain.HomeRepository
 import enp.oneroot.farmerMarketplace.home.domain.modal.Buyer
 import enp.oneroot.farmerMarketplace.home.domain.modal.Price
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 
 class HomeRepositoryImpl(
@@ -36,7 +37,9 @@ class HomeRepositoryImpl(
 	private val TAG = "HOME REPO"
 	
 	override suspend fun getFarmerDetails(): Flow<Farmer> {
-		return buyerDao.getFarmerDetails().map {  it.toFarmer() }
+		val farmer = buyerDao.getFarmerDetails().map { it.toFarmer() }
+		Log.d("getFarmerDetails", "FarmId: ${farmer.first()}")
+		return farmer
 	}
 	
 	override suspend fun getCropById(id: String, cropType: CropTypes): Result<SuperCrop, NetworkError> {

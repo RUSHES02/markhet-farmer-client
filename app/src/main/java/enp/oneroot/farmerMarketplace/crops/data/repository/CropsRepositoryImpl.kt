@@ -102,6 +102,7 @@ class CropsRepositoryImpl(
 			is Result.Error -> {
 			}
 			is Result.Success -> {
+				Log.d("getFarm", "FarmId: ${response.data.toFarmEntity()}")
 				farmDao.upsertFarm(response.data.toFarmEntity())
 			}
 		}

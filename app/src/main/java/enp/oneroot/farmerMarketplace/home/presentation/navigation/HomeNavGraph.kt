@@ -37,7 +37,7 @@ fun NavGraphBuilder.homeNavGraph(
 			val farmerDetails = homeViewModel.farmerDetails.collectAsState().value
 			val isFirstSession = homeViewModel.isFirstSession.collectAsState().value
 			val savedCropListState = homeViewModel.savedCropListState.collectAsState().value
-			val updateFarmsState = homeViewModel.updateFarmsState.collectAsState().value
+			val updateFarmsState = homeViewModel.farmsState.collectAsState().value
 			val cropState = homeViewModel.cropDetailsState.collectAsState()
 			val currentPriceList = homeViewModel.currentPriceList.collectAsState().value
 			val callState = homeViewModel.callState.collectAsState().value
@@ -87,7 +87,7 @@ fun NavGraphBuilder.homeNavGraph(
 				farmer = farmerDetails,
 				isFirstSession = isFirstSession,
 				savedCropListState = savedCropListState,
-				updateFarmsState = updateFarmsState,
+				farmsState = updateFarmsState,
 				getCropDetails = { cropType, cropId ->
 					homeViewModel.getCropById(cropType, cropId)
 				},
