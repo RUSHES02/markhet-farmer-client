@@ -21,6 +21,7 @@ import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.selection.TextSelectionColors
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -47,40 +48,36 @@ import enp.oneroot.farmerMarketplace.ui.theme.surfaceColor
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.vectorResource
 import enp.oneroot.farmerMarketplace.ui.theme.dangerColor
 import enp.oneroot.farmerMarketplace.R
 import enp.oneroot.farmerMarketplace.ui.theme.primaryColor3
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun CustomTextField(
 	modifier: Modifier = Modifier,
 	label: String,
-	mandatoryField: Boolean = false,
 	placeholder: String,
 	description: String = "",
 	error: String = "",
 	maxLines: Int = 1,
 	value: String,
-	trailing: String? = null,
 	readOnly: Boolean = false,
 	onValueChange: (String) -> Unit,
 	keyboardOptions: KeyboardOptions? = null,
 	actions: ImeActions = ImeActions.NEXT,
-	onClick: () -> Unit = {}
+	onClick: () -> Unit = {},
+	leadingIcon: Int? = null,
+	trailingIcon: Int? = null,
+	trailingIconClick: () -> Unit = {}
 ) {
-	
-	val source = remember {
-		MutableInteractionSource()
-	}
+	// Create a MutableInteractionSource to track clicks on the text filed
+	val source = remember { MutableInteractionSource() }
 	if (source.collectIsPressedAsState().value) {
-		Log.d("OutlinedTextField", "interaction")
 		onClick()
 	}
-	val errorLabel by remember(error) {
-		mutableStateOf(error)
-	}
-	
 	Column(
 		modifier = Modifier
 			.clickable{
@@ -89,28 +86,16 @@ fun CustomTextField(
 		verticalArrangement = Arrangement.spacedBy(4.dp),
 		horizontalAlignment = Alignment.Start
 	) {
-		Row (
-			horizontalArrangement = Arrangement.spacedBy(4.dp),
-		){
-			Text(
-				modifier = Modifier
-					.wrapContentHeight()
-					.padding(),
-				text = label,
-				style = MaterialTheme.typography.bodyMedium,
-				color = greySecondary1
-			)
-			if (mandatoryField) {
-				Text(
-					modifier = Modifier
-						.wrapContentHeight(),
-					text = "*",
-					style = MaterialTheme.typography.bodyMedium,
-					color = dangerColor
-				)
-			}
-		}
-		
+		// label text
+		Text(
+			modifier = Modifier
+				.wrapContentHeight()
+				.padding(),
+			text = label,
+			style = MaterialTheme.typography.bodyMedium,
+			color = greySecondary1
+		)
+		// description text
 		if (description.isNotEmpty()) {
 			Text(
 				modifier = Modifier
@@ -121,77 +106,72 @@ fun CustomTextField(
 				color = greySecondary4
 			)
 		}
-		
-		Row(
+		// text field
+		OutlinedTextField(
 			modifier = modifier
-				.height(IntrinsicSize.Min),
-		) {
-			OutlinedTextField(
-				modifier = Modifier
-					.weight(1f)
-					.wrapContentHeight()
-					.pointerHoverIcon(icon = PointerIcon.Companion.Default),
-				interactionSource = source,
-				shape = RoundedCornerShape(20f),
-				minLines = maxLines,
-				maxLines = maxLines,
-				value = value,
-				readOnly = readOnly,
-				textStyle = MaterialTheme.typography.titleSmall.copy(color = greyPrimary1),
-				onValueChange = { onValueChange(it) },
-				placeholder = {
-					Text(
-						modifier = Modifier
-							.wrapContentHeight(),
-						text = placeholder,
-						style = MaterialTheme.typography.titleSmall,
-						color = greyTertiary1
-					)
-				},
-				colors = OutlinedTextFieldDefaults.colors(
-					unfocusedContainerColor = surfaceColor,
-					unfocusedBorderColor = greyTertiary1,
-					unfocusedPlaceholderColor = greyTertiary1,
-					focusedContainerColor = surfaceColor,
-					focusedBorderColor = secondaryColor1,
-					cursorColor = secondaryColor1,
-					selectionColors = TextSelectionColors(
-						handleColor = secondaryColor1,
-						backgroundColor = secondaryColor2Trans1
-					)
-				),
-				keyboardOptions = keyboardOptions?.copy(
-					imeAction = if (actions == ImeActions.NEXT) ImeAction.Next else ImeAction.Done
-				) ?: KeyboardOptions.Default.copy(
-					imeAction = if (actions == ImeActions.NEXT) ImeAction.Next else ImeAction.Done
-				)
-			)
-			
-			if (trailing != null) {
-				Box(
+				.wrapContentHeight()
+				.pointerHoverIcon(icon = PointerIcon.Companion.Default),
+			interactionSource = source,
+			shape = RoundedCornerShape(20f),
+			minLines = maxLines,
+			maxLines = maxLines,
+			value = value,
+			readOnly = readOnly,
+			textStyle = MaterialTheme.typography.titleSmall.copy(color = greyPrimary1),
+			onValueChange = { onValueChange(it) },
+			placeholder = {
+				Text(
 					modifier = Modifier
-						.fillMaxHeight()
-						.aspectRatio(0.7f)
-						.clip(RoundedCornerShape(20f))
-						.background(secondaryColor1),
-					contentAlignment = Alignment.Center
-				) {
-					Text(
-						modifier = Modifier,
-						text = trailing,
-						style = MaterialTheme.typography.bodyLarge,
-						color = primaryColor3
-					)
+						.wrapContentHeight(),
+					text = placeholder,
+					style = MaterialTheme.typography.titleSmall,
+					color = greyTertiary1
+				)
+			},
+			leadingIcon = leadingIcon?.let {
+				{
+					IconButton(onClick = { trailingIconClick() }) {
+						Icon(
+							painter = painterResource(id = it),
+							tint = greySecondary1,
+							contentDescription = null
+						)
+					}
 				}
-			}
-		}
-		
-		if (errorLabel.isNotEmpty()) {
+			},
+			trailingIcon = trailingIcon?.let {
+				{
+					IconButton(onClick = { trailingIconClick() }) {
+						Icon(
+							painter = painterResource(id = it),
+							tint = secondaryColor1,
+							contentDescription = null
+						)
+					}
+				}
+			},
+			colors = OutlinedTextFieldDefaults.colors(
+				unfocusedContainerColor = surfaceColor,
+				unfocusedBorderColor = greyTertiary1,
+				unfocusedPlaceholderColor = greyTertiary1,
+				focusedContainerColor = surfaceColor,
+				focusedBorderColor = secondaryColor1,
+				cursorColor = secondaryColor1,
+				selectionColors = TextSelectionColors(handleColor = secondaryColor1, backgroundColor = secondaryColor2Trans1)
+			),
+			keyboardOptions = keyboardOptions?.copy(
+				imeAction = if(actions == ImeActions.NEXT)ImeAction.Next else ImeAction.Done
+			) ?: KeyboardOptions.Default.copy(
+				imeAction = if(actions == ImeActions.NEXT)ImeAction.Next else ImeAction.Done
+			)
+		)
+		// error text
+		if (error.isNotEmpty()) {
 			Text(
 				modifier = Modifier
 					.wrapContentHeight()
 					.padding(),
-				text = errorLabel,
+				text = error,
 				style = MaterialTheme.typography.bodySmall,
 				color = dangerColor
 			)
@@ -203,14 +183,11 @@ fun CustomTextField(
 @Composable
 private fun CustomTextFieldPreview() {
 	CustomTextField(
-		value = "",
+		value = "9140205526",
 		onValueChange = {},
 		label = "Label",
-		mandatoryField = true,
 		placeholder = "Placeholder",
-		trailing = "KG",
-		modifier = Modifier
-			.fillMaxWidth()
+		trailingIcon = R.drawable.ic_arrow_right
 	)
 }
 

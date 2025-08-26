@@ -1,7 +1,7 @@
 package enp.oneroot.farmerMarketplace.crops.data.remote.networking
 
-import enp.oneroot.farmerMarketplace.authentication.data.remote.dto.CreateFarmResponse
-import enp.oneroot.farmerMarketplace.authentication.data.remote.dto.GetFarmsResponse
+import enp.oneroot.farmerMarketplace.authentication.data.remote.dto.CreateFarmDto
+import enp.oneroot.farmerMarketplace.authentication.data.remote.dto.GetFarmsDto
 import enp.oneroot.farmerMarketplace.authentication.data.remote.mapper.toFarm
 import enp.oneroot.farmerMarketplace.authentication.data.remote.request.CreateFarmRequest
 import enp.oneroot.farmerMarketplace.authentication.data.remote.request.ExtraCropsRequest
@@ -35,7 +35,7 @@ class CropsDataSource(
 ){
 	
 	suspend fun createFarms(request: CreateFarmRequest): Result<Farm, NetworkError> {
-		return safeCall<CreateFarmResponse> {
+		return safeCall<CreateFarmDto> {
 			httpClient.post(
 				urlString = constructUrl("/farms")
 			){
@@ -45,7 +45,7 @@ class CropsDataSource(
 	}
 	
 	suspend fun getFarms(): Result<Farm, NetworkError> {
-		return safeCall<GetFarmsResponse> {
+		return safeCall<GetFarmsDto> {
 			httpClient.get(
 				urlString = constructUrl("/farms")
 			)

@@ -41,112 +41,116 @@ fun NavGraphBuilder.authenticationGraph(
 				},
 			)
 		}
-		
-		composable<MobileNumScreen> { entry ->
-			val authenticationViewModel: AuthenticationViewModel = entry.sharedViewModel<AuthenticationViewModel>(navController)
+
+		//Navigation route for mobile number screen
+		composable<enp.oneroot.marketplace.authentication.presentation.navigation.MobileNumScreen> { entry ->
+			val authenticationViewModel: enp.oneroot.marketplace.authentication.presentation.viewModel.AuthenticationViewModel = entry.sharedViewModel<enp.oneroot.marketplace.authentication.presentation.viewModel.AuthenticationViewModel>(navController)
+			// Collect authentication-related state values
 			val sendOtpState by authenticationViewModel.sendOtpState.collectAsState()
-			MobileNumScreen(
+			// Collect authentication-related state values
+			val authenticationState by authenticationViewModel.authenticationState.collectAsState()
+//			val state by authenticationViewModel.state.collectAsStateWithLifecycle()
+			val otpLoading = authenticationViewModel.isOtpLoading.collectAsState().value
+			val mobileNumber = authenticationViewModel.onBoardingUserState.collectAsState().value.user.mobileNumber
+			//list of 4 focus requester for 4 digits of the otp
+			enp.oneroot.marketplace.authentication.presentation.MobileNumScreen(
 				onSendOtp = { mobileNumber ->
+					// Send OTP to the provided mobile number
 					authenticationViewModel.sendOtp(mobileNumber)
+					// Save the mobile number to the ViewModel
 					authenticationViewModel.saveMobileNumber(mobileNumber)
 				},
 				onSuccess = {
-					navController.navigate(OtpScreen)
+					// Navigate to the OTP screen
+					navController.navigate(AppNavGraph)
 				},
-				sendOtpState = sendOtpState
-			)
-		}
-		
-		composable<OtpScreen> {entry ->
-			val authenticationViewModel: AuthenticationViewModel = entry.sharedViewModel<AuthenticationViewModel>(navController)
-			val authenticationState by authenticationViewModel.authenticationState.collectAsState()
-			val sendOtpState by authenticationViewModel.sendOtpState.collectAsState()
-			val state by authenticationViewModel.state.collectAsStateWithLifecycle()
-			val focusRequesters = remember {
-				List(4) { FocusRequester() }
-			}
-			val focusManager = LocalFocusManager.current
-			val keyboardManager = LocalSoftwareKeyboardController.current
-			val mobileNumber = authenticationViewModel.onBoardingUserState.collectAsState().value.user.mobileNumber
-			LaunchedEffect(state.focusedIndex) {
-				state.focusedIndex?.let { index ->
-					focusRequesters.getOrNull(index)?.requestFocus()
-				}
-			}
-			LaunchedEffect(state.code, keyboardManager) {
-				val allNumbersEntered = state.code.none { it == null }
-				if(allNumbersEntered) {
-					focusRequesters.forEach {
-						it.freeFocus()
-					}
-					focusManager.clearFocus()
-					keyboardManager?.hide()
-				}
-			}
-			OtpScreen(
+				onBackClick = {
+					// Navigate back to the previous screen
+					navController.popBackStack()
+				},
 				onVerifyClick = { context, otpCode ->
+					// Verify the OTP code using the AuthenticationViewModel
 					authenticationViewModel.checkUser(
 						context = context,
 						otp = otpCode
 					)
 				},
-				mobileNumber = mobileNumber,
-				onResendOtp = {  ->
+				sendOtpState = sendOtpState,
+				onResendOtp = { ->
+					// Resend OTP if needed
 					authenticationViewModel.sendOtp(mobileNumber)
+					// Save the mobile number to the ViewModel
 					authenticationViewModel.saveMobileNumber(mobileNumber)
 				},
 				onLoginSuccess = {
+					// Navigate to the app navigation graph if the user already exists
 					navController.navigate(AppNavGraph)
 				},
 				onVerifyOtpSuccess = {
+					// Navigate to the authentication details screen for new users
 					navController.navigate(AuthDetailsScreen)
 				},
 				onWrongUser = {
+					// Navigate to the wrong user screen for farmers
 					navController.navigate(WrongUser)
 				},
-				sendOtpState = sendOtpState,
 				authenticationState = authenticationState,
-				state = state,
-				focusRequesters = focusRequesters,
-				onAction = { action ->
-					when(action) {
-						is OtpAction.OnEnterNumber -> {
-							if(action.number != null) {
-								focusRequesters[action.index].freeFocus()
-							}
-						}
-						else -> Unit
-					}
-					authenticationViewModel.onAction(action)
-				},
+				clearOtpState = authenticationViewModel::clearOTPState,
+				otpLoadingState = otpLoading,
 			)
 		}
-		
-		composable<AuthDetailsScreen> { entry ->
-			val authenticationViewModel: AuthenticationViewModel = entry.sharedViewModel<AuthenticationViewModel>(navController)
-			val filteredVillages by authenticationViewModel.pincodeInfoList.collectAsState()
+
+		//Navigation route for auth details screen
+		composable<enp.oneroot.marketplace.authentication.presentation.navigation.AuthDetailsScreen> { entry ->
+			val authenticationViewModel: enp.oneroot.marketplace.authentication.presentation.viewModel.AuthenticationViewModel = entry.sharedViewModel<enp.oneroot.marketplace.authentication.presentation.viewModel.AuthenticationViewModel>(navController)
+			// Collect authentication-related state values
 			val authState by authenticationViewModel.authenticationState.collectAsState()
-			AuthDetailsScreen(
-				onRegisterClick = { name, pincode, village, selectedCrops, selectedExtraCrops ->
-					authenticationViewModel.saveAuthDetails(
+			val filteredVillages by authenticationViewModel.pincodeInfoList.collectAsState()
+			val stateListState by authenticationViewModel.statesList.collectAsState()
+			val districtListState by authenticationViewModel.districtList.collectAsState()
+			val talukListState by authenticationViewModel.taluksList.collectAsState()
+			val villageListState by authenticationViewModel.villagesList.collectAsState()
+
+			enp.oneroot.marketplace.authentication.presentation.AuthDetailsScreen(
+				saveQ1Details = { name, state, district, taluk, village, profileImage ->
+					// Save authentication details to the ViewModel
+					authenticationViewModel.saveQ1details(
 						name = name,
-						pincode = pincode,
-						village = village
+						state = state,
+						district = district,
+						taluk = taluk,
+						village = village,
+						profileImage = profileImage
 					)
-					authenticationViewModel.saveCropSelection(
-						selectedCrops = selectedCrops,
-						selectedExtraCrops = selectedExtraCrops
-					)
-					authenticationViewModel.signUpUser()
 				},
-				getPincodeInfo = {
-					authenticationViewModel.getPincodeInfoList(it)
+				onRegister = { crops ->
+					authenticationViewModel.saveQ2Details(crops)
 				},
-				villageList = filteredVillages,
-				authState = authState,
 				onSuccess = {
+					// Navigate to the app navigation graph
 					navController.navigate(AppNavGraph)
 				},
+				authState = authState,
+				villageList = filteredVillages,
+				getStates = {
+					authenticationViewModel.getStates()
+				},
+				stateListState = stateListState,
+				getDistricts = { state ->
+					authenticationViewModel.getDistricts(state)
+				},
+				districtListState = districtListState,
+				getTaluks = { state, district ->
+					authenticationViewModel.getTaluks(state, district)
+				},
+				talukListState = talukListState,
+				getVillages = { state, district, taluk ->
+					authenticationViewModel.getVillages(state, district, taluk)
+				},
+				getPincode = { state, district, taluk, village ->
+					authenticationViewModel.getPincode(state, district, taluk, village)
+				},
+				villageListState = villageListState,
 			)
 		}
 		

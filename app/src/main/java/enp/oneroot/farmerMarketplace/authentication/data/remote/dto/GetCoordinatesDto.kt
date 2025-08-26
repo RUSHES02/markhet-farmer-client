@@ -3,8 +3,8 @@ package enp.oneroot.farmerMarketplace.authentication.data.remote.dto
 import kotlinx.serialization.Serializable
 
 @Serializable
-data class GetFarmsResponse(
-	val data: List<FarmDto>,
+data class GetCoordinatesDto(
+	val data: CoordsDto,
 	val message: String,
 	val status: Int
 )

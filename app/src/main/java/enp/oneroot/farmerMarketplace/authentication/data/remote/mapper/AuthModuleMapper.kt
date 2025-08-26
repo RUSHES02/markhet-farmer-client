@@ -1,19 +1,18 @@
 package enp.oneroot.farmerMarketplace.authentication.data.remote.mapper
 
-import enp.oneroot.farmerMarketplace.authentication.data.remote.dto.AuthResponse
+import android.util.Log
+import enp.oneroot.farmerMarketplace.authentication.data.remote.dto.AuthDto
 import enp.oneroot.farmerMarketplace.authentication.data.remote.dto.FarmDto
 import enp.oneroot.farmerMarketplace.authentication.data.remote.dto.FarmerDto
-import enp.oneroot.farmerMarketplace.authentication.data.remote.dto.GetCoordinatesResponse
-import enp.oneroot.farmerMarketplace.authentication.data.remote.dto.PinCodeResponse
-import enp.oneroot.farmerMarketplace.authentication.data.remote.dto.PincodeDto
+import enp.oneroot.farmerMarketplace.authentication.data.remote.dto.GetCoordinatesDto
 import enp.oneroot.farmerMarketplace.authentication.data.remote.dto.RefreshTokenDto
 import enp.oneroot.farmerMarketplace.authentication.data.remote.dto.SendOtpResponse
 import enp.oneroot.farmerMarketplace.authentication.domain.modal.Auth
-import enp.oneroot.farmerMarketplace.authentication.domain.modal.PincodeInfo
-import enp.oneroot.farmerMarketplace.authentication.domain.modal.PincodeInfoList
+import enp.oneroot.farmerMarketplace.authentication.domain.modal.Farm
 import enp.oneroot.farmerMarketplace.authentication.domain.modal.RefreshToken
 import enp.oneroot.farmerMarketplace.authentication.domain.modal.SendOtp
 import enp.oneroot.farmerMarketplace.core.domain.modal.Farmer
+import enp.oneroot.farmerMarketplace.core.presentation.utils.CropHelper.Companion.getCropType
 import enp.oneroot.farmerMarketplace.crops.data.remote.dto.BananaDto
 import enp.oneroot.farmerMarketplace.crops.data.remote.dto.DryCoconutDto
 import enp.oneroot.farmerMarketplace.crops.data.remote.dto.TenderCoconutDto
@@ -23,8 +22,12 @@ import enp.oneroot.farmerMarketplace.crops.data.remote.mapper.toDryCoconut
 import enp.oneroot.farmerMarketplace.crops.data.remote.mapper.toTenderCoconut
 import enp.oneroot.farmerMarketplace.crops.data.remote.mapper.toTurmeric
 import enp.oneroot.farmerMarketplace.home.domain.modal.Coordinates
-import enp.oneroot.farmerMarketplace.authentication.domain.modal.Farm
-import enp.oneroot.farmerMarketplace.core.presentation.utils.CropHelper.Companion.getCropType
+import enp.oneroot.marketplace.authentication.data.remote.request.SignUpRequest
+import io.ktor.client.request.forms.formData
+import io.ktor.http.ContentType
+import io.ktor.http.Headers
+import io.ktor.http.HttpHeaders
+import io.ktor.http.content.PartData
 
 fun SendOtpResponse.toSendOtp(): SendOtp {
 	return SendOtp(
@@ -33,25 +36,7 @@ fun SendOtpResponse.toSendOtp(): SendOtp {
 	)
 }
 
-fun PinCodeResponse.toPinCodeResponse(): PincodeInfoList {
-	return PincodeInfoList(
-		message = message,
-		data = data.map { it.toPincodeInfo() },
-		status = status
-	)
-}
-
-fun PincodeDto.toPincodeInfo(): PincodeInfo {
-	return PincodeInfo(
-		district = district,
-		taluk = taluk,
-		state = state,
-		pincode = pincode,
-		village = village
-	)
-}
-
-fun AuthResponse.toAuth(): Auth {
+fun AuthDto.toAuth(): Auth {
 	return Auth(
 		accessToken = data.accessToken,
 		message = message,
@@ -80,7 +65,7 @@ fun FarmerDto?.toFarmer(): Farmer {
 	return Farmer()
 }
 
-fun GetCoordinatesResponse.toCoordinates(): Coordinates {
+fun GetCoordinatesDto.toCoordinates(): Coordinates {
 	return Coordinates(
 		latitude = data.latitude,
 		longitude = data.longitude
@@ -123,4 +108,36 @@ fun FarmDto.toFarm(): Farm {
 			}
 		}
 	)
+}
+
+fun SignUpRequest.toMultipartFormData(): List<PartData> {
+	Log.d("SignUpRequest", "toMultipartFormData: $this")
+	return formData {
+		append("name", name)
+		append("state", state)
+		append("district", district)
+		append("taluk", taluk)
+		append("village", village)
+//		append("pincode", pincode)
+		append("mobileNumber", "+91$mobileNumber")
+		append("identity", identity)
+		append("language", language)
+//		append("cropNames", cropNames)
+		cropNames.forEach { crop ->
+			append("cropNames", crop)
+		}
+		append("deviceId", deviceId)
+		append("fcmToken", fcmToken)
+
+		profileImage?.let { file ->
+			append(
+				key = "profileImage",
+				value = file.readBytes(),
+				headers = Headers.build {
+					append(HttpHeaders.ContentType, ContentType.Image.JPEG.toString())
+					append(HttpHeaders.ContentDisposition, "filename=\"${file.name}\"")
+				}
+			)
+		}
+	}
 }
