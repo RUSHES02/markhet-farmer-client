@@ -13,7 +13,7 @@ plugins {
 
 android {
 	namespace = "enp.oneroot.farmerMarketplace"
-	compileSdk = 35
+	compileSdk = 36
 //	androidResources {
 //		generateLocaleConfig = true
 //	}
@@ -35,7 +35,7 @@ android {
 	defaultConfig {
 		applicationId = "enp.oneroot.farmerMarketplace"
 		minSdk = 27
-		targetSdk = 35
+		targetSdk = 36
 		versionCode = 50
 		
 		versionName = "2.2.0"
