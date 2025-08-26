@@ -69,7 +69,7 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
             val page = remoteMessage.data["page"]
             val channel = remoteMessage.data["wzrk_cid"] ?: "default"
             val notificationRoute = "https://oneroot.farm/farmer/" +
-                    when(page?.toUpperCase(Locale.ROOT)){
+                    when(page?.uppercase(Locale.ROOT)){
                         "HOME" -> NotificationRoutes.HOME
                         "PROFILE" -> NotificationRoutes.PROFILE
                         "CALLS" -> NotificationRoutes.CALLS
@@ -140,7 +140,7 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
     ) {
         Log.d("FCM", "Received DeepLink: $deepLink")
 
-        val channelId = when(channel.toLowerCase(Locale.ROOT)){
+        val channelId = when(channel.uppercase(Locale.ROOT)){
             "default" -> NotiChannel.Default().channelId
             "harvest" -> NotiChannel.Harvest().channelId
             "price" -> NotiChannel.MarketPrice().channelId

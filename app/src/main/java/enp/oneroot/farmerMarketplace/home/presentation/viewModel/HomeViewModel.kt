@@ -3,8 +3,8 @@ package enp.oneroot.farmerMarketplace.home.presentation.viewModel
 import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.google.firebase.firestore.ktx.firestore
-import com.google.firebase.ktx.Firebase
+import com.google.firebase.Firebase
+import com.google.firebase.firestore.firestore
 import enp.oneroot.farmerMarketplace.calls.domain.CallsRepository
 import enp.oneroot.farmerMarketplace.calls.presentation.state.CreateCallState
 import enp.oneroot.farmerMarketplace.calls.presentation.state.ServiceNumState

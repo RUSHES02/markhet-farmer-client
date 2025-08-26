@@ -50,7 +50,11 @@
     @com.google.gson.annotations.SerializedName *;
 }
 
--keep class androidx.room.** { *; }
+#-keep class androidx.room.** { *; }
+-keep @androidx.room.Entity class * { *; }
+-keep @androidx.room.Dao class * { *; }
+-keep @androidx.room.Database class * { *; }
+-keep @androidx.room.Query class * { *; }
 -keep @androidx.room.* class * { *; }
 
 -keep class coil3.** { *; }
