@@ -46,15 +46,15 @@ import androidx.core.content.FileProvider
 import coil3.compose.rememberAsyncImagePainter
 import coil3.request.CachePolicy
 import coil3.request.ImageRequest
-import enp.oneroot.marketplace.R
+import enp.oneroot.farmerMarketplace.R
 import enp.oneroot.farmerMarketplace.authentication.presentation.state.LocationListState
-import enp.oneroot.marketplace.core.presentation.components.CustomButton
-import enp.oneroot.marketplace.core.presentation.components.CustomDropDown
-import enp.oneroot.marketplace.core.presentation.components.CustomTextField
-import enp.oneroot.marketplace.ui.theme.greyPrimary1
-import enp.oneroot.marketplace.ui.theme.greySecondary4
-import enp.oneroot.marketplace.ui.theme.greyTertiary2
-import enp.oneroot.marketplace.ui.theme.secondaryColor1
+import enp.oneroot.farmerMarketplace.core.presentation.components.CustomButton
+import enp.oneroot.farmerMarketplace.core.presentation.components.CustomDropDown
+import enp.oneroot.farmerMarketplace.core.presentation.components.CustomTextField
+import enp.oneroot.farmerMarketplace.ui.theme.greyPrimary1
+import enp.oneroot.farmerMarketplace.ui.theme.greySecondary4
+import enp.oneroot.farmerMarketplace.ui.theme.greyTertiary2
+import enp.oneroot.farmerMarketplace.ui.theme.secondaryColor1
 import java.io.File
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -276,7 +276,8 @@ fun AuthQuesPage1(
                                     showDialog = false
                                     requestCameraPermissionLauncher.launch(Manifest.permission.CAMERA)
                                 },
-                                modifier = border(1.dp, secondaryColor1, CircleShape)
+                                modifier = Modifier
+                                    .border(1.dp, secondaryColor1, CircleShape)
                             ) {
                                 Icon(
                                     painter = rememberAsyncImagePainter(R.drawable.ic_camera),
@@ -290,7 +291,8 @@ fun AuthQuesPage1(
                                     showDialog = false
                                     pickMedia.launch("image/*")
                                 },
-                                modifier = border(1.dp, secondaryColor1, CircleShape)
+                                modifier = Modifier
+                                    .border(1.dp, secondaryColor1, CircleShape)
                             ) {
                                 Icon(
                                     painter = rememberAsyncImagePainter(R.drawable.ic_gallery),

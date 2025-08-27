@@ -159,4 +159,13 @@
     <string name="select_the_crop_that_you_want_to_buy">Select the crop that you want to buy</string>
     <string name="photos">Photos</string>
     <string name="rates">Rates</string>
+    <string name="name">Name</string>
+    <string name="ph_name">eg. Ramesh</string>
+    <string name="states">States</string>
+    <string name="district">District</string>
+    <string name="taluk">Taluk</string>
+    <string name="label_mob">Mobile No.</string>
+    <string name="pholder_mob">eg. 9876543210</string>
+    <string name="des_mob">You will receive calls from farmers on this number</string>
+    <string name="enter_otp">Enter OTP</string>
 </resources>

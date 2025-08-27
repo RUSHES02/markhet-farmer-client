@@ -3,13 +3,13 @@ package enp.oneroot.farmerMarketplace.authentication.data.remote.dto
 import kotlinx.serialization.Serializable
 
 @Serializable
-data class SendOtpResponse(
+data class SendOtpDto(
 	val message: String,
 	val status: Int,
-	val data: SendOtpDto
+	val data: Details
 )
 
 @Serializable
-data class SendOtpDto(
+data class Details(
 	val details: String
 )

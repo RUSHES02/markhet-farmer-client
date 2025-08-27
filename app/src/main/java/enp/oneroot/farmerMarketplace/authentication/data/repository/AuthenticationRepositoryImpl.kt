@@ -16,6 +16,7 @@ import enp.oneroot.farmerMarketplace.core.domain.util.NetworkError
 import enp.oneroot.farmerMarketplace.core.domain.util.Result
 import enp.oneroot.farmerMarketplace.crops.data.remote.networking.CropsDataSource
 import enp.oneroot.farmerMarketplace.home.domain.modal.Coordinates
+import java.io.File
 import java.net.URLEncoder
 
 class AuthenticationRepositoryImpl(
@@ -24,7 +25,7 @@ class AuthenticationRepositoryImpl(
 	private val farmerDao: FarmerDao,
 ) : AuthenticationRepository {
 
-	private val TAG = "AuthenticationRepository"
+//	private val TAG = "AuthenticationRepository"
 
 	override suspend fun sendOtp(mobileNumber: String): Result<SendOtp, NetworkError> {
 		val encodedTemplate = URLEncoder.encode("MarkhetFarmer", "UTF-8")
@@ -54,30 +55,35 @@ class AuthenticationRepositoryImpl(
 
 	override suspend fun signUpUser(
 		deviceId: String,
+		state: String,
 		district: String,
+		taluk: String,
+		village: String,
+		pincode: String,
+		crops: List<String>,
 		fcmToken: String,
 		identity: String,
 		language: String,
 		mobileNumber: String,
 		name: String,
-		taluk: String,
-		village: String,
-		pincode: String,
-		crops: List<String>,
+		coordinates: Coordinates,
+		profileImage: File?,
 	) : Result<Auth, NetworkError> {
 		val response = authDataSource.signUpUser(
 			SignUpRequest(
-				deviceId = deviceId,
-				district = district,
-				fcmToken = fcmToken,
-				identity = identity,
-				language = language,
-				mobileNumber = mobileNumber,
 				name = name,
+				state = state,
+				district = district,
 				taluk = taluk,
 				village = village,
 				pincode = pincode,
-				cropNames = crops
+				mobileNumber = mobileNumber,
+				deviceId = deviceId,
+				fcmToken = fcmToken,
+				identity = identity,
+				language = language,
+				cropNames = crops,
+				profileImage = profileImage,
 			)
 		)
 		return response

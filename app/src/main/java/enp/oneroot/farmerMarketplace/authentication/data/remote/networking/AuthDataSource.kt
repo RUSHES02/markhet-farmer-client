@@ -1,10 +1,11 @@
 package enp.oneroot.farmerMarketplace.authentication.data.remote.networking
 
-import enp.oneroot.farmerMarketplace.auth.data.remote.dto.AuthenticateDto
-import enp.oneroot.farmerMarketplace.auth.data.remote.dto.GetCoordinatesDto
-import enp.oneroot.farmerMarketplace.auth.data.remote.dto.LocationListDto
+import enp.oneroot.farmerMarketplace.authentication.data.remote.dto.AuthenticateDto
+import enp.oneroot.farmerMarketplace.authentication.data.remote.dto.GetCoordinatesDto
+import enp.oneroot.farmerMarketplace.authentication.data.remote.dto.LocationListDto
 import enp.oneroot.farmerMarketplace.authentication.data.remote.dto.PincodeDto
 import enp.oneroot.farmerMarketplace.authentication.data.remote.dto.RefreshTokenDto
+import enp.oneroot.farmerMarketplace.authentication.data.remote.dto.Details
 import enp.oneroot.farmerMarketplace.authentication.data.remote.dto.SendOtpDto
 import enp.oneroot.farmerMarketplace.authentication.data.remote.mapper.toAuth
 import enp.oneroot.farmerMarketplace.authentication.data.remote.mapper.toCoordinates
@@ -23,6 +24,8 @@ import enp.oneroot.farmerMarketplace.authentication.domain.modal.SendOtp
 import enp.oneroot.farmerMarketplace.core.data.networking.constructUrl
 import enp.oneroot.farmerMarketplace.core.data.networking.safeCall
 import enp.oneroot.farmerMarketplace.core.domain.util.NetworkError
+import enp.oneroot.farmerMarketplace.core.domain.util.Result
+import enp.oneroot.farmerMarketplace.core.domain.util.map
 import enp.oneroot.farmerMarketplace.home.domain.modal.Coordinates
 import enp.oneroot.farmerMarketplace.profile.data.remote.dto.UpdateUserDto
 import enp.oneroot.farmerMarketplace.profile.data.remote.mapper.toUpdateUser

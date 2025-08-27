@@ -1,12 +1,12 @@
 package enp.oneroot.farmerMarketplace.authentication.data.remote.mapper
 
 import android.util.Log
-import enp.oneroot.farmerMarketplace.authentication.data.remote.dto.AuthDto
+import enp.oneroot.farmerMarketplace.authentication.data.remote.dto.AuthenticateDto
 import enp.oneroot.farmerMarketplace.authentication.data.remote.dto.FarmDto
 import enp.oneroot.farmerMarketplace.authentication.data.remote.dto.FarmerDto
 import enp.oneroot.farmerMarketplace.authentication.data.remote.dto.GetCoordinatesDto
 import enp.oneroot.farmerMarketplace.authentication.data.remote.dto.RefreshTokenDto
-import enp.oneroot.farmerMarketplace.authentication.data.remote.dto.SendOtpResponse
+import enp.oneroot.farmerMarketplace.authentication.data.remote.dto.SendOtpDto
 import enp.oneroot.farmerMarketplace.authentication.domain.modal.Auth
 import enp.oneroot.farmerMarketplace.authentication.domain.modal.Farm
 import enp.oneroot.farmerMarketplace.authentication.domain.modal.RefreshToken
@@ -22,21 +22,21 @@ import enp.oneroot.farmerMarketplace.crops.data.remote.mapper.toDryCoconut
 import enp.oneroot.farmerMarketplace.crops.data.remote.mapper.toTenderCoconut
 import enp.oneroot.farmerMarketplace.crops.data.remote.mapper.toTurmeric
 import enp.oneroot.farmerMarketplace.home.domain.modal.Coordinates
-import enp.oneroot.marketplace.authentication.data.remote.request.SignUpRequest
+import enp.oneroot.farmerMarketplace.authentication.data.remote.request.SignUpRequest
 import io.ktor.client.request.forms.formData
 import io.ktor.http.ContentType
 import io.ktor.http.Headers
 import io.ktor.http.HttpHeaders
 import io.ktor.http.content.PartData
 
-fun SendOtpResponse.toSendOtp(): SendOtp {
+fun SendOtpDto.toSendOtp(): SendOtp {
 	return SendOtp(
 		message = message,
 		details = data.details
 	)
 }
 
-fun AuthDto.toAuth(): Auth {
+fun AuthenticateDto.toAuth(): Auth {
 	return Auth(
 		accessToken = data.accessToken,
 		message = message,

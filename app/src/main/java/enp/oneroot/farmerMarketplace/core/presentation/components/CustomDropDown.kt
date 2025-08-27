@@ -5,14 +5,13 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.wrapContentHeight
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.selection.TextSelectionColors
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.KeyboardArrowDown
 import androidx.compose.material.icons.outlined.KeyboardArrowUp
@@ -25,7 +24,6 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -50,34 +48,28 @@ import enp.oneroot.farmerMarketplace.ui.theme.secondaryColor2Trans1
 fun CustomDropDown(
 	modifier: Modifier = Modifier,
 	label: String,
-	mandatoryField: Boolean = false,
-	error: String = "",
 	placeholder: String? = null,
 	menuList: List<String>,
-	search: Boolean = false,
 	readOnly: Boolean = false,
 	value: String = "",
 	onValueChange: (String) -> Unit,
+	onSelectOpt: () -> Unit = {},
+	mandatoryField: Boolean = false,
+	error: String = "",
 ) {
-	var menuExpanded by remember { mutableStateOf(false) }
+	var menuExpanded by remember { mutableStateOf(false) } // Track whether the dropdown menu is expanded
 	var textFieldValue by remember { mutableStateOf(value) } // Manage user input locally
-	var isInitialLaunch by remember { mutableStateOf(true) }
-	
-	LaunchedEffect (textFieldValue) {
-		isInitialLaunch = false
-	}
-	val filteredMenuList = if (isInitialLaunch) menuList else
-		menuList.filter {
+
+	val filteredMenuList = menuList.filter {
 		it.contains(textFieldValue, ignoreCase = true) // Filter based on user input
 	}
-	val errorLabel by remember(error) {
-		mutableStateOf(error)
-	}
-	
+	val errorLabel by remember(error) { mutableStateOf(error) } // state variable to hold the error message
+
 	Column(
 		modifier = modifier,
 		verticalArrangement = Arrangement.spacedBy(8.dp),
 	) {
+		// text label
 		Row (
 			horizontalArrangement = Arrangement.spacedBy(4.dp),
 		){
@@ -99,7 +91,9 @@ fun CustomDropDown(
 				)
 			}
 		}
-		
+
+		Spacer(modifier = Modifier.size(10.dp))
+		// dropdown box
 		ExposedDropdownMenuBox(
 			expanded = menuExpanded,
 			onExpandedChange = {
@@ -112,6 +106,7 @@ fun CustomDropDown(
 				.wrapContentHeight()
 		) {
 			Column {
+				// text field
 				OutlinedTextField(
 					readOnly = readOnly,
 					modifier = Modifier
@@ -150,7 +145,7 @@ fun CustomDropDown(
 							handleColor = secondaryColor1,
 							backgroundColor = secondaryColor2Trans1
 						)
-					
+
 					),
 					trailingIcon = {
 						Icon(
@@ -161,7 +156,7 @@ fun CustomDropDown(
 						)
 					}
 				)
-				
+				// error text
 				if (errorLabel.isNotEmpty()) {
 					Text(
 						modifier = Modifier
@@ -173,7 +168,7 @@ fun CustomDropDown(
 					)
 				}
 			}
-			
+			// dropdown menu
 			ExposedDropdownMenu(
 				modifier = Modifier
 					.background(Color.White)
@@ -181,35 +176,28 @@ fun CustomDropDown(
 				expanded = menuExpanded,
 				onDismissRequest = { menuExpanded = false }
 			) {
-				val list = if (search) filteredMenuList else menuList
-				Column(
-					modifier = Modifier
-						.background(Color.White)
-						.fillMaxWidth()
-						.heightIn(max = 200.dp)  // Limit the maximum height of the dropdown
-						.verticalScroll(rememberScrollState()) // Make it scrollable
-				) {
-					list.forEach { option ->
-						DropdownMenuItem(
-							text = {
-								Text(
-									text = option,
-									color = greySecondary1,
-									style = MaterialTheme.typography.titleSmall,
-									maxLines = 1,
-									overflow = TextOverflow.Ellipsis
-								)
-							},
-							onClick = {
-								textFieldValue = option
-								menuExpanded = false
-								onValueChange(option)
-							},
-							modifier = Modifier
-								.background(Color.White)
-								.fillMaxWidth()
-						)
-					}
+				filteredMenuList.forEach { option ->
+					// dropdown item
+					DropdownMenuItem(
+						text = {
+							Text(
+								text = option,
+								color = greySecondary1,
+								style = MaterialTheme.typography.titleSmall,
+								maxLines = 1,
+								overflow = TextOverflow.Ellipsis
+							)
+						},
+						onClick = {
+							textFieldValue = option // Set the selected value
+							menuExpanded = false // Close dropdown
+							onValueChange(option) // Notify parent
+							onSelectOpt()
+						},
+						modifier = Modifier
+							.background(Color.White)
+							.fillMaxWidth()
+					)
 				}
 			}
 		}
@@ -223,6 +211,8 @@ private fun CustomDropDownPreview(){
 		label = "Gender",
 		placeholder = "Name",
 		value = "",
-		menuList = listOf("Male", "Female")
-	) {}
+		menuList = listOf("Male", "Female"),
+		error = "",
+		onValueChange = {},
+	)
 }

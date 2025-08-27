@@ -53,16 +53,16 @@ import androidx.compose.ui.unit.dp
 import com.google.android.gms.auth.api.identity.GetPhoneNumberHintIntentRequest
 import com.google.android.gms.auth.api.identity.Identity
 import com.mixpanel.android.mpmetrics.MixpanelAPI
-import enp.oneroot.marketplace.R
-import enp.oneroot.marketplace.authentication.presentation.state.AuthenticationState
-import enp.oneroot.marketplace.authentication.presentation.state.SendOtpState
-import enp.oneroot.marketplace.core.presentation.components.CustomTextField
-import enp.oneroot.marketplace.core.presentation.components.ImeActions
-import enp.oneroot.marketplace.core.presentation.components.LoadingOverlay
-import enp.oneroot.marketplace.ui.theme.greyPrimary1
-import enp.oneroot.marketplace.ui.theme.greySecondary1
-import enp.oneroot.marketplace.ui.theme.secondaryColor1
-import enp.oneroot.marketplace.ui.theme.surfaceColor
+import enp.oneroot.farmerMarketplace.R
+import enp.oneroot.farmerMarketplace.authentication.presentation.state.AuthenticationState
+import enp.oneroot.farmerMarketplace.authentication.presentation.state.SendOtpState
+import enp.oneroot.farmerMarketplace.core.presentation.components.CustomTextField
+import enp.oneroot.farmerMarketplace.core.presentation.components.ImeActions
+import enp.oneroot.farmerMarketplace.core.presentation.components.LoadingOverlay
+import enp.oneroot.farmerMarketplace.ui.theme.greyPrimary1
+import enp.oneroot.farmerMarketplace.ui.theme.greySecondary1
+import enp.oneroot.farmerMarketplace.ui.theme.secondaryColor1
+import enp.oneroot.farmerMarketplace.ui.theme.surfaceColor
 import kotlinx.coroutines.delay
 import org.json.JSONObject
 import org.koin.compose.koinInject
@@ -113,7 +113,7 @@ fun MobileNumScreen(
 	// navigate to the correct screen after otp is verified successfully
 	LaunchedEffect(authenticationState) {
 		if (authenticationState.success){ // if the user is logging in but the user is not buyer
-			if (authenticationState.auth.buyer.identity != "BUYER"){
+			if (authenticationState.auth.farmer.identity != "BUYER"){
 				onWrongUser()
 			}else { // if a buyer is trying to login
 				onLoginSuccess()
@@ -258,9 +258,9 @@ fun MobileNumScreen(
 							modifier = Modifier
 								.fillMaxWidth()
 								.focusRequester(focusRequester),
-							label = stringResource(R.string.label_mob),
-							placeholder = stringResource(R.string.pholder_mob),
-							description = stringResource(R.string.des_mob),
+							label = stringResource(R.string.mobile_label),
+							placeholder = stringResource(R.string.mobile_ph),
+							description = stringResource(R.string.mobile_des),
 							value = mobileNumber,
 							error = errorNum,
 							onValueChange = {
@@ -352,7 +352,7 @@ fun MobileNumScreen(
 										color = greySecondary1,
 									)
 								) {
-									append(context.getString(R.string.switch_to_farmer))
+									append(context.getString(R.string.change_to_buyer))
 								}
 								withStyle(
 									style = SpanStyle(

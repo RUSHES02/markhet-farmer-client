@@ -1,13 +1,7 @@
 package enp.oneroot.farmerMarketplace.authentication.presentation.navigation
 
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
-import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.platform.LocalFocusManager
-import androidx.compose.ui.platform.LocalSoftwareKeyboardController
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.composable
@@ -15,12 +9,10 @@ import androidx.navigation.navigation
 import enp.oneroot.farmerMarketplace.authentication.presentation.AuthDetailsScreen
 import enp.oneroot.farmerMarketplace.authentication.presentation.LanguageScreen
 import enp.oneroot.farmerMarketplace.authentication.presentation.MobileNumScreen
-import enp.oneroot.farmerMarketplace.authentication.presentation.OtpScreen
 import enp.oneroot.farmerMarketplace.authentication.presentation.WrongUser
 import enp.oneroot.farmerMarketplace.authentication.presentation.viewModel.AuthenticationViewModel
-import enp.oneroot.farmerMarketplace.authentication.presentation.viewModel.OtpAction
-import enp.oneroot.farmerMarketplace.core.presentation.navigation.AuthenticationGraph
 import enp.oneroot.farmerMarketplace.core.presentation.navigation.AppNavGraph
+import enp.oneroot.farmerMarketplace.core.presentation.navigation.AuthenticationGraph
 import enp.oneroot.farmerMarketplace.core.presentation.navigation.sharedViewModel
 import kotlinx.serialization.Serializable
 
@@ -43,8 +35,8 @@ fun NavGraphBuilder.authenticationGraph(
 		}
 
 		//Navigation route for mobile number screen
-		composable<enp.oneroot.marketplace.authentication.presentation.navigation.MobileNumScreen> { entry ->
-			val authenticationViewModel: enp.oneroot.marketplace.authentication.presentation.viewModel.AuthenticationViewModel = entry.sharedViewModel<enp.oneroot.marketplace.authentication.presentation.viewModel.AuthenticationViewModel>(navController)
+		composable<MobileNumScreen> { entry ->
+			val authenticationViewModel: AuthenticationViewModel = entry.sharedViewModel<AuthenticationViewModel>(navController)
 			// Collect authentication-related state values
 			val sendOtpState by authenticationViewModel.sendOtpState.collectAsState()
 			// Collect authentication-related state values
@@ -53,7 +45,7 @@ fun NavGraphBuilder.authenticationGraph(
 			val otpLoading = authenticationViewModel.isOtpLoading.collectAsState().value
 			val mobileNumber = authenticationViewModel.onBoardingUserState.collectAsState().value.user.mobileNumber
 			//list of 4 focus requester for 4 digits of the otp
-			enp.oneroot.marketplace.authentication.presentation.MobileNumScreen(
+			MobileNumScreen(
 				onSendOtp = { mobileNumber ->
 					// Send OTP to the provided mobile number
 					authenticationViewModel.sendOtp(mobileNumber)
@@ -101,8 +93,8 @@ fun NavGraphBuilder.authenticationGraph(
 		}
 
 		//Navigation route for auth details screen
-		composable<enp.oneroot.marketplace.authentication.presentation.navigation.AuthDetailsScreen> { entry ->
-			val authenticationViewModel: enp.oneroot.marketplace.authentication.presentation.viewModel.AuthenticationViewModel = entry.sharedViewModel<enp.oneroot.marketplace.authentication.presentation.viewModel.AuthenticationViewModel>(navController)
+		composable<AuthDetailsScreen> { entry ->
+			val authenticationViewModel: AuthenticationViewModel = entry.sharedViewModel<AuthenticationViewModel>(navController)
 			// Collect authentication-related state values
 			val authState by authenticationViewModel.authenticationState.collectAsState()
 			val filteredVillages by authenticationViewModel.pincodeInfoList.collectAsState()
@@ -111,7 +103,7 @@ fun NavGraphBuilder.authenticationGraph(
 			val talukListState by authenticationViewModel.taluksList.collectAsState()
 			val villageListState by authenticationViewModel.villagesList.collectAsState()
 
-			enp.oneroot.marketplace.authentication.presentation.AuthDetailsScreen(
+			AuthDetailsScreen(
 				saveQ1Details = { name, state, district, taluk, village, profileImage ->
 					// Save authentication details to the ViewModel
 					authenticationViewModel.saveQ1details(

@@ -6,6 +6,7 @@ import enp.oneroot.farmerMarketplace.core.domain.modal.Farmer
 import enp.oneroot.farmerMarketplace.core.domain.util.NetworkError
 import enp.oneroot.farmerMarketplace.core.domain.util.Result
 import enp.oneroot.farmerMarketplace.home.domain.modal.Coordinates
+import java.io.File
 
 interface AuthenticationRepository {
 	
@@ -18,19 +19,22 @@ interface AuthenticationRepository {
 		otp: String,
 		deviceId: String
 	): Result<Auth, NetworkError>
-	
+
 	suspend fun signUpUser(
 		deviceId: String,
+		state: String,
 		district: String,
+		taluk: String,
+		village: String,
+		pincode: String,
+		crops: List<String>,
 		fcmToken: String,
 		identity: String,
 		language: String,
 		mobileNumber: String,
 		name: String,
-		taluk: String,
-		village: String,
-		pincode: String,
-		crops: List<String>,
+		coordinates: Coordinates,
+		profileImage: File? = null
 	): Result<Auth, NetworkError>
 
 	suspend fun updateTokens(farmerId: String, fcmToken: String): Result<Unit, NetworkError>
