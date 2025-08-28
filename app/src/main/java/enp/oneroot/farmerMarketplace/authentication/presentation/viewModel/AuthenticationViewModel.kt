@@ -532,7 +532,8 @@ class AuthenticationViewModel(
 			_onBoardingUserState.value.user.let { onBoardingUser ->
 				authenticationRepository
 					.signUpUser(
-						deviceId = onBoardingUser.deviceId,
+//						deviceId = onBoardingUser.deviceId,
+						deviceId = "Xiomi",
 						fcmToken = fcmToken,
 						mobileNumber = onBoardingUser.mobileNumber,
 						name = onBoardingUser.name,
