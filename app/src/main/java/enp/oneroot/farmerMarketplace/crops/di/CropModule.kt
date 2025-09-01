@@ -4,6 +4,8 @@ import enp.oneroot.farmerMarketplace.core.data.local.database.AppDatabase
 import enp.oneroot.farmerMarketplace.crops.data.local.dao.BananaDao
 import enp.oneroot.farmerMarketplace.crops.data.local.dao.CropsDao
 import enp.oneroot.farmerMarketplace.crops.data.local.dao.DryCoconutDao
+import enp.oneroot.farmerMarketplace.crops.data.local.dao.MaizeDao
+import enp.oneroot.farmerMarketplace.crops.data.local.dao.SunflowerDao
 import enp.oneroot.farmerMarketplace.crops.data.local.dao.TenderCoconutDao
 import enp.oneroot.farmerMarketplace.crops.data.local.dao.TurmericDao
 import enp.oneroot.farmerMarketplace.crops.data.remote.networking.CropsDataSource
@@ -21,4 +23,6 @@ val cropModule = module{
 	single<DryCoconutDao> { get<AppDatabase>().dryCoconutDao }
 	single<TurmericDao> { get<AppDatabase>().turmericDao }
 	single<BananaDao> { get<AppDatabase>().bananaDao }
+	single<MaizeDao>{ get<AppDatabase>().maizeDao }
+	single<SunflowerDao>{ get<AppDatabase>().sunflowerDao }
 }

@@ -12,10 +12,14 @@ import enp.oneroot.farmerMarketplace.core.presentation.utils.CropHelper.Companio
 import enp.oneroot.farmerMarketplace.core.presentation.utils.NetworkMonitor
 import enp.oneroot.farmerMarketplace.crops.data.remote.dto.BananaDto
 import enp.oneroot.farmerMarketplace.crops.data.remote.dto.DryCoconutDto
+import enp.oneroot.farmerMarketplace.crops.data.remote.dto.MaizeDto
+import enp.oneroot.farmerMarketplace.crops.data.remote.dto.SunflowerDto
 import enp.oneroot.farmerMarketplace.crops.data.remote.dto.TenderCoconutDto
 import enp.oneroot.farmerMarketplace.crops.data.remote.dto.TurmericDto
 import enp.oneroot.farmerMarketplace.crops.data.remote.mapper.toBanana
 import enp.oneroot.farmerMarketplace.crops.data.remote.mapper.toDryCoconut
+import enp.oneroot.farmerMarketplace.crops.data.remote.mapper.toMaize
+import enp.oneroot.farmerMarketplace.crops.data.remote.mapper.toSunflower
 import enp.oneroot.farmerMarketplace.crops.data.remote.mapper.toTenderCoconut
 import enp.oneroot.farmerMarketplace.crops.data.remote.mapper.toTurmeric
 import enp.oneroot.farmerMarketplace.crops.domain.modal.SuperCrop
@@ -54,7 +58,9 @@ class HomeRepositoryImpl(
 					is DryCoconutDto -> crop.data.toDryCoconut()
 					is TurmericDto -> crop.data.toTurmeric()
 					is BananaDto -> crop.data.toBanana()
-				}
+                    is MaizeDto -> crop.data.toMaize()
+                    is SunflowerDto -> crop.data.toSunflower()
+                }
 			}
 		
 		Log.d(TAG, "getTenderCoconuts: $response")

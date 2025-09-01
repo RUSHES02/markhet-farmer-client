@@ -25,6 +25,8 @@ import enp.oneroot.farmerMarketplace.home.domain.modal.Coordinates
 import enp.oneroot.farmerMarketplace.authentication.data.remote.request.SignUpRequest
 import enp.oneroot.farmerMarketplace.crops.data.remote.dto.MaizeDto
 import enp.oneroot.farmerMarketplace.crops.data.remote.dto.SunflowerDto
+import enp.oneroot.farmerMarketplace.crops.data.remote.mapper.toMaize
+import enp.oneroot.farmerMarketplace.crops.data.remote.mapper.toSunflower
 import io.ktor.client.request.forms.formData
 import io.ktor.http.ContentType
 import io.ktor.http.Headers
@@ -109,9 +111,11 @@ fun FarmDto.toFarm(): Farm {
 				}
 
                 is MaizeDto -> {
-					crop.toMaze()
+					crop.toMaize()
 				}
-                is SunflowerDto -> TODO()
+                is SunflowerDto -> {
+					crop.toSunflower()
+				}
             }
 		}
 	)
