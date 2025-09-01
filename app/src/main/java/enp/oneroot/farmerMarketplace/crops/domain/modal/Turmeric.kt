@@ -3,6 +3,7 @@ package enp.oneroot.farmerMarketplace.crops.domain.modal
 import enp.oneroot.farmerMarketplace.core.domain.CropTypes
 import enp.oneroot.farmerMarketplace.core.presentation.utils.DateCalculator
 import enp.oneroot.farmerMarketplace.crops.domain.CropTransformer
+import enp.oneroot.farmerMarketplace.home.domain.modal.Coordinates
 import enp.oneroot.farmerMarketplace.home.domain.modal.CropProfileStatus
 import enp.oneroot.farmerMarketplace.home.domain.util.ProgressCheck
 import enp.oneroot.farmerMarketplace.home.presentation.modals.CropInfoUi
@@ -12,17 +13,26 @@ data class Turmeric(
 	override val isReadyToHarvest: Boolean = false,
 	override val variety: String? = null,
 	override val cropType: CropTypes = CropTypes.TURMERIC,
+
+	override val score: Int = 0,
+	override val distance: Double = 0.0,
+	override val isVerified: Boolean = false,
+	override val isPremium: Boolean = false,
+	override val measure: String? = null,
+	override val price: Int? = null,
+	override val quantity: Int? = null,
+	override val cropCoordinates: Coordinates? = null,
+	override val createdAt: String? = null,
+	override val images: List<String> = emptyList(),
+	override val nextHarvestDate: String? = null,
+
 	val bulbQuantity: Double? = null,
 	val fingerQuantity: Double? = null,
 	val totalQuantity: Double? = null,
-	val images: List<String>? = null,
 	val polishType: String? = null,
 	val turmericType: String? = null,
 	val region: String? = null,
-	val isVerified: Boolean = false,
 	val generalHarvestCycleInDays: Int,
-	val nextHarvestDate: String? = null,
-	val price: Int? = null,
 ): SuperCrop(), CropTransformer {
 	override fun toCropInfoUi(): CropInfoUi {
 		return CropInfoUi(

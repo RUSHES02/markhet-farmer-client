@@ -3,6 +3,8 @@ package enp.oneroot.farmerMarketplace.core.data.networking
 import enp.oneroot.farmerMarketplace.crops.data.remote.dto.BananaDto
 import enp.oneroot.farmerMarketplace.crops.data.remote.dto.CropDto
 import enp.oneroot.farmerMarketplace.crops.data.remote.dto.DryCoconutDto
+import enp.oneroot.farmerMarketplace.crops.data.remote.dto.MazeDto
+import enp.oneroot.farmerMarketplace.crops.data.remote.dto.SunflowerDto
 import enp.oneroot.farmerMarketplace.crops.data.remote.dto.TenderCoconutDto
 import enp.oneroot.farmerMarketplace.crops.data.remote.dto.TurmericDto
 import kotlinx.serialization.KSerializer
@@ -52,6 +54,12 @@ object CropDtoSerializer : KSerializer<CropDto> {
 			}
 			"turmericVariety" in jsonElement -> {
 				decoder.json.decodeFromJsonElement(TurmericDto.serializer(), jsonElement)
+			}
+			"mazeVariety" in jsonElement -> {
+				decoder.json.decodeFromJsonElement(MazeDto.serializer(), jsonElement)
+			}
+			"sunflowerVariety" in jsonElement -> {
+				decoder.json.decodeFromJsonElement(SunflowerDto.serializer(), jsonElement)
 			}
 			else -> {
 				throw SerializationException("Unknown crop type")

@@ -1,5 +1,7 @@
 package enp.oneroot.farmerMarketplace.crops.data.remote.mapper
 
+import enp.oneroot.farmerMarketplace.authentication.data.remote.dto.CoordinatesDto
+import enp.oneroot.farmerMarketplace.core.domain.CropTypes
 import enp.oneroot.farmerMarketplace.crops.data.remote.dto.BananaDto
 import enp.oneroot.farmerMarketplace.crops.data.remote.dto.DryCoconutDto
 import enp.oneroot.farmerMarketplace.crops.data.remote.dto.TenderCoconutDto
@@ -8,6 +10,7 @@ import enp.oneroot.farmerMarketplace.crops.domain.modal.Banana
 import enp.oneroot.farmerMarketplace.crops.domain.modal.DryCoconut
 import enp.oneroot.farmerMarketplace.crops.domain.modal.TenderCoconut
 import enp.oneroot.farmerMarketplace.crops.domain.modal.Turmeric
+import enp.oneroot.farmerMarketplace.home.domain.modal.Coordinates
 
 fun TenderCoconutDto.toTenderCoconut(): TenderCoconut{
 	return TenderCoconut(
@@ -16,7 +19,7 @@ fun TenderCoconutDto.toTenderCoconut(): TenderCoconut{
 		chutePercentage = chutePercentage,
 		generalHarvestCycleInDays = generalHarvestCycleInDays ?: 0,
 		heightOfTree = heightOfTree,
-		images = images,
+		images = images ?: emptyList(),
 		isReadyToHarvest = isReadyToHarvest == true,
 		isCropVerified = isVerified == true,
 		lastHarvestDate = lastHarvestDate,
@@ -26,7 +29,15 @@ fun TenderCoconutDto.toTenderCoconut(): TenderCoconut{
 		nutsFromLastHarvest = nutsFromLastHarvest,
 		variety = tenderCoconutVariety,
 		price = price,
-		hasSpots = hasSpots
+		hasSpots = hasSpots,
+		isVerified = isVerified == true,
+		isPremium = isPremium == true,
+		cropType = CropTypes.TENDER_COCONUT,
+		score = score ?: 0,
+		measure = measure,
+		quantity = quantity,
+		cropCoordinates = cropCoordinates?.toCoordinate(),
+		createdAt = createdAt,
 	)
 }
 
@@ -35,7 +46,7 @@ fun DryCoconutDto.toDryCoconut(): DryCoconut {
 		cropId = id!!,
 		isReadyToHarvest = isHarvested == true,
 		generalHarvestCycleInDays = generalHarvestCycleInDays ?: 0,
-		images = images,
+		images = images ?: emptyList(),
 		variety = dryCoconutVariety,
 		isHarvested = isHarvested == true,
 		isOnTree = isOnTree == true,
@@ -46,6 +57,13 @@ fun DryCoconutDto.toDryCoconut(): DryCoconut {
 		numberOfTrees = 0,
 		nextHarvestDate = nextHarvestDate,
 		price = price,
+		cropType = CropTypes.DRY_COCONUT,
+		score = score ?: 0,
+		isPremium = isPremium == true,
+		measure = measure,
+		quantity = quantity,
+		cropCoordinates = cropCoordinates?.toCoordinate(),
+		createdAt = createdAt,
 	)
 }
 
@@ -64,6 +82,14 @@ fun BananaDto.toBanana(): Banana {
 		tarShape = tarShape,
 		tarWeight = tarWeight,
 		price = price,
+		cropType = CropTypes.BANANA,
+		score = score ?: 0,
+		isPremium = isPremium == true,
+		measure = measure,
+		quantity = quantity,
+		cropCoordinates = cropCoordinates?.toCoordinate(),
+		createdAt = createdAt,
+		images = images ?: emptyList(),
 	)
 }
 
@@ -75,14 +101,14 @@ fun TurmericDto.toTurmeric(): Turmeric {
 		else if (isRaw == true) "Raw"
 		else ""
 	}
-	
+
 	fun getTurmericType(): String? {
 		return if (isRegular == true) "Regular"
 		else if (isIPM == true) "IPM"
 		else if (isOrganic == true) "Organic"
 		else null
 	}
-	
+
 	return Turmeric(
 		cropId = id!!,
 		variety = turmericVariety,
@@ -90,7 +116,7 @@ fun TurmericDto.toTurmeric(): Turmeric {
 		bulbQuantity = bulbQuantity,
 		fingerQuantity = fingerQuantity,
 		totalQuantity = totalQuantity,
-		images = images,
+		images = images ?: emptyList(),
 		polishType = getPolishType(),
 		turmericType = getTurmericType(),
 		region = region,
@@ -98,5 +124,19 @@ fun TurmericDto.toTurmeric(): Turmeric {
 		generalHarvestCycleInDays = generalHarvestCycleInDays ?: 0,
 		nextHarvestDate = nextHarvestDate,
 		price = price,
+		cropType = CropTypes.TURMERIC,
+		score = score ?: 0,
+		isPremium = isPremium == true,
+		measure = measure,
+		quantity = quantity,
+		cropCoordinates = cropCoordinates?.toCoordinate(),
+		createdAt = createdAt,
+	)
+}
+
+fun CoordinatesDto.toCoordinate(): Coordinates {
+	return Coordinates(
+		latitude = coordinates[0],
+		longitude = coordinates[1]
 	)
 }
