@@ -3,7 +3,7 @@ package enp.oneroot.farmerMarketplace.core.data.networking
 import enp.oneroot.farmerMarketplace.crops.data.remote.dto.BananaDto
 import enp.oneroot.farmerMarketplace.crops.data.remote.dto.CropDto
 import enp.oneroot.farmerMarketplace.crops.data.remote.dto.DryCoconutDto
-import enp.oneroot.farmerMarketplace.crops.data.remote.dto.MazeDto
+import enp.oneroot.farmerMarketplace.crops.data.remote.dto.MaizeDto
 import enp.oneroot.farmerMarketplace.crops.data.remote.dto.SunflowerDto
 import enp.oneroot.farmerMarketplace.crops.data.remote.dto.TenderCoconutDto
 import enp.oneroot.farmerMarketplace.crops.data.remote.dto.TurmericDto
@@ -56,7 +56,7 @@ object CropDtoSerializer : KSerializer<CropDto> {
 				decoder.json.decodeFromJsonElement(TurmericDto.serializer(), jsonElement)
 			}
 			"mazeVariety" in jsonElement -> {
-				decoder.json.decodeFromJsonElement(MazeDto.serializer(), jsonElement)
+				decoder.json.decodeFromJsonElement(MaizeDto.serializer(), jsonElement)
 			}
 			"sunflowerVariety" in jsonElement -> {
 				decoder.json.decodeFromJsonElement(SunflowerDto.serializer(), jsonElement)

@@ -1,25 +1,24 @@
 package enp.oneroot.farmerMarketplace.crops.data.local.mapper
 
-import enp.oneroot.farmerMarketplace.authentication.data.remote.dto.CoordinatesDto
 import enp.oneroot.farmerMarketplace.core.domain.CropTypes
 import enp.oneroot.farmerMarketplace.core.presentation.utils.CropHelper.Companion.getCropType
 import enp.oneroot.farmerMarketplace.crops.data.local.entity.BananaEntity
 import enp.oneroot.farmerMarketplace.crops.data.local.entity.CropEntity
 import enp.oneroot.farmerMarketplace.crops.data.local.entity.DryCoconutEntity
-import enp.oneroot.farmerMarketplace.crops.data.local.entity.MazeEntity
+import enp.oneroot.farmerMarketplace.crops.data.local.entity.MaizeEntity
 import enp.oneroot.farmerMarketplace.crops.data.local.entity.SunflowerEntity
 import enp.oneroot.farmerMarketplace.crops.data.local.entity.TenderCoconutEntity
 import enp.oneroot.farmerMarketplace.crops.data.local.entity.TurmericEntity
 import enp.oneroot.farmerMarketplace.crops.data.remote.dto.BananaDto
 import enp.oneroot.farmerMarketplace.crops.data.remote.dto.DryCoconutDto
-import enp.oneroot.farmerMarketplace.crops.data.remote.dto.MazeDto
+import enp.oneroot.farmerMarketplace.crops.data.remote.dto.MaizeDto
 import enp.oneroot.farmerMarketplace.crops.data.remote.dto.SunflowerDto
 import enp.oneroot.farmerMarketplace.crops.data.remote.dto.TenderCoconutDto
 import enp.oneroot.farmerMarketplace.crops.data.remote.dto.TurmericDto
 import enp.oneroot.farmerMarketplace.crops.domain.modal.Banana
 import enp.oneroot.farmerMarketplace.crops.domain.modal.Crop
 import enp.oneroot.farmerMarketplace.crops.domain.modal.DryCoconut
-import enp.oneroot.farmerMarketplace.crops.domain.modal.Maze
+import enp.oneroot.farmerMarketplace.crops.domain.modal.Maize
 import enp.oneroot.farmerMarketplace.crops.domain.modal.Sunflower
 import enp.oneroot.farmerMarketplace.crops.domain.modal.TenderCoconut
 import enp.oneroot.farmerMarketplace.crops.domain.modal.Turmeric
@@ -408,8 +407,8 @@ fun BananaDto.toBananaEntity(): BananaEntity {
 	)
 }
 
-fun Maze.toMazeEntity(): MazeEntity {
-	return MazeEntity(
+fun Maize.toMazeEntity(): MaizeEntity {
+	return MaizeEntity(
 		cropId = cropId,
 		name = "Tender Coconut",
 		farmId = "",
@@ -429,8 +428,8 @@ fun Maze.toMazeEntity(): MazeEntity {
 	)
 }
 
-fun MazeEntity.toMaze(): Maze {
-	return Maze(
+fun MaizeEntity.toMaze(): Maize {
+	return Maize(
 		cropId = cropId,
 		isReadyToHarvest = isReadyToHarvest,
 		variety = variety,
@@ -451,13 +450,13 @@ fun MazeEntity.toMaze(): Maze {
 	)
 }
 
-fun MazeDto.toMazeEntity(): MazeEntity {
-	return MazeEntity(
+fun MaizeDto.toMazeEntity(): MaizeEntity {
+	return MaizeEntity(
         cropId = id!!,
         name = "Tender Coconut",
         farmId = "",
         isReadyToHarvest = isReadyToHarvest == true,
-        variety = mazeVariety,
+        variety = maizeVariety,
         images = images ?: emptyList(),
         price = price,
         score = score ?: 0,

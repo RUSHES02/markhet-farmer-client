@@ -9,7 +9,7 @@ import enp.oneroot.farmerMarketplace.home.domain.modal.CropProfileStatus
 import enp.oneroot.farmerMarketplace.home.domain.util.ProgressCheck
 import enp.oneroot.farmerMarketplace.home.presentation.modals.CropInfoUi
 
-data class Maze(
+data class Maize(
     override val cropId: String,
     override val isReadyToHarvest: Boolean = false,
     override val variety: String? = null,

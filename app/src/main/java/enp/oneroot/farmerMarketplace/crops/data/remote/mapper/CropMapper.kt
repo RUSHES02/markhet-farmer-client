@@ -4,10 +4,14 @@ import enp.oneroot.farmerMarketplace.authentication.data.remote.dto.CoordinatesD
 import enp.oneroot.farmerMarketplace.core.domain.CropTypes
 import enp.oneroot.farmerMarketplace.crops.data.remote.dto.BananaDto
 import enp.oneroot.farmerMarketplace.crops.data.remote.dto.DryCoconutDto
+import enp.oneroot.farmerMarketplace.crops.data.remote.dto.MaizeDto
+import enp.oneroot.farmerMarketplace.crops.data.remote.dto.SunflowerDto
 import enp.oneroot.farmerMarketplace.crops.data.remote.dto.TenderCoconutDto
 import enp.oneroot.farmerMarketplace.crops.data.remote.dto.TurmericDto
 import enp.oneroot.farmerMarketplace.crops.domain.modal.Banana
 import enp.oneroot.farmerMarketplace.crops.domain.modal.DryCoconut
+import enp.oneroot.farmerMarketplace.crops.domain.modal.Maize
+import enp.oneroot.farmerMarketplace.crops.domain.modal.Sunflower
 import enp.oneroot.farmerMarketplace.crops.domain.modal.TenderCoconut
 import enp.oneroot.farmerMarketplace.crops.domain.modal.Turmeric
 import enp.oneroot.farmerMarketplace.home.domain.modal.Coordinates
@@ -127,6 +131,42 @@ fun TurmericDto.toTurmeric(): Turmeric {
 		cropType = CropTypes.TURMERIC,
 		score = score ?: 0,
 		isPremium = isPremium == true,
+		measure = measure,
+		quantity = quantity,
+		cropCoordinates = cropCoordinates?.toCoordinate(),
+		createdAt = createdAt,
+	)
+}
+
+fun MaizeDto.toMaize(): Maize {
+	return Maize (
+		cropId = id!!,
+		images = images ?: emptyList(),
+		isReadyToHarvest = isReadyToHarvest == true,
+		isVerified = isVerified == true,
+		variety = maizeVariety,
+		price = price,
+		isPremium = isPremium == true,
+		cropType = CropTypes.TENDER_COCONUT,
+		score = score ?: 0,
+		measure = measure,
+		quantity = quantity,
+		cropCoordinates = cropCoordinates?.toCoordinate(),
+		createdAt = createdAt,
+	)
+}
+
+fun SunflowerDto.toSunflower(): Sunflower {
+	return Sunflower (
+		cropId = id!!,
+		images = images ?: emptyList(),
+		isReadyToHarvest = isReadyToHarvest == true,
+		isVerified = isVerified == true,
+		variety = sunflowerVariety,
+		price = price,
+		isPremium = isPremium == true,
+		cropType = CropTypes.TENDER_COCONUT,
+		score = score ?: 0,
 		measure = measure,
 		quantity = quantity,
 		cropCoordinates = cropCoordinates?.toCoordinate(),

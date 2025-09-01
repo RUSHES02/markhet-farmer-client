@@ -5,7 +5,7 @@ import enp.oneroot.farmerMarketplace.home.data.remote.dto.MetaTagsDto
 import kotlinx.serialization.Serializable
 
 @Serializable
-data class MazeDto(
+data class MaizeDto(
     override val id: String?,
     override val isReadyToHarvest: Boolean? = false,
     override val score: Int? = 0,
@@ -19,5 +19,5 @@ data class MazeDto(
     override val cropReportedType: String?,
     override val createdAt: String?,
     override val images: List<String>? = emptyList(),
-    val mazeVariety: String?,
+    val maizeVariety: String?,
 ): CropDto()

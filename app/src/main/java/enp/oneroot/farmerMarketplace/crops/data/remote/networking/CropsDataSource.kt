@@ -163,7 +163,7 @@ class CropsDataSource(
 	suspend fun updateBanana(request: BananaRequest, cropId: String): Result<GetCropDto, NetworkError> {
 		return safeCall<String> {
 			httpClient.patch(
-				urlString = constructUrl("/crops/banana/${cropId}")
+				urlString = constructUrl("/crops/maze/${cropId}")
 			) {
 				setBody(
 					request.toJsonObject()
@@ -173,6 +173,63 @@ class CropsDataSource(
 			cropJson.decodeFromString(GetCropDto.serializer(), it)
 		}
 	}
+
+	suspend fun createMaze(request: BananaRequest, farmId: String): Result<GetCropDto, NetworkError> {
+		return safeCall<String>{
+			httpClient.post(
+				urlString = constructUrl("/crops/${farmId}/maze")
+			) {
+				setBody(
+					request.toJsonObject()
+				)
+			}
+		}.map {
+			cropJson.decodeFromString(GetCropDto.serializer(), it)
+		}
+	}
+
+	suspend fun updateMaze(request: BananaRequest, cropId: String): Result<GetCropDto, NetworkError> {
+		return safeCall<String> {
+			httpClient.patch(
+				urlString = constructUrl("/crops/maze/${cropId}")
+			) {
+				setBody(
+					request.toJsonObject()
+				)
+			}
+		}.map {
+			cropJson.decodeFromString(GetCropDto.serializer(), it)
+		}
+	}
+
+	suspend fun createSunflower(request: BananaRequest, farmId: String): Result<GetCropDto, NetworkError> {
+		return safeCall<String>{
+			httpClient.post(
+				urlString = constructUrl("/crops/${farmId}/sunflower")
+			) {
+				setBody(
+					request.toJsonObject()
+				)
+			}
+		}.map {
+			cropJson.decodeFromString(GetCropDto.serializer(), it)
+		}
+	}
+
+	suspend fun updateSunflower(request: BananaRequest, cropId: String): Result<GetCropDto, NetworkError> {
+		return safeCall<String> {
+			httpClient.patch(
+				urlString = constructUrl("/crops/sunflower/${cropId}")
+			) {
+				setBody(
+					request.toJsonObject()
+				)
+			}
+		}.map {
+			cropJson.decodeFromString(GetCropDto.serializer(), it)
+		}
+	}
+
 	
 	suspend fun deleteCrop(cropId: String, cropName: String): Result<Unit, NetworkError> {
 		return safeCall {

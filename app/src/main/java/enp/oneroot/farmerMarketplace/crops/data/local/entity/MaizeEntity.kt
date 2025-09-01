@@ -12,7 +12,7 @@ import androidx.room.PrimaryKey
         onDelete = ForeignKey.CASCADE
     )]
 )
-data class MazeEntity(
+data class MaizeEntity(
     @PrimaryKey
     override val cropId: String,
     override val name: String,

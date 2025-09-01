@@ -13,6 +13,8 @@ import enp.oneroot.farmerMarketplace.core.presentation.utils.CropHelper.Companio
 import enp.oneroot.farmerMarketplace.crops.data.local.dao.BananaDao
 import enp.oneroot.farmerMarketplace.crops.data.local.dao.CropsDao
 import enp.oneroot.farmerMarketplace.crops.data.local.dao.DryCoconutDao
+import enp.oneroot.farmerMarketplace.crops.data.local.dao.MaizeDao
+import enp.oneroot.farmerMarketplace.crops.data.local.dao.SunflowerDao
 import enp.oneroot.farmerMarketplace.crops.data.local.dao.TenderCoconutDao
 import enp.oneroot.farmerMarketplace.crops.data.local.dao.TurmericDao
 import enp.oneroot.farmerMarketplace.crops.data.local.entity.CropEntity
@@ -21,12 +23,18 @@ import enp.oneroot.farmerMarketplace.crops.data.local.mapper.toBananaEntity
 import enp.oneroot.farmerMarketplace.crops.data.local.mapper.toCrops
 import enp.oneroot.farmerMarketplace.crops.data.local.mapper.toDryCoconut
 import enp.oneroot.farmerMarketplace.crops.data.local.mapper.toDryCoconutEntity
+import enp.oneroot.farmerMarketplace.crops.data.local.mapper.toMaze
+import enp.oneroot.farmerMarketplace.crops.data.local.mapper.toMazeEntity
+import enp.oneroot.farmerMarketplace.crops.data.local.mapper.toSunflower
+import enp.oneroot.farmerMarketplace.crops.data.local.mapper.toSunflowerEntity
 import enp.oneroot.farmerMarketplace.crops.data.local.mapper.toTenderCoconut
 import enp.oneroot.farmerMarketplace.crops.data.local.mapper.toTenderCoconutEntity
 import enp.oneroot.farmerMarketplace.crops.data.local.mapper.toTurmeric
 import enp.oneroot.farmerMarketplace.crops.data.local.mapper.toTurmericEntity
 import enp.oneroot.farmerMarketplace.crops.data.remote.dto.BananaDto
 import enp.oneroot.farmerMarketplace.crops.data.remote.dto.DryCoconutDto
+import enp.oneroot.farmerMarketplace.crops.data.remote.dto.MaizeDto
+import enp.oneroot.farmerMarketplace.crops.data.remote.dto.SunflowerDto
 import enp.oneroot.farmerMarketplace.crops.data.remote.dto.TenderCoconutDto
 import enp.oneroot.farmerMarketplace.crops.data.remote.dto.TurmericDto
 import enp.oneroot.farmerMarketplace.crops.data.remote.networking.CropsDataSource
@@ -56,7 +64,9 @@ class CropsRepositoryImpl(
 	private val tenderCoconutDao: TenderCoconutDao,
 	private val dryCoconutDao: DryCoconutDao,
 	private val turmericDao: TurmericDao,
-	private val bananaDao: BananaDao
+	private val bananaDao: BananaDao,
+	private val maizeDao: MaizeDao,
+	private val sunflowerDao: SunflowerDao,
 ): CropsRepository{
 	private val TAG = "CropRepo"
 	
@@ -143,7 +153,10 @@ class CropsRepositoryImpl(
 						farmId = farmId
 					)
 			}
-		}
+
+            CropTypes.MAIZE -> TODO()
+            CropTypes.SUNFLOWER -> TODO()
+        }
 		
 		return when (response){
 			is Result.Error -> {
@@ -207,7 +220,10 @@ class CropsRepositoryImpl(
 							turmeric = response.data.data.toTurmericEntity().copy(farmId = farmId)
 						)
 					}
-				}
+
+                    is MaizeDto -> TODO()
+                    is SunflowerDto -> TODO()
+                }
 				Result.Success(Unit)
 			}
 		}
@@ -235,7 +251,14 @@ class CropsRepositoryImpl(
 					CropTypes.BANANA -> {
 						bananaDao.deleteBananaById(cropId)
 					}
-				}
+
+                    CropTypes.MAIZE -> {
+						maizeDao.deleteMazeById(cropId)
+					}
+                    CropTypes.SUNFLOWER -> {
+						sunflowerDao.deleteSunflowerById(cropId)
+					}
+                }
 			}
 			is Result.Success -> {
 				cropsDao.deleteCropById(cropId)
@@ -252,7 +275,14 @@ class CropsRepositoryImpl(
 					CropTypes.BANANA -> {
 						bananaDao.deleteBananaById(cropId)
 					}
-				}
+
+                    CropTypes.MAIZE -> {
+						maizeDao.deleteMazeById(cropId)
+					}
+                    CropTypes.SUNFLOWER -> {
+						sunflowerDao.deleteSunflowerById(cropId)
+					}
+                }
 			}
 		}
 		
@@ -359,7 +389,18 @@ class CropsRepositoryImpl(
 							turmeric = response.data.data.toTurmericEntity()
 						)
 					}
-				}
+
+                    is MaizeDto -> {
+						maizeDao.upsertMaze(
+							maze = response.data.data.toMazeEntity()
+						)
+					}
+                    is SunflowerDto -> {
+						sunflowerDao.upsertSunflower(
+							sunflower = response.data.data.toSunflowerEntity()
+						)
+					}
+                }
 				cropsDao.updateIsReadyToHarvest(
 					cropId = superCrop.cropId,
 					isReadyToHarvest = response.data.data.isReadyToHarvest == true
@@ -468,7 +509,14 @@ class CropsRepositoryImpl(
 			CropTypes.BANANA -> {
 				bananaDao.getBananaById(cropId = id).toBanana()
 			}
-		}
+
+            CropTypes.MAIZE -> {
+				maizeDao.getMazeById(cropId = id).toMaze()
+			}
+            CropTypes.SUNFLOWER -> {
+				sunflowerDao.getSunflowerById(cropId = id).toSunflower()
+			}
+        }
 		
 		return crop
 	}
