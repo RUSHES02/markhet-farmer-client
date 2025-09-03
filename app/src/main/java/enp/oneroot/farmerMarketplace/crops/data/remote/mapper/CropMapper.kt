@@ -11,7 +11,7 @@ import enp.oneroot.farmerMarketplace.crops.domain.modal.Turmeric
 
 fun TenderCoconutDto.toTenderCoconut(): TenderCoconut{
 	return TenderCoconut(
-		cropId = id!!,
+		cropId = id,
 		ageOfTree = ageOfTree,
 		chutePercentage = chutePercentage,
 		generalHarvestCycleInDays = generalHarvestCycleInDays ?: 0,
@@ -32,7 +32,7 @@ fun TenderCoconutDto.toTenderCoconut(): TenderCoconut{
 
 fun DryCoconutDto.toDryCoconut(): DryCoconut {
 	return DryCoconut(
-		cropId = id!!,
+		cropId = id,
 		isReadyToHarvest = isHarvested == true,
 		generalHarvestCycleInDays = generalHarvestCycleInDays ?: 0,
 		images = images,
@@ -51,7 +51,7 @@ fun DryCoconutDto.toDryCoconut(): DryCoconut {
 
 fun BananaDto.toBanana(): Banana {
 	return Banana(
-		cropId = id!!,
+		cropId = id,
 		isReadyToHarvest = isReadyToHarvest == true,
 		variety = bananaVariety,
 		cutCount = cutCount,
@@ -84,7 +84,7 @@ fun TurmericDto.toTurmeric(): Turmeric {
 	}
 	
 	return Turmeric(
-		cropId = id!!,
+		cropId = id,
 		variety = turmericVariety,
 		isReadyToHarvest = isReadyToHarvest == true,
 		bulbQuantity = bulbQuantity,

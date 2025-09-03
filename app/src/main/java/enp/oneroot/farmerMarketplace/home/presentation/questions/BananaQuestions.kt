@@ -47,7 +47,6 @@ import enp.oneroot.farmerMarketplace.ui.theme.greyPrimary1
 import enp.oneroot.farmerMarketplace.ui.theme.greySecondary1
 import enp.oneroot.farmerMarketplace.ui.theme.greyTertiary2
 import enp.oneroot.farmerMarketplace.ui.theme.secondaryColor1
-import kotlinx.serialization.json.Json
 import org.json.JSONObject
 import org.koin.compose.koinInject
 
