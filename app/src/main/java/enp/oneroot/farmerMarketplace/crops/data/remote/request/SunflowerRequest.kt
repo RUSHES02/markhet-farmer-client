@@ -1,0 +1,46 @@
+package enp.oneroot.farmerMarketplace.crops.data.remote.request
+
+import enp.oneroot.farmerMarketplace.crops.domain.modal.Sunflower
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.buildJsonObject
+data class SunflowerRequest(
+    val sunflowerVariety: String?,
+    val isReadyToHarvest: Boolean? = null,
+    val isVerified: Boolean? = null,
+    val nextHarvestDate: String? = null,
+    val lastHarvestDate: String? = null,
+    val generalHarvestCycleInDays: Int? = null,
+    val updatedAt: String? = null,
+    val isImageVarified: Boolean? = null,
+    val price: Int? = null,
+)
+
+fun Sunflower.toSunflowerRequest(): SunflowerRequest {
+    return SunflowerRequest(
+        sunflowerVariety = variety,
+        isReadyToHarvest = isReadyToHarvest,
+        isVerified = isVerified,
+        nextHarvestDate = nextHarvestDate,
+        lastHarvestDate = lastHarvestDate,
+        generalHarvestCycleInDays = if (generalHarvestCycleInDays == 0) null else generalHarvestCycleInDays,
+        updatedAt = updatedAt,
+        isImageVarified = isImageVarified,
+        price = price,
+    )
+}
+
+fun SunflowerRequest.toJsonObject(): JsonObject {
+    return buildJsonObject {
+        put("sunflowerVariety", JsonPrimitive(sunflowerVariety)) // always included
+        isReadyToHarvest?.let { put("isReadyToHarvest", JsonPrimitive(it)) }
+        isVerified?.let { put("isVerified", JsonPrimitive(it)) }
+        nextHarvestDate?.let { put("nextHarvestDate", JsonPrimitive(it)) }
+        lastHarvestDate?.let { put("lastHarvestDate", JsonPrimitive(it)) }
+        generalHarvestCycleInDays?.let { put("generalHarvestCycleInDays", JsonPrimitive(it)) }
+        updatedAt?.let { put("updatedAt", JsonPrimitive(it)) }
+        isImageVarified?.let { put("isImageVarified", JsonPrimitive(it)) }
+        price?.let { put("price", JsonPrimitive(it)) }
+    }
+}
+
