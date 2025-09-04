@@ -3,6 +3,8 @@ package enp.oneroot.farmerMarketplace.core.data.networking
 import enp.oneroot.farmerMarketplace.crops.data.remote.dto.BananaDto
 import enp.oneroot.farmerMarketplace.crops.data.remote.dto.CropDto
 import enp.oneroot.farmerMarketplace.crops.data.remote.dto.DryCoconutDto
+import enp.oneroot.farmerMarketplace.crops.data.remote.dto.MaizeDto
+import enp.oneroot.farmerMarketplace.crops.data.remote.dto.SunflowerDto
 import enp.oneroot.farmerMarketplace.crops.data.remote.dto.TenderCoconutDto
 import enp.oneroot.farmerMarketplace.crops.data.remote.dto.TurmericDto
 import kotlinx.serialization.KSerializer
@@ -27,6 +29,8 @@ val cropJson: Json by lazy {
 				subclass(DryCoconutDto::class, DryCoconutDto.serializer())
 				subclass(TurmericDto::class, TurmericDto.serializer())
 				subclass(BananaDto::class, BananaDto.serializer())
+				subclass(MaizeDto::class, MaizeDto.serializer())
+				subclass(SunflowerDto::class, SunflowerDto.serializer())
 			}
 		}
 		ignoreUnknownKeys = true
@@ -53,6 +57,12 @@ object CropDtoSerializer : KSerializer<CropDto> {
 			"turmericVariety" in jsonElement -> {
 				decoder.json.decodeFromJsonElement(TurmericDto.serializer(), jsonElement)
 			}
+			"maizeVariety" in jsonElement -> {
+				decoder.json.decodeFromJsonElement(MaizeDto.serializer(), jsonElement)
+			}
+			"sunflowerVariety" in jsonElement -> {
+				decoder.json.decodeFromJsonElement(SunflowerDto.serializer(), jsonElement)
+			}
 			else -> {
 				throw SerializationException("Unknown crop type")
 			}
@@ -66,6 +76,8 @@ object CropDtoSerializer : KSerializer<CropDto> {
 			is TenderCoconutDto -> encoder.json.encodeToJsonElement(TenderCoconutDto.serializer(), value)
 			is DryCoconutDto -> encoder.json.encodeToJsonElement(DryCoconutDto.serializer(), value)
 			is TurmericDto -> encoder.json.encodeToJsonElement(TurmericDto.serializer(), value)
+			is MaizeDto -> encoder.json.encodeToJsonElement(MaizeDto.serializer(), value)
+			is SunflowerDto -> encoder.json.encodeToJsonElement(SunflowerDto.serializer(), value)
 			else -> throw SerializationException("Unknown CropDto type for serialization")
 		}
 		encoder.encodeJsonElement(jsonElement)

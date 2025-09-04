@@ -173,6 +173,36 @@ class CropsDataSource(
 			cropJson.decodeFromString(GetCropDto.serializer(), it)
 		}
 	}
+
+	suspend fun createMaize(request: BananaRequest, farmId: String): Result<GetCropDto, NetworkError> {
+		return safeCall<String>{
+			httpClient.post(
+				urlString = constructUrl("/crops/${farmId}/maize")
+			) {
+				setBody(
+					request.toJsonObject()
+				)
+			}
+		}.map {
+			cropJson.decodeFromString(GetCropDto.serializer(), it)
+		}
+	}
+
+	suspend fun updateMaize(request: BananaRequest, cropId: String): Result<GetCropDto, NetworkError> {
+		return safeCall<String> {
+			httpClient.patch(
+				urlString = constructUrl("/crops/maize/${cropId}")
+			) {
+				setBody(
+					request.toJsonObject()
+				)
+			}
+		}.map {
+			cropJson.decodeFromString(GetCropDto.serializer(), it)
+		}
+	}
+
+
 	
 	suspend fun deleteCrop(cropId: String, cropName: String): Result<Unit, NetworkError> {
 		return safeCall {

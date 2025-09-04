@@ -6,8 +6,8 @@ import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
 @Serializable
-@SerialName("Maze")
-data class MazeDto(
+@SerialName("Maize")
+data class MaizeDto(
     override val id: String,
     override val isVerified: Boolean? = false,
     override val isReadyToHarvest: Boolean? = false,

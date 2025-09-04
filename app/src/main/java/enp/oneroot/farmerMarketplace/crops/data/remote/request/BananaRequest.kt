@@ -16,7 +16,7 @@ data class BananaRequest(
     val numberOfTrees: Int? = null,
     val numberOfTreesRTH: Int? = null,
     val tarShape: String? = null,
-    val tarWeight: Double? = null,
+    val tarWeight: Float? = null,
     val price: Int? = null,
 )
 
