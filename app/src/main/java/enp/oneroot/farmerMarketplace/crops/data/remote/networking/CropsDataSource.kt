@@ -16,6 +16,8 @@ import enp.oneroot.farmerMarketplace.crops.data.remote.dto.GetCropDto
 import enp.oneroot.farmerMarketplace.crops.data.remote.request.BananaRequest
 import enp.oneroot.farmerMarketplace.crops.data.remote.request.DryCoconutRequest
 import enp.oneroot.farmerMarketplace.crops.data.remote.request.HarvestHistoryRequest
+import enp.oneroot.farmerMarketplace.crops.data.remote.request.MaizeRequest
+import enp.oneroot.farmerMarketplace.crops.data.remote.request.SunflowerRequest
 import enp.oneroot.farmerMarketplace.crops.data.remote.request.TenderCoconutRequest
 import enp.oneroot.farmerMarketplace.crops.data.remote.request.TurmericRequest
 import enp.oneroot.farmerMarketplace.crops.data.remote.request.toJsonObject
@@ -174,7 +176,7 @@ class CropsDataSource(
 		}
 	}
 
-	suspend fun createMaze(request: BananaRequest, farmId: String): Result<GetCropDto, NetworkError> {
+	suspend fun createMaize(request: MaizeRequest, farmId: String): Result<GetCropDto, NetworkError> {
 		return safeCall<String>{
 			httpClient.post(
 				urlString = constructUrl("/crops/${farmId}/maze")
@@ -188,7 +190,7 @@ class CropsDataSource(
 		}
 	}
 
-	suspend fun updateMaze(request: BananaRequest, cropId: String): Result<GetCropDto, NetworkError> {
+	suspend fun updateMaize(request: MaizeRequest, cropId: String): Result<GetCropDto, NetworkError> {
 		return safeCall<String> {
 			httpClient.patch(
 				urlString = constructUrl("/crops/maze/${cropId}")
@@ -202,7 +204,7 @@ class CropsDataSource(
 		}
 	}
 
-	suspend fun createSunflower(request: BananaRequest, farmId: String): Result<GetCropDto, NetworkError> {
+	suspend fun createSunflower(request: SunflowerRequest, farmId: String): Result<GetCropDto, NetworkError> {
 		return safeCall<String>{
 			httpClient.post(
 				urlString = constructUrl("/crops/${farmId}/sunflower")
@@ -216,7 +218,7 @@ class CropsDataSource(
 		}
 	}
 
-	suspend fun updateSunflower(request: BananaRequest, cropId: String): Result<GetCropDto, NetworkError> {
+	suspend fun updateSunflower(request: SunflowerRequest, cropId: String): Result<GetCropDto, NetworkError> {
 		return safeCall<String> {
 			httpClient.patch(
 				urlString = constructUrl("/crops/sunflower/${cropId}")

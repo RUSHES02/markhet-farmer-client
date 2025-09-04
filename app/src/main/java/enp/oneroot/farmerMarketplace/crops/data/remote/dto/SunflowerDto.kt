@@ -6,18 +6,28 @@ import kotlinx.serialization.Serializable
 
 @Serializable
 data class SunflowerDto(
-    override val id: String?,
-    override val isReadyToHarvest: Boolean? = false,
-    override val score: Int? = 0,
+    override val id: String,
     override val isVerified: Boolean? = false,
+    override val isReadyToHarvest: Boolean? = false,
+    override val nextHarvestDate: String? = null,
+    override val score: Int? = 0,
     override val meta: List<MetaTagsDto> = emptyList(),
     override val isPremium: Boolean? = false,
     override val measure: String? = null,
     override val price: Int? = null,
     override val quantity: Int? = null,
-    override val cropCoordinates: CoordinatesDto?,
-    override val cropReportedType: String?,
-    override val createdAt: String?,
+    override val cropCoordinates: CoordinatesDto? = null,
+    override val cropStatus: String? = null,
+    override val createdAt: String? = null,
     override val images: List<String>? = emptyList(),
-    val sunflowerVariety: String?,
+    override val cropName: String,
+    override val otherVarietySelected: Boolean? = null,
+    override val otherVarietyName: String? = null,
+
+    // ===== Sunflower-specific fields =====
+    val sunflowerVariety: String? = null,
+    val lastHarvestDate: String? = null,
+    val generalHarvestCycleInDays: Int? = null,
+    val updatedAt: String? = null,
+    val isImageVarified: Boolean? = false,
 ): CropDto()

@@ -6,7 +6,7 @@ import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.buildJsonObject
 
 data class MaizeRequest(
-    val mazeVariety: String?,
+    val mazeVariety: String? = null,
     val generalHarvestCycleInDays: Int? = null,
     val lastHarvestDate: String? = null,
     val isImageVarified: Boolean? = null,
@@ -19,7 +19,7 @@ data class MaizeRequest(
     val updatedAt: String? = null,
 )
 
-fun Maize.toMazeRequest(): MaizeRequest {
+fun Maize.toMaizeRequest(): MaizeRequest {
     return MaizeRequest(
         mazeVariety = variety,
         generalHarvestCycleInDays = if (generalHarvestCycleInDays == 0) null else generalHarvestCycleInDays,

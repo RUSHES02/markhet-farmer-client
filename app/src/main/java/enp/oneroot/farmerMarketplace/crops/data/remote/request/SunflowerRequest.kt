@@ -5,7 +5,7 @@ import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.buildJsonObject
 data class SunflowerRequest(
-    val sunflowerVariety: String?,
+    val sunflowerVariety: String? = null,
     val isReadyToHarvest: Boolean? = null,
     val isVerified: Boolean? = null,
     val nextHarvestDate: String? = null,

@@ -18,7 +18,7 @@ import enp.oneroot.farmerMarketplace.home.domain.modal.Coordinates
 
 fun TenderCoconutDto.toTenderCoconut(): TenderCoconut{
 	return TenderCoconut(
-		cropId = id!!,
+		cropId = id,
 		ageOfTree = ageOfTree,
 		chutePercentage = chutePercentage,
 		generalHarvestCycleInDays = generalHarvestCycleInDays ?: 0,
@@ -46,7 +46,7 @@ fun TenderCoconutDto.toTenderCoconut(): TenderCoconut{
 
 fun DryCoconutDto.toDryCoconut(): DryCoconut {
 	return DryCoconut(
-		cropId = id!!,
+		cropId = id,
 		isReadyToHarvest = isHarvested == true,
 		generalHarvestCycleInDays = generalHarvestCycleInDays ?: 0,
 		images = images ?: emptyList(),
@@ -72,7 +72,7 @@ fun DryCoconutDto.toDryCoconut(): DryCoconut {
 
 fun BananaDto.toBanana(): Banana {
 	return Banana(
-		cropId = id!!,
+		cropId = id,
 		isReadyToHarvest = isReadyToHarvest == true,
 		variety = bananaVariety,
 		cutCount = cutCount,
@@ -113,7 +113,7 @@ fun TurmericDto.toTurmeric(): Turmeric {
 	}
 
 	return Turmeric(
-		cropId = id!!,
+		cropId = id,
 		variety = turmericVariety,
 		isReadyToHarvest = isReadyToHarvest == true,
 		bulbQuantity = bulbQuantity,
@@ -139,7 +139,7 @@ fun TurmericDto.toTurmeric(): Turmeric {
 
 fun MaizeDto.toMaize(): Maize {
 	return Maize (
-		cropId = id!!,
+		cropId = id,
 		images = images ?: emptyList(),
 		isReadyToHarvest = isReadyToHarvest == true,
 		isVerified = isVerified == true,
@@ -157,7 +157,7 @@ fun MaizeDto.toMaize(): Maize {
 
 fun SunflowerDto.toSunflower(): Sunflower {
 	return Sunflower (
-		cropId = id!!,
+		cropId = id,
 		images = images ?: emptyList(),
 		isReadyToHarvest = isReadyToHarvest == true,
 		isVerified = isVerified == true,
