@@ -18,7 +18,7 @@ data class TenderCoconutEntity(
 	override val name: String,
 	override val farmId: String,
 	override val isReadyToHarvest: Boolean = false,
-
+	override val nextHarvestDate: String? = null,
 	override val variety: String? = null,
 	override val score: Int = 0,
 	override val distance: Double = 0.0,
@@ -38,7 +38,6 @@ data class TenderCoconutEntity(
 	val heightOfTree: Int? = null,
 	val isCropVerified: Boolean = false,
 	val lastHarvestDate: String? = null,
-	val nextHarvestDate: String? = null,
 	val numberOfNuts: Int? = null,
 	val numberOfTrees: Int? = null,
 	val nutsFromLastHarvest: Int? = null,
@@ -59,5 +58,6 @@ data class TenderCoconutEntity(
 	latitude = latitude,
 	longitude = longitude,
 	createdAt = createdAt,
-	images = images
+	images = images,
+	nextHarvestDate = nextHarvestDate
 )

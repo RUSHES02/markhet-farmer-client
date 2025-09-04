@@ -16,8 +16,9 @@ data class BananaRequest(
     val numberOfTrees: Int? = null,
     val numberOfTreesRTH: Int? = null,
     val tarShape: String? = null,
-    val tarWeight: Double? = null,
+    val tarWeight: Float? = null,
     val price: Int? = null,
+    val quantity: Int? = null,
 )
 
 fun Banana.toBananaRequest(): BananaRequest {
@@ -34,6 +35,7 @@ fun Banana.toBananaRequest(): BananaRequest {
         tarShape = tarShape,
         tarWeight = tarWeight,
         price = price,
+        quantity = quantity
     )
 }
 
@@ -51,6 +53,7 @@ fun BananaRequest.toJsonObject(): JsonObject {
         tarShape?.let { put("tarShape", JsonPrimitive(it)) }
         tarWeight?.let { put("tarWeight", JsonPrimitive(it)) }
         price?.let { put("price", JsonPrimitive(it)) }
+        quantity?.let { put("quantity", JsonPrimitive(it)) }
         put("bananaVariety", JsonPrimitive(bananaVariety))
     }
 }

@@ -6,10 +6,10 @@ import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.buildJsonObject
 
 data class TenderCoconutRequest(
-    val ageOfTree: Int? = null,
-    val chutePercentage: Int? = null,
+    val ageOfTree: Float? = null,
+    val chutePercentage: Float? = null,
     val generalHarvestCycleInDays: Int? = null,
-    val heightOfTree: Int? = null,
+    val heightOfTree: Float? = null,
     val isOrganic: Boolean? = null,
     val isReadyToHarvest: Boolean? = null,
     val lastHarvestDate: String? = null,
@@ -20,6 +20,7 @@ data class TenderCoconutRequest(
     val tenderCoconutVariety: String = "Naati",
     val price: Int? = null,
     val hasSpots: Boolean? = null,
+    val quantity: Int? = null,
 )
 
 fun TenderCoconut.toTenderCoconutRequest(): TenderCoconutRequest {
@@ -36,7 +37,8 @@ fun TenderCoconut.toTenderCoconutRequest(): TenderCoconutRequest {
         nutsFromLastHarvest = nutsFromLastHarvest,
         tenderCoconutVariety = variety ?: "Naati",
         price = price,
-        hasSpots = hasSpots
+        hasSpots = hasSpots,
+        quantity = quantity
     )
 }
 
@@ -56,5 +58,6 @@ fun TenderCoconutRequest.toJsonObject(): JsonObject {
         put("tenderCoconutVariety", JsonPrimitive(tenderCoconutVariety))
         price?.let { put("price", JsonPrimitive(it)) }
         hasSpots?.let { put("hasSpots", JsonPrimitive(it)) }
+        quantity?.let { put("quantity", JsonPrimitive(it)) }
     }
 }

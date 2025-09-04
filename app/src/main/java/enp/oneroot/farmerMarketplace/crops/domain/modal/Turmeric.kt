@@ -11,28 +11,30 @@ import enp.oneroot.farmerMarketplace.home.presentation.modals.CropInfoUi
 data class Turmeric(
 	override val cropId: String,
 	override val isReadyToHarvest: Boolean = false,
-	override val variety: String? = null,
-	override val cropType: CropTypes = CropTypes.TURMERIC,
-
-	override val score: Int = 0,
-	override val distance: Double = 0.0,
-	override val isVerified: Boolean = false,
-	override val isPremium: Boolean = false,
-	override val measure: String? = null,
-	override val price: Int? = null,
-	override val quantity: Int? = null,
-	override val cropCoordinates: Coordinates? = null,
-	override val createdAt: String? = null,
-	override val images: List<String> = emptyList(),
 	override val nextHarvestDate: String? = null,
+	override val variety: String? = null,
+	override val distance: Double = 0.0,
+	override val score: Int = 0,
+	override val isVerified: Boolean = false,
+	override val isPremium: Boolean?,
+	override val measure: String?,
+	override val price: Int?,
+	override val quantity: Int?,
+	override val cropReportedType: CropReportedType? = null,
+	override val cropCoordinates: Coordinates? = null,
+	override val createdAt: String?,
+	override val images: List<String> = emptyList(),
+	override val infoTags: List<String> = emptyList(),
+	override val cropType: CropTypes,
 
-	val bulbQuantity: Double? = null,
-	val fingerQuantity: Double? = null,
-	val totalQuantity: Double? = null,
+	val bulbQuantity: Float? = null,
+	val fingerQuantity: Float? = null,
+	val totalQuantity: Float? = null,
 	val polishType: String? = null,
 	val turmericType: String? = null,
 	val region: String? = null,
-	val generalHarvestCycleInDays: Int,
+	val generalHarvestCycleInDays: Int? = null,
+	val readyToHarvestDate: String? = null,
 ): SuperCrop(), CropTransformer {
 	override fun toCropInfoUi(): CropInfoUi {
 		return CropInfoUi(
@@ -43,10 +45,10 @@ data class Turmeric(
 			cropId = cropId,
 			daysLeftToHarvest = if (nextHarvestDate.isNullOrEmpty()) 0
 			else DateCalculator.daysLeft(nextHarvestDate),
-			generalHarvestCycle = generalHarvestCycleInDays.toLong(),
+			generalHarvestCycle = generalHarvestCycleInDays?.toLong(),
 		)
 	}
-	
+
 	fun cropProfileStatus(): CropProfileStatus {
 		return if (!isReadyToHarvest){
 			CropProfileStatus.RTH

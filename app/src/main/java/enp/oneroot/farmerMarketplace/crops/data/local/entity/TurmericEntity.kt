@@ -18,7 +18,7 @@ data class TurmericEntity(
 	override val name: String,
 	override val farmId: String,
 	override val isReadyToHarvest: Boolean = false,
-
+	override val nextHarvestDate: String? = null,
 	override val variety: String? = null,
 	override val score: Int = 0,
 	override val distance: Double = 0.0,
@@ -32,14 +32,13 @@ data class TurmericEntity(
 	override val latitude: Double? = null,
 	override val longitude: Double? = null,
 
-	val bulbQuantity: Double? = null,
-	val fingerQuantity: Double? = null,
-	val totalQuantity: Double? = null,
+	val bulbQuantity: Float? = null,
+	val fingerQuantity: Float? = null,
+	val totalQuantity: Float? = null,
 	val polishType: String? = null,
 	val turmericType: String? = null,
 	val region: String? = null,
 	val generalHarvestCycleInDays: Int? = null,
-	val nextHarvestDate: String? = null,
 ): CropEntity(
 	cropId = cropId,
 	name = "Turmeric",
@@ -56,5 +55,6 @@ data class TurmericEntity(
 	latitude = latitude,
 	longitude = longitude,
 	createdAt = createdAt,
-	images = images
+	images = images,
+	nextHarvestDate = nextHarvestDate
 )

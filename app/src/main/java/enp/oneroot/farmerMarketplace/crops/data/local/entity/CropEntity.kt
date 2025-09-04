@@ -31,4 +31,6 @@ open class CropEntity(
 	open val longitude: Double? = null,
 	open val createdAt: String? = null,
 	open val images: List<String> = emptyList(),
+
+	open val nextHarvestDate: String?,
 )

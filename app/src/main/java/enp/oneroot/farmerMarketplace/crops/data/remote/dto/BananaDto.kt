@@ -29,5 +29,5 @@ data class BananaDto(
     val numberOfTreesRTH: Int? = null,
     val nextHarvestDate: String? = null,
     val tarShape: String? = null,
-    val tarWeight: Double? = null,
+    val tarWeight: Float? = null,
 ): CropDto()

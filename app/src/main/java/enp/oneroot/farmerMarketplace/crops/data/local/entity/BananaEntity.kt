@@ -18,7 +18,7 @@ data class BananaEntity(
 	override val name: String,
 	override val farmId: String,
 	override val isReadyToHarvest: Boolean = false,
-
+	override val nextHarvestDate: String? = null,
 	override val variety: String? = null,
 	override val score: Int = 0,
 	override val distance: Double = 0.0,
@@ -37,9 +37,8 @@ data class BananaEntity(
 	val generalHarvestCycleInDays: Int? = null,
 	val numberOfTrees: Int? = null,
 	val numberOfTreesRTH: Int? = null,
-	val nextHarvestDate: String? = null,
 	val tarShape: String? = null,
-	val tarWeight: Double? = null,
+	val tarWeight: Float? = null,
 ): CropEntity(
 	cropId = cropId,
 	name = "Banana",
@@ -56,5 +55,6 @@ data class BananaEntity(
 	longitude = longitude,
 	latitude = latitude,
 	createdAt = createdAt,
-	images = images
+	images = images,
+	nextHarvestDate = nextHarvestDate
 )

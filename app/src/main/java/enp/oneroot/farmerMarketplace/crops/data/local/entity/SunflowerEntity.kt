@@ -18,7 +18,7 @@ data class SunflowerEntity(
     override val name: String,
     override val farmId: String,
     override val isReadyToHarvest: Boolean = false,
-
+    override val nextHarvestDate: String? = null,
     override val variety: String? = null,
     override val score: Int = 0,
     override val distance: Double = 0.0,
@@ -47,5 +47,6 @@ data class SunflowerEntity(
     longitude = longitude,
     latitude = latitude,
     createdAt = createdAt,
-    images = images
+    images = images,
+    nextHarvestDate = nextHarvestDate
 )

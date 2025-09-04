@@ -18,7 +18,7 @@ data class MaizeEntity(
     override val name: String,
     override val farmId: String,
     override val isReadyToHarvest: Boolean = false,
-
+    override val nextHarvestDate: String? = null,
     override val variety: String? = null,
     override val score: Int = 0,
     override val distance: Double = 0.0,
@@ -31,6 +31,13 @@ data class MaizeEntity(
     override val latitude: Double? = null,
     override val createdAt: String? = null,
     override val images: List<String> = emptyList(),
+
+    val generalHarvestCycleInDays: Int? = null,
+    val lastHarvestDate: String? = null,
+    val isImageVarified: Boolean? = false,
+    val willYouDryIt: Boolean? = false,
+    val acresExpected: Int? = null,
+    val updatedAt: String? = null,
 ): CropEntity(
     cropId = cropId,
     name = "Banana",
@@ -47,5 +54,6 @@ data class MaizeEntity(
     longitude = longitude,
     latitude = latitude,
     createdAt = createdAt,
-    images = images
+    images = images,
+    nextHarvestDate = nextHarvestDate
 )

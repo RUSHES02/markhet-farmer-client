@@ -59,7 +59,7 @@ fun TenderCoconut.toTenderCoconutEntity(): TenderCoconutEntity {
 		generalHarvestCycleInDays = generalHarvestCycleInDays,
 		heightOfTree = heightOfTree,
 		images = images,
-		isCropVerified = isCropVerified,
+		isCropVerified = isVerified,
 		lastHarvestDate = lastHarvestDate,
 		nextHarvestDate = nextHarvestDate,
 		numberOfNuts = numberOfNuts,
@@ -89,7 +89,6 @@ fun TenderCoconutEntity.toTenderCoconut(): TenderCoconut {
 		generalHarvestCycleInDays = generalHarvestCycleInDays ?: 0,
 		heightOfTree = heightOfTree,
 		images = images,
-		isCropVerified = isCropVerified,
 		lastHarvestDate = lastHarvestDate,
 		nextHarvestDate = nextHarvestDate,
 		numberOfNuts = numberOfNuts,
@@ -430,24 +429,31 @@ fun Maize.toMazeEntity(): MaizeEntity {
 
 fun MaizeEntity.toMaze(): Maize {
 	return Maize(
-		cropId = cropId,
-		isReadyToHarvest = isReadyToHarvest,
-		variety = variety,
-		images = images,
-		price = price,
-		cropType = CropTypes.TENDER_COCONUT,
-		score = score,
-		distance = distance,
-		isVerified = isVerified,
-		isPremium = isPremium,
-		measure = measure,
-		quantity = quantity,
-		cropCoordinates = Coordinates(
-			latitude = latitude ?: 0.0,
-			longitude = longitude ?: 0.0
-		),
-		createdAt = createdAt,
-	)
+        cropId = cropId,
+        isReadyToHarvest = isReadyToHarvest,
+        variety = variety,
+        images = images,
+        price = price,
+        cropType = CropTypes.TENDER_COCONUT,
+        score = score,
+        distance = distance,
+        isVerified = isVerified,
+        isPremium = isPremium,
+        measure = measure,
+        quantity = quantity,
+        cropCoordinates = Coordinates(
+            latitude = latitude ?: 0.0,
+            longitude = longitude ?: 0.0
+        ),
+        createdAt = createdAt,
+        nextHarvestDate = nextHarvestDate,
+        generalHarvestCycleInDays = generalHarvestCycleInDays,
+        lastHarvestDate = lastHarvestDate,
+        isImageVarified = isImageVarified,
+        willYouDryIt = willYouDryIt,
+        acresExpected = acresExpected,
+        updatedAt = updatedAt,
+    )
 }
 
 fun MaizeDto.toMazeEntity(): MaizeEntity {

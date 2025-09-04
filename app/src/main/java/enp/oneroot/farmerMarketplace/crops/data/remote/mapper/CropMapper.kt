@@ -25,7 +25,6 @@ fun TenderCoconutDto.toTenderCoconut(): TenderCoconut{
 		heightOfTree = heightOfTree,
 		images = images ?: emptyList(),
 		isReadyToHarvest = isReadyToHarvest == true,
-		isCropVerified = isVerified == true,
 		lastHarvestDate = lastHarvestDate,
 		nextHarvestDate = nextHarvestDate,
 		numberOfNuts = numberOfNuts,

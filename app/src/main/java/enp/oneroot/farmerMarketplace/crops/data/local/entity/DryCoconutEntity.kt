@@ -17,7 +17,7 @@ data class DryCoconutEntity(
 	override val cropId: String,
 	override val name: String,
 	override val farmId: String,
-
+	override val nextHarvestDate: String? = null,
 	override val variety: String? = null,
 	override val score: Int = 0,
 	override val distance: Double = 0.0,
@@ -38,7 +38,6 @@ data class DryCoconutEntity(
 	val isWithSemiHusk: Boolean = false,
 	val numberOfNutsAvailable: Int? = null,
 	val numberOfTrees: Int? = null,
-	val nextHarvestDate: String? = "",
 ): CropEntity(
 	cropId = cropId,
 	name = "Dry Coconut",
@@ -55,5 +54,6 @@ data class DryCoconutEntity(
 	longitude = longitude,
 	latitude = latitude,
 	createdAt = createdAt,
-	images = images
+	images = images,
+	nextHarvestDate = nextHarvestDate
 )

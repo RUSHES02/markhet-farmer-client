@@ -11,30 +11,31 @@ import enp.oneroot.farmerMarketplace.home.presentation.modals.CropInfoUi
 data class TenderCoconut(
 	override val cropId: String,
 	override val isReadyToHarvest: Boolean = false,
-	override val variety: String? = null,
-	override val cropType: CropTypes = CropTypes.TENDER_COCONUT,
-
-	override val score: Int = 0,
-	override val distance: Double = 0.0,
-	override val isVerified: Boolean = false,
-	override val isPremium: Boolean = false,
-	override val measure: String? = null,
-	override val price: Int? = null,
-	override val quantity: Int? = null,
-	override val cropCoordinates: Coordinates? = null,
-	override val createdAt: String? = null,
-	override val images: List<String> = emptyList(),
 	override val nextHarvestDate: String? = null,
+	override val variety: String? = null,
+	override val distance: Double = 0.0,
+	override val score: Int = 0,
+	override val isVerified: Boolean = false,
+	override val isPremium: Boolean?,
+	override val measure: String?,
+	override val price: Int?,
+	override val quantity: Int?,
+	override val cropReportedType: CropReportedType? = null,
+	override val cropCoordinates: Coordinates? = null,
+	override val createdAt: String?,
+	override val images: List<String> = emptyList(),
+	override val infoTags: List<String> = emptyList(),
+	override val cropType: CropTypes,
 
+	val hasSpots: Boolean? = null,
+	val isImageVarified: Boolean? = null,
 	val ageOfTree: Int? = null,
 	val chutePercentage: Int? = null,
-	val generalHarvestCycleInDays: Int?,
+	val generalHarvestCycleInDays: Int? = null,
 	val heightOfTree: Int? = null,
-	val isCropVerified: Boolean = false,
 	val lastHarvestDate: String? = null,
 	val numberOfNuts: Int? = null,
 	val numberOfTrees: Int? = null,
-	val hasSpots: Boolean? = null,
 	val nutsFromLastHarvest: Int? = null,
 ): SuperCrop(), CropTransformer{
 	override fun toCropInfoUi(): CropInfoUi {
@@ -49,7 +50,7 @@ data class TenderCoconut(
 			generalHarvestCycle = generalHarvestCycleInDays?.toLong(),
 		)
 	}
-	
+
 	fun cropProfileStatus(): CropProfileStatus {
 		return if (!isReadyToHarvest){
 			CropProfileStatus.RTH
