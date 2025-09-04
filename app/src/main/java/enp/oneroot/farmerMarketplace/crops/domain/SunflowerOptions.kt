@@ -2,7 +2,7 @@ package enp.oneroot.farmerMarketplace.crops.domain
 
 class SunflowerOptions {
     companion object {
-        val sunflowerVarietyList = listOf(
+        val varietyList = listOf(
             "Common",
             "Giant",
             "Dwarf",

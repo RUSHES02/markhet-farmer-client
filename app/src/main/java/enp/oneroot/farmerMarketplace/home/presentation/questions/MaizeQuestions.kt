@@ -49,10 +49,11 @@ fun MaizeQuestionContainer(
                     quantity = quantity,
                     variety = if (isKnownVariety) variety else null,
                     willYouDryIt = dryIt,
-                    price = price.takeIf { it != 0 },
+                    price = if (price == 0) null else price,
                     otherVarietySelected = !isKnownVariety,
                     otherVarietyName = if (isKnownVariety) null else variety
                 )
+                updateCrop(maizeObject)
             },
             maize = maizeObject
         )
