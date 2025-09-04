@@ -6,10 +6,10 @@ import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.buildJsonObject
 
 data class TenderCoconutRequest(
-    val ageOfTree: Float? = null,
-    val chutePercentage: Float? = null,
+    val ageOfTree: Int? = null,
+    val chutePercentage: Int? = null,
     val generalHarvestCycleInDays: Int? = null,
-    val heightOfTree: Float? = null,
+    val heightOfTree: Int? = null,
     val isOrganic: Boolean? = null,
     val isReadyToHarvest: Boolean? = null,
     val lastHarvestDate: String? = null,

@@ -57,7 +57,8 @@ fun CustomTextField(
 	error: String = "",
 	maxLines: Int = 1,
 	value: String,
-	trailing: String? = null,
+	trailingText: String? = null,
+	leadingText: String? = null,
 	readOnly: Boolean = false,
 	onValueChange: (String) -> Unit,
 	keyboardOptions: KeyboardOptions? = null,
@@ -72,6 +73,60 @@ fun CustomTextField(
 	if (source.collectIsPressedAsState().value) {
 		onClick()
 	}
+
+	val leadingContent: @Composable (() -> Unit)? =
+		when {
+			!leadingText.isNullOrBlank() -> {
+				{
+					Text(
+						text = leadingText,
+						style = MaterialTheme.typography.bodyLarge,
+						color = greySecondary1
+					)
+				}
+			}
+
+			leadingIcon != null -> {
+				{
+					IconButton(onClick = { trailingIconClick() }) {
+						Icon(
+							painter = painterResource(id = leadingIcon),
+							tint = greySecondary1,
+							contentDescription = null
+						)
+					}
+				}
+			}
+
+			else -> null
+		}
+
+	val trailingContent: @Composable (() -> Unit)? =
+		when {
+			!trailingText.isNullOrBlank() -> {
+				{
+					Text(
+						text = trailingText,
+						style = MaterialTheme.typography.bodyLarge,
+						color = greySecondary1
+					)
+				}
+			}
+
+			trailingIcon != null -> {
+				{
+					IconButton(onClick = { trailingIconClick() }) {
+						Icon(
+							painter = painterResource(id = trailingIcon),
+							tint = greySecondary1,
+							contentDescription = null
+						)
+					}
+				}
+			}
+
+			else -> null
+		}
 	Column(
 		modifier = Modifier
 			.clickable{
@@ -139,28 +194,8 @@ fun CustomTextField(
 						color = greyTertiary1
 					)
 				},
-				leadingIcon = leadingIcon?.let {
-					{
-						IconButton(onClick = { trailingIconClick() }) {
-							Icon(
-								painter = painterResource(id = it),
-								tint = greySecondary1,
-								contentDescription = null
-							)
-						}
-					}
-				},
-				trailingIcon = trailingIcon?.let {
-					{
-						IconButton(onClick = { trailingIconClick() }) {
-							Icon(
-								painter = painterResource(id = it),
-								tint = secondaryColor1,
-								contentDescription = null
-							)
-						}
-					}
-				},
+				leadingIcon = leadingContent,
+				trailingIcon = trailingContent,
 				colors = OutlinedTextFieldDefaults.colors(
 					unfocusedContainerColor = surfaceColor,
 					unfocusedBorderColor = greyTertiary1,
@@ -180,23 +215,23 @@ fun CustomTextField(
 				)
 			)
 
-			if (trailing != null) {
-				Box(
-					modifier = Modifier
-						.fillMaxHeight()
-						.aspectRatio(0.7f)
-						.clip(RoundedCornerShape(20f))
-						.background(secondaryColor1),
-					contentAlignment = Alignment.Center
-				) {
-					Text(
-						modifier = Modifier,
-						text = trailing,
-						style = MaterialTheme.typography.bodyLarge,
-						color = primaryColor3
-					)
-				}
-			}
+//			if (trailingText != null) {
+//				Box(
+//					modifier = Modifier
+//						.fillMaxHeight()
+//						.aspectRatio(0.7f)
+//						.clip(RoundedCornerShape(20f))
+//						.background(secondaryColor1),
+//					contentAlignment = Alignment.Center
+//				) {
+//					Text(
+//						modifier = Modifier,
+//						text = trailingText,
+//						style = MaterialTheme.typography.bodyLarge,
+//						color = primaryColor3
+//					)
+//				}
+//			}
 		}
 		// error text
 		if (error.isNotEmpty()) {

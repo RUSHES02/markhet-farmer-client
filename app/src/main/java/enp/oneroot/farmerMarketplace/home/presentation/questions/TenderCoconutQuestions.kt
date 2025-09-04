@@ -1,6 +1,5 @@
 package enp.oneroot.farmerMarketplace.home.presentation.questions
 
-import android.util.Log
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -375,9 +374,9 @@ private fun TenderCoconutStep1QuestionsPreview(){
 	TenderCoconutStep1Questions(
 		onNext = { a, b, c, d, e -> },
 		tenderCoconut = TenderCoconut(
-			cropId = "TODO()",
-			generalHarvestCycleInDays = 35
-		)
+            cropId = "TODO()",
+            generalHarvestCycleInDays = 35,
+        )
 	)
 }
 
@@ -500,7 +499,7 @@ private fun TenderCoconutStep2Questions(
 			},
 			label = stringResource(R.string.exp_price_label),
 			placeholder = stringResource(R.string.price_ph),
-			trailing = "₹",
+			trailingText = "₹",
 			keyboardOptions = KeyboardOptions.Default.copy(
 				keyboardType = KeyboardType.Number
 			),

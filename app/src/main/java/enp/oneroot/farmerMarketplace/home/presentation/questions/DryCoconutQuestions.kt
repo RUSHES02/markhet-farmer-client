@@ -486,7 +486,7 @@ private fun DryCoconutStep2Questions(
 			},
 			label = stringResource(R.string.exp_price_label),
 			placeholder = stringResource(R.string.price_ph),
-			trailing = "₹",
+			trailingText = "₹",
 			keyboardOptions = KeyboardOptions.Default.copy(
 				keyboardType = KeyboardType.Number
 			),

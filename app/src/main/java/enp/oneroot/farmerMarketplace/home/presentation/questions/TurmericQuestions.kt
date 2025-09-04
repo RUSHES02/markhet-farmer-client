@@ -118,9 +118,9 @@ fun TurmericQuestionContainer(
 				onSubmit = { finger, bulb, total ->
 					Log.d(TAG, "ques2: $finger || $bulb || $total")
 					turmericObject = turmericObject.copy(
-						fingerQuantity = if (finger == 0.0) null else finger,
-						bulbQuantity = if (bulb == 0.0) null else bulb,
-						totalQuantity = if (total == 0.0) null else total,
+						fingerQuantity = if (finger == 0.0f) null else finger,
+						bulbQuantity = if (bulb == 0.0f) null else bulb,
+						totalQuantity = if (total == 0.0f) null else total,
 					)
 					updateCrop(turmericObject)
 					mixPanel.track("TurmericQuestions", JSONObject().apply {
@@ -279,7 +279,7 @@ private fun TenderCoconutStep1Questions(
 
 @Composable
 private fun Turmeric2Questions(
-	onSubmit: (Double, Double, Double) -> Unit,
+	onSubmit: (Float, Float, Float) -> Unit,
 	onBack: () -> Unit,
 	turmeric: Turmeric,
 ){
@@ -290,15 +290,15 @@ private fun Turmeric2Questions(
 		mutableIntStateOf(selectUnit(turmeric.totalQuantity))
 	}
 	
-	fun qtyEncoder(quantity: Int): Double {
+	fun qtyEncoder(quantity: Int): Float {
 		return when(selectedUnit) {
-			0 -> quantity / 100.0
-			1 -> quantity.toDouble()
-			else -> quantity * 10.0
+			0 -> quantity / 100.0f
+			1 -> quantity.toFloat()
+			else -> quantity * 10.0f
 		}
 	}
 	
-	fun qtyDecoder(quantity: Double?): Int {
+	fun qtyDecoder(quantity: Float?): Int {
 		return if (quantity == null){
 			0
 		}else {
@@ -383,7 +383,7 @@ private fun Turmeric2Questions(
 			},
 			label = stringResource(R.string.finger_quan_label),
 			placeholder = stringResource(R.string.quant_ph),
-			trailing = units[selectedUnit],
+			trailingText = units[selectedUnit],
 			keyboardOptions = KeyboardOptions.Default.copy(
 				keyboardType = KeyboardType.Number
 			),
@@ -398,7 +398,7 @@ private fun Turmeric2Questions(
 			},
 			label = stringResource(R.string.bulb_quan_label),
 			placeholder = stringResource(R.string.quant_ph),
-			trailing = units[selectedUnit],
+			trailingText = units[selectedUnit],
 			keyboardOptions = KeyboardOptions.Default.copy(
 				keyboardType = KeyboardType.Number
 			),
@@ -413,7 +413,7 @@ private fun Turmeric2Questions(
 			},
 			label = stringResource(R.string.total_qua_label),
 			placeholder = stringResource(R.string.quant_ph),
-			trailing = units[selectedUnit],
+			trailingText = units[selectedUnit],
 			keyboardOptions = KeyboardOptions.Default.copy(
 				keyboardType = KeyboardType.Number
 			),
@@ -452,7 +452,7 @@ private fun Turmeric2Questions(
 }
 
 
-private fun selectUnit(quantity: Double?): Int {
+private fun selectUnit(quantity: Float?): Int {
 	return when {
 		quantity == null -> 1
 		quantity < 0.0 -> 0

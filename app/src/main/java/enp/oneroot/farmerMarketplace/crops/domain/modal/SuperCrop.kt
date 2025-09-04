@@ -23,6 +23,8 @@ abstract class SuperCrop{
 	abstract val createdAt: String?
 	abstract val images: List<String>
 	abstract val infoTags: List<String>
+	abstract val otherVarietySelected: Boolean?
+	abstract val otherVarietyName: String?
 }
 
 fun SuperCrop.toCropInfoUi(): CropInfoUi {
