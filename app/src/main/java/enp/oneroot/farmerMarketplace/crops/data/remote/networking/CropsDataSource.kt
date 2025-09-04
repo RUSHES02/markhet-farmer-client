@@ -165,7 +165,7 @@ class CropsDataSource(
 	suspend fun updateBanana(request: BananaRequest, cropId: String): Result<GetCropDto, NetworkError> {
 		return safeCall<String> {
 			httpClient.patch(
-				urlString = constructUrl("/crops/maze/${cropId}")
+				urlString = constructUrl("/crops/banana/${cropId}")
 			) {
 				setBody(
 					request.toJsonObject()
@@ -179,7 +179,7 @@ class CropsDataSource(
 	suspend fun createMaize(request: MaizeRequest, farmId: String): Result<GetCropDto, NetworkError> {
 		return safeCall<String>{
 			httpClient.post(
-				urlString = constructUrl("/crops/${farmId}/maze")
+				urlString = constructUrl("/crops/${farmId}/maize")
 			) {
 				setBody(
 					request.toJsonObject()
@@ -193,7 +193,7 @@ class CropsDataSource(
 	suspend fun updateMaize(request: MaizeRequest, cropId: String): Result<GetCropDto, NetworkError> {
 		return safeCall<String> {
 			httpClient.patch(
-				urlString = constructUrl("/crops/maze/${cropId}")
+				urlString = constructUrl("/crops/maize/${cropId}")
 			) {
 				setBody(
 					request.toJsonObject()

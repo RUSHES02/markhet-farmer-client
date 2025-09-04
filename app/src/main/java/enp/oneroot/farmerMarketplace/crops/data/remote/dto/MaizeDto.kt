@@ -2,9 +2,11 @@ package enp.oneroot.farmerMarketplace.crops.data.remote.dto
 
 import enp.oneroot.farmerMarketplace.authentication.data.remote.dto.CoordinatesDto
 import enp.oneroot.farmerMarketplace.home.data.remote.dto.MetaTagsDto
+import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
 @Serializable
+@SerialName("Maize")
 data class MaizeDto(
     override val id: String,
     override val isVerified: Boolean? = false,

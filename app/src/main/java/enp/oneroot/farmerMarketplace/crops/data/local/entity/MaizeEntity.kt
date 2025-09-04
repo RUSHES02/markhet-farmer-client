@@ -40,7 +40,7 @@ data class MaizeEntity(
     val updatedAt: String? = null,
 ): CropEntity(
     cropId = cropId,
-    name = "Banana",
+    name = "Maize",
     farmId = farmId,
     isReadyToHarvest = isReadyToHarvest,
     variety = variety,

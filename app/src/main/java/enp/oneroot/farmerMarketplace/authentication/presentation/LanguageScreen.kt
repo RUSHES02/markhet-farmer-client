@@ -49,7 +49,7 @@ fun LanguageScreen(
 		Language("English", "en"),
 		Language("Hindi", "hi"),
 		Language("Tamil", "ta"),
-		Language("Kanada", "kn"),
+		Language("Kannada", "kn"),
 		Language(name = "Telugu", code = "te")
 	)
 	var selected by remember {

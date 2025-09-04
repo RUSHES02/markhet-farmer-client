@@ -409,7 +409,7 @@ fun BananaDto.toBananaEntity(): BananaEntity {
 fun Maize.toMazeEntity(): MaizeEntity {
 	return MaizeEntity(
 		cropId = cropId,
-		name = "Tender Coconut",
+		name = "Maize",
 		farmId = "",
 		isReadyToHarvest = isReadyToHarvest,
 		variety = variety,
@@ -434,7 +434,7 @@ fun MaizeEntity.toMaze(): Maize {
         variety = variety,
         images = images,
         price = price,
-        cropType = CropTypes.TENDER_COCONUT,
+        cropType = CropTypes.MAIZE,
         score = score,
         distance = distance,
         isVerified = isVerified,
@@ -459,7 +459,7 @@ fun MaizeEntity.toMaze(): Maize {
 fun MaizeDto.toMazeEntity(): MaizeEntity {
 	return MaizeEntity(
         cropId = id!!,
-        name = "Tender Coconut",
+        name = "Maize",
         farmId = "",
         isReadyToHarvest = isReadyToHarvest == true,
         variety = maizeVariety,
@@ -479,7 +479,7 @@ fun MaizeDto.toMazeEntity(): MaizeEntity {
 fun Sunflower.toSunflowerEntity(): SunflowerEntity {
 	return SunflowerEntity(
 		cropId = cropId,
-		name = "Tender Coconut",
+		name = "Sunflower",
 		farmId = "",
 		isReadyToHarvest = isReadyToHarvest,
 		variety = variety,
@@ -504,7 +504,7 @@ fun SunflowerEntity.toSunflower(): Sunflower {
 		variety = variety,
 		images = images,
 		price = price,
-		cropType = CropTypes.TENDER_COCONUT,
+		cropType = CropTypes.SUNFLOWER,
 		score = score,
 		distance = distance,
 		isVerified = isVerified,
@@ -522,7 +522,7 @@ fun SunflowerEntity.toSunflower(): Sunflower {
 fun SunflowerDto.toSunflowerEntity(): SunflowerEntity {
 	return SunflowerEntity(
 		cropId = id!!,
-		name = "Tender Coconut",
+		name = "Sunflower",
 		farmId = "",
 		isReadyToHarvest = isReadyToHarvest == true,
 		variety = sunflowerVariety,

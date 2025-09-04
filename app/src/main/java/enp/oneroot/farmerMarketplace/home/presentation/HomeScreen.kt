@@ -344,6 +344,7 @@ fun HomeScreen(
 												.fillMaxWidth(),
 											superCrop = cropDetailsState.crop!!,
 											updateCrop = { crop ->
+												Log.d("HomeScreen", "createHarvestHistory: $crop")
 												updateCrop(crop)
 											}
 										)

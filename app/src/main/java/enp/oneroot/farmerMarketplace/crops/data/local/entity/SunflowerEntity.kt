@@ -33,7 +33,7 @@ data class SunflowerEntity(
     override val images: List<String> = emptyList(),
 ): CropEntity(
     cropId = cropId,
-    name = "Banana",
+    name = "Sunflower",
     farmId = farmId,
     isReadyToHarvest = isReadyToHarvest,
     variety = variety,

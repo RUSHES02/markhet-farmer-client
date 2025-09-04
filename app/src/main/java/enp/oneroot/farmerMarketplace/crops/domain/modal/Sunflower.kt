@@ -32,7 +32,7 @@ data class Sunflower(
     val lastHarvestDate: String? = null,
     val generalHarvestCycleInDays: Int? = null,
     val updatedAt: String? = null,
-    val isImageVarified: Boolean? = false,
+    val isImageVarified: Boolean? = null,
 ): SuperCrop(), CropTransformer {
     override fun toCropInfoUi(): CropInfoUi {
         return CropInfoUi(

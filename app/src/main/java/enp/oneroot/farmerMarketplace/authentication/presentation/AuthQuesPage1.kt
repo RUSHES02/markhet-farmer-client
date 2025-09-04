@@ -214,25 +214,6 @@ fun AuthQuesPage1(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
-            //Header text
-            Text(
-                modifier = Modifier
-                    .fillMaxWidth(),
-                text = stringResource(R.string.auth_details_heading),
-                style = MaterialTheme.typography.headlineMedium,
-                color = greyPrimary1,
-                textAlign = TextAlign.Left
-            )
-
-            //Subheading text
-            Text(
-                modifier = Modifier
-                    .fillMaxWidth(),
-                text = stringResource(R.string.auth_details_subheading),
-                color = greySecondary4,
-                style = MaterialTheme.typography.headlineSmall,
-                textAlign = TextAlign.Left
-            )
 
             Image(
                 painter = rememberAsyncImagePainter(

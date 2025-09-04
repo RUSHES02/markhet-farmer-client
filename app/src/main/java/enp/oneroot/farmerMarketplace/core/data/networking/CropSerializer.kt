@@ -55,7 +55,7 @@ object CropDtoSerializer : KSerializer<CropDto> {
 			"turmericVariety" in jsonElement -> {
 				decoder.json.decodeFromJsonElement(TurmericDto.serializer(), jsonElement)
 			}
-			"mazeVariety" in jsonElement -> {
+			"maizeVariety" in jsonElement -> {
 				decoder.json.decodeFromJsonElement(MaizeDto.serializer(), jsonElement)
 			}
 			"sunflowerVariety" in jsonElement -> {

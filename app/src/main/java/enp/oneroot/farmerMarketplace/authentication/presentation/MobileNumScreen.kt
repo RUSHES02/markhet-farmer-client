@@ -113,7 +113,7 @@ fun MobileNumScreen(
 	// navigate to the correct screen after otp is verified successfully
 	LaunchedEffect(authenticationState) {
 		if (authenticationState.success){ // if the user is logging in but the user is not buyer
-			if (authenticationState.auth.farmer.identity != "BUYER"){
+			if (authenticationState.auth.farmer.identity != "FARMER"){
 				onWrongUser()
 			}else { // if a buyer is trying to login
 				onLoginSuccess()

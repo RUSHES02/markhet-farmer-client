@@ -32,6 +32,8 @@ import enp.oneroot.farmerMarketplace.R
 import enp.oneroot.farmerMarketplace.core.presentation.components.CustomButton
 import enp.oneroot.farmerMarketplace.crops.domain.modal.Banana
 import enp.oneroot.farmerMarketplace.crops.domain.modal.DryCoconut
+import enp.oneroot.farmerMarketplace.crops.domain.modal.Maize
+import enp.oneroot.farmerMarketplace.crops.domain.modal.Sunflower
 import enp.oneroot.farmerMarketplace.crops.domain.modal.SuperCrop
 import enp.oneroot.farmerMarketplace.crops.domain.modal.TenderCoconut
 import enp.oneroot.farmerMarketplace.crops.domain.modal.Turmeric
@@ -149,7 +151,7 @@ fun CropInfoCard(
 							"RTH" to rth,
 							"Identity" to "FARMER",
 							"CropId" to superCrop.cropId,
-							"CropName" to "Banana",
+							"CropName" to "Dry Coconut",
 							"Variety" to superCrop.variety,
 							"Trees" to superCrop.numberOfTrees
 						))
@@ -164,7 +166,7 @@ fun CropInfoCard(
 							"RTH" to rth,
 							"Identity" to "FARMER",
 							"CropId" to superCrop.cropId,
-							"CropName" to "Banana",
+							"CropName" to "Tender Coconut",
 							"Variety" to superCrop.variety,
 							"Trees" to superCrop.numberOfTrees
 						))
@@ -179,13 +181,45 @@ fun CropInfoCard(
 							"RTH" to rth,
 							"Identity" to "FARMER",
 							"CropId" to superCrop.cropId,
-							"CropName" to "Banana",
+							"CropName" to "Turmeric",
 							"Variety" to superCrop.variety,
 							"Quantity" to superCrop.totalQuantity
 						))
 					}
+
+					is Maize -> {
+						Log.d("CropInfoCard", "updateCrop Maize: $rth")
+						updateCrop(superCrop.copy(isReadyToHarvest = rth))
+						mixPanel.track("MaizeQuestions", JSONObject().apply {
+							put("rth", rth)
+						})
+						cleverTap.pushEvent("MaizeQuestions", mapOf(
+							"RTH" to rth,
+							"Identity" to "FARMER",
+							"CropId" to superCrop.cropId,
+							"CropName" to "Maize",
+							"Variety" to superCrop.variety,
+							"Quantity" to superCrop.quantity
+						))
+					}
+
+					is Sunflower -> {
+						Log.d("CropInfoCard", "updateCrop Sunflower: $rth")
+						updateCrop(superCrop.copy(isReadyToHarvest = rth))
+						mixPanel.track("SunflowerQuestions", JSONObject().apply {
+							put("rth", rth)
+						})
+						Log.d("cropInfoCard", "createHarvestHistory: ${superCrop.cropType}")
+						cleverTap.pushEvent("SunflowerQuestions", mapOf(
+							"RTH" to rth,
+							"Identity" to "FARMER",
+							"CropId" to superCrop.cropId,
+							"CropName" to "Sunflower",
+							"Variety" to superCrop.variety,
+							"Quantity" to superCrop.quantity
+						))
+					}
 				}
-				
 			}
 		)
 		

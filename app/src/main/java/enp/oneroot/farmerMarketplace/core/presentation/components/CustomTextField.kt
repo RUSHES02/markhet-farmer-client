@@ -118,7 +118,7 @@ fun CustomTextField(
 					IconButton(onClick = { trailingIconClick() }) {
 						Icon(
 							painter = painterResource(id = trailingIcon),
-							tint = greySecondary1,
+							tint = secondaryColor1,
 							contentDescription = null
 						)
 					}

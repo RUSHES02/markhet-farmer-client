@@ -11,32 +11,36 @@ class CropHelper {
 				"en" to "Tender Coconut",
 				"kn" to "ಎಳನೀರು",
 				"hi" to "नारियल पानी",
-				"ta" to "இளநீர்"
+				"ta" to "இளநீர்",
+				"te" to "కొబ్బరి బోండాం"
 			),
 			CropTypes.DRY_COCONUT to mapOf(
 				"en" to "Dry Coconut",
 				"kn" to "ಒಣ ತೆಂಗಿನಕಾಯಿ",
 				"hi" to "सूखा नारियल",
-				"ta" to "தேங்காய்"
+				"ta" to "உலர் தேங்காய்",
+				"te" to "టెంకాయ"
 			),
 			CropTypes.TURMERIC to mapOf(
 				"en" to "Turmeric",
 				"kn" to "ಅರಿಶಿನ",
 				"hi" to "हल्दी",
-				"ta" to "மஞ்சள்"
+				"ta" to "மஞ்சள்",
+				"te" to "పసుపు"
 			),
 			CropTypes.BANANA to mapOf(
 				"en" to "Banana",
 				"kn" to "ಬಾಳೆಹಣ್ಣು",
 				"hi" to "केला",
-				"ta" to "வாழை"
+				"ta" to "வாழைப்பழம்",
+				"te" to "అరటి"
 			),
 			CropTypes.SUNFLOWER to mapOf(
 				"en" to "Sunflower",
 				"kn" to "ಸೂರ್ಯಕಾಂತಿ",
 				"hi" to "सूरजमुखी",
 				"ta" to "சூரியகாந்தி",
-				"te" to "పద్మపుష్పం"
+				"te" to "పొద్దుతిరుగుడు"
 			),
 			CropTypes.MAIZE to mapOf(
 				"en" to "Maize",
@@ -45,7 +49,6 @@ class CropHelper {
 				"ta" to "சோளம்",
 				"te" to "మొక్కజొన్న"
 			),
-
 		)
 		val extraCropsMap = mapOf(
 			"en" to listOf("Rice", "Sweet Lemon", "Acranut", "Papaya", "Chilli", "Ragi", "Tomato", "Ginger"),

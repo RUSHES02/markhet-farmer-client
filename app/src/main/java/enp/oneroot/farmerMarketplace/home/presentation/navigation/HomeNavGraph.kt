@@ -92,6 +92,7 @@ fun NavGraphBuilder.homeNavGraph(
 					homeViewModel.getCropById(cropType, cropId)
 				},
 				updateCrop = { crop ->
+					Log.d("homeNavGraph", "createHarvestHistory: $crop")
 					homeViewModel.updateCrop(crop)
 				},
 				updateCropState = updateCropState,

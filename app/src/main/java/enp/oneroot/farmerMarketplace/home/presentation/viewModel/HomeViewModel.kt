@@ -22,6 +22,8 @@ import enp.oneroot.farmerMarketplace.core.presentation.utils.NetworkMonitor
 import enp.oneroot.farmerMarketplace.crops.domain.CropsRepository
 import enp.oneroot.farmerMarketplace.crops.domain.modal.Banana
 import enp.oneroot.farmerMarketplace.crops.domain.modal.DryCoconut
+import enp.oneroot.farmerMarketplace.crops.domain.modal.Maize
+import enp.oneroot.farmerMarketplace.crops.domain.modal.Sunflower
 import enp.oneroot.farmerMarketplace.crops.domain.modal.SuperCrop
 import enp.oneroot.farmerMarketplace.crops.domain.modal.TenderCoconut
 import enp.oneroot.farmerMarketplace.crops.domain.modal.Turmeric
@@ -471,6 +473,7 @@ class HomeViewModel (
 				.onSuccess {
 //					getSavedCrops()
 					if (_cropDetail.value.crop?.isReadyToHarvest != superCrop.isReadyToHarvest){
+						Log.d("CropRepo", "createHarvestHistory: ${superCrop.cropType}")
 						cropsRepository
 							.createHarvestHistory(
 								crop = superCrop.cropType,
@@ -567,6 +570,30 @@ class HomeViewModel (
 			}
 
 			is Turmeric -> {
+				if (readyInDays > 0) {
+					crop.copy(
+						nextHarvestDate = DateCalculator.addDaysToToday(readyInDays.toLong())
+					)
+				}else {
+					crop.copy(
+						isReadyToHarvest = true,
+					)
+				}
+			}
+
+			is Maize -> {
+				if (readyInDays > 0) {
+					crop.copy(
+						nextHarvestDate = DateCalculator.addDaysToToday(readyInDays.toLong())
+					)
+				}else {
+					crop.copy(
+						isReadyToHarvest = true,
+					)
+				}
+			}
+
+			is Sunflower -> {
 				if (readyInDays > 0) {
 					crop.copy(
 						nextHarvestDate = DateCalculator.addDaysToToday(readyInDays.toLong())

@@ -215,7 +215,7 @@ class CropsRepositoryImpl(
 							cropsDao.upsertCrop(
 								crop = CropEntity(
 									cropId = crop.id,
-									name = "Banana",
+									name = "Dry Coconut",
 									farmId = farmId,
 									isReadyToHarvest = crop.isReadyToHarvest == true,
 									nextHarvestDate = crop.nextHarvestDate,
@@ -243,7 +243,7 @@ class CropsRepositoryImpl(
 							cropsDao.upsertCrop(
 								crop = CropEntity(
 									cropId = crop.id,
-									name = "Banana",
+									name = "Tender Coconut",
 									farmId = farmId,
 									isReadyToHarvest = crop.isReadyToHarvest == true,
 									nextHarvestDate = crop.nextHarvestDate,
@@ -271,7 +271,7 @@ class CropsRepositoryImpl(
 							cropsDao.upsertCrop(
 								crop = CropEntity(
 									cropId = crop.id,
-									name = "Banana",
+									name = "Turmeric",
 									farmId = farmId,
 									isReadyToHarvest = crop.isReadyToHarvest == true,
 									nextHarvestDate = crop.nextHarvestDate,
@@ -300,7 +300,7 @@ class CropsRepositoryImpl(
 							cropsDao.upsertCrop(
 								crop = CropEntity(
 									cropId = crop.id,
-									name = "Banana",
+									name = "Maize",
 									farmId = farmId,
 									isReadyToHarvest = crop.isReadyToHarvest == true,
 									nextHarvestDate = crop.nextHarvestDate,
@@ -328,7 +328,7 @@ class CropsRepositoryImpl(
 							cropsDao.upsertCrop(
 								crop = CropEntity(
 									cropId = crop.id,
-									name = "Banana",
+									name = "Sunflower",
 									farmId = farmId,
 									isReadyToHarvest = crop.isReadyToHarvest == true,
 									nextHarvestDate = crop.nextHarvestDate,
@@ -567,6 +567,7 @@ class CropsRepositoryImpl(
 		cropId: String,
 		rth: Boolean
 	): Result<Unit, NetworkError> {
+		Log.d("CropRepo", "createHarvestHistory: $crop")
 		val response = cropsDataSource
 			.createHarvestHistory(
 				HarvestHistoryRequest(
@@ -766,6 +767,7 @@ class CropsRepositoryImpl(
 				maizeDao.getMazeById(cropId = id).toMaze()
 			}
             CropTypes.SUNFLOWER -> {
+				Log.d("CropRepo", "createHarvestHistory: $cropType")
 				sunflowerDao.getSunflowerById(cropId = id).toSunflower()
 			}
         }

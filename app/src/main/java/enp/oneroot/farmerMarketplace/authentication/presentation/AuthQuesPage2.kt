@@ -35,7 +35,9 @@ fun AuthQuesPage2(
         "Tender Coconut",
         "Turmeric",
         "Banana",
-        "Dry Coconut"
+        "Dry Coconut",
+        "Maize",
+        "Sunflower",
     )
     //State variable to track selected crop
     var selectedCrops = remember {
