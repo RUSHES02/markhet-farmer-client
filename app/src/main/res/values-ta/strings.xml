@@ -152,4 +152,26 @@
     <string name="inactive">செயலிழந்தது</string>
     <string name="is_your_harvest_ready_today">உங்கள் %1$s அறுவடை இன்று தயாரா?</string>
     <string name="when_will_your_harvest_be_ready">உங்கள் அறுவடை எப்போது தயாராகும்?</string>
+    <string name="page_of_2">பக்கம் %1$d of 2</string>
+    <string name="select_your_image_source">உங்கள் பட மூலத்தைத் தேர்ந்தெடுக்கவும்</string>
+    <string name="paid_plan">பணம் செலுத்திய திட்டம்</string>
+    <string name="switch_crop_selection">பயிர் தேர்வை மாற்றவா?</string>
+    <string name="select_the_crop_that_you_want_to_buy">நீங்கள் வாங்க விரும்பும் பயிரைத் தேர்ந்தெடுக்கவும்</string>
+    <string name="photos">புகைப்படங்கள்</string>
+    <string name="rates">விகிதங்கள்</string>
+    <string name="name">பெயர்</string>
+    <string name="ph_name">உ.தா. ரமேஷ்</string>
+    <string name="states">மாநிலங்கள்</string>
+    <string name="district">மாவட்டம்</string>
+    <string name="taluk">தாலுகா</string>
+    <string name="label_mob">மொபைல் எண்</string>
+    <string name="pholder_mob">உ.தா. 9876543210</string>
+    <string name="des_mob">இந்த எண்ணில் உங்களுக்கு விவசாயிகளிடமிருந்து அழைப்புகள் வரும்</string>
+    <string name="enter_otp">OTP உள்ளிடவும்</string>
+    <string name="quantity">அளவு</string>
+    <string name="error_state">தயவுசெய்து உங்கள் மாநிலத்தை உள்ளிடவும்</string>
+    <string name="error_district">தயவுசெய்து உங்கள் மாவட்டத்தை உள்ளிடவும்</string>
+    <string name="error_taluk">தயவுசெய்து உங்கள் தாலுகாவை உள்ளிடவும்</string>
+    <string name="error_crops">குறைந்தது ஒரு பயிரையாவது தேர்ந்தெடுக்கவும்</string>
+    <string name="error_invalid_input">பட்டியலில் இருந்து மதிப்பைத் தேர்ந்தெடுக்கவும்</string>
 </resources>

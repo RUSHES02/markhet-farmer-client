@@ -51,7 +51,6 @@ import enp.oneroot.farmerMarketplace.authentication.presentation.state.LocationL
 import enp.oneroot.farmerMarketplace.core.presentation.components.CustomButton
 import enp.oneroot.farmerMarketplace.core.presentation.components.CustomDropDown
 import enp.oneroot.farmerMarketplace.core.presentation.components.CustomTextField
-import enp.oneroot.farmerMarketplace.ui.theme.greyPrimary1
 import enp.oneroot.farmerMarketplace.ui.theme.greySecondary4
 import enp.oneroot.farmerMarketplace.ui.theme.greyTertiary2
 import enp.oneroot.farmerMarketplace.ui.theme.secondaryColor1
@@ -88,8 +87,6 @@ fun AuthQuesPage1(
     var name by remember { mutableStateOf("") }
     var errorName by remember { mutableStateOf("") }
 
-    var errorVillage by remember { mutableStateOf("") }
-
     //location list states
     LaunchedEffect(Unit) {
         getStates()
@@ -106,6 +103,7 @@ fun AuthQuesPage1(
     LaunchedEffect(stateListState.loading)  {
         onLoadingChanged(stateListState.loading)
     }
+    var errorState by remember { mutableStateOf("") }
 
     var district by remember { mutableStateOf("") }
     val districtList = remember {mutableListOf<String>() }
@@ -120,6 +118,7 @@ fun AuthQuesPage1(
     LaunchedEffect(districtListState.loading)  {
         onLoadingChanged(districtListState.loading)
     }
+    var errorDistrict by remember { mutableStateOf("") }
 
     var taluk by remember { mutableStateOf("") }
     val talukList = remember { mutableListOf<String>() }
@@ -133,6 +132,7 @@ fun AuthQuesPage1(
     LaunchedEffect(talukListState.loading)  {
         onLoadingChanged( talukListState.loading)
     }
+    var errorTaluk by remember { mutableStateOf("") }
 
     var village by remember { mutableStateOf("") }
     val villageList = remember { mutableListOf<String>() }
@@ -146,6 +146,7 @@ fun AuthQuesPage1(
     LaunchedEffect(villageListState.loading)  {
         onLoadingChanged(villageListState.loading)
     }
+    var errorVillage by remember { mutableStateOf("") }
 
     //image picker
     var imageUri by remember { mutableStateOf<Uri?>(null) }
@@ -308,7 +309,7 @@ fun AuthQuesPage1(
                         state = it
                     },
                     label = stringResource(R.string.states),
-                    error = errorVillage,
+                    error = errorState,
                     onSelectOpt = {
                         getDistricts(state)
                     }
@@ -329,7 +330,7 @@ fun AuthQuesPage1(
                         district = it
                     },
                     label = stringResource(R.string.district),
-                    error = errorVillage,
+                    error = errorDistrict,
                     onSelectOpt = {
                         getTaluks(state, district)
                     }
@@ -350,7 +351,7 @@ fun AuthQuesPage1(
                         taluk = it
                     },
                     label = stringResource(R.string.taluk),
-                    error = errorVillage,
+                    error = errorTaluk,
                     onSelectOpt = {
                         getVillages(state, district, taluk)
                     }
@@ -382,9 +383,18 @@ fun AuthQuesPage1(
                 onClick = {
                     //check if all the field are entered correctly and invoke the onNextClick callback
                     errorName = if (name.isBlank()) context.getString(R.string.error_name) else ""
+                    errorState = if (state.isBlank()) context.getString(R.string.error_state) else ""
+                    errorDistrict = if (district.isBlank()) context.getString(R.string.error_district) else ""
+                    errorTaluk = if (taluk.isBlank()) context.getString(R.string.error_taluk) else ""
+                    errorVillage = if (village.isBlank()) context.getString(R.string.error_village) else ""
+
+                    errorVillage = if (!villageListState.data.contains(village)) context.getString(R.string.error_invalid_input) else ""
+
                     Log.d("SignUpRequest", "screen: $name $state $district $taluk $village ")
-                    saveQ1Details(name, state, district, taluk, village, imageFile)
-                    changePage(2)
+                    if (errorName.isEmpty() && errorState.isEmpty() && errorDistrict.isEmpty() && errorTaluk.isEmpty() && errorVillage.isEmpty()) {
+                        saveQ1Details(name, state, district, taluk, village, imageFile)
+                        changePage(2)
+                    }
                 }
             )
         }

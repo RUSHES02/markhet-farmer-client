@@ -18,6 +18,7 @@ import enp.oneroot.farmerMarketplace.authentication.presentation.state.SendOtpSt
 import enp.oneroot.farmerMarketplace.core.data.local.FarmerCoordinateManager
 import enp.oneroot.farmerMarketplace.core.data.local.TokenManager
 import enp.oneroot.farmerMarketplace.core.domain.util.ErrorEvent
+import enp.oneroot.farmerMarketplace.core.domain.util.Result
 import enp.oneroot.farmerMarketplace.core.domain.util.onError
 import enp.oneroot.farmerMarketplace.core.domain.util.onSuccess
 import enp.oneroot.farmerMarketplace.core.presentation.utils.ChatHelper
@@ -27,6 +28,7 @@ import enp.oneroot.farmerMarketplace.crops.domain.modal.SuperCrop
 import enp.oneroot.farmerMarketplace.home.domain.modal.Coordinates
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -164,7 +166,6 @@ class AuthenticationViewModel(
 						)
 					}
 					// Send error event for UI to handle (e.g., show a toast)
-					_events.send(ErrorEvent.Error(it))
 				}
 		}
 	}
@@ -524,7 +525,7 @@ class AuthenticationViewModel(
 			}
 		}
 	}
-	
+
 	fun signUpUser() {
 		viewModelScope.launch(Dispatchers.IO) {
 			_authenticationState.update { it.copy(loading = true) }
@@ -587,7 +588,7 @@ class AuthenticationViewModel(
 							))
 						}
 						cleverTap.pushFcmRegistrationId(fcmToken, true)
-						delay(1000)
+						delay(2500)
 						_authenticationState.update {
 							it.copy(
 								loading = false,
@@ -611,7 +612,7 @@ class AuthenticationViewModel(
 			}
 		}
 	}
-	
+
 	private suspend fun getCoordinates(village: String) {
 		authenticationRepository
 			.getCoordinates(village)
@@ -639,33 +640,31 @@ class AuthenticationViewModel(
 				})
 			}
 	}
-	
-	private suspend fun createFarm(){
-		cropsRepository
-			.createFarm(
-				district = _onBoardingUserState.value.user.district,
-				taluk = _onBoardingUserState.value.user.taluk,
-				village = _onBoardingUserState.value.user.village,
-				pincode = _onBoardingUserState.value.user.pincode,
-				coordinates = _onBoardingUserState.value.user.coordinates,
-			)
-			.onSuccess {farm ->
-				_onBoardingUserState.update { onBoardingUser ->
-					onBoardingUser.copy(
-						user = onBoardingUser.user.copy(
-							farmId = farm.farmId
-						)
-					)
-				}
-				createCrops()
+
+	private suspend fun createFarm() {
+		val result = cropsRepository.createFarm(
+			district = _onBoardingUserState.value.user.district,
+			taluk = _onBoardingUserState.value.user.taluk,
+			village = _onBoardingUserState.value.user.village,
+			pincode = _onBoardingUserState.value.user.pincode,
+			coordinates = _onBoardingUserState.value.user.coordinates,
+		)
+
+		result.onSuccess { farm ->
+			_onBoardingUserState.update { onBoardingUser ->
+				onBoardingUser.copy(
+					user = onBoardingUser.user.copy(farmId = farm.farmId)
+				)
 			}
-			.onError {
-				mixpanel.track("Page", JSONObject().apply {
-					put("name", "Registration")
-					put("success", false)
-					put("message", it.message)
-				})
-			}
+			// ✅ wait until crops are done
+			createCrops()
+		}.onError {
+			mixpanel.track("Page", JSONObject().apply {
+				put("name", "Registration")
+				put("success", false)
+				put("message", it.message)
+			})
+		}
 	}
 	
 	private suspend fun updateFcmToken(
@@ -679,29 +678,34 @@ class AuthenticationViewModel(
 			)
 		cleverTap.pushFcmRegistrationId(fcmToken, true)
 	}
-	
-	private suspend fun createCrops(){
+
+	private suspend fun createCrops() = coroutineScope {
 		val farmId = _onBoardingUserState.value.user.farmId
-		_onBoardingUserState.value.user.crops.forEach{ crop ->
-			cropsRepository
-				.createCrops(
-					farmId = farmId,
-					cropTypes = getCropType(crop)
-				)
-				.onSuccess {
-					mixpanel.track("CropAdded", JSONObject().apply {
-						put("crop", crop)
-						put("source", "Registration")
-					})
-				}
-				.onError {
-					mixpanel.track("Page", JSONObject().apply {
-						put("name", "Registration")
-						put("success", false)
-						put("message", it.message)
-					})
-				}
+
+		// launch one coroutine per crop
+		_onBoardingUserState.value.user.crops.forEach { crop ->
+			launch {
+				cropsRepository
+					.createCrops(
+						farmId = farmId,
+						cropTypes = getCropType(crop)
+					)
+					.onSuccess {
+						mixpanel.track("CropAdded", JSONObject().apply {
+							put("crop", crop)
+							put("source", "Registration")
+						})
+					}
+					.onError {
+						mixpanel.track("Page", JSONObject().apply {
+							put("name", "Registration")
+							put("success", false)
+							put("message", it.message)
+						})
+					}
+			}
 		}
+		// ⚡ this scope suspends until ALL launches finish
 	}
 	
 	private suspend fun getFarm(){
