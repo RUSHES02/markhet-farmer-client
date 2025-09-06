@@ -1,5 +1,6 @@
 package enp.oneroot.farmerMarketplace.crops.data.local.mapper
 
+import android.util.Log
 import enp.oneroot.farmerMarketplace.core.domain.CropTypes
 import enp.oneroot.farmerMarketplace.core.presentation.utils.CropHelper.Companion.getCropType
 import enp.oneroot.farmerMarketplace.crops.data.local.entity.BananaEntity
@@ -25,6 +26,7 @@ import enp.oneroot.farmerMarketplace.crops.domain.modal.Turmeric
 import enp.oneroot.farmerMarketplace.home.domain.modal.Coordinates
 
 fun CropEntity.toCrops(): Crop {
+	Log.d("CropEntityMapper", "dryCoconut: ${this.name} || $isReadyToHarvest")
 	return Crop(
 		cropId = cropId,
 		cropType = getCropType(name),
@@ -143,6 +145,7 @@ fun TenderCoconutDto.toTenderCoconutEntity(): TenderCoconutEntity {
 }
 
 fun DryCoconut.toDryCoconutEntity(): DryCoconutEntity {
+	Log.d("DryCoconutEntityMapper", "dryCoconut: $isReadyToHarvest")
 	return DryCoconutEntity(
 		cropId = cropId,
 		name = "Dry Coconut",

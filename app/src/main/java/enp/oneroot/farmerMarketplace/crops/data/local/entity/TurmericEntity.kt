@@ -26,7 +26,7 @@ data class TurmericEntity(
 	override val isPremium: Boolean = false,
 	override val measure: String? = null,
 	override val price: Int? = null,
-	override val quantity: Int? = null,
+	override val quantity: Float? = null,
 	override val createdAt: String? = null,
 	override val images: List<String> = emptyList(),
 	override val latitude: Double? = null,

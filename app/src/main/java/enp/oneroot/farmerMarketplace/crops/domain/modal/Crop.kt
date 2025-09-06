@@ -16,7 +16,7 @@ data class Crop(
 	val isPremium: Boolean = false,
 	val measure: String? = null,
 	val price: Int? = null,
-	val quantity: Int? = null,
+	val quantity: Float? = null,
 	val cropCoordinates: Coordinates? = null,
 	val createdAt: String? = null,
 	val profileImage: String? = null,

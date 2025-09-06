@@ -46,7 +46,7 @@ fun MaizeQuestionContainer(
             onSubmit = { quantity, variety, dryIt, price ->
                 val isKnownVariety = MaizeOptions.varietyList.contains(variety)
                 maizeObject = maizeObject.copy(
-                    quantity = quantity,
+                    quantity = quantity.toFloat(),
                     variety = if (isKnownVariety) variety else null,
                     willYouDryIt = dryIt,
                     price = if (price == 0) null else price,

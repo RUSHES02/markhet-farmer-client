@@ -23,7 +23,7 @@ data class TurmericRequest(
     val totalQuantity: Float? = null,
     val turmericVariety: String? = null,
     val price: Int? = null,
-    val quantity: Int? = null,
+    val quantity: Float? = null,
 )
 
 fun Turmeric.toTurmericRequest(): TurmericRequest {

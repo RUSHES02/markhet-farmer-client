@@ -18,7 +18,7 @@ data class DryCoconutRequest(
     val numberOfTrees: Int? = null,
     val price: Int? = null,
     val dryCoconutVariety: String? = null,
-    val quantity: Int? = null,
+    val quantity: Float? = null,
 )
 
 fun DryCoconut.toDryCoconutRequest(): DryCoconutRequest {

@@ -20,7 +20,7 @@ data class TenderCoconutRequest(
     val tenderCoconutVariety: String? = null,
     val price: Int? = null,
     val hasSpots: Boolean? = null,
-    val quantity: Int? = null,
+    val quantity: Float? = null,
 )
 
 fun TenderCoconut.toTenderCoconutRequest(): TenderCoconutRequest {

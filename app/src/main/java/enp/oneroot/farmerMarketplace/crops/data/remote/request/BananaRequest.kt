@@ -18,7 +18,7 @@ data class BananaRequest(
     val tarShape: String? = null,
     val tarWeight: Float? = null,
     val price: Int? = null,
-    val quantity: Int? = null,
+    val quantity: Float? = null,
 )
 
 fun Banana.toBananaRequest(): BananaRequest {

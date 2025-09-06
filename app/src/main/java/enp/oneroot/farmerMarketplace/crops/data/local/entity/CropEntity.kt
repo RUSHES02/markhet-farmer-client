@@ -26,7 +26,7 @@ open class CropEntity(
 	open val isPremium: Boolean = false,
 	open val measure: String? = null,
 	open val price: Int? = null,
-	open val quantity: Int? = null,
+	open val quantity: Float? = null,
 	open val latitude: Double? = null,
 	open val longitude: Double? = null,
 	open val createdAt: String? = null,

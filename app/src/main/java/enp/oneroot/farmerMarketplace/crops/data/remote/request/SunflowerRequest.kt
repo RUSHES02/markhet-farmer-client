@@ -15,6 +15,7 @@ data class SunflowerRequest(
     val price: Int? = null,
     val otherVarietySelected: Boolean? = null,
     val otherVarietyName: String? = null,
+    val quantity: Float? = null,
 )
 
 fun Sunflower.toSunflowerRequest(): SunflowerRequest {

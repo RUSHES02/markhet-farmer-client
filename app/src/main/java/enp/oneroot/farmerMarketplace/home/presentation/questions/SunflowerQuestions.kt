@@ -48,7 +48,7 @@ fun SunflowerQuestionContainer(
             onSubmit = { quantity, variety, price ->
                 val isKnownVariety = SunflowerOptions.varietyList.contains(variety)
                 sunflowerObject = sunflowerObject.copy(
-                    quantity = quantity,
+                    quantity = quantity.toFloat(),
                     variety = if (isKnownVariety) variety else null,
                     price = price.takeIf { it != 0 },
                     otherVarietySelected = !isKnownVariety,

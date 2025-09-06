@@ -26,7 +26,7 @@ data class SunflowerEntity(
     override val isPremium: Boolean = false,
     override val measure: String? = null,
     override val price: Int? = null,
-    override val quantity: Int? = null,
+    override val quantity: Float? = null,
     override val longitude: Double? = null,
     override val latitude: Double? = null,
     override val createdAt: String? = null,

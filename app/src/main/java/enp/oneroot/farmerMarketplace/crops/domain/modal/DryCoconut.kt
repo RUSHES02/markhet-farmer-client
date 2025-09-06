@@ -1,5 +1,6 @@
 package enp.oneroot.farmerMarketplace.crops.domain.modal
 
+import android.util.Log
 import enp.oneroot.farmerMarketplace.core.domain.CropTypes
 import enp.oneroot.farmerMarketplace.core.presentation.utils.DateCalculator
 import enp.oneroot.farmerMarketplace.crops.domain.CropTransformer
@@ -19,7 +20,7 @@ data class DryCoconut(
 	override val isPremium: Boolean = false,
 	override val measure: String? = null,
 	override val price: Int? = null,
-	override val quantity: Int? = null,
+	override val quantity: Float? = null,
 	override val cropReportedType: CropReportedType? = null,
 	override val cropCoordinates: Coordinates? = null,
 	override val createdAt: String? = null,
@@ -39,6 +40,7 @@ data class DryCoconut(
 	val readyToHarvestDate: String? = "",
 ): SuperCrop(), CropTransformer {
 	override fun toCropInfoUi(): CropInfoUi {
+		Log.d("mapper", "dryCoconut: $isReadyToHarvest")
 		return CropInfoUi(
 			cropProfileStatus = cropProfileStatus(),
 			readyToHarvest = isReadyToHarvest,

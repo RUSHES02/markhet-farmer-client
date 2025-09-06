@@ -54,6 +54,7 @@ fun CropInfoCard(
 ) {
 	val mixPanel: MixpanelAPI = koinInject()
 	val cleverTap: CleverTapAPI = koinInject()
+	Log.d("CropInfoCard", "dryCoconut: ${superCrop.isReadyToHarvest}")
 	val cropInfoUi = superCrop.toCropInfoUi()
 	
 	var questionDialog by remember {

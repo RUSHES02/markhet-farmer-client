@@ -19,7 +19,7 @@ data class Sunflower(
     override val isPremium: Boolean = false,
     override val measure: String? = null,
     override val price: Int? = null,
-    override val quantity: Int? = null,
+    override val quantity: Float? = null,
     override val cropReportedType: CropReportedType? = null,
     override val cropCoordinates: Coordinates? = null,
     override val createdAt: String? = null,

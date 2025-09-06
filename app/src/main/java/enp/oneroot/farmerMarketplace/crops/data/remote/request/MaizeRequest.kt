@@ -14,9 +14,9 @@ data class MaizeRequest(
     val isReadyToHarvest: Boolean? = null,
     val nextHarvestDate: String? = null,
     val price: Int? = null,
-    val updatedAt: String? = null,
     val otherVarietySelected: Boolean? = null,
     val otherVarietyName: String? = null,
+    val quantity: Float? = null,
 )
 
 fun Maize.toMaizeRequest(): MaizeRequest {
@@ -29,7 +29,6 @@ fun Maize.toMaizeRequest(): MaizeRequest {
         isReadyToHarvest = isReadyToHarvest,
         nextHarvestDate = nextHarvestDate,
         price = price,
-        updatedAt = updatedAt,
         otherVarietySelected = otherVarietySelected,
         otherVarietyName = otherVarietyName,
     )
@@ -45,7 +44,6 @@ fun MaizeRequest.toJsonObject(): JsonObject {
         isReadyToHarvest?.let { put("isReadyToHarvest", JsonPrimitive(it)) }
         nextHarvestDate?.let { put("nextHarvestDate", JsonPrimitive(it)) }
         price?.let { put("price", JsonPrimitive(it)) }
-        updatedAt?.let { put("updatedAt", JsonPrimitive(it)) }
         otherVarietySelected?.let { put("otherVarietySelected", JsonPrimitive(it)) }
         otherVarietyName?.let { put("otherVarietyName", JsonPrimitive(it)) }
     }

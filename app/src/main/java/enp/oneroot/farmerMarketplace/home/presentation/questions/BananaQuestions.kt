@@ -88,7 +88,7 @@ fun BananaQuestionContainer(
 					bananaObject = bananaObject.copy(
 						variety = variety,
 						numberOfTrees = if(trees == 0) null else trees,
-						quantity = if(trees == 0) null else trees,
+						quantity = if(trees == 0) null else trees.toFloat(),
 						nextHarvestDate = DateCalculator.addDaysToToday(days.toLong())
 					)
 					slide = 2

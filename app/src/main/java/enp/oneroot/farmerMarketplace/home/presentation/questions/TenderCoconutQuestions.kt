@@ -84,7 +84,7 @@ fun TenderCoconutQuestionContainer(
 				onNext = { variety, trees, ready, days, cutCycle ->
 					tenderCoconutObject = tenderCoconutObject.copy(
 						variety = variety,
-						quantity = if (trees == 0) null else trees,
+						quantity = if (trees == 0) null else trees.toFloat(),
 						numberOfTrees = if (trees == 0) null else trees,
 						nextHarvestDate = DateCalculator.addDaysToToday(days.toLong()),
 						generalHarvestCycleInDays = if (cutCycle == 0) null else cutCycle

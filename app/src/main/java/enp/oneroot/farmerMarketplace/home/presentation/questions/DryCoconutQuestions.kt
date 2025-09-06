@@ -89,7 +89,7 @@ fun DryCoconutQuestionContainer(
 						variety = variety,
 						numberOfTrees = if (trees == 0) null else trees,
 						nextHarvestDate = DateCalculator.addDaysToToday(days.toLong()),
-						quantity = nuts,
+						quantity = nuts.toFloat(),
 						numberOfNutsAvailable = nuts,
 						generalHarvestCycleInDays = if (cutCycle == 0) null else cutCycle
 					)
