@@ -21,7 +21,7 @@ data class TurmericRequest(
     val nextHarvestDate: String? = null,
     val region: String? = null,
     val totalQuantity: Float? = null,
-    val turmericVariety: String = "Erode",
+    val turmericVariety: String? = null,
     val price: Int? = null,
     val quantity: Int? = null,
 )
@@ -43,7 +43,7 @@ fun Turmeric.toTurmericRequest(): TurmericRequest {
         nextHarvestDate = nextHarvestDate,
         region = region,
         totalQuantity = totalQuantity,
-        turmericVariety = variety ?: "Erode",
+        turmericVariety = variety,
         price = price,
         quantity = quantity
     )

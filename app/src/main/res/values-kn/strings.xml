@@ -174,4 +174,5 @@
     <string name="error_taluk">ದಯವಿಟ್ಟು ನಿಮ್ಮ ತಾಲ್ಲೂಕನ್ನು ನಮೂದಿಸಿ</string>
     <string name="error_crops">ದಯವಿಟ್ಟು ಕನಿಷ್ಠ ಒಂದು ಬೆಳೆ ಆಯ್ಕೆಮಾಡಿ</string>
     <string name="error_invalid_input">ಪಟ್ಟಿಯಿಂದ ಮೌಲ್ಯವನ್ನು ಆಯ್ಕೆಮಾಡಿ</string>
+    <string name="will_you_dry_it">ನೀವು ಇದನ್ನು ಒಣಗಿಸುತ್ತೀರಾ?</string>
 </resources>

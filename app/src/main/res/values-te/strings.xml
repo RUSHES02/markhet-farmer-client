@@ -174,4 +174,5 @@
     <string name="error_taluk">దయచేసి మీ తాలూకాను నమోదు చేయండి</string>
     <string name="error_crops">కనీసం ఒక పంటను ఎంచుకోండి</string>
     <string name="error_invalid_input">జాబితా నుండి విలువను ఎంచుకోండి</string>
+    <string name="will_you_dry_it">మీరు దీన్ని ఎండబెట్టుతారా?</string>
 </resources>

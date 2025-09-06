@@ -138,21 +138,30 @@ fun TurmericDto.toTurmeric(): Turmeric {
 }
 
 fun MaizeDto.toMaize(): Maize {
-	return Maize (
-		cropId = id,
-		images = images ?: emptyList(),
-		isReadyToHarvest = isReadyToHarvest == true,
-		isVerified = isVerified == true,
-		variety = maizeVariety,
-		price = price,
-		isPremium = isPremium == true,
-		cropType = CropTypes.MAIZE,
-		score = score ?: 0,
-		measure = measure,
-		quantity = quantity,
-		cropCoordinates = cropCoordinates?.toCoordinate(),
-		createdAt = createdAt,
-	)
+	return Maize(
+        cropId = id,
+        images = images ?: emptyList(),
+        isReadyToHarvest = isReadyToHarvest == true,
+        isVerified = isVerified == true,
+        variety = maizeVariety,
+        price = price,
+        isPremium = isPremium == true,
+        cropType = CropTypes.MAIZE,
+        score = score ?: 0,
+        measure = measure,
+        quantity = quantity,
+        cropCoordinates = cropCoordinates?.toCoordinate(),
+        createdAt = createdAt,
+        willYouDryIt = willYouDryIt,
+        otherVarietySelected = otherVarietySelected == true,
+        otherVarietyName = otherVarietyName,
+        nextHarvestDate = nextHarvestDate,
+        generalHarvestCycleInDays = generalHarvestCycleInDays,
+        lastHarvestDate = lastHarvestDate,
+        isImageVarified = isImageVarified,
+        acresExpected = acresExpected,
+        updatedAt = updatedAt,
+    )
 }
 
 fun SunflowerDto.toSunflower(): Sunflower {

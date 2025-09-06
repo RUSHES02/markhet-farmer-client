@@ -1,5 +1,6 @@
 package enp.oneroot.farmerMarketplace.calls.data.repository
 
+import android.util.Log
 import enp.oneroot.farmerMarketplace.calls.domain.CallsRepository
 import enp.oneroot.farmerMarketplace.calls.data.remote.mapper.toCall
 import enp.oneroot.farmerMarketplace.calls.data.remote.networking.CallDataSource
@@ -21,6 +22,7 @@ class CallsRepositoryImpl(
 		cropId: String,
 		serviceNumber: String
 	): Result<Call, NetworkError> {
+		Log.d("callRepo", "createCall: $cropType")
 		val response = callDataSource.createCall(
 			request = CreateCallRequest(
 				fromId = fromId,

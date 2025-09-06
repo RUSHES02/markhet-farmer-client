@@ -156,7 +156,7 @@ class AuthenticationViewModel(
 						)
 					}
 				}
-				.onError {
+				.onError { error ->
 					// If there's an error, reset data and indicate failure
 					_sendOtpState.update {
 						it.copy(
@@ -166,6 +166,7 @@ class AuthenticationViewModel(
 						)
 					}
 					// Send error event for UI to handle (e.g., show a toast)
+					_events.send(ErrorEvent.Error(error))
 				}
 		}
 	}
@@ -423,19 +424,24 @@ class AuthenticationViewModel(
 		otp: String
 	) {
 		viewModelScope.launch(Dispatchers.IO) {
+			// Update the state to indicate loading
 			_authenticationState.update { it.copy(loading = true) }
-			
+			// Retrieve FCM token and device ID
 			val fcmToken = ChatHelper.getFcmToken()
 			val deviceId = ChatHelper.getAndroidId(context)
-			
+
 			_onBoardingUserState.value.user.let { loginUser ->
 				authenticationRepository
 					.loginUser(
 						mobileNumber = loginUser.mobileNumber,
-						otp = otp,
-						deviceId = deviceId,
+						otp = otp.toString(),
+						deviceId = deviceId
+//						deviceId = "redmi_6Pro"
 					)
 					.onSuccess { auth ->
+						// if the check is done successfully, updates the states
+						//save the device id
+						Log.d("checkUser", "vm success: $auth")
 						_onBoardingUserState.update {
 							it.copy(
 								user = it.user.copy(
@@ -443,14 +449,14 @@ class AuthenticationViewModel(
 								)
 							)
 						}
+
 						if (auth.status != 404) { //if the user is already registered
-							
 							loginUser(
 								auth = auth,
 								fcmToken = fcmToken
 							)
 						}else{
-							_authenticationState.update {
+							_authenticationState.update {// if the user is not registered
 								it.copy(
 									loading = false,
 									success = false,
@@ -460,14 +466,18 @@ class AuthenticationViewModel(
 							}
 						}
 					}
-					.onError {
+					.onError { error ->
+						Log.d("checkUser", "vm error: $error")
+//						_events.send(ErrorEvent.Error(error))
+						// If there's an error, reset data and indicate failure
 						_authenticationState.update {
 							it.copy(
 								loading = false,
-								success = false
+								success = false,
+								error = error.message
 							)
 						}
-						_events.send(ErrorEvent.Error(it))
+						_events.send(ErrorEvent.Error(error))
 					}
 			}
 		}
@@ -533,8 +543,8 @@ class AuthenticationViewModel(
 			_onBoardingUserState.value.user.let { onBoardingUser ->
 				authenticationRepository
 					.signUpUser(
-//						deviceId = onBoardingUser.deviceId,
-						deviceId = "Xiomi",
+						deviceId = onBoardingUser.deviceId,
+//						deviceId = "Xiomi",
 						fcmToken = fcmToken,
 						mobileNumber = onBoardingUser.mobileNumber,
 						name = onBoardingUser.name,

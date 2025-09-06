@@ -117,7 +117,7 @@ private fun SunflowerStep1Questions(
                 .fillMaxWidth(),
             mandatoryField = true,
             label = stringResource(R.string.variety_label),
-            menuList = MaizeOptions.varietyList,
+            menuList = SunflowerOptions.varietyList,
             error = errorVariety,
             value = maizeVariety,
             placeholder = stringResource(R.string.variety_ph),

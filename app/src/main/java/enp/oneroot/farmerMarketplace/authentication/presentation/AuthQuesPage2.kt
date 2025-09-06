@@ -74,17 +74,17 @@ fun AuthQuesPage2(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
-            CustomTextField(
-                modifier = Modifier
-                    .fillMaxWidth(),
-                label = "",
-                placeholder = "Search Crop",
-                value = searchText,
-                onValueChange = {
-                    searchText = it
-                },
-                leadingIcon = R.drawable.ic_search,
-            )
+//            CustomTextField(
+//                modifier = Modifier
+//                    .fillMaxWidth(),
+//                label = "",
+//                placeholder = "Search Crop",
+//                value = searchText,
+//                onValueChange = {
+//                    searchText = it
+//                },
+//                leadingIcon = R.drawable.ic_search,
+//            )
             // Crop selection tiles
             FlowRow(
                 modifier = Modifier

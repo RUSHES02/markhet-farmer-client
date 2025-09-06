@@ -139,7 +139,7 @@ private fun MaizeStep1Questions(
         )
 
         RadioSelectContainer(
-            label = stringResource(R.string.crop_ready_label),
+            label = stringResource(R.string.will_you_dry_it),
             mandatoryField = true,
             options = dryItOptions,
             selectedIndex = if (dryIt >= 0) dryIt else null,

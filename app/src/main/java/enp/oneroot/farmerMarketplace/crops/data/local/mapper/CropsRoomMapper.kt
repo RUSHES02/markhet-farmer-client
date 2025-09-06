@@ -408,23 +408,30 @@ fun BananaDto.toBananaEntity(): BananaEntity {
 
 fun Maize.toMazeEntity(): MaizeEntity {
 	return MaizeEntity(
-		cropId = cropId,
-		name = "Maize",
-		farmId = "",
-		isReadyToHarvest = isReadyToHarvest,
-		variety = variety,
-		images = images,
-		price = price,
-		score = score,
-		distance = distance,
-		isVerified = isVerified,
-		isPremium = isPremium ?: false,
-		measure = measure,
-		quantity = quantity,
-		latitude = cropCoordinates?.latitude,
-		longitude = cropCoordinates?.longitude,
-		createdAt = createdAt,
-	)
+        cropId = cropId,
+        name = "Maize",
+        farmId = "",
+        isReadyToHarvest = isReadyToHarvest,
+        variety = variety,
+        images = images,
+        price = price,
+        score = score,
+        distance = distance,
+        isVerified = isVerified,
+        isPremium = isPremium ?: false,
+        measure = measure,
+        quantity = quantity,
+        latitude = cropCoordinates?.latitude,
+        longitude = cropCoordinates?.longitude,
+        createdAt = createdAt,
+        nextHarvestDate = nextHarvestDate,
+        generalHarvestCycleInDays = generalHarvestCycleInDays,
+        lastHarvestDate = lastHarvestDate,
+        isImageVarified = isImageVarified,
+        willYouDryIt = willYouDryIt,
+        acresExpected = acresExpected,
+        updatedAt = updatedAt,
+    )
 }
 
 fun MaizeEntity.toMaze(): Maize {
@@ -473,6 +480,13 @@ fun MaizeDto.toMazeEntity(): MaizeEntity {
         createdAt = createdAt,
         longitude = cropCoordinates?.coordinates[0],
         latitude = cropCoordinates?.coordinates[1],
+		nextHarvestDate = nextHarvestDate,
+        generalHarvestCycleInDays = generalHarvestCycleInDays,
+		lastHarvestDate = lastHarvestDate,
+		isImageVarified = isImageVarified == true,
+		willYouDryIt = willYouDryIt == true,
+		acresExpected = acresExpected,
+		updatedAt = updatedAt,
     )
 }
 

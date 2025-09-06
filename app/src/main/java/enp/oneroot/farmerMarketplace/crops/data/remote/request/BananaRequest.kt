@@ -6,7 +6,7 @@ import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.buildJsonObject
 
 data class BananaRequest(
-    val bananaVariety: String = "Nendra",
+    val bananaVariety: String ?= null,
     val cutCount: Int? = null,
     val cutType: String? = null,
     val generalHarvestCycleInDays: Int? = null,
@@ -23,7 +23,7 @@ data class BananaRequest(
 
 fun Banana.toBananaRequest(): BananaRequest {
     return BananaRequest(
-        bananaVariety = variety ?: "Nendra",
+        bananaVariety = variety,
         cutCount = cutCount,
         cutType = cutType,
         generalHarvestCycleInDays = if(generalHarvestCycleInDays == 0) null else generalHarvestCycleInDays,

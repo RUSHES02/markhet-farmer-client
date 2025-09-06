@@ -17,7 +17,7 @@ data class TenderCoconutRequest(
     val numberOfNuts: Int? = null,
     val numberOfTrees: Int? = null,
     val nutsFromLastHarvest: Int? = null,
-    val tenderCoconutVariety: String = "Naati",
+    val tenderCoconutVariety: String? = null,
     val price: Int? = null,
     val hasSpots: Boolean? = null,
     val quantity: Int? = null,
@@ -35,7 +35,7 @@ fun TenderCoconut.toTenderCoconutRequest(): TenderCoconutRequest {
         numberOfNuts = numberOfNuts,
         numberOfTrees = numberOfTrees,
         nutsFromLastHarvest = nutsFromLastHarvest,
-        tenderCoconutVariety = variety ?: "Naati",
+        tenderCoconutVariety = variety,
         price = price,
         hasSpots = hasSpots,
         quantity = quantity

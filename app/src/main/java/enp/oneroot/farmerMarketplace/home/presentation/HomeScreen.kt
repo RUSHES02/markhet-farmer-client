@@ -281,7 +281,8 @@ fun HomeScreen(
 					"BuyerId" to toId,
 				))
 			},
-			buyerOverviewUI =   buyerRecommendationState.data!!.toBuyerOverUi(context)
+			buyerOverviewUI =   buyerRecommendationState.data!!.toBuyerOverUi(context),
+			cropType = selectedTab.cropType
 		)
 	}
 	
@@ -363,6 +364,7 @@ fun HomeScreen(
 												.fillMaxWidth(),
 											buyerOverviewUi = priceUi,
 											onCall = { toId, cropType ->
+												Log.d("homeScreen", "createCall: $cropType")
 												createCall(
 													toId,
 													cropType,
@@ -382,7 +384,8 @@ fun HomeScreen(
 											onExpand = { expanded ->
 												expandedCard = if (!expanded) i else -1
 											},
-											expanded = expandedCard == i
+											expanded = expandedCard == i,
+											cropType = selectedTab.cropType
 										)
 									}
 								}

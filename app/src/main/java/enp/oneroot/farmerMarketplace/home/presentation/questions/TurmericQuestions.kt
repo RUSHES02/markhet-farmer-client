@@ -121,6 +121,7 @@ fun TurmericQuestionContainer(
 						fingerQuantity = if (finger == 0.0f) null else finger,
 						bulbQuantity = if (bulb == 0.0f) null else bulb,
 						totalQuantity = if (total == 0.0f) null else total,
+//						quantity = if (total == 0.0f) null else total,
 					)
 					updateCrop(turmericObject)
 					mixPanel.track("TurmericQuestions", JSONObject().apply {

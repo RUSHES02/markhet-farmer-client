@@ -17,7 +17,7 @@ data class DryCoconutRequest(
     val numberOfNutsAvailable: Int? = null,
     val numberOfTrees: Int? = null,
     val price: Int? = null,
-    val dryCoconutVariety: String = "Naati",
+    val dryCoconutVariety: String? = null,
     val quantity: Int? = null,
 )
 
@@ -34,7 +34,7 @@ fun DryCoconut.toDryCoconutRequest(): DryCoconutRequest {
         numberOfNutsAvailable = numberOfNutsAvailable,
         numberOfTrees = numberOfTrees,
         price = price,
-        dryCoconutVariety = variety ?: "Naati",
+        dryCoconutVariety = variety,
         quantity = quantity
     )
 }

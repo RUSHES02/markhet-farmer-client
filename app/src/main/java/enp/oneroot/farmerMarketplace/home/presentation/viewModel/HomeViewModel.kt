@@ -617,6 +617,7 @@ class HomeViewModel (
 	){
 		viewModelScope.launch(Dispatchers.IO) {
 			_callState.update { it.copy(loading = true) }
+			Log.d("homeVm", "createCall: $cropType")
 			getServiceNum(
 				toId = toId,
 				cropType = cropType,

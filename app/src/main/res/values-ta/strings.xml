@@ -174,4 +174,5 @@
     <string name="error_taluk">தயவுசெய்து உங்கள் தாலுகாவை உள்ளிடவும்</string>
     <string name="error_crops">குறைந்தது ஒரு பயிரையாவது தேர்ந்தெடுக்கவும்</string>
     <string name="error_invalid_input">பட்டியலில் இருந்து மதிப்பைத் தேர்ந்தெடுக்கவும்</string>
+    <string name="will_you_dry_it">நீங்கள் இதை உலர்த்துவீர்களா?</string>
 </resources>
