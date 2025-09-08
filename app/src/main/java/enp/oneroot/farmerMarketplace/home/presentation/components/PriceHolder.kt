@@ -1,5 +1,6 @@
 package enp.oneroot.farmerMarketplace.home.presentation.components
 
+import android.util.Log
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -65,7 +66,8 @@ fun PriceHolder(
 	expanded: Boolean = false,
 	onExpand: (Boolean) -> Unit = {},
 	onCall: ((String, CropTypes) -> Unit)? = null,
-	onClick: () -> Unit = {}
+	onClick: () -> Unit = {},
+	cropType: CropTypes
 ) {
 	
 	var expandState by remember(expanded) {
@@ -181,10 +183,11 @@ fun PriceHolder(
 							.clip(CircleShape)
 							.background(secondaryColor2Trans1),
 						onClick = {
+							Log.d("priceHolder", "createCall: ${buyerOverviewUi.cropType}")
 							if (buyerOverviewUi.cropType != null){
 								onCall(
 									buyerOverviewUi.buyerId,
-									buyerOverviewUi.cropType,
+									cropType,
 								)
 							}
 						}
@@ -288,6 +291,7 @@ private fun PriceHolderPreview() {
 			)
 		),
 		onCall = {a, b -> },
-		expanded = true
+		expanded = true,
+		cropType = CropTypes.SUNFLOWER
 	)
 }

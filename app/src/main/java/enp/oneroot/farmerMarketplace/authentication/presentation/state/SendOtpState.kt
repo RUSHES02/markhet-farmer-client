@@ -7,3 +7,4 @@ data class SendOtpState(
 	val data: SendOtp = SendOtp(),
 	val success: Boolean = false
 )
+

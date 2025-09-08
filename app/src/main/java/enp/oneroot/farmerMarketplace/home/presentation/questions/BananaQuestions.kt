@@ -88,6 +88,7 @@ fun BananaQuestionContainer(
 					bananaObject = bananaObject.copy(
 						variety = variety,
 						numberOfTrees = if(trees == 0) null else trees,
+						quantity = if(trees == 0) null else trees.toFloat(),
 						nextHarvestDate = DateCalculator.addDaysToToday(days.toLong())
 					)
 					slide = 2
@@ -421,7 +422,7 @@ private fun BananaStep2Questions(
 			},
 			label = stringResource(R.string.exp_price_label),
 			placeholder = stringResource(R.string.price_ph),
-			trailing = "₹",
+			trailingText = "₹",
 			keyboardOptions = KeyboardOptions.Default.copy(
 				keyboardType = KeyboardType.Number
 			),

@@ -5,4 +5,6 @@ enum class CropTypes {
 	DRY_COCONUT,
 	TURMERIC,
 	BANANA,
+	MAIZE,
+	SUNFLOWER,
 }

@@ -16,5 +16,11 @@ data class FarmerDto(
     val name: String = "",
     val pincode: String = "",
     val taluk: String = "",
-    val village: String = ""
+    val village: String = "",
+
+    val latitude: Double? = null,
+    val longitude: Double? = null,
+    val profileImage: String? = null,
+    val score: Int = 0,
+    val userPlan: String? = null,
 )

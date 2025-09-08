@@ -45,7 +45,9 @@ fun Price.toPriceUi(): PriceUi {
 			CropTypes.TENDER_COCONUT to "nut",
 			CropTypes.DRY_COCONUT to "kg",
 			CropTypes.TURMERIC to "kg",
-			CropTypes.BANANA to "kg"
+			CropTypes.BANANA to "kg",
+			CropTypes.MAIZE to "quintal",
+			CropTypes.SUNFLOWER to "quintal"
 		)
 		return "₹ $price/${unitMap[cropType]}"
 	}

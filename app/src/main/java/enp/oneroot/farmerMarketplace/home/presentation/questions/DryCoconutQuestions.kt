@@ -89,6 +89,8 @@ fun DryCoconutQuestionContainer(
 						variety = variety,
 						numberOfTrees = if (trees == 0) null else trees,
 						nextHarvestDate = DateCalculator.addDaysToToday(days.toLong()),
+						quantity = nuts.toFloat(),
+						numberOfNutsAvailable = nuts,
 						generalHarvestCycleInDays = if (cutCycle == 0) null else cutCycle
 					)
 					slide = 2
@@ -486,7 +488,7 @@ private fun DryCoconutStep2Questions(
 			},
 			label = stringResource(R.string.exp_price_label),
 			placeholder = stringResource(R.string.price_ph),
-			trailing = "₹",
+			trailingText = "₹",
 			keyboardOptions = KeyboardOptions.Default.copy(
 				keyboardType = KeyboardType.Number
 			),

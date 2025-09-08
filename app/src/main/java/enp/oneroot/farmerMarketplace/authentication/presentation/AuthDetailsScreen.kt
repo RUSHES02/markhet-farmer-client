@@ -1,102 +1,138 @@
 package enp.oneroot.farmerMarketplace.authentication.presentation
 
+import android.content.Context
+import android.net.Uri
+import android.os.Environment
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeContent
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.runtime.*
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.core.content.FileProvider
 import enp.oneroot.farmerMarketplace.R
 import enp.oneroot.farmerMarketplace.authentication.domain.modal.PincodeInfo
-import enp.oneroot.farmerMarketplace.authentication.presentation.components.CropTile
 import enp.oneroot.farmerMarketplace.authentication.presentation.state.AuthenticationState
-import enp.oneroot.farmerMarketplace.core.presentation.components.CustomButton
-import enp.oneroot.farmerMarketplace.core.presentation.components.CustomDropDown
-import enp.oneroot.farmerMarketplace.core.presentation.components.CustomTextField
+import enp.oneroot.farmerMarketplace.authentication.presentation.state.LocationListState
 import enp.oneroot.farmerMarketplace.core.presentation.components.LoadingOverlay
-import enp.oneroot.farmerMarketplace.core.presentation.utils.CropHelper
-import enp.oneroot.farmerMarketplace.ui.theme.dangerColor
 import enp.oneroot.farmerMarketplace.ui.theme.greyPrimary1
+import enp.oneroot.farmerMarketplace.ui.theme.greySecondary1
 import enp.oneroot.farmerMarketplace.ui.theme.greySecondary4
+import enp.oneroot.farmerMarketplace.ui.theme.greyTertiary1
+import enp.oneroot.farmerMarketplace.ui.theme.secondaryColor1
 import enp.oneroot.farmerMarketplace.ui.theme.surfaceColor
+import java.io.File
+import java.text.SimpleDateFormat
+import java.util.Date
 
+/**
+ * @author Abhijaan Ganguly
+ * This screen collects buyer details during registration.
+ * @param saveQ1Details Function invoked when the user proceeds to the next step.
+ * @param onSuccess Function invoked upon successful authentication.
+ * @param authState Current authentication state.
+ * @param getPincodeInfo Function to fetch village list based on pincode.
+ * @param villageList List of villages retrieved from the provided pincode.
+ * `AuthDetailsScreen` is a composable function that presents a screen for collecting
+ * user details during the registration process. It allows users to input their
+ * name, pincode, select a village from a list, and choose a crop of interest.
+ * The screen handles validation of user input and provides feedback to the user.
+ * It also manages the loading state and navigation upon successful authentication.
+ *
+ * @param saveQ1Details A callback function invoked when the user clicks the "Register"
+ *   button and all input fields are validated. It provides the entered name, pincode,
+ *   selected crop, and village as parameters.
+ * @param onSuccess A callback function invoked when the authentication state changes to
+ *   success, indicating that the user has been successfully authenticated.
+ * @param authState The current state of the authentication process, including loading
+ *   and success states.
+ * @param getPincodeInfo A function to fetch a list of villages based on the entered
+ *   pincode. It takes the pincode as a parameter.
+ * @param villageList A list of `PincodeInfo` objects representing the villages
+ *   retrieved for the entered pincode. Defaults to an empty list.
+ */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun AuthDetailsScreen(
-	onRegisterClick: (String, String, String, List<String>, List<String>) -> Unit,
-	getPincodeInfo: (String) -> Unit,
-	villageList: List<PincodeInfo> = emptyList(),
-	authState: AuthenticationState,
+	saveQ1Details: (String, String, String, String, String, File?) -> Unit,
+	onRegister: (List<String>) -> Unit,
 	onSuccess: () -> Unit,
+	authState: AuthenticationState,
+	getStates: () -> Unit,
+	stateListState: LocationListState,
+	getDistricts: (String) -> Unit,
+	districtListState: LocationListState,
+	getTaluks: (String, String) -> Unit,
+	talukListState: LocationListState,
+	getVillages: (String, String, String) -> Unit,
+	villageListState: LocationListState,
+	getPincode: (String, String, String, String) -> Unit,
+	villageList: List<PincodeInfo> = emptyList(),
 ) {
-//	var authActionType: AuthActionType = if (authState.auth.status == 404) AuthActionType.SIGN_UP else AuthActionType.LOGIN
 	val context = LocalContext.current
-	var name by remember { mutableStateOf("") }
-	var errorName by remember { mutableStateOf("") }
-	var pincode by remember { mutableStateOf("") }
-	var errorPincode by remember { mutableStateOf("") }
-	var village by remember { mutableStateOf("") }
-	var errorVillage by remember { mutableStateOf("") }
-	
-	var loadingIndicator by remember {
-		mutableStateOf(false)
-	}
-	LaunchedEffect(pincode) {
-		if (pincode.length == 6) {
-			getPincodeInfo(pincode)
+	// State variable to track loading state and display loading indicator
+	var loadingIndicator by remember { mutableStateOf(false) }
+
+	//Effect to handle navigation based on authentication state
+	LaunchedEffect(authState) {
+		//if the user is successfully authenticated, navigate to the next screen
+		if (authState.success) {
+			loadingIndicator = false
+			onSuccess()
+		}else{
+			loadingIndicator = false
 		}
 	}
-	
-	val cropList = listOf(
-		"Tender Coconut",
-		"Turmeric",
-		"Banana",
-		"Dry Coconut"
-	)
-	var selectedCrops = remember {
-		mutableStateListOf<String>()
-	}
-	var errorCrops by remember {
-		mutableStateOf("")
-	}
-	val extraCrops = CropHelper.extraCropsMap["en"]!!
-	val selectedExtraCrops = remember {
-		mutableStateListOf<String>()
-	}
-	
+	//Set the loader if the network call has not returned anything
 	LaunchedEffect(authState.loading) {
 		loadingIndicator = authState.loading
 	}
-	LaunchedEffect(authState.success) {
-		if (authState.success) {
-			onSuccess()
-		}
-	}
-	
-	Box (
+
+	//page number counter
+	var pageCount by remember { mutableIntStateOf(1) }
+
+
+	//UI Layout
+	Box(
 		modifier = Modifier
 			.fillMaxSize()
 			.background(surfaceColor)
-			.padding(16.dp)
+			.padding(horizontal = 16.dp)
+			.statusBarsPadding()
 			.windowInsetsPadding(WindowInsets.safeContent),
-	){
+	) {
 		Column(
-			modifier = Modifier
-				.fillMaxSize()
-				.verticalScroll(rememberScrollState()),
+			modifier = Modifier,
 			horizontalAlignment = Alignment.CenterHorizontally,
 			verticalArrangement = Arrangement.spacedBy(16.dp)
 		) {
+			//Header text
 			Text(
 				modifier = Modifier
 					.fillMaxWidth(),
@@ -105,7 +141,8 @@ fun AuthDetailsScreen(
 				color = greyPrimary1,
 				textAlign = TextAlign.Left
 			)
-			
+
+			//Subheading text
 			Text(
 				modifier = Modifier
 					.fillMaxWidth(),
@@ -114,159 +151,86 @@ fun AuthDetailsScreen(
 				style = MaterialTheme.typography.headlineSmall,
 				textAlign = TextAlign.Left
 			)
-			
-			CustomTextField(
-				modifier = Modifier
-					.fillMaxWidth(),
-				value = name,
-				error = errorName,
-				onValueChange = { name = it },
-				label = stringResource(R.string.name_label),
-				placeholder = stringResource(R.string.name_ph)
-			)
-			
-			CustomTextField(
-				modifier = Modifier
-					.fillMaxWidth(),
-				value = pincode,
-				onValueChange = {
-					if (it.length <= 6)
-						pincode = it
-				},
-				label = stringResource(R.string.pincode_label),
-				placeholder = stringResource(R.string.eg_560100),
-				keyboardOptions = KeyboardOptions.Default.copy(
-					keyboardType = KeyboardType.Number
-				),
-			)
-			
-			if (villageList.isNotEmpty()) {
-				CustomDropDown(
-					menuList = villageList.map { it.village.toString() },
-					onValueChange = {
-						village = it
-					},
-					error = errorVillage,
-					label = stringResource(R.string.village),
-					search = true
-				)
-			}
-			
-			Text(
-				modifier = Modifier
-					.fillMaxWidth(),
-				text = stringResource(R.string.crop_label),
-				style = MaterialTheme.typography.headlineMedium,
-				color = greyPrimary1,
-				textAlign = TextAlign.Left
-			)
-			if (errorCrops.isNotEmpty()) {
-				Text(
-					modifier = Modifier
-						.fillMaxWidth()
-						.wrapContentHeight()
-						.padding(),
-					text = errorCrops,
-					style = MaterialTheme.typography.bodySmall,
-					color = dangerColor
-				)
-			}
-			FlowRow(
-				modifier = Modifier
-					.fillMaxWidth(),
-				horizontalArrangement = Arrangement.SpaceBetween,
-				verticalArrangement = Arrangement.spacedBy(20.dp)
+
+			Column(
+				verticalArrangement = Arrangement.spacedBy(4.dp),
+				horizontalAlignment = Alignment.Start
 			) {
-				cropList.forEachIndexed { i, crop ->
-					CropTile(
-						onClick = { selected ->
-							if (selected) selectedCrops.add(crop)
-							else selectedCrops.remove(crop)
-						},
-						selected = selectedCrops.contains(crop),
-						name = crop,
-					)
-				}
-				CropTile(
-					onClick = { selected ->
-						if (selected) selectedCrops.add("Other")
-						else selectedCrops.remove("Other")
-					},
-					selected = selectedCrops.contains("Other"),
-					name = "Other",
+				Text(
+					text = stringResource(R.string.page_of_2, pageCount),
+					style = MaterialTheme.typography.bodySmall,
+					color = greySecondary1
 				)
-			}
-			
-			if (selectedCrops.contains("Other")) {
-				Column(
-					verticalArrangement = Arrangement.spacedBy(16.dp)
+				Row(
+					modifier = Modifier
+						.fillMaxWidth(),
+					horizontalArrangement = Arrangement.spacedBy(8.dp),
 				) {
-					Text(
+					Box(
 						modifier = Modifier
-							.fillMaxWidth(),
-						text = stringResource(R.string.other_crops_label),
-						color = greySecondary4,
-						style = MaterialTheme.typography.headlineSmall,
-						textAlign = TextAlign.Left
+							.clip(RoundedCornerShape(50f))
+							.background(if (pageCount >= 1) secondaryColor1 else greyTertiary1)
+							.height(8.dp)
+							.weight(1f)
 					)
-					
-					FlowRow(
+					Box(
 						modifier = Modifier
-							.fillMaxWidth(),
-						horizontalArrangement = Arrangement.SpaceBetween,
-						verticalArrangement = Arrangement.spacedBy(20.dp)
-					) {
-						extraCrops.forEachIndexed { i, variety ->
-							CropTile(
-								onClick = { selected ->
-									if (selected) selectedExtraCrops.add(variety)
-									else selectedExtraCrops.remove(variety)
-								},
-								selected = selectedExtraCrops.contains(variety),
-								name = variety,
-								other = true
-							)
-						}
+							.clip(RoundedCornerShape(50f))
+							.background(if (pageCount >= 2) secondaryColor1 else greyTertiary1)
+							.height(8.dp)
+							.weight(1f)
+					)
+				}
+			}
+
+			if (pageCount == 1){
+				AuthQuesPage1(
+					modifier = Modifier
+						.fillMaxSize(),
+					getStates = getStates,
+					stateListState = stateListState,
+					getDistricts = getDistricts,
+					districtListState = districtListState,
+					getTaluks = getTaluks,
+					talukListState = talukListState,
+					getVillages = getVillages,
+					villageListState = villageListState,
+					getPincode = getPincode,
+					onLoadingChanged = { loadingIndicator = it },
+					changePage = { pageCount = it },
+					saveQ1Details = { name, state, district, taluk, village, image ->
+						saveQ1Details(name, state, district, taluk, village, image)
 					}
-				}
+				)
+			}else if (pageCount == 2) {
+				AuthQuesPage2(
+                    modifier = Modifier,
+                    onSubmit = { crops ->
+						onRegister(crops)
+					}
+                )
 			}
-			
-			Spacer(modifier = Modifier.weight(1f))
 		}
-		CustomButton(
-			modifier = Modifier
-				.fillMaxWidth()
-				.align(Alignment.BottomCenter),
-			text = stringResource(R.string.register),
-			onClick = {
-				errorName = if (name.isEmpty()) context.getString(R.string.error_name) else ""
-				errorVillage = if (village.isEmpty()) context.getString(R.string.error_village) else ""
-				errorCrops = if (selectedCrops.isEmpty()) context.getString(R.string.eroor_crop) else ""
-				errorPincode = if (pincode.length < 6) context.getString(R.string.error_pincode) else  ""
-				if (errorName.isEmpty() && errorPincode.isEmpty() && errorVillage.isEmpty() && errorCrops.isEmpty()) {
-					if (selectedCrops.contains("Other")) selectedCrops.remove("Other")
-					onRegisterClick(
-						name,
-						pincode,
-						village,
-						selectedCrops,
-						selectedExtraCrops
-					)
-				}
-			}
-		)
+
+		//Loading indicator overlay
 		LoadingOverlay(isLoading = loadingIndicator)
 	}
+
+}
+
+// Create a file URI for storing the camera image
+fun createImageUri(context: Context): Uri {
+	val timeStamp: String = SimpleDateFormat("yyyyMMdd_HHmmss").format(Date())
+	val storageDir: File? = context.getExternalFilesDir(Environment.DIRECTORY_PICTURES)
+	val file = File.createTempFile("JPEG_${timeStamp}_", ".jpg", storageDir)
+	return FileProvider.getUriForFile(
+		context,
+		"${context.packageName}.provider",
+		file
+	)
 }
 
 @Preview
 @Composable
 private fun AuthDetailsScreenPreview() {
-	AuthDetailsScreen(
-		onRegisterClick = { a, b, c, d, e -> },
-		getPincodeInfo = { },
-		villageList = emptyList(),
-		authState = AuthenticationState(),
-		onSuccess = {  },
-	)
 }

@@ -6,7 +6,7 @@ import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.buildJsonObject
 
 data class BananaRequest(
-    val bananaVariety: String = "Nendra",
+    val bananaVariety: String ?= null,
     val cutCount: Int? = null,
     val cutType: String? = null,
     val generalHarvestCycleInDays: Int? = null,
@@ -18,11 +18,12 @@ data class BananaRequest(
     val tarShape: String? = null,
     val tarWeight: Float? = null,
     val price: Int? = null,
+    val quantity: Float? = null,
 )
 
 fun Banana.toBananaRequest(): BananaRequest {
     return BananaRequest(
-        bananaVariety = variety ?: "Nendra",
+        bananaVariety = variety,
         cutCount = cutCount,
         cutType = cutType,
         generalHarvestCycleInDays = if(generalHarvestCycleInDays == 0) null else generalHarvestCycleInDays,
@@ -34,6 +35,7 @@ fun Banana.toBananaRequest(): BananaRequest {
         tarShape = tarShape,
         tarWeight = tarWeight,
         price = price,
+        quantity = quantity
     )
 }
 
@@ -51,6 +53,7 @@ fun BananaRequest.toJsonObject(): JsonObject {
         tarShape?.let { put("tarShape", JsonPrimitive(it)) }
         tarWeight?.let { put("tarWeight", JsonPrimitive(it)) }
         price?.let { put("price", JsonPrimitive(it)) }
+        quantity?.let { put("quantity", JsonPrimitive(it)) }
         put("bananaVariety", JsonPrimitive(bananaVariety))
     }
 }

@@ -1,7 +1,7 @@
 package enp.oneroot.farmerMarketplace.crops.data.remote.networking
 
-import enp.oneroot.farmerMarketplace.authentication.data.remote.dto.CreateFarmResponse
-import enp.oneroot.farmerMarketplace.authentication.data.remote.dto.GetFarmsResponse
+import enp.oneroot.farmerMarketplace.authentication.data.remote.dto.CreateFarmDto
+import enp.oneroot.farmerMarketplace.authentication.data.remote.dto.GetFarmsDto
 import enp.oneroot.farmerMarketplace.authentication.data.remote.mapper.toFarm
 import enp.oneroot.farmerMarketplace.authentication.data.remote.request.CreateFarmRequest
 import enp.oneroot.farmerMarketplace.authentication.data.remote.request.ExtraCropsRequest
@@ -16,6 +16,8 @@ import enp.oneroot.farmerMarketplace.crops.data.remote.dto.GetCropDto
 import enp.oneroot.farmerMarketplace.crops.data.remote.request.BananaRequest
 import enp.oneroot.farmerMarketplace.crops.data.remote.request.DryCoconutRequest
 import enp.oneroot.farmerMarketplace.crops.data.remote.request.HarvestHistoryRequest
+import enp.oneroot.farmerMarketplace.crops.data.remote.request.MaizeRequest
+import enp.oneroot.farmerMarketplace.crops.data.remote.request.SunflowerRequest
 import enp.oneroot.farmerMarketplace.crops.data.remote.request.TenderCoconutRequest
 import enp.oneroot.farmerMarketplace.crops.data.remote.request.TurmericRequest
 import enp.oneroot.farmerMarketplace.crops.data.remote.request.toJsonObject
@@ -35,7 +37,7 @@ class CropsDataSource(
 ){
 	
 	suspend fun createFarms(request: CreateFarmRequest): Result<Farm, NetworkError> {
-		return safeCall<CreateFarmResponse> {
+		return safeCall<CreateFarmDto> {
 			httpClient.post(
 				urlString = constructUrl("/farms")
 			){
@@ -45,7 +47,7 @@ class CropsDataSource(
 	}
 	
 	suspend fun getFarms(): Result<Farm, NetworkError> {
-		return safeCall<GetFarmsResponse> {
+		return safeCall<GetFarmsDto> {
 			httpClient.get(
 				urlString = constructUrl("/farms")
 			)
@@ -174,7 +176,7 @@ class CropsDataSource(
 		}
 	}
 
-	suspend fun createMaize(request: BananaRequest, farmId: String): Result<GetCropDto, NetworkError> {
+	suspend fun createMaize(request: MaizeRequest, farmId: String): Result<GetCropDto, NetworkError> {
 		return safeCall<String>{
 			httpClient.post(
 				urlString = constructUrl("/crops/${farmId}/maize")
@@ -188,7 +190,7 @@ class CropsDataSource(
 		}
 	}
 
-	suspend fun updateMaize(request: BananaRequest, cropId: String): Result<GetCropDto, NetworkError> {
+	suspend fun updateMaize(request: MaizeRequest, cropId: String): Result<GetCropDto, NetworkError> {
 		return safeCall<String> {
 			httpClient.patch(
 				urlString = constructUrl("/crops/maize/${cropId}")
@@ -202,6 +204,33 @@ class CropsDataSource(
 		}
 	}
 
+	suspend fun createSunflower(request: SunflowerRequest, farmId: String): Result<GetCropDto, NetworkError> {
+		return safeCall<String>{
+			httpClient.post(
+				urlString = constructUrl("/crops/${farmId}/sunflower")
+			) {
+				setBody(
+					request.toJsonObject()
+				)
+			}
+		}.map {
+			cropJson.decodeFromString(GetCropDto.serializer(), it)
+		}
+	}
+
+	suspend fun updateSunflower(request: SunflowerRequest, cropId: String): Result<GetCropDto, NetworkError> {
+		return safeCall<String> {
+			httpClient.patch(
+				urlString = constructUrl("/crops/sunflower/${cropId}")
+			) {
+				setBody(
+					request.toJsonObject()
+				)
+			}
+		}.map {
+			cropJson.decodeFromString(GetCropDto.serializer(), it)
+		}
+	}
 
 	
 	suspend fun deleteCrop(cropId: String, cropName: String): Result<Unit, NetworkError> {

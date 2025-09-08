@@ -152,4 +152,27 @@
     <string name="inactive">Inactive</string>
     <string name="is_your_harvest_ready_today">Is your %1$s harvest ready Today?</string>
     <string name="when_will_your_harvest_be_ready">When will your harvest be ready?</string>
+    <string name="page_of_2">Page %1$d of 2</string>
+    <string name="select_your_image_source">Select your Image source</string>
+    <string name="paid_plan">Paid Plan</string>
+    <string name="switch_crop_selection">Switch crop selection?</string>
+    <string name="select_the_crop_that_you_want_to_buy">Select the crop that you want to buy</string>
+    <string name="photos">Photos</string>
+    <string name="rates">Rates</string>
+    <string name="name">Name</string>
+    <string name="ph_name">eg. Ramesh</string>
+    <string name="states">States</string>
+    <string name="district">District</string>
+    <string name="taluk">Taluk</string>
+    <string name="label_mob">Mobile No.</string>
+    <string name="pholder_mob">eg. 9876543210</string>
+    <string name="des_mob">You will receive calls from farmers on this number</string>
+    <string name="enter_otp">Enter OTP</string>
+    <string name="quantity">Quantity</string>
+    <string name="error_state">Please enter your state</string>
+    <string name="error_district">Please enter your district</string>
+    <string name="error_taluk">Please enter your taluk</string>
+    <string name="error_crops">Please select at least one crop</string>
+    <string name="error_invalid_input">Choose value from the list</string>
+    <string name="will_you_dry_it">Will you dry it?</string>
 </resources>

@@ -17,9 +17,10 @@ data class TenderCoconutRequest(
     val numberOfNuts: Int? = null,
     val numberOfTrees: Int? = null,
     val nutsFromLastHarvest: Int? = null,
-    val tenderCoconutVariety: String = "Naati",
+    val tenderCoconutVariety: String? = null,
     val price: Int? = null,
     val hasSpots: Boolean? = null,
+    val quantity: Float? = null,
 )
 
 fun TenderCoconut.toTenderCoconutRequest(): TenderCoconutRequest {
@@ -34,9 +35,10 @@ fun TenderCoconut.toTenderCoconutRequest(): TenderCoconutRequest {
         numberOfNuts = numberOfNuts,
         numberOfTrees = numberOfTrees,
         nutsFromLastHarvest = nutsFromLastHarvest,
-        tenderCoconutVariety = variety ?: "Naati",
+        tenderCoconutVariety = variety,
         price = price,
-        hasSpots = hasSpots
+        hasSpots = hasSpots,
+        quantity = quantity
     )
 }
 
@@ -56,5 +58,6 @@ fun TenderCoconutRequest.toJsonObject(): JsonObject {
         put("tenderCoconutVariety", JsonPrimitive(tenderCoconutVariety))
         price?.let { put("price", JsonPrimitive(it)) }
         hasSpots?.let { put("hasSpots", JsonPrimitive(it)) }
+        quantity?.let { put("quantity", JsonPrimitive(it)) }
     }
 }

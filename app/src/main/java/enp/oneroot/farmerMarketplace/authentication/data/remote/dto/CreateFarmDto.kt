@@ -3,8 +3,8 @@ package enp.oneroot.farmerMarketplace.authentication.data.remote.dto
 import kotlinx.serialization.Serializable
 
 @Serializable
-data class AuthResponse(
+data class CreateFarmDto(
+    val data: FarmDto,
     val message: String,
-    val status: Int,
-    val data: AuthUserDto
+    val status: Int
 )

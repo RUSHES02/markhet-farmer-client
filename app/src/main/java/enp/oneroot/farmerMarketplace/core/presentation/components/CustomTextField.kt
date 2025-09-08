@@ -1,6 +1,5 @@
 package enp.oneroot.farmerMarketplace.core.presentation.components
 
-import android.util.Log
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -12,15 +11,13 @@ import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxHeight
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.wrapContentHeight
-import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.selection.TextSelectionColors
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -28,30 +25,28 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.input.pointer.PointerIcon
 import androidx.compose.ui.input.pointer.pointerHoverIcon
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import enp.oneroot.farmerMarketplace.R
+import enp.oneroot.farmerMarketplace.ui.theme.dangerColor
 import enp.oneroot.farmerMarketplace.ui.theme.greyPrimary1
 import enp.oneroot.farmerMarketplace.ui.theme.greySecondary1
 import enp.oneroot.farmerMarketplace.ui.theme.greySecondary4
 import enp.oneroot.farmerMarketplace.ui.theme.greyTertiary1
+import enp.oneroot.farmerMarketplace.ui.theme.primaryColor3
 import enp.oneroot.farmerMarketplace.ui.theme.secondaryColor1
 import enp.oneroot.farmerMarketplace.ui.theme.secondaryColor2Trans1
 import enp.oneroot.farmerMarketplace.ui.theme.surfaceColor
-import androidx.compose.runtime.getValue
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.res.vectorResource
-import enp.oneroot.farmerMarketplace.ui.theme.dangerColor
-import enp.oneroot.farmerMarketplace.R
-import enp.oneroot.farmerMarketplace.ui.theme.primaryColor3
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun CustomTextField(
 	modifier: Modifier = Modifier,
@@ -62,25 +57,76 @@ fun CustomTextField(
 	error: String = "",
 	maxLines: Int = 1,
 	value: String,
-	trailing: String? = null,
+	trailingText: String? = null,
+	leadingText: String? = null,
 	readOnly: Boolean = false,
 	onValueChange: (String) -> Unit,
 	keyboardOptions: KeyboardOptions? = null,
 	actions: ImeActions = ImeActions.NEXT,
-	onClick: () -> Unit = {}
+	onClick: () -> Unit = {},
+	leadingIcon: Int? = null,
+	trailingIcon: Int? = null,
+	trailingIconClick: () -> Unit = {}
 ) {
-	
-	val source = remember {
-		MutableInteractionSource()
-	}
+	// Create a MutableInteractionSource to track clicks on the text filed
+	val source = remember { MutableInteractionSource() }
 	if (source.collectIsPressedAsState().value) {
-		Log.d("OutlinedTextField", "interaction")
 		onClick()
 	}
-	val errorLabel by remember(error) {
-		mutableStateOf(error)
-	}
-	
+
+	val leadingContent: @Composable (() -> Unit)? =
+		when {
+			!leadingText.isNullOrBlank() -> {
+				{
+					Text(
+						text = leadingText,
+						style = MaterialTheme.typography.bodyLarge,
+						color = greySecondary1
+					)
+				}
+			}
+
+			leadingIcon != null -> {
+				{
+					IconButton(onClick = { trailingIconClick() }) {
+						Icon(
+							painter = painterResource(id = leadingIcon),
+							tint = greySecondary1,
+							contentDescription = null
+						)
+					}
+				}
+			}
+
+			else -> null
+		}
+
+	val trailingContent: @Composable (() -> Unit)? =
+		when {
+			!trailingText.isNullOrBlank() -> {
+				{
+					Text(
+						text = trailingText,
+						style = MaterialTheme.typography.bodyLarge,
+						color = greySecondary1
+					)
+				}
+			}
+
+			trailingIcon != null -> {
+				{
+					IconButton(onClick = { trailingIconClick() }) {
+						Icon(
+							painter = painterResource(id = trailingIcon),
+							tint = secondaryColor1,
+							contentDescription = null
+						)
+					}
+				}
+			}
+
+			else -> null
+		}
 	Column(
 		modifier = Modifier
 			.clickable{
@@ -89,6 +135,7 @@ fun CustomTextField(
 		verticalArrangement = Arrangement.spacedBy(4.dp),
 		horizontalAlignment = Alignment.Start
 	) {
+		// label text
 		Row (
 			horizontalArrangement = Arrangement.spacedBy(4.dp),
 		){
@@ -110,7 +157,7 @@ fun CustomTextField(
 				)
 			}
 		}
-		
+		// description text
 		if (description.isNotEmpty()) {
 			Text(
 				modifier = Modifier
@@ -121,14 +168,13 @@ fun CustomTextField(
 				color = greySecondary4
 			)
 		}
-		
 		Row(
 			modifier = modifier
 				.height(IntrinsicSize.Min),
 		) {
+			// text field
 			OutlinedTextField(
-				modifier = Modifier
-					.weight(1f)
+				modifier = modifier
 					.wrapContentHeight()
 					.pointerHoverIcon(icon = PointerIcon.Companion.Default),
 				interactionSource = source,
@@ -148,6 +194,8 @@ fun CustomTextField(
 						color = greyTertiary1
 					)
 				},
+				leadingIcon = leadingContent,
+				trailingIcon = trailingContent,
 				colors = OutlinedTextFieldDefaults.colors(
 					unfocusedContainerColor = surfaceColor,
 					unfocusedBorderColor = greyTertiary1,
@@ -166,32 +214,32 @@ fun CustomTextField(
 					imeAction = if (actions == ImeActions.NEXT) ImeAction.Next else ImeAction.Done
 				)
 			)
-			
-			if (trailing != null) {
-				Box(
-					modifier = Modifier
-						.fillMaxHeight()
-						.aspectRatio(0.7f)
-						.clip(RoundedCornerShape(20f))
-						.background(secondaryColor1),
-					contentAlignment = Alignment.Center
-				) {
-					Text(
-						modifier = Modifier,
-						text = trailing,
-						style = MaterialTheme.typography.bodyLarge,
-						color = primaryColor3
-					)
-				}
-			}
+
+//			if (trailingText != null) {
+//				Box(
+//					modifier = Modifier
+//						.fillMaxHeight()
+//						.aspectRatio(0.7f)
+//						.clip(RoundedCornerShape(20f))
+//						.background(secondaryColor1),
+//					contentAlignment = Alignment.Center
+//				) {
+//					Text(
+//						modifier = Modifier,
+//						text = trailingText,
+//						style = MaterialTheme.typography.bodyLarge,
+//						color = primaryColor3
+//					)
+//				}
+//			}
 		}
-		
-		if (errorLabel.isNotEmpty()) {
+		// error text
+		if (error.isNotEmpty()) {
 			Text(
 				modifier = Modifier
 					.wrapContentHeight()
 					.padding(),
-				text = errorLabel,
+				text = error,
 				style = MaterialTheme.typography.bodySmall,
 				color = dangerColor
 			)
@@ -203,14 +251,11 @@ fun CustomTextField(
 @Composable
 private fun CustomTextFieldPreview() {
 	CustomTextField(
-		value = "",
+		value = "9140205526",
 		onValueChange = {},
 		label = "Label",
-		mandatoryField = true,
 		placeholder = "Placeholder",
-		trailing = "KG",
-		modifier = Modifier
-			.fillMaxWidth()
+		trailingIcon = R.drawable.ic_arrow_right
 	)
 }
 

@@ -35,12 +35,12 @@ import androidx.compose.ui.window.Dialog
 import androidx.core.os.LocaleListCompat
 import com.mixpanel.android.mpmetrics.MixpanelAPI
 import enp.oneroot.farmerMarketplace.authentication.presentation.components.LanguageHolder
-import enp.oneroot.farmerMarketplace.authentication.presentation.modal.Language
 import enp.oneroot.farmerMarketplace.core.presentation.components.CustomButton
 import enp.oneroot.farmerMarketplace.profile.presentation.state.UpdateDetailState
 import enp.oneroot.farmerMarketplace.ui.theme.greyPrimary1
 import enp.oneroot.farmerMarketplace.ui.theme.surfaceColor
 import enp.oneroot.farmerMarketplace.R
+import enp.oneroot.farmerMarketplace.authentication.presentation.modal.Language
 import org.json.JSONObject
 import org.koin.compose.koinInject
 
@@ -57,7 +57,8 @@ fun LanguageChangeDialog(
 		Language("English", "en"),
 		Language("Hindi", "hi"),
 		Language("Tamil", "ta"),
-		Language("Kanada", "kn")
+		Language("Kannada", "kn"),
+		Language(name = "Telugu", code = "te")
 	)
 	var selectedLanguage by remember { mutableStateOf(AppCompatDelegate.getApplicationLocales().toLanguageTags()) }
 	var selected by remember {
@@ -122,7 +123,6 @@ fun LanguageChangeDialog(
 							selected = i
 							selectedLanguage = language.code
 						},
-						width = 100f,
 						isSelected = selectedLanguage == language.code,
 						language = language
 					)

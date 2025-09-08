@@ -43,7 +43,8 @@ import enp.oneroot.farmerMarketplace.ui.theme.secondaryColor1
 fun BuyerNotification(
 	onDismiss: () -> Unit,
 	onCall: (String, CropTypes) -> Unit,
-	buyerOverviewUI: BuyerOverviewUI
+	buyerOverviewUI: BuyerOverviewUI,
+	cropType: CropTypes
 ) {
 	Dialog(
 		onDismissRequest = { onDismiss() }
@@ -90,7 +91,8 @@ fun BuyerNotification(
 					modifier = Modifier
 						.fillMaxWidth(),
 					buyerOverviewUi = buyerOverviewUI,
-					expandable = false
+					expandable = false,
+					cropType = cropType
 				)
 				
 				Spacer(modifier = Modifier.size(10.dp))
@@ -170,5 +172,6 @@ private fun BuyerNotificationPreview(){
 				),
 			)
 		),
+		cropType = CropTypes.TENDER_COCONUT
 	)
 }

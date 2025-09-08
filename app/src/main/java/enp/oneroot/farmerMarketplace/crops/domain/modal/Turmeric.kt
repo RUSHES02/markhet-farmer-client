@@ -16,16 +16,18 @@ data class Turmeric(
 	override val distance: Double = 0.0,
 	override val score: Int = 0,
 	override val isVerified: Boolean = false,
-	override val isPremium: Boolean?,
-	override val measure: String?,
-	override val price: Int?,
-	override val quantity: Int?,
+	override val isPremium: Boolean = false,
+	override val measure: String? = null,
+	override val price: Int? = null,
+	override val quantity: Float? = null,
 	override val cropReportedType: CropReportedType? = null,
 	override val cropCoordinates: Coordinates? = null,
-	override val createdAt: String?,
+	override val createdAt: String? = null,
 	override val images: List<String> = emptyList(),
 	override val infoTags: List<String> = emptyList(),
-	override val cropType: CropTypes,
+	override val cropType: CropTypes = CropTypes.TURMERIC,
+	override val otherVarietySelected: Boolean? = null,
+	override val otherVarietyName: String? = null,
 
 	val bulbQuantity: Float? = null,
 	val fingerQuantity: Float? = null,
@@ -48,7 +50,7 @@ data class Turmeric(
 			generalHarvestCycle = generalHarvestCycleInDays?.toLong(),
 		)
 	}
-	
+
 	fun cropProfileStatus(): CropProfileStatus {
 		return if (!isReadyToHarvest){
 			CropProfileStatus.RTH

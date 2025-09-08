@@ -11,6 +11,8 @@ import enp.oneroot.farmerMarketplace.core.domain.CropTypes
 import enp.oneroot.farmerMarketplace.core.presentation.utils.CropHelper
 import enp.oneroot.farmerMarketplace.crops.data.remote.dto.BananaDto
 import enp.oneroot.farmerMarketplace.crops.data.remote.dto.DryCoconutDto
+import enp.oneroot.farmerMarketplace.crops.data.remote.dto.MaizeDto
+import enp.oneroot.farmerMarketplace.crops.data.remote.dto.SunflowerDto
 import enp.oneroot.farmerMarketplace.crops.data.remote.dto.TenderCoconutDto
 import enp.oneroot.farmerMarketplace.crops.data.remote.dto.TurmericDto
 import enp.oneroot.farmerMarketplace.crops.data.remote.mapper.toBanana
@@ -35,6 +37,8 @@ fun CallDto.toCall(): Call {
 			is DryCoconutDto -> CropTypes.DRY_COCONUT
 			is TenderCoconutDto -> CropTypes.TENDER_COCONUT
 			is TurmericDto -> CropTypes.TURMERIC
+            is MaizeDto -> CropTypes.MAIZE
+            is SunflowerDto -> CropTypes.SUNFLOWER
 			null -> CropTypes.TENDER_COCONUT
 		}
 	}

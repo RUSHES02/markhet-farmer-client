@@ -21,6 +21,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import enp.oneroot.farmerMarketplace.crops.domain.modal.Banana
 import enp.oneroot.farmerMarketplace.crops.domain.modal.DryCoconut
+import enp.oneroot.farmerMarketplace.crops.domain.modal.Maize
+import enp.oneroot.farmerMarketplace.crops.domain.modal.Sunflower
 import enp.oneroot.farmerMarketplace.crops.domain.modal.SuperCrop
 import enp.oneroot.farmerMarketplace.crops.domain.modal.TenderCoconut
 import enp.oneroot.farmerMarketplace.crops.domain.modal.Turmeric
@@ -101,6 +103,26 @@ fun QuestionsDialog(
 						tenderCoconut = superCrop,
 						updateCrop = {crop ->
 							Log.d(TAG, "UpdatedCrop: ${crop}")
+							updateCrop(crop)
+							onDismiss()
+						}
+					)
+				}
+
+				is Maize -> {
+					MaizeQuestionContainer(
+						maize = superCrop,
+						updateCrop = {crop ->
+							updateCrop(crop)
+							onDismiss()
+						}
+					)
+				}
+
+				is Sunflower -> {
+					SunflowerQuestionContainer(
+						sunflower = superCrop,
+						updateCrop = {crop ->
 							updateCrop(crop)
 							onDismiss()
 						}

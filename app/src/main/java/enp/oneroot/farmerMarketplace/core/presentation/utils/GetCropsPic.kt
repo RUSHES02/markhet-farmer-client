@@ -3,8 +3,7 @@ package enp.oneroot.farmerMarketplace.core.presentation.utils
 import android.util.Log
 import enp.oneroot.farmerMarketplace.R
 import enp.oneroot.farmerMarketplace.core.domain.CropTypes
-import kotlin.collections.get
-import kotlin.text.get
+
 class CropHelper {
 	companion object {
 		private val displayCropNameMap = mapOf(
@@ -12,32 +11,50 @@ class CropHelper {
 				"en" to "Tender Coconut",
 				"kn" to "ಎಳನೀರು",
 				"hi" to "नारियल पानी",
-				"ta" to "இளநீர்"
+				"ta" to "இளநீர்",
+				"te" to "కొబ్బరి బోండాం"
 			),
 			CropTypes.DRY_COCONUT to mapOf(
 				"en" to "Dry Coconut",
 				"kn" to "ಒಣ ತೆಂಗಿನಕಾಯಿ",
 				"hi" to "सूखा नारियल",
-				"ta" to "தேங்காய்"
+				"ta" to "உலர் தேங்காய்",
+				"te" to "టెంకాయ"
 			),
 			CropTypes.TURMERIC to mapOf(
 				"en" to "Turmeric",
 				"kn" to "ಅರಿಶಿನ",
 				"hi" to "हल्दी",
-				"ta" to "மஞ்சள்"
+				"ta" to "மஞ்சள்",
+				"te" to "పసుపు"
 			),
 			CropTypes.BANANA to mapOf(
 				"en" to "Banana",
 				"kn" to "ಬಾಳೆಹಣ್ಣು",
 				"hi" to "केला",
-				"ta" to "வாழை"
-			)
+				"ta" to "வாழைப்பழம்",
+				"te" to "అరటి"
+			),
+			CropTypes.SUNFLOWER to mapOf(
+				"en" to "Sunflower",
+				"kn" to "ಸೂರ್ಯಕಾಂತಿ",
+				"hi" to "सूरजमुखी",
+				"ta" to "சூரியகாந்தி",
+				"te" to "పొద్దుతిరుగుడు"
+			),
+			CropTypes.MAIZE to mapOf(
+				"en" to "Maize",
+				"kn" to "ಜೋಳ",
+				"hi" to "मक्का",
+				"ta" to "சோளம்",
+				"te" to "మొక్కజొన్న"
+			),
 		)
 		val extraCropsMap = mapOf(
-			"en" to listOf("Rice", "Corn", "Sweet Lemon", "Acranut", "Papaya", "Chilli", "Ragi", "Tomato", "Ginger"),
-			"kn" to listOf("ಅಕ್ಕಿ", "ಜೋಳ", "ಮೋಸಂಬಿ ", "ಅಡಿಕೆ", "ಪಪ್ಪಾಯ", "ಮೆಣಸಿನಕಾಯಿ", "ರಾಗಿ", "ಟೊಮ್ಯಾಟೋ", "ಶುಂಠಿ"),
-			"hi" to listOf("धान", "मकई", "मौसंबी", "सुपारी", "पपीता", "मिर्च", "रागी", "टमाटर", "अदरक"),
-			"ta" to listOf("நெல்", "சோளம்", "இனிப்பு எலுமிச்சை", "அரேக்கனட்", "பப்பாளி", "மிளகாய்", "ராகி", "தக்காளி", "இஞ்சி")
+			"en" to listOf("Rice", "Sweet Lemon", "Acranut", "Papaya", "Chilli", "Ragi", "Tomato", "Ginger"),
+			"kn" to listOf("ಅಕ್ಕಿ", "ಮೋಸಂಬಿ ", "ಅಡಿಕೆ", "ಪಪ್ಪಾಯ", "ಮೆಣಸಿನಕಾಯಿ", "ರಾಗಿ", "ಟೊಮ್ಯಾಟೋ", "ಶುಂಠಿ"),
+			"hi" to listOf("धान", "मौसंबी", "सुपारी", "पपीता", "मिर्च", "रागी", "टमाटर", "अदरक"),
+			"ta" to listOf("நெல்", "இனிப்பு எலுமிச்சை", "அரேக்கனட்", "பப்பாளி", "மிளகாய்", "ராகி", "தக்காளி", "இஞ்சி")
 		)
 		
 		
@@ -48,6 +65,8 @@ class CropHelper {
 				CropTypes.DRY_COCONUT -> R.drawable.ic_dry_coconut
 				CropTypes.TURMERIC -> R.drawable.ic_turmeric
 				CropTypes.BANANA -> R.drawable.ic_banana
+				CropTypes.SUNFLOWER -> R.drawable.ic_sunflower
+				CropTypes.MAIZE -> R.drawable.ic_corn
 				else -> R.drawable.ic_add
 			}
 		}
@@ -75,6 +94,8 @@ class CropHelper {
 				"BANANA" -> CropTypes.BANANA
 				"TENDER_COCONUT" -> CropTypes.TENDER_COCONUT
 				"DRY_COCONUT" -> CropTypes.DRY_COCONUT
+				"SUNFLOWER" -> CropTypes.SUNFLOWER
+				"MAIZE" -> CropTypes.MAIZE
 				else -> CropTypes.TENDER_COCONUT
 			}
 		}
@@ -92,6 +113,8 @@ class CropHelper {
 				CropTypes.DRY_COCONUT -> "Dry Coconut"
 				CropTypes.TURMERIC -> "Turmeric"
 				CropTypes.BANANA -> "Banana"
+				CropTypes.SUNFLOWER -> "Sunflower"
+				CropTypes.MAIZE -> "Maize"
 			}
 		}
 		

@@ -10,39 +10,41 @@ import enp.oneroot.farmerMarketplace.home.presentation.modals.CropInfoUi
 
 data class Sunflower(
     override val cropId: String,
-    override val variety: String?,
-    override val isReadyToHarvest: Boolean,
+    override val isReadyToHarvest: Boolean = false,
     override val nextHarvestDate: String? = null,
-    override val score: Int,
+    override val variety: String? = null,
     override val distance: Double = 0.0,
-    override val isVerified: Boolean,
-    override val isPremium: Boolean?,
-    override val measure: String?,
-    override val price: Int?,
-    override val quantity: Int?,
-    override val cropReportedType: CropReportedType?,
-    override val cropCoordinates: Coordinates?,
-    override val createdAt: String?,
-    override val images: List<String>,
+    override val score: Int = 0,
+    override val isVerified: Boolean = false,
+    override val isPremium: Boolean = false,
+    override val measure: String? = null,
+    override val price: Int? = null,
+    override val quantity: Float? = null,
+    override val cropReportedType: CropReportedType? = null,
+    override val cropCoordinates: Coordinates? = null,
+    override val createdAt: String? = null,
+    override val images: List<String> = emptyList(),
     override val infoTags: List<String> = emptyList(),
-    override val cropType: CropTypes,
+    override val cropType: CropTypes = CropTypes.SUNFLOWER,
+    override val otherVarietySelected: Boolean? = null,
+    override val otherVarietyName: String? = null,
 
     val lastHarvestDate: String? = null,
     val generalHarvestCycleInDays: Int? = null,
     val updatedAt: String? = null,
-    val isImageVarified: Boolean? = false,
+    val isImageVarified: Boolean? = null,
 ): SuperCrop(), CropTransformer {
     override fun toCropInfoUi(): CropInfoUi {
-       return CropInfoUi(
-           cropProfileStatus = cropProfileStatus(),
-           readyToHarvest = isReadyToHarvest,
-           cropType = CropTypes.TURMERIC,
-           nextHarvestDate = nextHarvestDate ?: "",
-           cropId = cropId,
-           daysLeftToHarvest = if (nextHarvestDate.isNullOrEmpty()) 0
-           else DateCalculator.daysLeft(nextHarvestDate),
-           generalHarvestCycle = generalHarvestCycleInDays?.toLong()
-       )
+        return CropInfoUi(
+            cropProfileStatus = cropProfileStatus(),
+            readyToHarvest = isReadyToHarvest,
+            cropType = CropTypes.TURMERIC,
+            nextHarvestDate = nextHarvestDate ?: "",
+            cropId = cropId,
+            daysLeftToHarvest = if (nextHarvestDate.isNullOrEmpty()) 0
+            else DateCalculator.daysLeft(nextHarvestDate),
+            generalHarvestCycle = generalHarvestCycleInDays?.toLong()
+        )
     }
 
     fun cropProfileStatus(): CropProfileStatus {

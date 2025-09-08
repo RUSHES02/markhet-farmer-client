@@ -152,4 +152,27 @@
     <string name="inactive">निष्क्रिय</string>
     <string name="is_your_harvest_ready_today">क्या आपकी %1$s की फसल आज तैयार है?</string>
     <string name="when_will_your_harvest_be_ready">आपकी फसल कब तैयार होगी?</string>
+    <string name="page_of_2">पृष्ठ %1$d का 2</string>
+    <string name="select_your_image_source">अपना चित्र स्रोत चुनें</string>
+    <string name="paid_plan">सशुल्क योजना</string>
+    <string name="switch_crop_selection">फसल चयन बदलें?</string>
+    <string name="select_the_crop_that_you_want_to_buy">वह फसल चुनें जिसे आप खरीदना चाहते हैं</string>
+    <string name="photos">फोटो</string>
+    <string name="rates">दरें</string>
+    <string name="name">नाम</string>
+    <string name="ph_name">उदा. रमेश</string>
+    <string name="states">राज्य</string>
+    <string name="district">जिला</string>
+    <string name="taluk">तालुक</string>
+    <string name="label_mob">मोबाइल नंबर</string>
+    <string name="pholder_mob">उदा. 9876543210</string>
+    <string name="des_mob">आपको इस नंबर पर किसानों से कॉल प्राप्त होंगे</string>
+    <string name="enter_otp">ओटीपी दर्ज करें</string>
+    <string name="quantity">मात्रा</string>
+    <string name="error_state">कृपया अपना राज्य दर्ज करें</string>
+    <string name="error_district">कृपया अपना जिला दर्ज करें</string>
+    <string name="error_taluk">कृपया अपना तालुक दर्ज करें</string>
+    <string name="error_crops">कृपया कम से कम एक फसल चुनें</string>
+    <string name="error_invalid_input">सूची से मान चुनें</string>
+    <string name="will_you_dry_it">क्या आप इसे सुखाएँगे?</string>
 </resources>

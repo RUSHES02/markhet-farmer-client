@@ -13,6 +13,8 @@ import enp.oneroot.farmerMarketplace.core.presentation.utils.CropHelper.Companio
 import enp.oneroot.farmerMarketplace.crops.data.local.dao.BananaDao
 import enp.oneroot.farmerMarketplace.crops.data.local.dao.CropsDao
 import enp.oneroot.farmerMarketplace.crops.data.local.dao.DryCoconutDao
+import enp.oneroot.farmerMarketplace.crops.data.local.dao.MaizeDao
+import enp.oneroot.farmerMarketplace.crops.data.local.dao.SunflowerDao
 import enp.oneroot.farmerMarketplace.crops.data.local.dao.TenderCoconutDao
 import enp.oneroot.farmerMarketplace.crops.data.local.dao.TurmericDao
 import enp.oneroot.farmerMarketplace.crops.data.local.entity.CropEntity
@@ -21,28 +23,40 @@ import enp.oneroot.farmerMarketplace.crops.data.local.mapper.toBananaEntity
 import enp.oneroot.farmerMarketplace.crops.data.local.mapper.toCrops
 import enp.oneroot.farmerMarketplace.crops.data.local.mapper.toDryCoconut
 import enp.oneroot.farmerMarketplace.crops.data.local.mapper.toDryCoconutEntity
+import enp.oneroot.farmerMarketplace.crops.data.local.mapper.toMaze
+import enp.oneroot.farmerMarketplace.crops.data.local.mapper.toMazeEntity
+import enp.oneroot.farmerMarketplace.crops.data.local.mapper.toSunflower
+import enp.oneroot.farmerMarketplace.crops.data.local.mapper.toSunflowerEntity
 import enp.oneroot.farmerMarketplace.crops.data.local.mapper.toTenderCoconut
 import enp.oneroot.farmerMarketplace.crops.data.local.mapper.toTenderCoconutEntity
 import enp.oneroot.farmerMarketplace.crops.data.local.mapper.toTurmeric
 import enp.oneroot.farmerMarketplace.crops.data.local.mapper.toTurmericEntity
 import enp.oneroot.farmerMarketplace.crops.data.remote.dto.BananaDto
 import enp.oneroot.farmerMarketplace.crops.data.remote.dto.DryCoconutDto
+import enp.oneroot.farmerMarketplace.crops.data.remote.dto.MaizeDto
+import enp.oneroot.farmerMarketplace.crops.data.remote.dto.SunflowerDto
 import enp.oneroot.farmerMarketplace.crops.data.remote.dto.TenderCoconutDto
 import enp.oneroot.farmerMarketplace.crops.data.remote.dto.TurmericDto
 import enp.oneroot.farmerMarketplace.crops.data.remote.networking.CropsDataSource
 import enp.oneroot.farmerMarketplace.crops.data.remote.request.BananaRequest
 import enp.oneroot.farmerMarketplace.crops.data.remote.request.DryCoconutRequest
 import enp.oneroot.farmerMarketplace.crops.data.remote.request.HarvestHistoryRequest
+import enp.oneroot.farmerMarketplace.crops.data.remote.request.MaizeRequest
+import enp.oneroot.farmerMarketplace.crops.data.remote.request.SunflowerRequest
 import enp.oneroot.farmerMarketplace.crops.data.remote.request.TenderCoconutRequest
 import enp.oneroot.farmerMarketplace.crops.data.remote.request.TurmericRequest
 import enp.oneroot.farmerMarketplace.crops.data.remote.request.toBananaRequest
 import enp.oneroot.farmerMarketplace.crops.data.remote.request.toDryCoconutRequest
+import enp.oneroot.farmerMarketplace.crops.data.remote.request.toMaizeRequest
+import enp.oneroot.farmerMarketplace.crops.data.remote.request.toSunflowerRequest
 import enp.oneroot.farmerMarketplace.crops.data.remote.request.toTenderCoconutRequest
 import enp.oneroot.farmerMarketplace.crops.data.remote.request.toTurmericRequest
 import enp.oneroot.farmerMarketplace.crops.domain.CropsRepository
 import enp.oneroot.farmerMarketplace.crops.domain.modal.Banana
 import enp.oneroot.farmerMarketplace.crops.domain.modal.Crop
 import enp.oneroot.farmerMarketplace.crops.domain.modal.DryCoconut
+import enp.oneroot.farmerMarketplace.crops.domain.modal.Maize
+import enp.oneroot.farmerMarketplace.crops.domain.modal.Sunflower
 import enp.oneroot.farmerMarketplace.crops.domain.modal.SuperCrop
 import enp.oneroot.farmerMarketplace.crops.domain.modal.TenderCoconut
 import enp.oneroot.farmerMarketplace.crops.domain.modal.Turmeric
@@ -56,7 +70,9 @@ class CropsRepositoryImpl(
 	private val tenderCoconutDao: TenderCoconutDao,
 	private val dryCoconutDao: DryCoconutDao,
 	private val turmericDao: TurmericDao,
-	private val bananaDao: BananaDao
+	private val bananaDao: BananaDao,
+	private val maizeDao: MaizeDao,
+	private val sunflowerDao: SunflowerDao,
 ): CropsRepository{
 	private val TAG = "CropRepo"
 	
@@ -143,7 +159,22 @@ class CropsRepositoryImpl(
 						farmId = farmId
 					)
 			}
-		}
+
+            CropTypes.MAIZE -> {
+				cropsDataSource
+					.createMaize(
+						request = MaizeRequest(),
+						farmId = farmId
+					)
+			}
+            CropTypes.SUNFLOWER -> {
+				cropsDataSource
+					.createSunflower(
+						request = SunflowerRequest(),
+						farmId = farmId
+					)
+			}
+        }
 		
 		return when (response){
 			is Result.Error -> {
@@ -152,62 +183,175 @@ class CropsRepositoryImpl(
 			is Result.Success -> {
 				when (response.data.data){
 					is BananaDto -> {
-						cropsDao.upsertCrop(
-							crop = CropEntity(
-								cropId = response.data.data.id!!,
-								name = "Banana",
-								farmId = farmId,
-								isReadyToHarvest = response.data.data.isReadyToHarvest == true
+						response.data.data.let { crop ->
+							cropsDao.upsertCrop(
+								crop = CropEntity(
+									cropId = crop.id,
+									name = "Banana",
+									farmId = farmId,
+									isReadyToHarvest = crop.isReadyToHarvest == true,
+									nextHarvestDate = crop.nextHarvestDate,
+									createdAt = crop.createdAt,
+									images = crop.images ?: emptyList(),
+									latitude = crop.cropCoordinates?.coordinates[0],
+									longitude = crop.cropCoordinates?.coordinates[0],
+									variety = crop.bananaVariety,
+									score = crop.score ?: 0,
+									isVerified = crop.isVerified == true,
+									isPremium = crop.isPremium == true,
+									measure = crop.measure,
+									price = crop.price,
+									quantity = crop.quantity,
+								)
 							)
-						)
+						}
 						
 						bananaDao.upsertBanana(
 							banana = response.data.data.toBananaEntity().copy(farmId = farmId)
 						)
 					}
 					is DryCoconutDto -> {
-						cropsDao.upsertCrop(
-							crop = CropEntity(
-								cropId = response.data.data.id!!,
-								name = "Dry Coconut",
-								farmId = farmId,
-								isReadyToHarvest = response.data.data.isReadyToHarvest == true
+						response.data.data.let { crop ->
+							cropsDao.upsertCrop(
+								crop = CropEntity(
+									cropId = crop.id,
+									name = "Dry Coconut",
+									farmId = farmId,
+									isReadyToHarvest = crop.isReadyToHarvest == true,
+									nextHarvestDate = crop.nextHarvestDate,
+									createdAt = crop.createdAt,
+									images = crop.images ?: emptyList(),
+									latitude = crop.cropCoordinates?.coordinates[0],
+									longitude = crop.cropCoordinates?.coordinates[0],
+									variety = crop.dryCoconutVariety,
+									score = crop.score ?: 0,
+									isVerified = crop.isVerified == true,
+									isPremium = crop.isPremium == true,
+									measure = crop.measure,
+									price = crop.price,
+									quantity = crop.quantity,
+								)
 							)
-						)
+						}
 						
 						dryCoconutDao.upsertDryCoconut(
 							dryCoconut = response.data.data.toDryCoconutEntity().copy(farmId = farmId)
 						)
 					}
 					is TenderCoconutDto -> {
-						cropsDao.upsertCrop(
-							crop = CropEntity(
-								cropId = response.data.data.id!!,
-								name = "Tender Coconut",
-								farmId = farmId,
-								isReadyToHarvest = response.data.data.isReadyToHarvest == true
+						response.data.data.let { crop ->
+							cropsDao.upsertCrop(
+								crop = CropEntity(
+									cropId = crop.id,
+									name = "Tender Coconut",
+									farmId = farmId,
+									isReadyToHarvest = crop.isReadyToHarvest == true,
+									nextHarvestDate = crop.nextHarvestDate,
+									createdAt = crop.createdAt,
+									images = crop.images ?: emptyList(),
+									latitude = crop.cropCoordinates?.coordinates[0],
+									longitude = crop.cropCoordinates?.coordinates[0],
+									variety = crop.tenderCoconutVariety,
+									score = crop.score ?: 0,
+									isVerified = crop.isVerified == true,
+									isPremium = crop.isPremium == true,
+									measure = crop.measure,
+									price = crop.price,
+									quantity = crop.quantity,
+								)
 							)
-						)
+						}
 						
 						tenderCoconutDao.upsertTenderCoconut(
 							tenderCoconut = response.data.data.toTenderCoconutEntity().copy(farmId = farmId)
 						)
 					}
 					is TurmericDto -> {
-						cropsDao.upsertCrop(
-							crop = CropEntity(
-								cropId = response.data.data.id!!,
-								name = "Turmeric",
-								farmId = farmId,
-								isReadyToHarvest = response.data.data.isReadyToHarvest == true
+						response.data.data.let { crop ->
+							cropsDao.upsertCrop(
+								crop = CropEntity(
+									cropId = crop.id,
+									name = "Turmeric",
+									farmId = farmId,
+									isReadyToHarvest = crop.isReadyToHarvest == true,
+									nextHarvestDate = crop.nextHarvestDate,
+									createdAt = crop.createdAt,
+									images = crop.images ?: emptyList(),
+									latitude = crop.cropCoordinates?.coordinates[0],
+									longitude = crop.cropCoordinates?.coordinates[0],
+									variety = crop.turmericVariety,
+									score = crop.score ?: 0,
+									isVerified = crop.isVerified == true,
+									isPremium = crop.isPremium == true,
+									measure = crop.measure,
+									price = crop.price,
+									quantity = crop.quantity,
+								)
 							)
-						)
+						}
 						
 						turmericDao.upsertTurmeric(
 							turmeric = response.data.data.toTurmericEntity().copy(farmId = farmId)
 						)
 					}
-				}
+
+                    is MaizeDto -> {
+						response.data.data.let { crop ->
+							cropsDao.upsertCrop(
+								crop = CropEntity(
+									cropId = crop.id,
+									name = "Maize",
+									farmId = farmId,
+									isReadyToHarvest = crop.isReadyToHarvest == true,
+									nextHarvestDate = crop.nextHarvestDate,
+									createdAt = crop.createdAt,
+									images = crop.images ?: emptyList(),
+									latitude = crop.cropCoordinates?.coordinates[0],
+									longitude = crop.cropCoordinates?.coordinates[0],
+									variety = crop.maizeVariety,
+									score = crop.score ?: 0,
+									isVerified = crop.isVerified == true,
+									isPremium = crop.isPremium == true,
+									measure = crop.measure,
+									price = crop.price,
+									quantity = crop.quantity,
+								)
+							)
+						}
+
+						maizeDao.upsertMaze(
+							maze = response.data.data.toMazeEntity().copy(farmId = farmId)
+						)
+					}
+                    is SunflowerDto -> {
+						response.data.data.let { crop ->
+							cropsDao.upsertCrop(
+								crop = CropEntity(
+									cropId = crop.id,
+									name = "Sunflower",
+									farmId = farmId,
+									isReadyToHarvest = crop.isReadyToHarvest == true,
+									nextHarvestDate = crop.nextHarvestDate,
+									createdAt = crop.createdAt,
+									images = crop.images ?: emptyList(),
+									latitude = crop.cropCoordinates?.coordinates[0],
+									longitude = crop.cropCoordinates?.coordinates[0],
+									variety = crop.sunflowerVariety,
+									score = crop.score ?: 0,
+									isVerified = crop.isVerified == true,
+									isPremium = crop.isPremium == true,
+									measure = crop.measure,
+									price = crop.price,
+									quantity = crop.quantity,
+								)
+							)
+						}
+
+						sunflowerDao.upsertSunflower(
+							sunflower = response.data.data.toSunflowerEntity().copy(farmId = farmId)
+						)
+					}
+                }
 				Result.Success(Unit)
 			}
 		}
@@ -235,7 +379,14 @@ class CropsRepositoryImpl(
 					CropTypes.BANANA -> {
 						bananaDao.deleteBananaById(cropId)
 					}
-				}
+
+                    CropTypes.MAIZE -> {
+						maizeDao.deleteMazeById(cropId)
+					}
+                    CropTypes.SUNFLOWER -> {
+						sunflowerDao.deleteSunflowerById(cropId)
+					}
+                }
 			}
 			is Result.Success -> {
 				cropsDao.deleteCropById(cropId)
@@ -252,7 +403,14 @@ class CropsRepositoryImpl(
 					CropTypes.BANANA -> {
 						bananaDao.deleteBananaById(cropId)
 					}
-				}
+
+                    CropTypes.MAIZE -> {
+						maizeDao.deleteMazeById(cropId)
+					}
+                    CropTypes.SUNFLOWER -> {
+						sunflowerDao.deleteSunflowerById(cropId)
+					}
+                }
 			}
 		}
 		
@@ -281,6 +439,16 @@ class CropsRepositoryImpl(
 			is Turmeric -> {
 				turmericDao.upsertTurmeric(
 					turmeric = superCrop.toTurmericEntity()
+				)
+			}
+			is Maize -> {
+				maizeDao.upsertMaze(
+					maze = superCrop.toMazeEntity()
+				)
+			}
+			is Sunflower -> {
+				sunflowerDao.upsertSunflower(
+					sunflower = superCrop.toSunflowerEntity()
 				)
 			}
 		}
@@ -322,6 +490,20 @@ class CropsRepositoryImpl(
 					cropId = superCrop.cropId
 				)
 			}
+
+			is Maize -> {
+				cropsDataSource.updateMaize(
+					request = superCrop.toMaizeRequest(),
+					cropId = superCrop.cropId
+				)
+			}
+
+			is Sunflower -> {
+				cropsDataSource.updateSunflower(
+					request = superCrop.toSunflowerRequest(),
+					cropId = superCrop.cropId
+				)
+			}
 			
 			else -> {
 				Log.d("CropRepo", "UpdateRequest: ${superCrop}")
@@ -359,7 +541,18 @@ class CropsRepositoryImpl(
 							turmeric = response.data.data.toTurmericEntity()
 						)
 					}
-				}
+
+                    is MaizeDto -> {
+						maizeDao.upsertMaze(
+							maze = response.data.data.toMazeEntity()
+						)
+					}
+                    is SunflowerDto -> {
+						sunflowerDao.upsertSunflower(
+							sunflower = response.data.data.toSunflowerEntity()
+						)
+					}
+                }
 				cropsDao.updateIsReadyToHarvest(
 					cropId = superCrop.cropId,
 					isReadyToHarvest = response.data.data.isReadyToHarvest == true
@@ -374,6 +567,7 @@ class CropsRepositoryImpl(
 		cropId: String,
 		rth: Boolean
 	): Result<Unit, NetworkError> {
+		Log.d("CropRepo", "createHarvestHistory: $crop")
 		val response = cropsDataSource
 			.createHarvestHistory(
 				HarvestHistoryRequest(
@@ -397,7 +591,19 @@ class CropsRepositoryImpl(
 						cropId = superCrop.cropId,
 						name = "Banana",
 						farmId = farmId,
-						isReadyToHarvest = superCrop.isReadyToHarvest == true
+						isReadyToHarvest = superCrop.isReadyToHarvest,
+						nextHarvestDate = superCrop.nextHarvestDate,
+						createdAt = superCrop.createdAt,
+						images = superCrop.images,
+						latitude = superCrop.cropCoordinates?.latitude,
+						longitude = superCrop.cropCoordinates?.longitude,
+						variety = superCrop.variety,
+						score = superCrop.score,
+						isVerified = superCrop.isVerified,
+						isPremium = superCrop.isPremium == true,
+						measure = superCrop.measure,
+						price = superCrop.price,
+						quantity = superCrop.quantity,
 					)
 				)
 				bananaDao.upsertBanana(
@@ -410,7 +616,19 @@ class CropsRepositoryImpl(
 						cropId = superCrop.cropId,
 						name = "Dry Coconut",
 						farmId = farmId,
-						isReadyToHarvest = superCrop.isReadyToHarvest == true
+						isReadyToHarvest = superCrop.isReadyToHarvest,
+						nextHarvestDate = superCrop.nextHarvestDate,
+						createdAt = superCrop.createdAt,
+						images = superCrop.images,
+						latitude = superCrop.cropCoordinates?.latitude,
+						longitude = superCrop.cropCoordinates?.longitude,
+						variety = superCrop.variety,
+						score = superCrop.score,
+						isVerified = superCrop.isVerified,
+						isPremium = superCrop.isPremium == true,
+						measure = superCrop.measure,
+						price = superCrop.price,
+						quantity = superCrop.quantity,
 					)
 				)
 				dryCoconutDao.upsertDryCoconut(
@@ -423,7 +641,19 @@ class CropsRepositoryImpl(
 						cropId = superCrop.cropId,
 						name = "Tender Coconut",
 						farmId = farmId,
-						isReadyToHarvest = superCrop.isReadyToHarvest == true
+						isReadyToHarvest = superCrop.isReadyToHarvest,
+						nextHarvestDate = superCrop.nextHarvestDate,
+						createdAt = superCrop.createdAt,
+						images = superCrop.images,
+						latitude = superCrop.cropCoordinates?.latitude,
+						longitude = superCrop.cropCoordinates?.longitude,
+						variety = superCrop.variety,
+						score = superCrop.score,
+						isVerified = superCrop.isVerified,
+						isPremium = superCrop.isPremium == true,
+						measure = superCrop.measure,
+						price = superCrop.price,
+						quantity = superCrop.quantity,
 					)
 				)
 				tenderCoconutDao.upsertTenderCoconut(
@@ -436,12 +666,76 @@ class CropsRepositoryImpl(
 						cropId = superCrop.cropId,
 						name = "Turmeric",
 						farmId = farmId,
-						isReadyToHarvest = superCrop.isReadyToHarvest == true
+						isReadyToHarvest = superCrop.isReadyToHarvest,
+						nextHarvestDate = superCrop.nextHarvestDate,
+						createdAt = superCrop.createdAt,
+						images = superCrop.images,
+						latitude = superCrop.cropCoordinates?.latitude,
+						longitude = superCrop.cropCoordinates?.longitude,
+						variety = superCrop.variety,
+						score = superCrop.score,
+						isVerified = superCrop.isVerified,
+						isPremium = superCrop.isPremium == true,
+						measure = superCrop.measure,
+						price = superCrop.price,
+						quantity = superCrop.quantity,
 					)
 				)
 				Log.d(TAG, "addCrop: ${superCrop} || ${superCrop.isReadyToHarvest == true}")
 				turmericDao.upsertTurmeric(
 					turmeric = superCrop.toTurmericEntity()
+				)
+			}
+			is Maize -> {
+				cropsDao.upsertCrop(
+					crop = CropEntity(
+						cropId = superCrop.cropId,
+						name = "Maize",
+						farmId = farmId,
+						isReadyToHarvest = superCrop.isReadyToHarvest,
+						nextHarvestDate = superCrop.nextHarvestDate,
+						createdAt = superCrop.createdAt,
+						images = superCrop.images,
+						latitude = superCrop.cropCoordinates?.latitude,
+						longitude = superCrop.cropCoordinates?.longitude,
+						variety = superCrop.variety,
+						score = superCrop.score,
+						isVerified = superCrop.isVerified,
+						isPremium = superCrop.isPremium == true,
+						measure = superCrop.measure,
+						price = superCrop.price,
+						quantity = superCrop.quantity,
+					)
+				)
+				Log.d(TAG, "addCrop: ${superCrop} || ${superCrop.isReadyToHarvest == true}")
+				maizeDao.upsertMaze(
+					maze = superCrop.toMazeEntity()
+				)
+			}
+			is Sunflower -> {
+				cropsDao.upsertCrop(
+					crop = CropEntity(
+						cropId = superCrop.cropId,
+						name = "Sunflower",
+						farmId = farmId,
+						isReadyToHarvest = superCrop.isReadyToHarvest,
+						nextHarvestDate = superCrop.nextHarvestDate,
+						createdAt = superCrop.createdAt,
+						images = superCrop.images,
+						latitude = superCrop.cropCoordinates?.latitude,
+						longitude = superCrop.cropCoordinates?.longitude,
+						variety = superCrop.variety,
+						score = superCrop.score,
+						isVerified = superCrop.isVerified,
+						isPremium = superCrop.isPremium == true,
+						measure = superCrop.measure,
+						price = superCrop.price,
+						quantity = superCrop.quantity,
+					)
+				)
+				Log.d(TAG, "addCrop: ${superCrop} || ${superCrop.isReadyToHarvest == true}")
+				sunflowerDao.upsertSunflower(
+					sunflower = superCrop.toSunflowerEntity()
 				)
 			}
 		}
@@ -468,7 +762,15 @@ class CropsRepositoryImpl(
 			CropTypes.BANANA -> {
 				bananaDao.getBananaById(cropId = id).toBanana()
 			}
-		}
+
+            CropTypes.MAIZE -> {
+				maizeDao.getMazeById(cropId = id).toMaze()
+			}
+            CropTypes.SUNFLOWER -> {
+				Log.d("CropRepo", "createHarvestHistory: $cropType")
+				sunflowerDao.getSunflowerById(cropId = id).toSunflower()
+			}
+        }
 		
 		return crop
 	}

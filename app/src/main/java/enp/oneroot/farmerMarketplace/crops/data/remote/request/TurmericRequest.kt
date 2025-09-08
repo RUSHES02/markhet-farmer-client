@@ -7,8 +7,8 @@ import kotlinx.serialization.json.buildJsonObject
 
 data class TurmericRequest(
     val isReadyToHarvest: Boolean? = null,
-    val bulbQuantity: Double? = null,
-    val fingerQuantity: Double? = null,
+    val bulbQuantity: Float? = null,
+    val fingerQuantity: Float? = null,
     val generalHarvestCycleInDays: Int? = null,
     val isDoublePolished: Boolean? = null,
     val isHarvested: Boolean? = null,
@@ -20,9 +20,10 @@ data class TurmericRequest(
     val isUnpolished: Boolean? = null,
     val nextHarvestDate: String? = null,
     val region: String? = null,
-    val totalQuantity: Double? = null,
-    val turmericVariety: String = "Erode",
+    val totalQuantity: Float? = null,
+    val turmericVariety: String? = null,
     val price: Int? = null,
+    val quantity: Float? = null,
 )
 
 fun Turmeric.toTurmericRequest(): TurmericRequest {
@@ -42,8 +43,9 @@ fun Turmeric.toTurmericRequest(): TurmericRequest {
         nextHarvestDate = nextHarvestDate,
         region = region,
         totalQuantity = totalQuantity,
-        turmericVariety = variety ?: "Erode",
+        turmericVariety = variety,
         price = price,
+        quantity = quantity
     )
 }
 
@@ -66,6 +68,7 @@ fun TurmericRequest.toJsonObject(): JsonObject {
         totalQuantity?.let { put("totalQuantity", JsonPrimitive(it)) }
         put("turmericVariety", JsonPrimitive(turmericVariety)) // Default value included
         price?.let { put("price", JsonPrimitive(it)) }
+        quantity?.let { put("quantity", JsonPrimitive(it)) }
     }
 }
 

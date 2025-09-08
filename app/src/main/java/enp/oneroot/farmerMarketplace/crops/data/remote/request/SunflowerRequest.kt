@@ -5,15 +5,17 @@ import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.buildJsonObject
 data class SunflowerRequest(
-    val sunflowerVariety: String?,
+    val sunflowerVariety: String? = null,
     val isReadyToHarvest: Boolean? = null,
     val isVerified: Boolean? = null,
     val nextHarvestDate: String? = null,
     val lastHarvestDate: String? = null,
     val generalHarvestCycleInDays: Int? = null,
     val updatedAt: String? = null,
-    val isImageVarified: Boolean? = null,
     val price: Int? = null,
+    val otherVarietySelected: Boolean? = null,
+    val otherVarietyName: String? = null,
+    val quantity: Float? = null,
 )
 
 fun Sunflower.toSunflowerRequest(): SunflowerRequest {
@@ -25,8 +27,9 @@ fun Sunflower.toSunflowerRequest(): SunflowerRequest {
         lastHarvestDate = lastHarvestDate,
         generalHarvestCycleInDays = if (generalHarvestCycleInDays == 0) null else generalHarvestCycleInDays,
         updatedAt = updatedAt,
-        isImageVarified = isImageVarified,
         price = price,
+        otherVarietySelected = otherVarietySelected,
+        otherVarietyName = otherVarietyName,
     )
 }
 
@@ -39,8 +42,8 @@ fun SunflowerRequest.toJsonObject(): JsonObject {
         lastHarvestDate?.let { put("lastHarvestDate", JsonPrimitive(it)) }
         generalHarvestCycleInDays?.let { put("generalHarvestCycleInDays", JsonPrimitive(it)) }
         updatedAt?.let { put("updatedAt", JsonPrimitive(it)) }
-        isImageVarified?.let { put("isImageVarified", JsonPrimitive(it)) }
         price?.let { put("price", JsonPrimitive(it)) }
+        otherVarietySelected?.let { put("otherVarietySelected", JsonPrimitive(it)) }
+        otherVarietyName?.let { put("otherVarietyName", JsonPrimitive(it)) }
     }
 }
-

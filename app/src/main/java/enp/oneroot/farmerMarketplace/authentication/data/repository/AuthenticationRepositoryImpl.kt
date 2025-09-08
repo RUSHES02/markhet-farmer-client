@@ -5,19 +5,18 @@ import enp.oneroot.farmerMarketplace.authentication.data.remote.request.ExtraCro
 import enp.oneroot.farmerMarketplace.authentication.data.remote.request.LoginRequest
 import enp.oneroot.farmerMarketplace.authentication.data.remote.request.SendOtpRequest
 import enp.oneroot.farmerMarketplace.authentication.data.remote.request.SignUpRequest
-import enp.oneroot.farmerMarketplace.authentication.data.remote.request.UpdateDeviceIdRequest
 import enp.oneroot.farmerMarketplace.authentication.data.remote.request.UpdateFcmRequest
 import enp.oneroot.farmerMarketplace.authentication.domain.AuthenticationRepository
 import enp.oneroot.farmerMarketplace.authentication.domain.modal.Auth
-import enp.oneroot.farmerMarketplace.authentication.domain.modal.PincodeInfoList
 import enp.oneroot.farmerMarketplace.authentication.domain.modal.SendOtp
 import enp.oneroot.farmerMarketplace.core.data.local.dao.FarmerDao
 import enp.oneroot.farmerMarketplace.core.data.local.mapper.toFarmerEntity
 import enp.oneroot.farmerMarketplace.core.domain.modal.Farmer
 import enp.oneroot.farmerMarketplace.core.domain.util.NetworkError
 import enp.oneroot.farmerMarketplace.core.domain.util.Result
-import enp.oneroot.farmerMarketplace.home.domain.modal.Coordinates
 import enp.oneroot.farmerMarketplace.crops.data.remote.networking.CropsDataSource
+import enp.oneroot.farmerMarketplace.home.domain.modal.Coordinates
+import java.io.File
 import java.net.URLEncoder
 
 class AuthenticationRepositoryImpl(
@@ -25,9 +24,9 @@ class AuthenticationRepositoryImpl(
 	private val cropsDataSource: CropsDataSource,
 	private val farmerDao: FarmerDao,
 ) : AuthenticationRepository {
-	
-	private val TAG = "AuthenticationRepository"
-	
+
+//	private val TAG = "AuthenticationRepository"
+
 	override suspend fun sendOtp(mobileNumber: String): Result<SendOtp, NetworkError> {
 		val encodedTemplate = URLEncoder.encode("MarkhetFarmer", "UTF-8")
 		val response = authDataSource.sendOtp(
@@ -38,7 +37,7 @@ class AuthenticationRepositoryImpl(
 		)
 		return response
 	}
-	
+
 	override suspend fun loginUser(
 		mobileNumber: String,
 		otp: String,
@@ -53,48 +52,74 @@ class AuthenticationRepositoryImpl(
 		)
 		return response
 	}
-	
+
 	override suspend fun signUpUser(
 		deviceId: String,
+		state: String,
 		district: String,
+		taluk: String,
+		village: String,
+		pincode: String,
+		crops: List<String>,
 		fcmToken: String,
 		identity: String,
 		language: String,
 		mobileNumber: String,
 		name: String,
-		taluk: String,
-		village: String,
-		pincode: String,
-		crops: List<String>,
+		coordinates: Coordinates,
+		profileImage: File?,
 	) : Result<Auth, NetworkError> {
 		val response = authDataSource.signUpUser(
 			SignUpRequest(
-				deviceId = deviceId,
-				district = district,
-				fcmToken = fcmToken,
-				identity = identity,
-				language = language,
-				mobileNumber = mobileNumber,
 				name = name,
+				state = state,
+				district = district,
 				taluk = taluk,
 				village = village,
 				pincode = pincode,
-				cropNames = crops
+				mobileNumber = mobileNumber,
+				deviceId = deviceId,
+				fcmToken = fcmToken,
+				identity = identity,
+				language = language,
+				cropNames = crops,
+				profileImage = profileImage,
 			)
 		)
 		return response
 	}
-	
-	override suspend fun getPincodeInfo(pincode: String): Result<PincodeInfoList, NetworkError> {
-		val response = authDataSource.getPincodeInfo(pincode)
-		return  response
+
+	/**
+	 * Updates the FCM (Firebase Cloud Messaging) token associated with a buyer.
+	 *
+	 * This function sends a request to the server to update the FCM token for a specific buyer.
+	 * The updated token can then be used to send push notifications to the buyer's device.
+	 *
+	 * @param buyerId The unique identifier of the buyer whose FCM token needs to be updated.
+	 * @param fcmToken The new FCM token to be associated with the buyer.
+	 * @return A [Result] object that indicates the success or failure of the operation.
+	 *         - [Result.Success] with [Unit] if the token was updated successfully.
+	 *         - [Result.Failure] with a [NetworkError] if the update failed due to a network or server error.
+	 */
+	override suspend fun updateFcmToken(
+		buyerId: String,
+		fcmToken: String
+	): Result<Unit, NetworkError> {
+		val response = authDataSource
+			.updateFcmToken(
+				id = buyerId,
+				request = UpdateFcmRequest(
+					fcmToken = fcmToken
+				)
+			)
+		return response
 	}
-	
+
 	override suspend fun getCoordinates(address: String): Result<Coordinates, NetworkError> {
 		val response = authDataSource.getCoordinates(address = address)
 		return  response
 	}
-	
+
 	override suspend fun updateTokens(
 		farmerId: String,
 		fcmToken: String,
@@ -115,7 +140,7 @@ class AuthenticationRepositoryImpl(
 //			)
 		return response
 	}
-	
+
 	override suspend fun addExtraCrops(extraCrops: List<String>, id: String): Result<Unit, NetworkError> {
 		val requestBody = mapOf(
 			"meta" to listOf(
@@ -128,8 +153,45 @@ class AuthenticationRepositoryImpl(
 		farmerDao.updateExtraCrops(id, extraCrops)
 		return response
 	}
-	
+
 	override suspend fun saveUser(farmer: Farmer) {
 		farmerDao.updateFarmer(farmer.toFarmerEntity())
+	}
+
+	override suspend fun getStates(): Result<List<String>, NetworkError> {
+		val response = authDataSource.getStates()
+		return response
+	}
+
+	override suspend fun getDistricts(state: String): Result<List<String>, NetworkError> {
+		val response = authDataSource.getDistricts(state = state)
+		return response
+	}
+
+	override suspend fun getTaluks(
+		state: String,
+		district: String
+	): Result<List<String>, NetworkError> {
+		val response = authDataSource.getTaluk(state = state, district = district)
+		return response
+	}
+
+	override suspend fun getVillages(
+		state: String,
+		district: String,
+		taluk: String
+	): Result<List<String>, NetworkError> {
+		val response = authDataSource.getVillages(state = state, district = district, taluk = taluk)
+		return response
+	}
+
+	override suspend fun getPincode(
+		state: String,
+		district: String,
+		taluk: String,
+		village: String
+	): Result<String, NetworkError> {
+		val response = authDataSource.getPincode(state = state, district = district, taluk = taluk, village = village)
+		return response
 	}
 }
