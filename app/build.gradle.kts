@@ -36,7 +36,7 @@ android {
 		applicationId = "enp.oneroot.farmerMarketplace"
 		minSdk = 27
 		targetSdk = 36
-		versionCode = 50
+		versionCode = 52
 		
 		versionName = "2.2.0"
 		

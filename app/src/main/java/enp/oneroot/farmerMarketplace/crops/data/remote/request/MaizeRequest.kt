@@ -31,6 +31,7 @@ fun Maize.toMaizeRequest(): MaizeRequest {
         price = price,
         otherVarietySelected = otherVarietySelected,
         otherVarietyName = otherVarietyName,
+        quantity = quantity
     )
 }
 
@@ -46,5 +47,6 @@ fun MaizeRequest.toJsonObject(): JsonObject {
         price?.let { put("price", JsonPrimitive(it)) }
         otherVarietySelected?.let { put("otherVarietySelected", JsonPrimitive(it)) }
         otherVarietyName?.let { put("otherVarietyName", JsonPrimitive(it)) }
+        quantity?.let { put("quantity", JsonPrimitive(it)) }
     }
 }

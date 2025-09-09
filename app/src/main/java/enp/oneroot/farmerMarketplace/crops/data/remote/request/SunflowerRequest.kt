@@ -30,6 +30,7 @@ fun Sunflower.toSunflowerRequest(): SunflowerRequest {
         price = price,
         otherVarietySelected = otherVarietySelected,
         otherVarietyName = otherVarietyName,
+        quantity = quantity
     )
 }
 
@@ -45,5 +46,6 @@ fun SunflowerRequest.toJsonObject(): JsonObject {
         price?.let { put("price", JsonPrimitive(it)) }
         otherVarietySelected?.let { put("otherVarietySelected", JsonPrimitive(it)) }
         otherVarietyName?.let { put("otherVarietyName", JsonPrimitive(it)) }
+        quantity?.let { put("quantity", JsonPrimitive(it)) }
     }
 }

@@ -89,9 +89,10 @@ fun DryCoconutQuestionContainer(
 						variety = variety,
 						numberOfTrees = if (trees == 0) null else trees,
 						nextHarvestDate = DateCalculator.addDaysToToday(days.toLong()),
-						quantity = nuts.toFloat(),
+						quantity = if (ready) nuts.toFloat() else trees.toFloat(),
 						numberOfNutsAvailable = nuts,
-						generalHarvestCycleInDays = if (cutCycle == 0) null else cutCycle
+						generalHarvestCycleInDays = if (cutCycle == 0) null else cutCycle,
+						isHarvested = ready
 					)
 					slide = 2
 					mixPanel.track("DCQuestions", JSONObject().apply {
