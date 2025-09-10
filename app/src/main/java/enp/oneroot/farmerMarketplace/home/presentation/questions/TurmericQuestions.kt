@@ -90,12 +90,13 @@ fun TurmericQuestionContainer(
 	){
 		if (slide == 1){
 			TenderCoconutStep1Questions(
-				onNext = { variety, polishType, turmericType ->
+				onNext = { variety, polishType, turmericType, price ->
 					Log.d(TAG, "ques1: $variety || $polishType || $turmericType")
 					turmericObject = turmericObject.copy(
 						variety = variety,
 						polishType = polishType,
-						turmericType = turmericType
+						turmericType = turmericType,
+						price = if (price == 0) null else price,
 					)
 					slide = 2
 					mixPanel.track("TurmericQuestions", JSONObject().apply {
@@ -148,7 +149,7 @@ fun TurmericQuestionContainer(
 
 @Composable
 private fun TenderCoconutStep1Questions(
-	onNext: (String, String, String) -> Unit,
+	onNext: (String, String, String, Int) -> Unit,
 	turmeric: Turmeric,
 ){
 	val context = LocalContext.current
@@ -180,7 +181,9 @@ private fun TenderCoconutStep1Questions(
 	var errorTurmericType by remember {
 		mutableStateOf("")
 	}
-	
+	var price by remember {
+		mutableStateOf("")
+	}
 	Column(
 		verticalArrangement = Arrangement.spacedBy(12.dp),
 		horizontalAlignment = Alignment.Start
@@ -257,7 +260,23 @@ private fun TenderCoconutStep1Questions(
 				turmericType = it
 			},
 		)
-		
+
+		CustomTextField(
+			modifier = Modifier
+				.fillMaxWidth(),
+			value = price,
+			onValueChange = {
+				price = it
+			},
+			label = stringResource(R.string.exp_price_label),
+			placeholder = stringResource(R.string.price_ph),
+			leadingText = "₹",
+			trailingText = "Quintal",
+			keyboardOptions = KeyboardOptions.Default.copy(
+				keyboardType = KeyboardType.Number
+			),
+		)
+
 		CustomButton(
 			modifier = Modifier
 				.fillMaxWidth(),
@@ -271,6 +290,7 @@ private fun TenderCoconutStep1Questions(
 						turmericVariety,
 						TurmericOptions.polishTypeList[polishType],
 						TurmericOptions.turmericTypeList[turmericType],
+						if (price.isEmpty()) 0 else price.toInt()
 					)
 				}
 			}

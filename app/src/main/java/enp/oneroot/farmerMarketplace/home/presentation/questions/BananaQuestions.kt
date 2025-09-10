@@ -422,7 +422,8 @@ private fun BananaStep2Questions(
 			},
 			label = stringResource(R.string.exp_price_label),
 			placeholder = stringResource(R.string.price_ph),
-			trailingText = "₹",
+			leadingText = "₹",
+			trailingText = "kg",
 			keyboardOptions = KeyboardOptions.Default.copy(
 				keyboardType = KeyboardType.Number
 			),
