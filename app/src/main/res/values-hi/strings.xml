@@ -65,7 +65,7 @@
     <string name="exp_price_label">अपेक्षित कीमत</string>
     <string name="price_ph">उदा. 35</string>
     <string name="back">वापस</string>
-    <string name="crop_ready_label">फसल तैयार?</string>
+    <string name="crop_ready_label">फसल की कटाई हुई?</string>
     <string name="next">आगे</string>
     <string name="no_of_nuts_label">गुठलियों की संख्या</string>
     <string name="nuts_ph">उदा. 1000</string>

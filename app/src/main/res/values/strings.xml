@@ -65,7 +65,7 @@
     <string name="exp_price_label">Expected Price</string>
     <string name="price_ph">eg. 35</string>
     <string name="back">Back</string>
-    <string name="crop_ready_label">Crop Ready?</string>
+    <string name="crop_ready_label">Crop Harvested?</string>
     <string name="next">Next</string>
     <string name="no_of_nuts_label">Number of Nuts</string>
     <string name="nuts_ph">eg. 1000</string>

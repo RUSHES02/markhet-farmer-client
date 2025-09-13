@@ -65,7 +65,7 @@
     <string name="exp_price_label">எதிர்பார்க்கப்படும் விலை</string>
     <string name="price_ph">எ.கா. 35</string>
     <string name="back">மீண்டும்</string>
-    <string name="crop_ready_label">பயிர் தயாரா?</string>
+    <string name="crop_ready_label">பயிர் அறுவடை செய்யப்பட்டதா?</string>
     <string name="next">அடுத்து</string>
     <string name="no_of_nuts_label">கற்கள் எண்ணிக்கை</string>
     <string name="nuts_ph">எ.கா. 1000</string>
