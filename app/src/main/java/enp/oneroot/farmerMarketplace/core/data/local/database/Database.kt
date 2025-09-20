@@ -36,7 +36,7 @@ import enp.oneroot.farmerMarketplace.crops.data.local.entity.TurmericEntity
 		MaizeEntity::class,
 		SunflowerEntity::class
 	],
-	version = 4
+	version = 5
 )
 @TypeConverters(Converters::class)
 abstract class AppDatabase: RoomDatabase() {

@@ -6,7 +6,6 @@ import kotlinx.serialization.Serializable
 data class CreateFarmRequest(
     val coordinates: CoordinatesRequest,
     val district: String,
-    val pincode: String,
     val taluk: String,
     val village: String,
 )

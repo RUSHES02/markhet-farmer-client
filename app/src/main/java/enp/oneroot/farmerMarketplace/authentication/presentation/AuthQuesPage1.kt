@@ -388,7 +388,7 @@ fun AuthQuesPage1(
                     errorTaluk = if (taluk.isBlank()) context.getString(R.string.error_taluk) else ""
                     errorVillage = if (village.isBlank()) context.getString(R.string.error_village) else ""
 
-                    errorVillage = if (!villageListState.data.contains(village)) context.getString(R.string.error_invalid_input) else ""
+//                    errorVillage = if (!villageListState.data.contains(village)) context.getString(R.string.error_invalid_input) else ""
 
                     Log.d("SignUpRequest", "screen: $name $state $district $taluk $village ")
                     if (errorName.isEmpty() && errorState.isEmpty() && errorDistrict.isEmpty() && errorTaluk.isEmpty() && errorVillage.isEmpty()) {

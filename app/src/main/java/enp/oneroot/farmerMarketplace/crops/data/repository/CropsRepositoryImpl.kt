@@ -80,7 +80,6 @@ class CropsRepositoryImpl(
 		district: String,
 		taluk: String,
 		village: String,
-		pincode: String,
 		coordinates: Coordinates,
 	): Result<Farm, NetworkError> {
 		val response = cropsDataSource
@@ -94,7 +93,6 @@ class CropsRepositoryImpl(
 						type = "Point"
 					),
 					district = district,
-					pincode = pincode,
 					taluk = taluk,
 					village = village,
 				)

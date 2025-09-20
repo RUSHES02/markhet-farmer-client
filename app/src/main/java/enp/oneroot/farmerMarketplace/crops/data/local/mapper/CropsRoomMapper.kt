@@ -434,6 +434,7 @@ fun Maize.toMazeEntity(): MaizeEntity {
         willYouDryIt = willYouDryIt,
         acresExpected = acresExpected,
         updatedAt = updatedAt,
+        moisturePercent = moisturePercent,
     )
 }
 
@@ -463,6 +464,7 @@ fun MaizeEntity.toMaze(): Maize {
         willYouDryIt = willYouDryIt,
         acresExpected = acresExpected,
         updatedAt = updatedAt,
+        moisturePercent = moisturePercent,
     )
 }
 
@@ -490,6 +492,7 @@ fun MaizeDto.toMazeEntity(): MaizeEntity {
 		willYouDryIt = willYouDryIt == true,
 		acresExpected = acresExpected,
 		updatedAt = updatedAt,
+        moisturePercent = moisturePercent
     )
 }
 

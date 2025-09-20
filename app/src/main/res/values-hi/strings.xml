@@ -175,4 +175,5 @@
     <string name="error_crops">कृपया कम से कम एक फसल चुनें</string>
     <string name="error_invalid_input">सूची से मान चुनें</string>
     <string name="will_you_dry_it">क्या आप इसे सुखाएँगे?</string>
+    <string name="moisture_label">फसल की नमी प्रतिशत</string>
 </resources>

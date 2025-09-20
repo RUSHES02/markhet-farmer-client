@@ -61,6 +61,7 @@ fun FarmerDto?.toFarmer(): Farmer {
 			village = it.village,
 			isVerified = it.isVerified,
 			language = it.language,
+            state = it.state,
 			pincode = it.pincode,
 			crops = cropNames.map { getCropType(it) },
 			identity = it.identity

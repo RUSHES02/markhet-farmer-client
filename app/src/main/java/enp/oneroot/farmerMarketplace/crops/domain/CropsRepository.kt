@@ -14,7 +14,6 @@ interface CropsRepository {
 		district: String,
 		taluk: String,
 		village: String,
-		pincode: String,
 		coordinates: Coordinates,
 	): Result<Farm, NetworkError>
 	suspend fun getFarm(): Result<Farm, NetworkError>

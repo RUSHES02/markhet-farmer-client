@@ -394,12 +394,12 @@ class AuthenticationViewModel(
 					taluk = taluk,
 					district = district,
 					village = village,
-					pincode = pincodeState.value.data[0],
+//					pincode = pincodeState.value.data[0],
 					profileImage = profileImage
 				)
 			)
 		}
-		Log.d("AuthenticationViewModel", "saveQ1details: ${pincodeState.value.data[0]}")
+//		Log.d("AuthenticationViewModel", "saveQ1details: ${pincodeState.value.data[0]}")
 	}
 
 	fun saveQ2Details(
@@ -496,7 +496,7 @@ class AuthenticationViewModel(
 			}
 			//save the crop selected by the buyer
 			//
-			getCoordinates("${auth.farmer.village!!}, ${auth.farmer.pincode}")
+            getCoordinates("${onBoardingUserState.value.user.state!!}, ${auth.farmer.district!!}, ${auth.farmer.taluk!!}, ${auth.farmer.taluk!!}, ${auth.farmer.village}")
 //			priceRepository.getDailyPrice()
 			_authenticationState.update {
 				it.copy(
@@ -572,7 +572,7 @@ class AuthenticationViewModel(
 								auth = auth,
 							)
 						}
-						getCoordinates("${auth.farmer.village!!}, ${auth.farmer.pincode}")
+                        getCoordinates("${auth.farmer.state!!}, ${auth.farmer.district!!}, ${auth.farmer.taluk!!}, ${auth.farmer.taluk!!}, ${auth.farmer.village}")
 						createFarm()
 						addExtraCrops()
 						saveUser()
@@ -656,7 +656,6 @@ class AuthenticationViewModel(
 			district = _onBoardingUserState.value.user.district,
 			taluk = _onBoardingUserState.value.user.taluk,
 			village = _onBoardingUserState.value.user.village,
-			pincode = _onBoardingUserState.value.user.pincode,
 			coordinates = _onBoardingUserState.value.user.coordinates,
 		)
 

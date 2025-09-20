@@ -140,7 +140,7 @@ fun NavGraphBuilder.authenticationGraph(
 					authenticationViewModel.getVillages(state, district, taluk)
 				},
 				getPincode = { state, district, taluk, village ->
-					authenticationViewModel.getPincode(state, district, taluk, village)
+//					authenticationViewModel.getPincode(state, district, taluk, village)
 				},
 				villageListState = villageListState,
 			)

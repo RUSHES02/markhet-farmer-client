@@ -175,4 +175,5 @@
     <string name="error_crops">ಕನಿಷ್ಠ ಒಂದು ಬೆಳೆ ಆಯ್ಕೆಮಾಡಿ</string>
     <string name="error_invalid_input">ಪಟ್ಟಿಯಿಂದ ಆಯ್ಕೆಮಾಡಿ</string>
     <string name="will_you_dry_it">ನೀವು ಇದನ್ನು ಒಣಗಿಸುತ್ತೀರಾ?</string>
+    <string name="moisture_label">ಬೆಳೆ ತೇವಾಂಶ ಶೇಕಡಾವಾರು</string>
 </resources>

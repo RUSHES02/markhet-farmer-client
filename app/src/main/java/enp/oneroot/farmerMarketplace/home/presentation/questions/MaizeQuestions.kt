@@ -43,7 +43,7 @@ fun MaizeQuestionContainer(
 
     ){
         MaizeStep1Questions(
-            onSubmit = { quantity, variety, dryIt, price ->
+            onSubmit = { quantity, variety, dryIt, price, moisture ->
                 val isKnownVariety = MaizeOptions.varietyList.contains(variety)
                 maizeObject = maizeObject.copy(
                     quantity = quantity.toFloat(),
@@ -51,7 +51,8 @@ fun MaizeQuestionContainer(
                     willYouDryIt = dryIt,
                     price = if (price == 0) null else price,
                     otherVarietySelected = !isKnownVariety,
-                    otherVarietyName = if (isKnownVariety) null else variety
+                    otherVarietyName = if (isKnownVariety) null else variety,
+                    moisturePercent = if (moisture == 0f) null else moisture
                 )
                 updateCrop(maizeObject)
             },
@@ -62,7 +63,7 @@ fun MaizeQuestionContainer(
 
 @Composable
 private fun MaizeStep1Questions(
-    onSubmit: (Int, String, Boolean, Int) -> Unit,
+    onSubmit: (Int, String, Boolean, Int, Float) -> Unit,
     maize: Maize,
 ){
     val context = LocalContext.current
@@ -91,6 +92,10 @@ private fun MaizeStep1Questions(
     }
     var errorDryIt by remember {
         mutableStateOf("")
+    }
+
+    var maizeMoisture by remember {
+        mutableStateOf(if(maize.moisturePercent == null) "" else maize.moisturePercent.toString())
     }
 
     var price by remember {
@@ -152,6 +157,21 @@ private fun MaizeStep1Questions(
         CustomTextField(
             modifier = Modifier
                 .fillMaxWidth(),
+            value = maizeMoisture,
+            onValueChange = {
+                maizeMoisture = it
+            },
+            label = stringResource(R.string.moisture_label),
+            trailingText = "%",
+            placeholder = stringResource(R.string.moisture_pc),
+            keyboardOptions = KeyboardOptions.Default.copy(
+                keyboardType = KeyboardType.Number
+            ),
+        )
+
+        CustomTextField(
+            modifier = Modifier
+                .fillMaxWidth(),
             value = price,
             onValueChange = {
                 price = it
@@ -178,7 +198,8 @@ private fun MaizeStep1Questions(
                         maizeQuantity.toIntOrNull() ?: 0,
                         maizeVariety,
                         dryIt == 0,
-                        if (price.isEmpty()) 0 else price.toInt()
+                        if (price.isEmpty()) 0 else price.toInt(),
+                        maizeMoisture.toFloatOrNull() ?: 0f
                     )
                 }
             }
@@ -190,7 +211,7 @@ private fun MaizeStep1Questions(
 @Composable
 private fun MaizeStep1QuestionsPreview() {
     MaizeStep1Questions(
-        onSubmit = { a,b,c,d -> },
+        onSubmit = { a,b,c,d, e -> },
         maize = Maize(
             cropId = "TODO()"
         )

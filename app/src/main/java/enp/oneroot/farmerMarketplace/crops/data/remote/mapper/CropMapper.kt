@@ -161,6 +161,7 @@ fun MaizeDto.toMaize(): Maize {
         isImageVarified = isImageVarified,
         acresExpected = acresExpected,
         updatedAt = updatedAt,
+        moisturePercent = moisturePercent,
     )
 }
 

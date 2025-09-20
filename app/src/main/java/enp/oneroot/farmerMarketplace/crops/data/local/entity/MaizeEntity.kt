@@ -38,6 +38,7 @@ data class MaizeEntity(
     val willYouDryIt: Boolean? = false,
     val acresExpected: Int? = null,
     val updatedAt: String? = null,
+    val moisturePercent: Float? = null,
 ): CropEntity(
     cropId = cropId,
     name = "Maize",

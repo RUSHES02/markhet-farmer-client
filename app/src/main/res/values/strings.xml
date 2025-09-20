@@ -175,4 +175,6 @@
     <string name="error_crops">Please select at least one crop</string>
     <string name="error_invalid_input">Choose value from the list</string>
     <string name="will_you_dry_it">Will you dry it?</string>
+    <string name="moisture_pc">8</string>
+    <string name="moisture_label">Crop Moisture Percentage</string>
 </resources>

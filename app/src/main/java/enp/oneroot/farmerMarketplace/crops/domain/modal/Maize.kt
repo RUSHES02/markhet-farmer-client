@@ -35,6 +35,7 @@ data class Maize (
     val willYouDryIt: Boolean? = null,
     val acresExpected: Int? = null,
     val updatedAt: String? = null,
+    val moisturePercent: Float? = null,
 ): SuperCrop(), CropTransformer{
     override fun toCropInfoUi(): CropInfoUi {
         return CropInfoUi(

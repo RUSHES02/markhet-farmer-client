@@ -17,6 +17,7 @@ data class MaizeRequest(
     val otherVarietySelected: Boolean? = null,
     val otherVarietyName: String? = null,
     val quantity: Float? = null,
+    val moisturePercent: Float? = null,
 )
 
 fun Maize.toMaizeRequest(): MaizeRequest {
@@ -31,7 +32,8 @@ fun Maize.toMaizeRequest(): MaizeRequest {
         price = price,
         otherVarietySelected = otherVarietySelected,
         otherVarietyName = otherVarietyName,
-        quantity = quantity
+        quantity = quantity,
+        moisturePercent = moisturePercent,
     )
 }
 
@@ -48,5 +50,6 @@ fun MaizeRequest.toJsonObject(): JsonObject {
         otherVarietySelected?.let { put("otherVarietySelected", JsonPrimitive(it)) }
         otherVarietyName?.let { put("otherVarietyName", JsonPrimitive(it)) }
         quantity?.let { put("quantity", JsonPrimitive(it)) }
+        moisturePercent?.let { put("moisturePercent", JsonPrimitive(it)) }
     }
 }
